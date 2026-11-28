@@ -1,0 +1,1476 @@
+{
+ "created_utc": "2026-11-28T16:07:26.089426+00:00",
+ "feature_set_version": "nhl-prod-v1.6-goal-ratings",
+ "manifest": {
+  "off_rating_diff": {
+   "description": "Home minus away fitted team offence rating",
+   "definition": "off_rating_home - off_rating_away, where off_rating_T is team T's coefficient in a weighted ridge fit of goals scored per team-game with team-offence and team-defence one-hots, the opposing goalie's SV%/GAA/starts, shrunk prior-season goals for/against (both clubs, 20-game prior), rest, back-to-back and playoff context; higher = stronger offence",
+   "source": "official NHL API scores + MoneyPuck goalie/skater archives (team goals, goalie form, prior-season goals)",
+   "lookback": "expanding settled history with a 240-day recency half-life; weekly refit at each 7th observed game date",
+   "aggregation": "weighted ridge (alpha 50), sample weight 0.5**(age_days/240); goals-per-game coefficient",
+   "point_in_time_rule": "each weekly fit uses only games strictly before its anchor; a game's rating enters puck drop and never sees its own result",
+   "missing_value_policy": "NaN until 200 settled training games and for teams with no prior season; in-model handling (median imputation)",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "def_rating_diff": {
+   "description": "Home minus away fitted team defence rating",
+   "definition": "def_rating_home - def_rating_away, where def_rating_T is MINUS team T's opponent-dummy coefficient from the same weighted ridge goal model; sign-flipped so higher = better defence (fewer goals conceded), net of the goalie faced and prior-season strength",
+   "source": "official NHL API scores + MoneyPuck goalie/skater archives (team goals, goalie form, prior-season goals)",
+   "lookback": "expanding settled history with a 240-day recency half-life; weekly refit at each 7th observed game date",
+   "aggregation": "weighted ridge (alpha 50), sample weight 0.5**(age_days/240); goals-per-game coefficient",
+   "point_in_time_rule": "each weekly fit uses only games strictly before its anchor; never sees the current game",
+   "missing_value_policy": "NaN until 200 settled training games and for teams with no prior season; in-model handling (median imputation)",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "net_rating_diff": {
+   "description": "Home minus away fitted net team rating",
+   "definition": "net_rating_home - net_rating_away, where net_rating_T = off_rating_T + def_rating_T; equal to off_rating_diff + def_rating_diff",
+   "source": "official NHL API scores + MoneyPuck goalie/skater archives (team goals, goalie form, prior-season goals)",
+   "lookback": "expanding settled history with a 240-day recency half-life; weekly refit at each 7th observed game date",
+   "aggregation": "sum of the offence and defence coefficients from one weighted ridge goal model (alpha 50)",
+   "point_in_time_rule": "each weekly fit uses only games strictly before its anchor; never sees the current game",
+   "missing_value_policy": "NaN until 200 settled training games and for teams with no prior season; in-model handling (median imputation)",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "net_rating_sum": {
+   "description": "Combined fitted net strength of both clubs",
+   "definition": "net_rating_home + net_rating_away, where net_rating_T = off_rating_T + def_rating_T; symmetric in the two sides and identical for both teams in a game",
+   "source": "official NHL API scores + MoneyPuck goalie/skater archives (team goals, goalie form, prior-season goals)",
+   "lookback": "expanding settled history with a 240-day recency half-life; weekly refit at each 7th observed game date",
+   "aggregation": "sum of both clubs' net coefficients from one weighted ridge goal model (alpha 50)",
+   "point_in_time_rule": "each weekly fit uses only games strictly before its anchor; never sees the current game",
+   "missing_value_policy": "NaN until 200 settled training games and for teams with no prior season; in-model handling (median imputation)",
+   "representation": "game-level sum (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "rest_days_diff": {
+   "description": "Home minus away days since each team's previous game",
+   "definition": "(game_date_t - game_date_{t-1}).days per team",
+   "source": "official NHL API schedule",
+   "lookback": 1,
+   "aggregation": "date difference",
+   "point_in_time_rule": "days since the team's own strictly-prior game",
+   "missing_value_policy": "NaN for a team's first game of the window; in-model handling",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_net_goals_diff": {
+   "description": "Home minus away exponentially-weighted net goals per game",
+   "definition": "ewm(halflife=3).mean() of the team's net goals (for - against) over strictly-prior games",
+   "source": "decided game scores",
+   "lookback": "decaying (halflife=3 games)",
+   "aggregation": "per-team EWM",
+   "point_in_time_rule": "per-team ewm over prior games then shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_goal_share_diff": {
+   "description": "Home minus away exponentially-weighted goal share",
+   "definition": "ewm(halflife=3).mean() of goals_for / (goals_for + goals_against) over strictly-prior games \u2014 possession-neutral scoring strength in [0, 1]",
+   "source": "decided game scores",
+   "lookback": "decaying (halflife=3 games)",
+   "aggregation": "per-team EWM of the per-game goal share",
+   "point_in_time_rule": "per-team ewm over prior games then shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ga_per_game_diff": {
+   "description": "Home minus away trailing goals allowed per game",
+   "definition": "rolling(5).mean() of goals against over strictly-prior games (lower = stingier defense; the diff is home \u2212 away)",
+   "source": "decided game scores",
+   "lookback": 5,
+   "aggregation": "trailing windowed mean",
+   "point_in_time_rule": "per-team rolling(5).mean().shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "shots_for_per_game_diff": {
+   "description": "Home minus away trailing shots on goal per game",
+   "definition": "rolling(5).mean() of team shots on goal over strictly-prior games",
+   "source": "official NHL API boxscores (team SOG), falling back to the settled score feed's identical team SOG when a boxscore row is missing",
+   "lookback": 5,
+   "aggregation": "trailing windowed mean",
+   "point_in_time_rule": "per-team rolling(5).mean().shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games with SOG recorded",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "shots_against_per_game_diff": {
+   "description": "Home minus away trailing shots against per game",
+   "definition": "rolling(5).mean() of opponent shots on goal over strictly-prior games (lower = better defensive structure)",
+   "source": "official NHL API boxscores (team SOG), falling back to the settled score feed's identical team SOG when a boxscore row is missing",
+   "lookback": 5,
+   "aggregation": "trailing windowed mean",
+   "point_in_time_rule": "per-team rolling(5).mean().shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games with SOG recorded",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "pp_success_diff": {
+   "description": "Home minus away trailing power-play success rate",
+   "definition": "pooled team power-play goals / opportunities over five prior games",
+   "source": "official NHL API right-rail teamGameStats (powerPlay)",
+   "lookback": 5,
+   "aggregation": "trailing pooled count ratio",
+   "point_in_time_rule": "per-team rolling(5) sums then shift(1)",
+   "missing_value_policy": "NaN without observed opportunities; zero chances contribute zero counts, missing games contribute neither count",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "faceoff_win_diff": {
+   "description": "Home minus away trailing faceoff win rate",
+   "definition": "pooled team faceoff wins / attempts over five strictly-prior games",
+   "source": "official NHL API right-rail teamGameStats (faceoffWins)",
+   "lookback": 5,
+   "aggregation": "trailing pooled count ratio",
+   "point_in_time_rule": "per-team rolling(5) sums then shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games with faceoff data",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "back_to_back_diff": {
+   "description": "Home minus away back-to-back flag (rest < 1 day)",
+   "definition": "1.0 when the team played the previous calendar day else 0.0; home flag minus away flag",
+   "source": "official NHL API schedule",
+   "lookback": 1,
+   "aggregation": "thresholded date difference",
+   "point_in_time_rule": "function of the team's strictly-prior game date",
+   "missing_value_policy": "NaN when either team has no prior game",
+   "representation": "difference flag (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "nhl_giveaways_pg_ewm_diff": {
+   "description": "Home minus away trailing giveaways per game (committed turnovers)",
+   "definition": "exponentially-weighted mean (halflife=3 games) of each team's per-game giveaways over strictly-prior games; home \u2212 away",
+   "source": "official NHL API boxscores (team giveaways)",
+   "lookback": "decaying (halflife=3 games)",
+   "aggregation": "per-team EWM of the per-game count",
+   "point_in_time_rule": "trailing EWM then shift(1) \u2014 strictly-prior games only",
+   "missing_value_policy": "NaN when the team has no prior games with boxscore data",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "nhl_takeaways_pg_ewm_diff": {
+   "description": "Home minus away trailing takeaways per game (forced turnovers)",
+   "definition": "exponentially-weighted mean (halflife=3 games) of each team's per-game takeaways over strictly-prior games; home \u2212 away",
+   "source": "official NHL API boxscores (team takeaways)",
+   "lookback": "decaying (halflife=3 games)",
+   "aggregation": "per-team EWM of the per-game count",
+   "point_in_time_rule": "trailing EWM then shift(1) \u2014 strictly-prior games only",
+   "missing_value_policy": "NaN when the team has no prior games with boxscore data",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "goalie_sv_pct_diff": {
+   "description": "Home minus away expected-starter rolling save percentage",
+   "definition": "season-to-date (rolling-30-start EWM) save percentage of each team's expected starting goalie; home \u2212 away. The NHL analog of MLB's SP ERA diff",
+   "source": "official NHL API boxscores (goalie TOI + decision + shots faced)",
+   "lookback": "decaying (halflife=3 starts) over the season's starts",
+   "aggregation": "per-goalie EWM of the per-start save fraction",
+   "point_in_time_rule": "each goalie's strictly-prior starts only; the expected starter is the highest SEASON-TO-DATE prior-workload AVAILABLE goalie (season-scoped, so a prior-season workhorse cannot be served as tonight's starter) \u2014 goalies known unavailable strictly before puck drop (Out/IR/Doubtful from the ESPN snapshot replay, or an announced non-medical leave from the versioned nhl_leave_events.json ledger, replayed as intervals) are removed from the workload vote before it runs, and the fallback follows the same opportunity order over the remaining goalies; every candidate excluded -> honest NaN; starter vote uses team/season workload, prior observed team changes and fresh roster captures strictly before exact puck drop; quality uses only earlier game dates",
+   "missing_value_policy": "NaN when the team has no goalie with a prior start this season (e.g. opening-night unknown starter); never fabricated",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "goalie_gaa_diff": {
+   "description": "Home minus away expected-starter rolling goals-against average",
+   "definition": "season-to-date (rolling-30-start EWM) GAA of each team's expected starting goalie; home \u2212 away. The NHL analog of MLB's SP K/9 diff",
+   "source": "official NHL API boxscores (goalie goals against + TOI)",
+   "lookback": "decaying (halflife=3 starts) over the season's starts",
+   "aggregation": "per-goalie EWM of the per-start goals-against rate (per 60 min)",
+   "point_in_time_rule": "each goalie's strictly-prior starts only; starter vote uses team/season workload, prior observed team changes and fresh roster captures strictly before exact puck drop; quality uses only earlier game dates",
+   "missing_value_policy": "NaN when no goalie has a prior start; never fabricated",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "goalie_starts_diff": {
+   "description": "Home minus away expected-starter season starts",
+   "definition": "season-to-date starts of each team's expected starting goalie \u2014 a workload/experience proxy for the SV%/GAA pair",
+   "source": "official NHL API boxscores (goalie appearances)",
+   "lookback": "season to date",
+   "aggregation": "per-goalie start count",
+   "point_in_time_rule": "strictly-prior starts only; the expected starter excludes goalies known unavailable strictly before puck drop (injury snapshots or announced non-medical leaves); starter vote uses team/season workload, prior observed team changes and fresh roster captures strictly before exact puck drop; quality uses only earlier game dates",
+   "missing_value_policy": "NaN when no goalie has a prior start",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "is_playoffs": {
+   "description": "Postseason game flag",
+   "definition": "1.0 when the game's gameType is 3 (playoffs) else 0.0",
+   "source": "official NHL API gameType",
+   "lookback": 0,
+   "aggregation": "static pre-game fact",
+   "point_in_time_rule": "known before puck drop",
+   "missing_value_policy": "0.0 when gameType is absent (defaults to regular season)",
+   "representation": "game-level flag (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "is_home": {
+   "description": "Constant home anchor",
+   "definition": "1.0 for every row \u2014 anchors the league home-ice advantage level",
+   "source": "frame construction",
+   "lookback": 0,
+   "aggregation": "constant",
+   "point_in_time_rule": "static",
+   "missing_value_policy": "never NaN",
+   "representation": "constant anchor (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_net_goals_home": {
+   "description": "Home team's exponentially-weighted net goals per game",
+   "definition": "ewm(halflife=3).mean() of the team's net goals (for - against) over strictly-prior games",
+   "source": "decided game scores",
+   "lookback": "decaying (halflife=3 games)",
+   "aggregation": "per-team EWM",
+   "point_in_time_rule": "per-team ewm over prior games then shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_net_goals_away": {
+   "description": "Away team's exponentially-weighted net goals per game",
+   "definition": "ewm(halflife=3).mean() of the team's net goals (for - against) over strictly-prior games",
+   "source": "decided game scores",
+   "lookback": "decaying (halflife=3 games)",
+   "aggregation": "per-team EWM",
+   "point_in_time_rule": "per-team ewm over prior games then shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "rest_days_home": {
+   "description": "Home team's days since its previous game",
+   "definition": "(game_date_t - game_date_{t-1}).days for the home team",
+   "source": "official NHL API schedule",
+   "lookback": 1,
+   "aggregation": "date difference",
+   "point_in_time_rule": "days since the team's own strictly-prior game",
+   "missing_value_policy": "NaN for a team's first game of the window; in-model handling",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "rest_days_away": {
+   "description": "Away team's days since its previous game",
+   "definition": "(game_date_t - game_date_{t-1}).days for the away team",
+   "source": "official NHL API schedule",
+   "lookback": 1,
+   "aggregation": "date difference",
+   "point_in_time_rule": "days since the team's own strictly-prior game",
+   "missing_value_policy": "NaN for a team's first game of the window; in-model handling",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "goalie_sv_pct_home": {
+   "description": "Home team's expected-starter rolling save percentage",
+   "definition": "season-to-date (rolling-30-start EWM) save percentage of the home team's expected starting goalie (home side of goalie_sv_pct_diff)",
+   "source": "official NHL API boxscores (goalie TOI + decision + shots faced)",
+   "lookback": "decaying (halflife=3 starts) over the season's starts",
+   "aggregation": "per-goalie EWM of the per-start save fraction",
+   "point_in_time_rule": "each goalie's strictly-prior starts only; starter vote uses team/season workload, prior observed team changes and fresh roster captures strictly before exact puck drop; quality uses only earlier game dates",
+   "missing_value_policy": "NaN when the team has no goalie with a prior start this season; never fabricated",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "goalie_sv_pct_away": {
+   "description": "Away team's expected-starter rolling save percentage",
+   "definition": "season-to-date (rolling-30-start EWM) save percentage of the away team's expected starting goalie (away side of goalie_sv_pct_diff)",
+   "source": "official NHL API boxscores (goalie TOI + decision + shots faced)",
+   "lookback": "decaying (halflife=3 starts) over the season's starts",
+   "aggregation": "per-goalie EWM of the per-start save fraction",
+   "point_in_time_rule": "each goalie's strictly-prior starts only; starter vote uses team/season workload, prior observed team changes and fresh roster captures strictly before exact puck drop; quality uses only earlier game dates",
+   "missing_value_policy": "NaN when the team has no goalie with a prior start this season; never fabricated",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "goalie_gaa_home": {
+   "description": "Home team's expected-starter rolling goals-against average",
+   "definition": "season-to-date (rolling-30-start EWM) GAA of the home team's expected starting goalie (home side of goalie_gaa_diff)",
+   "source": "official NHL API boxscores (goalie goals against + TOI)",
+   "lookback": "decaying (halflife=3 starts) over the season's starts",
+   "aggregation": "per-goalie EWM of the per-start goals-against rate (per 60 min)",
+   "point_in_time_rule": "each goalie's strictly-prior starts only; starter vote uses team/season workload, prior observed team changes and fresh roster captures strictly before exact puck drop; quality uses only earlier game dates",
+   "missing_value_policy": "NaN when no goalie has a prior start; never fabricated",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "goalie_gaa_away": {
+   "description": "Away team's expected-starter rolling goals-against average",
+   "definition": "season-to-date (rolling-30-start EWM) GAA of the away team's expected starting goalie (away side of goalie_gaa_diff)",
+   "source": "official NHL API boxscores (goalie goals against + TOI)",
+   "lookback": "decaying (halflife=3 starts) over the season's starts",
+   "aggregation": "per-goalie EWM of the per-start goals-against rate (per 60 min)",
+   "point_in_time_rule": "each goalie's strictly-prior starts only; starter vote uses team/season workload, prior observed team changes and fresh roster captures strictly before exact puck drop; quality uses only earlier game dates",
+   "missing_value_policy": "NaN when no goalie has a prior start; never fabricated",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "ewm_goal_share_home": {
+   "description": "Home team's exponentially-weighted goal share",
+   "definition": "ewm(halflife=3).mean() of goals_for / (goals_for + goals_against) over strictly-prior games -- home side of ewm_goal_share_diff",
+   "source": "decided game scores",
+   "lookback": "decaying (halflife=3 games)",
+   "aggregation": "per-team EWM of the per-game goal share",
+   "point_in_time_rule": "per-team ewm over prior games then shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_goal_share_away": {
+   "description": "Away team's exponentially-weighted goal share",
+   "definition": "ewm(halflife=3).mean() of goals_for / (goals_for + goals_against) over strictly-prior games -- away side of ewm_goal_share_diff",
+   "source": "decided game scores",
+   "lookback": "decaying (halflife=3 games)",
+   "aggregation": "per-team EWM of the per-game goal share",
+   "point_in_time_rule": "per-team ewm over prior games then shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ga_per_game_home": {
+   "description": "Home team's trailing goals allowed per game",
+   "definition": "rolling(5).mean() of goals against over strictly-prior games (lower = stingier defense) -- home side of ga_per_game_diff",
+   "source": "decided game scores",
+   "lookback": 5,
+   "aggregation": "trailing windowed mean",
+   "point_in_time_rule": "per-team rolling(5).mean().shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ga_per_game_away": {
+   "description": "Away team's trailing goals allowed per game",
+   "definition": "rolling(5).mean() of goals against over strictly-prior games (lower = stingier defense) -- away side of ga_per_game_diff",
+   "source": "decided game scores",
+   "lookback": 5,
+   "aggregation": "trailing windowed mean",
+   "point_in_time_rule": "per-team rolling(5).mean().shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "shots_for_per_game_home": {
+   "description": "Home team's trailing shots on goal per game",
+   "definition": "rolling(5).mean() of team shots on goal over strictly-prior games (home side of shots_for_per_game_diff)",
+   "source": "official NHL API boxscores (team SOG), falling back to the settled score feed's identical team SOG when a boxscore row is missing",
+   "lookback": 5,
+   "aggregation": "trailing windowed mean",
+   "point_in_time_rule": "per-team rolling(5).mean().shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games with SOG recorded",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "shots_for_per_game_away": {
+   "description": "Away team's trailing shots on goal per game",
+   "definition": "rolling(5).mean() of team shots on goal over strictly-prior games (away side of shots_for_per_game_diff)",
+   "source": "official NHL API boxscores (team SOG), falling back to the settled score feed's identical team SOG when a boxscore row is missing",
+   "lookback": 5,
+   "aggregation": "trailing windowed mean",
+   "point_in_time_rule": "per-team rolling(5).mean().shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games with SOG recorded",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "shots_against_per_game_home": {
+   "description": "Home team's trailing shots allowed per game",
+   "definition": "rolling(5).mean() of opponent shots on goal over strictly-prior games (lower = better defensive structure) -- home side of shots_against_per_game_diff",
+   "source": "official NHL API boxscores (team SOG), falling back to the settled score feed's identical team SOG when a boxscore row is missing",
+   "lookback": 5,
+   "aggregation": "trailing windowed mean",
+   "point_in_time_rule": "per-team rolling(5).mean().shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games with SOG recorded",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "shots_against_per_game_away": {
+   "description": "Away team's trailing shots allowed per game",
+   "definition": "rolling(5).mean() of opponent shots on goal over strictly-prior games (lower = better defensive structure) -- away side of shots_against_per_game_diff",
+   "source": "official NHL API boxscores (team SOG), falling back to the settled score feed's identical team SOG when a boxscore row is missing",
+   "lookback": 5,
+   "aggregation": "trailing windowed mean",
+   "point_in_time_rule": "per-team rolling(5).mean().shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games with SOG recorded",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "pp_success_home": {
+   "description": "Home team's trailing power-play success rate",
+   "definition": "pooled power-play goals / opportunities over the trailing window (volume-weighted) -- home side of pp_success_diff",
+   "source": "official NHL API right-rail teamGameStats (powerPlay)",
+   "lookback": 5,
+   "aggregation": "trailing pooled count ratio",
+   "point_in_time_rule": "per-team rolling(5) sums then shift(1)",
+   "missing_value_policy": "NaN when the team has no power-play opportunities in the window",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "pp_success_away": {
+   "description": "Away team's trailing power-play success rate",
+   "definition": "pooled power-play goals / opportunities over the trailing window (volume-weighted) -- away side of pp_success_diff",
+   "source": "official NHL API right-rail teamGameStats (powerPlay)",
+   "lookback": 5,
+   "aggregation": "trailing pooled count ratio",
+   "point_in_time_rule": "per-team rolling(5) sums then shift(1)",
+   "missing_value_policy": "NaN when the team has no power-play opportunities in the window",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "faceoff_win_home": {
+   "description": "Home team's trailing faceoff win rate",
+   "definition": "pooled team faceoff wins / attempts over five strictly-prior games (home side of faceoff_win_diff)",
+   "source": "official NHL API right-rail teamGameStats (faceoffWins)",
+   "lookback": 5,
+   "aggregation": "trailing pooled count ratio",
+   "point_in_time_rule": "per-team rolling(5) sums then shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games with faceoff data",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "faceoff_win_away": {
+   "description": "Away team's trailing faceoff win rate",
+   "definition": "pooled team faceoff wins / attempts over five strictly-prior games (away side of faceoff_win_diff)",
+   "source": "official NHL API right-rail teamGameStats (faceoffWins)",
+   "lookback": 5,
+   "aggregation": "trailing pooled count ratio",
+   "point_in_time_rule": "per-team rolling(5) sums then shift(1)",
+   "missing_value_policy": "NaN when the team has no prior games with faceoff data",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "back_to_back_home": {
+   "description": "Home team's back-to-back flag (rest < 1 day)",
+   "definition": "1.0 when the team played the previous calendar day else 0.0 (home side of back_to_back_diff)",
+   "source": "official NHL API schedule",
+   "lookback": 1,
+   "aggregation": "thresholded date difference",
+   "point_in_time_rule": "function of the team's strictly-prior game date",
+   "missing_value_policy": "NaN for a team's first game of the window",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "back_to_back_away": {
+   "description": "Away team's back-to-back flag (rest < 1 day)",
+   "definition": "1.0 when the team played the previous calendar day else 0.0 (away side of back_to_back_diff)",
+   "source": "official NHL API schedule",
+   "lookback": 1,
+   "aggregation": "thresholded date difference",
+   "point_in_time_rule": "function of the team's strictly-prior game date",
+   "missing_value_policy": "NaN for a team's first game of the window",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "nhl_giveaways_pg_ewm_home": {
+   "description": "Home team's trailing giveaways per game",
+   "definition": "exponentially-weighted mean (halflife=3 games) of the home team's per-game giveaways over strictly-prior games (home side of nhl_giveaways_pg_ewm_diff)",
+   "source": "official NHL API boxscores (team giveaways)",
+   "lookback": "decaying (halflife=3 games)",
+   "aggregation": "per-team EWM of the per-game count",
+   "point_in_time_rule": "trailing EWM then shift(1) \u2014 strictly-prior games only",
+   "missing_value_policy": "NaN when the team has no prior games with boxscore data",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "nhl_giveaways_pg_ewm_away": {
+   "description": "Away team's trailing giveaways per game",
+   "definition": "exponentially-weighted mean (halflife=3 games) of the away team's per-game giveaways over strictly-prior games (away side of nhl_giveaways_pg_ewm_diff)",
+   "source": "official NHL API boxscores (team giveaways)",
+   "lookback": "decaying (halflife=3 games)",
+   "aggregation": "per-team EWM of the per-game count",
+   "point_in_time_rule": "trailing EWM then shift(1) \u2014 strictly-prior games only",
+   "missing_value_policy": "NaN when the team has no prior games with boxscore data",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "nhl_takeaways_pg_ewm_home": {
+   "description": "Home team's trailing takeaways per game",
+   "definition": "exponentially-weighted mean (halflife=3 games) of the home team's per-game takeaways over strictly-prior games (home side of nhl_takeaways_pg_ewm_diff)",
+   "source": "official NHL API boxscores (team takeaways)",
+   "lookback": "decaying (halflife=3 games)",
+   "aggregation": "per-team EWM of the per-game count",
+   "point_in_time_rule": "trailing EWM then shift(1) \u2014 strictly-prior games only",
+   "missing_value_policy": "NaN when the team has no prior games with boxscore data",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "nhl_takeaways_pg_ewm_away": {
+   "description": "Away team's trailing takeaways per game",
+   "definition": "exponentially-weighted mean (halflife=3 games) of the away team's per-game takeaways over strictly-prior games (away side of nhl_takeaways_pg_ewm_diff)",
+   "source": "official NHL API boxscores (team takeaways)",
+   "lookback": "decaying (halflife=3 games)",
+   "aggregation": "per-team EWM of the per-game count",
+   "point_in_time_rule": "trailing EWM then shift(1) \u2014 strictly-prior games only",
+   "missing_value_policy": "NaN when the team has no prior games with boxscore data",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "goalie_starts_home": {
+   "description": "Home team's expected-starter season starts",
+   "definition": "season-to-date starts of the home team's expected starting goalie (home side of goalie_starts_diff) -- a workload/experience proxy for the SV%/GAA pair",
+   "source": "official NHL API boxscores (goalie appearances)",
+   "lookback": "season to date",
+   "aggregation": "per-goalie start count",
+   "point_in_time_rule": "strictly-prior starts only; starter vote uses team/season workload, prior observed team changes and fresh roster captures strictly before exact puck drop; quality uses only earlier game dates",
+   "missing_value_policy": "NaN when no goalie has a prior start; never fabricated",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "goalie_starts_away": {
+   "description": "Away team's expected-starter season starts",
+   "definition": "season-to-date starts of the away team's expected starting goalie (away side of goalie_starts_diff) -- a workload/experience proxy for the SV%/GAA pair",
+   "source": "official NHL API boxscores (goalie appearances)",
+   "lookback": "season to date",
+   "aggregation": "per-goalie start count",
+   "point_in_time_rule": "strictly-prior starts only; starter vote uses team/season workload, prior observed team changes and fresh roster captures strictly before exact puck drop; quality uses only earlier game dates",
+   "missing_value_policy": "NaN when no goalie has a prior start; never fabricated",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 2
+  },
+  "pl_xpm_away": {
+   "description": "combined even-strength + power-play + penalty-kill + 4v4/3v3/extra attacker all-skater healthy-pool mean raw expected plus-minus per 60, away (C/L/R/D positions rolled up)",
+   "definition": "unweighted mean of the four position-level pool means (C, L, R, D) of raw_rate_per60 for 5on5+5on4+4on5+other, aggregated over the healthy pool -- the most recent trailing-30-game rating per player whose source game date is strictly earlier than the target date, gated at >=900s prior ice time, with any player on an Out/Injured Reserve/IR/Doubtful interval captured before puck drop REMOVED from the pool before the mean. EVO, PPO, PK and other on-ice xGF/xGA and icetime are summed inside each player-game before the rolling window, so this rate is the ice-weighted combined XPM; no shrinkage is applied. MLB's _LINEUP_AGG_ROSTER shape. No top-N cut: all 18 dressed skaters contribute in hockey. The rating itself is never modified; the flag removes a row, it does not discount a value. diff = home - away.",
+   "source": "MoneyPuck regular-season skater game-by-game archives (on-ice xGoals pair + icetime) + ESPN timestamped injury status snapshots",
+   "lookback": "trailing 30 played games per player (combined situations) (game grain); source games within injury_stints.POOL_LOOKBACK_DAYS = 45 of the target date -- a slate whose team ratings all trail that gate (the season opener after the offseason) serves the position prior, matching MLB's LINEUP_POOL_LOOKBACK_DAYS = 10 geometry",
+   "aggregation": "opportunity-weighted mean of surviving player-level raw rates (NFL snap-share parity): each candidate's weight is his own served prior icetime, applied AFTER the injury exclusion so an absent star's ice leaves the blend with him; sides with zero served weight fall back to the plain mean (counted in the pool audit)",
+   "point_in_time_rule": "a candidate rating enters a target game's pool only when its source game date is STRICTLY earlier than the target date (date-grain source feeds cannot prove within-day publish ordering), so a target game's own row can never enter its own pool; the injury interval opens only on a captured snapshot timestamp strictly before exact puck drop (Out / Injured Reserve / IR / Doubtful -- never a provider filing or projected return date), and the exclusion is evaluated at the game date, per game.",
+   "missing_value_policy": "mean of the four position priors (this run's measured all-teams position means) when a side has no pool row; never NaN, never 0 -- 0 would read as deliberately inert",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 4
+  },
+  "pl_xpm_home": {
+   "description": "combined even-strength + power-play + penalty-kill + 4v4/3v3/extra attacker all-skater healthy-pool mean raw expected plus-minus per 60, home (C/L/R/D positions rolled up)",
+   "definition": "unweighted mean of the four position-level pool means (C, L, R, D) of raw_rate_per60 for 5on5+5on4+4on5+other, aggregated over the healthy pool -- the most recent trailing-30-game rating per player whose source game date is strictly earlier than the target date, gated at >=900s prior ice time, with any player on an Out/Injured Reserve/IR/Doubtful interval captured before puck drop REMOVED from the pool before the mean. EVO, PPO, PK and other on-ice xGF/xGA and icetime are summed inside each player-game before the rolling window, so this rate is the ice-weighted combined XPM; no shrinkage is applied. MLB's _LINEUP_AGG_ROSTER shape. No top-N cut: all 18 dressed skaters contribute in hockey. The rating itself is never modified; the flag removes a row, it does not discount a value. diff = home - away.",
+   "source": "MoneyPuck regular-season skater game-by-game archives (on-ice xGoals pair + icetime) + ESPN timestamped injury status snapshots",
+   "lookback": "trailing 30 played games per player (combined situations) (game grain); source games within injury_stints.POOL_LOOKBACK_DAYS = 45 of the target date -- a slate whose team ratings all trail that gate (the season opener after the offseason) serves the position prior, matching MLB's LINEUP_POOL_LOOKBACK_DAYS = 10 geometry",
+   "aggregation": "opportunity-weighted mean of surviving player-level raw rates (NFL snap-share parity): each candidate's weight is his own served prior icetime, applied AFTER the injury exclusion so an absent star's ice leaves the blend with him; sides with zero served weight fall back to the plain mean (counted in the pool audit)",
+   "point_in_time_rule": "a candidate rating enters a target game's pool only when its source game date is STRICTLY earlier than the target date (date-grain source feeds cannot prove within-day publish ordering), so a target game's own row can never enter its own pool; the injury interval opens only on a captured snapshot timestamp strictly before exact puck drop (Out / Injured Reserve / IR / Doubtful -- never a provider filing or projected return date), and the exclusion is evaluated at the game date, per game.",
+   "missing_value_policy": "mean of the four position priors (this run's measured all-teams position means) when a side has no pool row; never NaN, never 0 -- 0 would read as deliberately inert",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 4
+  },
+  "pl_xpm_diff": {
+   "description": "combined even-strength + power-play + penalty-kill + 4v4/3v3/extra attacker all-skater healthy-pool mean raw expected plus-minus per 60, diff (C/L/R/D positions rolled up)",
+   "definition": "unweighted mean of the four position-level pool means (C, L, R, D) of raw_rate_per60 for 5on5+5on4+4on5+other, aggregated over the healthy pool -- the most recent trailing-30-game rating per player whose source game date is strictly earlier than the target date, gated at >=900s prior ice time, with any player on an Out/Injured Reserve/IR/Doubtful interval captured before puck drop REMOVED from the pool before the mean. EVO, PPO, PK and other on-ice xGF/xGA and icetime are summed inside each player-game before the rolling window, so this rate is the ice-weighted combined XPM; no shrinkage is applied. MLB's _LINEUP_AGG_ROSTER shape. No top-N cut: all 18 dressed skaters contribute in hockey. The rating itself is never modified; the flag removes a row, it does not discount a value. diff = home - away.",
+   "source": "MoneyPuck regular-season skater game-by-game archives (on-ice xGoals pair + icetime) + ESPN timestamped injury status snapshots",
+   "lookback": "trailing 30 played games per player (combined situations) (game grain); source games within injury_stints.POOL_LOOKBACK_DAYS = 45 of the target date -- a slate whose team ratings all trail that gate (the season opener after the offseason) serves the position prior, matching MLB's LINEUP_POOL_LOOKBACK_DAYS = 10 geometry",
+   "aggregation": "opportunity-weighted mean of surviving player-level raw rates (NFL snap-share parity): each candidate's weight is his own served prior icetime, applied AFTER the injury exclusion so an absent star's ice leaves the blend with him; sides with zero served weight fall back to the plain mean (counted in the pool audit)",
+   "point_in_time_rule": "a candidate rating enters a target game's pool only when its source game date is STRICTLY earlier than the target date (date-grain source feeds cannot prove within-day publish ordering), so a target game's own row can never enter its own pool; the injury interval opens only on a captured snapshot timestamp strictly before exact puck drop (Out / Injured Reserve / IR / Doubtful -- never a provider filing or projected return date), and the exclusion is evaluated at the game date, per game.",
+   "missing_value_policy": "mean of the four position priors (this run's measured all-teams position means) when a side has no pool row; never NaN, never 0 -- 0 would read as deliberately inert",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 4
+  },
+  "pl_xg_away": {
+   "description": "combined even-strength + power-play + penalty-kill + 4v4/3v3/extra attacker all-skater healthy-pool mean raw individual expected goals per 60, away (C/L/R/D positions rolled up)",
+   "definition": "unweighted mean of the four position-level pool means (C, L, R, D) of raw_rate_per60 for 5on5+5on4+4on5+other, aggregated over the healthy pool -- the most recent trailing-30-game rating per player whose source game date is strictly earlier than the target date, gated at >=900s prior ice time, with any player on an Out/Injured Reserve/IR/Doubtful interval captured before puck drop REMOVED from the pool before the mean. The rated value is individual I_F_xGoals; EVO, PPO, PK and other icetime are summed inside each player-game before the rolling window, so the rate is the ice-weighted combined individual-xG rate; no shrinkage is applied. No top-N cut: all 18 dressed skaters contribute. diff = home - away.",
+   "source": "MoneyPuck regular-season skater game-by-game archives (individual xGoals + icetime) + ESPN timestamped injury status snapshots",
+   "lookback": "trailing 30 played games per player (combined situations) (game grain); source games within injury_stints.POOL_LOOKBACK_DAYS = 45 of the target date",
+   "aggregation": "opportunity-weighted mean of surviving player-level raw rates: each candidate's weight is his own served prior icetime, applied AFTER the injury exclusion; sides with zero served weight fall back to the plain mean",
+   "point_in_time_rule": "a candidate rating enters a target game's pool only when its source game date is STRICTLY earlier than the target date, so a target game's own row can never enter its own pool; the injury interval opens only on a captured snapshot timestamp strictly before exact puck drop",
+   "missing_value_policy": "mean of the four position priors (this run's measured all-teams position means) when a side has no pool row; never NaN, never 0",
+   "representation": "raw away level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 4
+  },
+  "pl_xg_home": {
+   "description": "combined even-strength + power-play + penalty-kill + 4v4/3v3/extra attacker all-skater healthy-pool mean raw individual expected goals per 60, home (C/L/R/D positions rolled up)",
+   "definition": "unweighted mean of the four position-level pool means (C, L, R, D) of raw_rate_per60 for 5on5+5on4+4on5+other, aggregated over the healthy pool -- the most recent trailing-30-game rating per player whose source game date is strictly earlier than the target date, gated at >=900s prior ice time, with any player on an Out/Injured Reserve/IR/Doubtful interval captured before puck drop REMOVED from the pool before the mean. The rated value is individual I_F_xGoals; EVO, PPO, PK and other icetime are summed inside each player-game before the rolling window, so the rate is the ice-weighted combined individual-xG rate; no shrinkage is applied. No top-N cut: all 18 dressed skaters contribute. diff = home - away.",
+   "source": "MoneyPuck regular-season skater game-by-game archives (individual xGoals + icetime) + ESPN timestamped injury status snapshots",
+   "lookback": "trailing 30 played games per player (combined situations) (game grain); source games within injury_stints.POOL_LOOKBACK_DAYS = 45 of the target date",
+   "aggregation": "opportunity-weighted mean of surviving player-level raw rates: each candidate's weight is his own served prior icetime, applied AFTER the injury exclusion; sides with zero served weight fall back to the plain mean",
+   "point_in_time_rule": "a candidate rating enters a target game's pool only when its source game date is STRICTLY earlier than the target date, so a target game's own row can never enter its own pool; the injury interval opens only on a captured snapshot timestamp strictly before exact puck drop",
+   "missing_value_policy": "mean of the four position priors (this run's measured all-teams position means) when a side has no pool row; never NaN, never 0",
+   "representation": "raw home level (tree members)",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 4
+  },
+  "pl_xg_diff": {
+   "description": "combined even-strength + power-play + penalty-kill + 4v4/3v3/extra attacker all-skater healthy-pool mean raw individual expected goals per 60, diff (C/L/R/D positions rolled up)",
+   "definition": "unweighted mean of the four position-level pool means (C, L, R, D) of raw_rate_per60 for 5on5+5on4+4on5+other, aggregated over the healthy pool -- the most recent trailing-30-game rating per player whose source game date is strictly earlier than the target date, gated at >=900s prior ice time, with any player on an Out/Injured Reserve/IR/Doubtful interval captured before puck drop REMOVED from the pool before the mean. The rated value is individual I_F_xGoals; EVO, PPO, PK and other icetime are summed inside each player-game before the rolling window, so the rate is the ice-weighted combined individual-xG rate; no shrinkage is applied. No top-N cut: all 18 dressed skaters contribute. diff = home - away.",
+   "source": "MoneyPuck regular-season skater game-by-game archives (individual xGoals + icetime) + ESPN timestamped injury status snapshots",
+   "lookback": "trailing 30 played games per player (combined situations) (game grain); source games within injury_stints.POOL_LOOKBACK_DAYS = 45 of the target date",
+   "aggregation": "opportunity-weighted mean of surviving player-level raw rates: each candidate's weight is his own served prior icetime, applied AFTER the injury exclusion; sides with zero served weight fall back to the plain mean",
+   "point_in_time_rule": "a candidate rating enters a target game's pool only when its source game date is STRICTLY earlier than the target date, so a target game's own row can never enter its own pool; the injury interval opens only on a captured snapshot timestamp strictly before exact puck drop",
+   "missing_value_policy": "mean of the four position priors (this run's measured all-teams position means) when a side has no pool row; never NaN, never 0",
+   "representation": "difference (all model families)",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 4
+  }
+ },
+ "served_columns": [
+  "off_rating_diff",
+  "def_rating_diff",
+  "net_rating_diff",
+  "rest_days_diff",
+  "ewm_net_goals_diff",
+  "ewm_goal_share_diff",
+  "ga_per_game_diff",
+  "shots_for_per_game_diff",
+  "shots_against_per_game_diff",
+  "pp_success_diff",
+  "faceoff_win_diff",
+  "back_to_back_diff",
+  "nhl_giveaways_pg_ewm_diff",
+  "nhl_takeaways_pg_ewm_diff",
+  "goalie_sv_pct_diff",
+  "goalie_gaa_diff",
+  "goalie_starts_diff",
+  "is_playoffs",
+  "net_rating_sum",
+  "ewm_net_goals_home",
+  "ewm_net_goals_away",
+  "ewm_goal_share_home",
+  "ewm_goal_share_away",
+  "rest_days_home",
+  "rest_days_away",
+  "ga_per_game_home",
+  "ga_per_game_away",
+  "shots_for_per_game_home",
+  "shots_for_per_game_away",
+  "shots_against_per_game_home",
+  "shots_against_per_game_away",
+  "pp_success_home",
+  "pp_success_away",
+  "faceoff_win_home",
+  "faceoff_win_away",
+  "back_to_back_home",
+  "back_to_back_away",
+  "nhl_giveaways_pg_ewm_home",
+  "nhl_giveaways_pg_ewm_away",
+  "nhl_takeaways_pg_ewm_home",
+  "nhl_takeaways_pg_ewm_away",
+  "goalie_sv_pct_home",
+  "goalie_sv_pct_away",
+  "goalie_gaa_home",
+  "goalie_gaa_away",
+  "goalie_starts_home",
+  "goalie_starts_away",
+  "is_home",
+  "pl_xpm_away",
+  "pl_xpm_home",
+  "pl_xpm_diff",
+  "pl_xg_away",
+  "pl_xg_home",
+  "pl_xg_diff"
+ ],
+ "coverage": [
+  {
+   "feature": "off_rating_diff",
+   "n_games": 4606,
+   "coverage_pct": 95.05,
+   "mean": -0.00038409029974780076,
+   "std": 0.22297272922431638
+  },
+  {
+   "feature": "def_rating_diff",
+   "n_games": 4606,
+   "coverage_pct": 95.05,
+   "mean": 0.002196300376010593,
+   "std": 0.19810720219308336
+  },
+  {
+   "feature": "net_rating_diff",
+   "n_games": 4606,
+   "coverage_pct": 95.05,
+   "mean": 0.0018122100762627909,
+   "std": 0.3454926417127583
+  },
+  {
+   "feature": "rest_days_diff",
+   "n_games": 4606,
+   "coverage_pct": 99.57,
+   "mean": 0.27802006105538596,
+   "std": 12.890483453654928
+  },
+  {
+   "feature": "ewm_net_goals_diff",
+   "n_games": 4606,
+   "coverage_pct": 99.57,
+   "mean": -0.023500607801422508,
+   "std": 1.4486403141308128
+  },
+  {
+   "feature": "ewm_goal_share_diff",
+   "n_games": 4606,
+   "coverage_pct": 99.57,
+   "mean": -0.0021071010791331416,
+   "std": 0.13219586753590143
+  },
+  {
+   "feature": "ga_per_game_diff",
+   "n_games": 4606,
+   "coverage_pct": 99.57,
+   "mean": 0.019708533217037357,
+   "std": 1.1811141133427785
+  },
+  {
+   "feature": "shots_for_per_game_diff",
+   "n_games": 4606,
+   "coverage_pct": 99.57,
+   "mean": -0.11486044483209769,
+   "std": 5.048424510305926
+  },
+  {
+   "feature": "shots_against_per_game_diff",
+   "n_games": 4606,
+   "coverage_pct": 99.57,
+   "mean": 0.07061709550806804,
+   "std": 4.90617981208819
+  },
+  {
+   "feature": "pp_success_diff",
+   "n_games": 4606,
+   "coverage_pct": 99.57,
+   "mean": -0.0016630262236223914,
+   "std": 0.16110680027912297
+  },
+  {
+   "feature": "faceoff_win_diff",
+   "n_games": 4606,
+   "coverage_pct": 99.57,
+   "mean": 0.0002743291082831203,
+   "std": 0.06095038511661778
+  },
+  {
+   "feature": "back_to_back_diff",
+   "n_games": 4606,
+   "coverage_pct": 99.57,
+   "mean": -0.09419973833406019,
+   "std": 0.42886721858346477
+  },
+  {
+   "feature": "nhl_giveaways_pg_ewm_diff",
+   "n_games": 4606,
+   "coverage_pct": 99.57,
+   "mean": 0.02885470602408979,
+   "std": 2.417890059107592
+  },
+  {
+   "feature": "nhl_takeaways_pg_ewm_diff",
+   "n_games": 4606,
+   "coverage_pct": 99.57,
+   "mean": 0.0005248756908519972,
+   "std": 1.5568097512880539
+  },
+  {
+   "feature": "goalie_sv_pct_diff",
+   "n_games": 4606,
+   "coverage_pct": 98.05,
+   "mean": 0.0015677685392127404,
+   "std": 0.04498813669397961
+  },
+  {
+   "feature": "goalie_gaa_diff",
+   "n_games": 4606,
+   "coverage_pct": 98.05,
+   "mean": -0.04376521640162548,
+   "std": 1.3480526840271791
+  },
+  {
+   "feature": "goalie_starts_diff",
+   "n_games": 4606,
+   "coverage_pct": 98.05,
+   "mean": 0.7759078830823738,
+   "std": 11.891603622602538
+  },
+  {
+   "feature": "is_playoffs",
+   "n_games": 4606,
+   "coverage_pct": 100.0,
+   "mean": 0.05557967867998263,
+   "std": 0.22913309800908035
+  },
+  {
+   "feature": "net_rating_sum",
+   "n_games": 4606,
+   "coverage_pct": 95.05,
+   "mean": 0.031086107468129964,
+   "std": 0.3570957911990074
+  },
+  {
+   "feature": "ewm_net_goals_home",
+   "n_games": 4606,
+   "coverage_pct": 99.61,
+   "mean": -0.011557457478624689,
+   "std": 1.0136869945670672
+  },
+  {
+   "feature": "ewm_net_goals_away",
+   "n_games": 4606,
+   "coverage_pct": 99.67,
+   "mean": 0.010474712206062012,
+   "std": 1.022553603792239
+  },
+  {
+   "feature": "ewm_goal_share_home",
+   "n_games": 4606,
+   "coverage_pct": 99.61,
+   "mean": 0.4989563883733061,
+   "std": 0.09215854327008542
+  },
+  {
+   "feature": "ewm_goal_share_away",
+   "n_games": 4606,
+   "coverage_pct": 99.67,
+   "mean": 0.5009371455688902,
+   "std": 0.09393662337021763
+  },
+  {
+   "feature": "rest_days_home",
+   "n_games": 4606,
+   "coverage_pct": 99.61,
+   "mean": 4.084568439407149,
+   "std": 16.02824237456908
+  },
+  {
+   "feature": "rest_days_away",
+   "n_games": 4606,
+   "coverage_pct": 99.67,
+   "mean": 3.8429536048791113,
+   "std": 16.034003692514887
+  },
+  {
+   "feature": "ga_per_game_home",
+   "n_games": 4606,
+   "coverage_pct": 99.61,
+   "mean": 3.1043482999128162,
+   "std": 0.8352583211303422
+  },
+  {
+   "feature": "ga_per_game_away",
+   "n_games": 4606,
+   "coverage_pct": 99.67,
+   "mean": 3.085333623756626,
+   "std": 0.8451286812790813
+  },
+  {
+   "feature": "shots_for_per_game_home",
+   "n_games": 4606,
+   "coverage_pct": 99.61,
+   "mean": 28.601572943911652,
+   "std": 3.6540976257551807
+  },
+  {
+   "feature": "shots_for_per_game_away",
+   "n_games": 4606,
+   "coverage_pct": 99.67,
+   "mean": 28.717788426631817,
+   "std": 3.7593545407066244
+  },
+  {
+   "feature": "shots_against_per_game_home",
+   "n_games": 4606,
+   "coverage_pct": 99.61,
+   "mean": 28.697449869224062,
+   "std": 3.648314579389978
+  },
+  {
+   "feature": "shots_against_per_game_away",
+   "n_games": 4606,
+   "coverage_pct": 99.67,
+   "mean": 28.63263994772381,
+   "std": 3.634684652847845
+  },
+  {
+   "feature": "pp_success_home",
+   "n_games": 4606,
+   "coverage_pct": 99.61,
+   "mean": 0.21171442908370774,
+   "std": 0.1141162065371039
+  },
+  {
+   "feature": "pp_success_away",
+   "n_games": 4606,
+   "coverage_pct": 99.67,
+   "mean": 0.2132405990879405,
+   "std": 0.11200638576135258
+  },
+  {
+   "feature": "faceoff_win_home",
+   "n_games": 4606,
+   "coverage_pct": 99.61,
+   "mean": 0.5001625979176277,
+   "std": 0.042125251063138
+  },
+  {
+   "feature": "faceoff_win_away",
+   "n_games": 4606,
+   "coverage_pct": 99.67,
+   "mean": 0.4998747020782958,
+   "std": 0.042309343723311
+  },
+  {
+   "feature": "back_to_back_home",
+   "n_games": 4606,
+   "coverage_pct": 99.61,
+   "mean": 0.0919790758500436,
+   "std": 0.2890279107640432
+  },
+  {
+   "feature": "back_to_back_away",
+   "n_games": 4606,
+   "coverage_pct": 99.67,
+   "mean": 0.1860161184927031,
+   "std": 0.3891620613315067
+  },
+  {
+   "feature": "nhl_giveaways_pg_ewm_home",
+   "n_games": 4606,
+   "coverage_pct": 99.61,
+   "mean": 12.52258189402923,
+   "std": 3.8560535690719497
+  },
+  {
+   "feature": "nhl_giveaways_pg_ewm_away",
+   "n_games": 4606,
+   "coverage_pct": 99.67,
+   "mean": 12.488890673339373,
+   "std": 3.8244334658863797
+  },
+  {
+   "feature": "nhl_takeaways_pg_ewm_home",
+   "n_games": 4606,
+   "coverage_pct": 99.61,
+   "mean": 5.364461302322121,
+   "std": 1.547139335747866
+  },
+  {
+   "feature": "nhl_takeaways_pg_ewm_away",
+   "n_games": 4606,
+   "coverage_pct": 99.67,
+   "mean": 5.367864598371328,
+   "std": 1.5618545764245038
+  },
+  {
+   "feature": "goalie_sv_pct_home",
+   "n_games": 4606,
+   "coverage_pct": 98.42,
+   "mean": 0.8942037757076928,
+   "std": 0.031989143402904985
+  },
+  {
+   "feature": "goalie_sv_pct_away",
+   "n_games": 4606,
+   "coverage_pct": 98.59,
+   "mean": 0.892620530184703,
+   "std": 0.03159734382379347
+  },
+  {
+   "feature": "goalie_gaa_home",
+   "n_games": 4606,
+   "coverage_pct": 98.42,
+   "mean": 2.976695373632436,
+   "std": 0.9435967769275323
+  },
+  {
+   "feature": "goalie_gaa_away",
+   "n_games": 4606,
+   "coverage_pct": 98.59,
+   "mean": 3.022546726077091,
+   "std": 0.959788178497901
+  },
+  {
+   "feature": "goalie_starts_home",
+   "n_games": 4606,
+   "coverage_pct": 98.42,
+   "mean": 21.936245312155304,
+   "std": 16.4666515202491
+  },
+  {
+   "feature": "goalie_starts_away",
+   "n_games": 4606,
+   "coverage_pct": 98.59,
+   "mean": 21.13895617705351,
+   "std": 16.217120709559694
+  },
+  {
+   "feature": "is_home",
+   "n_games": 4606,
+   "coverage_pct": 100.0,
+   "mean": 1.0,
+   "std": 0.0
+  },
+  {
+   "feature": "pl_xpm_away",
+   "n_games": 4606,
+   "coverage_pct": 100.0,
+   "mean": 0.20191450903861954,
+   "std": 0.4629844516071328
+  },
+  {
+   "feature": "pl_xpm_home",
+   "n_games": 4606,
+   "coverage_pct": 100.0,
+   "mean": 0.192707534032697,
+   "std": 0.45778659107725594
+  },
+  {
+   "feature": "pl_xpm_diff",
+   "n_games": 4606,
+   "coverage_pct": 100.0,
+   "mean": -0.00920697500592253,
+   "std": 0.6537357461565216
+  },
+  {
+   "feature": "pl_xg_away",
+   "n_games": 4606,
+   "coverage_pct": 100.0,
+   "mean": 0.7266181671683689,
+   "std": 0.08166145286974041
+  },
+  {
+   "feature": "pl_xg_home",
+   "n_games": 4606,
+   "coverage_pct": 100.0,
+   "mean": 0.7248811864517887,
+   "std": 0.08020291141490228
+  },
+  {
+   "feature": "pl_xg_diff",
+   "n_games": 4606,
+   "coverage_pct": 100.0,
+   "mean": -0.001736980716580263,
+   "std": 0.11387017660619231
+  }
+ ],
+ "fold_geometry": {
+  "n_folds": 100,
+  "first_val_start": "2023-11-09",
+  "last_val_end": "2026-11-27",
+  "min_train": 192,
+  "max_train": 4577,
+  "total_val_games": 4414,
+  "n_candidates": 100,
+  "dropped_windows": 0,
+  "dropped_games": 0,
+  "provisional_windows": 23,
+  "provisional_games": 360,
+  "postseason_windows": 22,
+  "min_val_fold_games": 40,
+  "oof_regular": {
+   "n": 4045,
+   "auc": 0.618066806976086,
+   "logloss": 0.6681498144648657,
+   "brier": 0.23781785083379967,
+   "ece": 0.009961942911279017,
+   "sufficient": true
+  },
+  "oof_postseason": {
+   "n": 256,
+   "auc": 0.6270554434867658,
+   "logloss": 0.6695530807054426,
+   "brier": 0.23843673276423102,
+   "ece": 0.04181476319409098,
+   "sufficient": true
+  },
+  "oof_provisional": {
+   "n": 360,
+   "auc": 0.590781389892254,
+   "logloss": 0.6925577362242683,
+   "brier": 0.24709439620024165,
+   "ece": 0.038294086095552356,
+   "sufficient": true
+  },
+  "oof_all": {
+   "n": 4414,
+   "auc": 0.6159228011687028,
+   "logloss": 0.6700458177707985,
+   "brier": 0.238528066303395,
+   "ece": 0.011616093894112245,
+   "sufficient": true
+  }
+ },
+ "config": {
+  "feature_set_version": "nhl-prod-v1.6-goal-ratings",
+  "warmup_days": 30,
+  "first_season": 2023,
+  "oof_first_season": 2023,
+  "retrain_cadence_days": 7,
+  "min_val_fold_games": 40,
+  "game_types": [
+   2,
+   3
+  ],
+  "ensemble_members": [
+   "xgboost",
+   "lightgbm",
+   "elasticnet"
+  ],
+  "ensemble_blend": {
+   "method": "rolling_logloss_slsqp",
+   "space": "logit",
+   "prior": "fold0_static_thirds",
+   "reearn": "per_fold_pooled_oof_strictly_prior",
+   "gates": "none"
+  },
+  "library_stack": {
+   "scipy": "1.16.3",
+   "sklearn": "1.6.1",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.6.0",
+   "pandas": "2.3.3",
+   "numpy": "2.0.2"
+  },
+  "run_line_model": {
+   "home_model": "lightgbm_poisson",
+   "away_model": "lightgbm_poisson",
+   "distribution": "two_sided_asymmetric_gaussian_split_skew",
+   "simulation": "monte_carlo",
+   "mc_draws": 50000,
+   "feature_contract": "binary_moneyline",
+   "feature_columns": [
+    "off_rating_diff",
+    "def_rating_diff",
+    "net_rating_diff",
+    "rest_days_diff",
+    "ewm_net_goals_diff",
+    "ewm_goal_share_diff",
+    "ga_per_game_diff",
+    "shots_for_per_game_diff",
+    "shots_against_per_game_diff",
+    "pp_success_diff",
+    "faceoff_win_diff",
+    "back_to_back_diff",
+    "nhl_giveaways_pg_ewm_diff",
+    "nhl_takeaways_pg_ewm_diff",
+    "goalie_sv_pct_diff",
+    "goalie_gaa_diff",
+    "goalie_starts_diff",
+    "is_playoffs",
+    "net_rating_sum",
+    "ewm_net_goals_home",
+    "ewm_net_goals_away",
+    "ewm_goal_share_home",
+    "ewm_goal_share_away",
+    "rest_days_home",
+    "rest_days_away",
+    "ga_per_game_home",
+    "ga_per_game_away",
+    "shots_for_per_game_home",
+    "shots_for_per_game_away",
+    "shots_against_per_game_home",
+    "shots_against_per_game_away",
+    "pp_success_home",
+    "pp_success_away",
+    "faceoff_win_home",
+    "faceoff_win_away",
+    "back_to_back_home",
+    "back_to_back_away",
+    "nhl_giveaways_pg_ewm_home",
+    "nhl_giveaways_pg_ewm_away",
+    "nhl_takeaways_pg_ewm_home",
+    "nhl_takeaways_pg_ewm_away",
+    "goalie_sv_pct_home",
+    "goalie_sv_pct_away",
+    "goalie_gaa_home",
+    "goalie_gaa_away",
+    "goalie_starts_home",
+    "goalie_starts_away",
+    "is_home",
+    "pl_xpm_away",
+    "pl_xpm_home",
+    "pl_xpm_diff",
+    "pl_xg_away",
+    "pl_xg_home",
+    "pl_xg_diff"
+   ]
+  },
+  "random_seed": 42,
+  "market_independence": true,
+  "moneyline_evaluation": {
+   "headline_view": "causal_rolling_blend",
+   "calibration_view": "gated_prequential_causal_blend",
+   "training_population": "grades_pooled",
+   "retrospective_column": "p_ensemble_retrospective",
+   "retrospective_is_oof": false,
+   "final_xgb_rounds": 145,
+   "xgb_best_rounds": [
+    83,
+    103,
+    1,
+    172,
+    12,
+    1,
+    256,
+    123,
+    123,
+    420,
+    157,
+    3,
+    223,
+    182,
+    203,
+    235,
+    228,
+    437,
+    152,
+    137,
+    105,
+    416,
+    675,
+    404,
+    539,
+    105,
+    135,
+    97,
+    54,
+    1,
+    588,
+    332,
+    116,
+    349,
+    171,
+    13,
+    14,
+    188,
+    201,
+    189,
+    50,
+    86,
+    275,
+    133,
+    233,
+    347,
+    183,
+    41,
+    532,
+    259,
+    197,
+    89,
+    85,
+    75,
+    251,
+    225,
+    112,
+    168,
+    9,
+    7,
+    368,
+    277,
+    51,
+    64,
+    14,
+    37,
+    101,
+    190,
+    49,
+    395,
+    687,
+    9,
+    2,
+    154,
+    52,
+    109,
+    317,
+    383,
+    52,
+    17,
+    301,
+    189,
+    160,
+    246,
+    100,
+    118,
+    116,
+    267,
+    12,
+    1,
+    241,
+    326,
+    454,
+    139,
+    17,
+    388,
+    392,
+    104,
+    50,
+    15
+   ],
+   "xgb_round_policy": "median_prior_probe_rounds"
+  }
+ }
+}
