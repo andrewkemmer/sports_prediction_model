@@ -4,138 +4,138 @@
   PHASE 1 — configuration (date window, repull, library stack)  (0s)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-27 14:41:04,126 INFO nflverse date window: 2016-01-01..2026-11-27 (seasons 2016..2026)
-2026-11-27 14:41:05,197 INFO NFL_FULL_REPULL=1 — nflverse cache cleared for full rebuild (0 local parquet file(s) removed; nflreadpy cache off)
-2026-11-27 14:41:05,213 INFO library stack: {"scipy": "1.16.3", "sklearn": "1.6.1", "xgboost": "3.2.0", "lightgbm": "4.6.0", "pandas": "2.3.3", "numpy": "2.0.2"}
+2026-11-29 14:59:40,554 INFO nflverse date window: 2016-01-01..2026-11-29 (seasons 2016..2026)
+2026-11-29 14:59:41,632 INFO NFL_FULL_REPULL=1 — nflverse cache cleared for full rebuild (0 local parquet file(s) removed; nflreadpy cache off)
+2026-11-29 14:59:41,647 INFO library stack: {"scipy": "1.16.3", "sklearn": "1.6.1", "xgboost": "3.2.0", "lightgbm": "4.6.0", "pandas": "2.3.3", "numpy": "2.0.2"}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   PHASE 2 — nflverse ingestion  (1s)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-27 14:41:06,454 INFO schedule rows (date window): 2929
-2026-11-27 14:41:06,870 INFO PIT weather archive: 35 window(s) x 3 batch(es) of 15 stadiums = 105 request batches
-PIT weather archive batches: 100%|##########| 105/105 [06:21<00:00,  3.63s/it]
-2026-11-27 14:47:28,263 INFO PIT weather recent: fetching 2026-08-28..2026-11-27 observed (forecast endpoint) for 38 stadiums
-2026-11-27 14:47:31,648 INFO PIT weather batches: skipped 28 gameless window(s) (2016-09-08→2026-11-26 span) — no Open-Meteo requests sent for them
-2026-11-27 14:47:32,897 INFO PIT weather: 2084/2084 eligible games available from strict pre-kickoff hourly records
-2026-11-27 14:47:33,225 INFO PIT weather rows: 2084
-2026-11-27 14:47:33,226 INFO ingestion window 2016-01-01 .. 2026-11-27 in 67 x 60-day chunks (MLB parity)
-2026-11-27 14:47:33,226 INFO nflverse population: 108 season/source units {"ftn_charting": 5, "injuries": 11, "injuries_weekly": 11, "nextgen": 33, "pbp": 11, "player_stats": 12, "snap_counts": 14, "weekly_rosters": 11}
-2026-11-27 14:47:33,227 INFO loading pbp season 2016
-2026-11-27 14:47:35,001 INFO loading pbp season 2017
-2026-11-27 14:47:36,263 INFO loading pbp season 2018
-2026-11-27 14:47:37,621 INFO loading pbp season 2019
-2026-11-27 14:47:38,895 INFO loading pbp season 2020
-2026-11-27 14:47:40,311 INFO loading pbp season 2021
-2026-11-27 14:47:42,076 INFO loading pbp season 2022
-2026-11-27 14:47:43,609 INFO loading pbp season 2023
-2026-11-27 14:47:45,370 INFO loading pbp season 2024
-2026-11-27 14:47:47,297 INFO loading pbp season 2025
-2026-11-27 14:47:49,160 INFO loading pbp season 2026
-2026-11-27 14:47:51,191 INFO pbp rows: 513431
-2026-11-27 14:47:51,192 INFO loading player stats season 2015
-2026-11-27 14:47:51,773 INFO loading player stats season 2016
-2026-11-27 14:47:52,337 INFO loading player stats season 2017
-2026-11-27 14:47:52,868 INFO loading player stats season 2018
-2026-11-27 14:47:53,439 INFO loading player stats season 2019
-2026-11-27 14:47:54,000 INFO loading player stats season 2020
-2026-11-27 14:47:54,571 INFO loading player stats season 2021
-2026-11-27 14:47:55,122 INFO loading player stats season 2022
-2026-11-27 14:47:55,691 INFO loading player stats season 2023
-2026-11-27 14:47:56,268 INFO loading player stats season 2024
-2026-11-27 14:47:56,816 INFO loading player stats season 2025
-2026-11-27 14:47:57,387 INFO loading player stats season 2026
-2026-11-27 14:47:57,933 INFO ngs published from 2016 — skipping [2015] (documented window)
-2026-11-27 14:47:57,935 INFO loading ngs passing season 2016
-2026-11-27 14:47:58,451 INFO loading ngs rushing season 2016
-2026-11-27 14:47:58,928 INFO loading ngs receiving season 2016
-2026-11-27 14:47:59,430 INFO loading ngs passing season 2017
-2026-11-27 14:47:59,524 INFO loading ngs rushing season 2017
-2026-11-27 14:47:59,615 INFO loading ngs receiving season 2017
-2026-11-27 14:47:59,712 INFO loading ngs passing season 2018
-2026-11-27 14:47:59,804 INFO loading ngs rushing season 2018
-2026-11-27 14:47:59,894 INFO loading ngs receiving season 2018
-2026-11-27 14:47:59,989 INFO loading ngs passing season 2019
-2026-11-27 14:48:00,081 INFO loading ngs rushing season 2019
-2026-11-27 14:48:00,171 INFO loading ngs receiving season 2019
-2026-11-27 14:48:00,269 INFO loading ngs passing season 2020
-2026-11-27 14:48:00,361 INFO loading ngs rushing season 2020
-2026-11-27 14:48:00,451 INFO loading ngs receiving season 2020
-2026-11-27 14:48:00,547 INFO loading ngs passing season 2021
-2026-11-27 14:48:00,638 INFO loading ngs rushing season 2021
-2026-11-27 14:48:00,728 INFO loading ngs receiving season 2021
-2026-11-27 14:48:00,829 INFO loading ngs passing season 2022
-2026-11-27 14:48:00,920 INFO loading ngs rushing season 2022
-2026-11-27 14:48:01,010 INFO loading ngs receiving season 2022
-2026-11-27 14:48:01,105 INFO loading ngs passing season 2023
-2026-11-27 14:48:01,197 INFO loading ngs rushing season 2023
-2026-11-27 14:48:01,287 INFO loading ngs receiving season 2023
-2026-11-27 14:48:01,383 INFO loading ngs passing season 2024
-2026-11-27 14:48:01,475 INFO loading ngs rushing season 2024
-2026-11-27 14:48:01,565 INFO loading ngs receiving season 2024
-2026-11-27 14:48:01,664 INFO loading ngs passing season 2025
-2026-11-27 14:48:01,756 INFO loading ngs rushing season 2025
-2026-11-27 14:48:01,846 INFO loading ngs receiving season 2025
-2026-11-27 14:48:01,942 INFO loading ngs passing season 2026
-2026-11-27 14:48:02,034 INFO loading ngs rushing season 2026
-2026-11-27 14:48:02,124 INFO loading ngs receiving season 2026
-2026-11-27 14:48:02,229 INFO loading snap counts season 2013
-2026-11-27 14:48:02,760 INFO loading snap counts season 2014
-2026-11-27 14:48:03,282 INFO loading snap counts season 2015
-2026-11-27 14:48:03,816 INFO loading snap counts season 2016
-2026-11-27 14:48:04,367 INFO loading snap counts season 2017
-2026-11-27 14:48:04,915 INFO loading snap counts season 2018
-2026-11-27 14:48:05,513 INFO loading snap counts season 2019
-2026-11-27 14:48:06,031 INFO loading snap counts season 2020
-2026-11-27 14:48:06,541 INFO loading snap counts season 2021
-2026-11-27 14:48:07,063 INFO loading snap counts season 2022
-2026-11-27 14:48:07,637 INFO loading snap counts season 2023
-2026-11-27 14:48:08,163 INFO loading snap counts season 2024
-2026-11-27 14:48:08,690 INFO loading snap counts season 2025
-2026-11-27 14:48:09,227 INFO loading snap counts season 2026
-2026-11-27 14:48:09,739 INFO ftn charting published from 2022 — skipping [2016, 2017, 2018, 2019, 2020, 2021] (documented window)
-2026-11-27 14:48:09,740 INFO loading ftn charting season 2022
-2026-11-27 14:48:10,260 INFO loading ftn charting season 2023
-2026-11-27 14:48:10,755 INFO loading ftn charting season 2024
-2026-11-27 14:48:11,278 INFO loading ftn charting season 2025
-2026-11-27 14:48:11,797 INFO loading ftn charting season 2026
-2026-11-27 14:48:18,647 INFO loading weekly injury report season 2016
-2026-11-27 14:48:18,746 INFO loading weekly injury report season 2017
-2026-11-27 14:48:18,845 INFO loading weekly injury report season 2018
-2026-11-27 14:48:18,943 INFO loading weekly injury report season 2019
-2026-11-27 14:48:19,045 INFO loading weekly injury report season 2020
-2026-11-27 14:48:19,143 INFO loading weekly injury report season 2021
-2026-11-27 14:48:19,244 INFO loading weekly injury report season 2022
-2026-11-27 14:48:19,343 INFO loading weekly injury report season 2023
-2026-11-27 14:48:19,442 INFO loading weekly injury report season 2024
-2026-11-27 14:48:19,542 INFO loading weekly injury report season 2025
-2026-11-27 14:48:19,643 INFO loading weekly injury report season 2026
-2026-11-27 14:48:20,377 INFO loading weekly roster snapshot season 2016
-2026-11-27 14:48:20,984 INFO loading weekly roster snapshot season 2017
-2026-11-27 14:48:21,615 INFO loading weekly roster snapshot season 2018
-2026-11-27 14:48:22,223 INFO loading weekly roster snapshot season 2019
-2026-11-27 14:48:22,902 INFO loading weekly roster snapshot season 2020
-2026-11-27 14:48:23,543 INFO loading weekly roster snapshot season 2021
-2026-11-27 14:48:24,138 INFO loading weekly roster snapshot season 2022
-2026-11-27 14:48:24,754 INFO loading weekly roster snapshot season 2023
-2026-11-27 14:48:25,357 INFO loading weekly roster snapshot season 2024
-2026-11-27 14:48:25,970 INFO loading weekly roster snapshot season 2025
-2026-11-27 14:48:26,615 INFO loading weekly roster snapshot season 2026
-nflverse population (season/source units): 100%|##########| 108/108 [00:55<00:00,  1.95it/s]
-2026-11-27 14:48:28,594 INFO PIT injury designation rows: 49445
-2026-11-27 14:48:28,594 INFO weekly injury report rows: 59380 | player crosswalk rows: 22708
-2026-11-27 14:48:28,594 INFO weekly roster rows: 495555 | roster-unavailable rows: 134666
-2026-11-27 14:48:28,594 INFO player stats rows: 211480 | ngs rows: 25992
-2026-11-27 14:48:28,595 INFO snap count rows: 340201 | ftn charting rows: 212851
-2026-11-27 14:48:28,595 INFO full-repull replication receipt: schedule=2929 pbp=513431 player_stats=211480 ngs=25992 snaps=340201 ftn=212851 injuries=49445 weekly_injuries=59380 rosters=495555 crosswalk=22708 weather=2084 | cache file(s) removed=0, frames served from disk=0
-2026-11-27 14:48:28,599 INFO decided games: warmup 267, core (OOF population) 2661
+2026-11-29 14:59:42,505 INFO schedule rows (date window): 2939
+2026-11-29 14:59:42,810 INFO PIT weather archive: 35 window(s) x 3 batch(es) of 15 stadiums = 105 request batches
+PIT weather archive batches: 100%|##########| 105/105 [04:09<00:00,  2.38s/it]
+2026-11-29 15:03:52,404 INFO PIT weather recent: fetching 2026-08-30..2026-11-29 observed (forecast endpoint) for 38 stadiums
+2026-11-29 15:03:53,856 INFO PIT weather batches: skipped 28 gameless window(s) (2016-09-08→2026-11-28 span) — no Open-Meteo requests sent for them
+2026-11-29 15:03:55,152 INFO PIT weather: 2089/2089 eligible games available from strict pre-kickoff hourly records
+2026-11-29 15:03:55,520 INFO PIT weather rows: 2089
+2026-11-29 15:03:55,522 INFO ingestion window 2016-01-01 .. 2026-11-29 in 67 x 60-day chunks (MLB parity)
+2026-11-29 15:03:55,522 INFO nflverse population: 108 season/source units {"ftn_charting": 5, "injuries": 11, "injuries_weekly": 11, "nextgen": 33, "pbp": 11, "player_stats": 12, "snap_counts": 14, "weekly_rosters": 11}
+2026-11-29 15:03:55,522 INFO loading pbp season 2016
+2026-11-29 15:03:56,784 INFO loading pbp season 2017
+2026-11-29 15:03:57,943 INFO loading pbp season 2018
+2026-11-29 15:03:59,003 INFO loading pbp season 2019
+2026-11-29 15:04:00,176 INFO loading pbp season 2020
+2026-11-29 15:04:01,223 INFO loading pbp season 2021
+2026-11-29 15:04:02,370 INFO loading pbp season 2022
+2026-11-29 15:04:03,478 INFO loading pbp season 2023
+2026-11-29 15:04:04,582 INFO loading pbp season 2024
+2026-11-29 15:04:05,725 INFO loading pbp season 2025
+2026-11-29 15:04:06,935 INFO loading pbp season 2026
+2026-11-29 15:04:08,577 INFO pbp rows: 513587
+2026-11-29 15:04:08,579 INFO loading player stats season 2015
+2026-11-29 15:04:09,151 INFO loading player stats season 2016
+2026-11-29 15:04:09,475 INFO loading player stats season 2017
+2026-11-29 15:04:09,808 INFO loading player stats season 2018
+2026-11-29 15:04:10,224 INFO loading player stats season 2019
+2026-11-29 15:04:10,560 INFO loading player stats season 2020
+2026-11-29 15:04:10,894 INFO loading player stats season 2021
+2026-11-29 15:04:11,220 INFO loading player stats season 2022
+2026-11-29 15:04:11,535 INFO loading player stats season 2023
+2026-11-29 15:04:11,842 INFO loading player stats season 2024
+2026-11-29 15:04:12,173 INFO loading player stats season 2025
+2026-11-29 15:04:12,542 INFO loading player stats season 2026
+2026-11-29 15:04:12,859 INFO ngs published from 2016 — skipping [2015] (documented window)
+2026-11-29 15:04:12,861 INFO loading ngs passing season 2016
+2026-11-29 15:04:13,200 INFO loading ngs rushing season 2016
+2026-11-29 15:04:13,479 INFO loading ngs receiving season 2016
+2026-11-29 15:04:13,812 INFO loading ngs passing season 2017
+2026-11-29 15:04:13,841 INFO loading ngs rushing season 2017
+2026-11-29 15:04:13,873 INFO loading ngs receiving season 2017
+2026-11-29 15:04:13,908 INFO loading ngs passing season 2018
+2026-11-29 15:04:13,939 INFO loading ngs rushing season 2018
+2026-11-29 15:04:13,966 INFO loading ngs receiving season 2018
+2026-11-29 15:04:13,999 INFO loading ngs passing season 2019
+2026-11-29 15:04:14,027 INFO loading ngs rushing season 2019
+2026-11-29 15:04:14,055 INFO loading ngs receiving season 2019
+2026-11-29 15:04:14,091 INFO loading ngs passing season 2020
+2026-11-29 15:04:14,118 INFO loading ngs rushing season 2020
+2026-11-29 15:04:14,145 INFO loading ngs receiving season 2020
+2026-11-29 15:04:14,179 INFO loading ngs passing season 2021
+2026-11-29 15:04:14,212 INFO loading ngs rushing season 2021
+2026-11-29 15:04:14,242 INFO loading ngs receiving season 2021
+2026-11-29 15:04:14,278 INFO loading ngs passing season 2022
+2026-11-29 15:04:14,309 INFO loading ngs rushing season 2022
+2026-11-29 15:04:14,334 INFO loading ngs receiving season 2022
+2026-11-29 15:04:14,368 INFO loading ngs passing season 2023
+2026-11-29 15:04:14,399 INFO loading ngs rushing season 2023
+2026-11-29 15:04:14,424 INFO loading ngs receiving season 2023
+2026-11-29 15:04:14,461 INFO loading ngs passing season 2024
+2026-11-29 15:04:14,492 INFO loading ngs rushing season 2024
+2026-11-29 15:04:14,520 INFO loading ngs receiving season 2024
+2026-11-29 15:04:14,557 INFO loading ngs passing season 2025
+2026-11-29 15:04:14,588 INFO loading ngs rushing season 2025
+2026-11-29 15:04:14,616 INFO loading ngs receiving season 2025
+2026-11-29 15:04:14,651 INFO loading ngs passing season 2026
+2026-11-29 15:04:14,681 INFO loading ngs rushing season 2026
+2026-11-29 15:04:14,707 INFO loading ngs receiving season 2026
+2026-11-29 15:04:14,749 INFO loading snap counts season 2013
+2026-11-29 15:04:15,079 INFO loading snap counts season 2014
+2026-11-29 15:04:15,566 INFO loading snap counts season 2015
+2026-11-29 15:04:15,888 INFO loading snap counts season 2016
+2026-11-29 15:04:16,212 INFO loading snap counts season 2017
+2026-11-29 15:04:16,518 INFO loading snap counts season 2018
+2026-11-29 15:04:16,814 INFO loading snap counts season 2019
+2026-11-29 15:04:17,109 INFO loading snap counts season 2020
+2026-11-29 15:04:17,419 INFO loading snap counts season 2021
+2026-11-29 15:04:17,749 INFO loading snap counts season 2022
+2026-11-29 15:04:18,042 INFO loading snap counts season 2023
+2026-11-29 15:04:18,318 INFO loading snap counts season 2024
+2026-11-29 15:04:18,621 INFO loading snap counts season 2025
+2026-11-29 15:04:18,919 INFO loading snap counts season 2026
+2026-11-29 15:04:19,230 INFO ftn charting published from 2022 — skipping [2016, 2017, 2018, 2019, 2020, 2021] (documented window)
+2026-11-29 15:04:19,231 INFO loading ftn charting season 2022
+2026-11-29 15:04:19,570 INFO loading ftn charting season 2023
+2026-11-29 15:04:19,855 INFO loading ftn charting season 2024
+2026-11-29 15:04:20,161 INFO loading ftn charting season 2025
+2026-11-29 15:04:20,481 INFO loading ftn charting season 2026
+2026-11-29 15:04:24,782 INFO loading weekly injury report season 2016
+2026-11-29 15:04:24,818 INFO loading weekly injury report season 2017
+2026-11-29 15:04:24,851 INFO loading weekly injury report season 2018
+2026-11-29 15:04:24,886 INFO loading weekly injury report season 2019
+2026-11-29 15:04:24,921 INFO loading weekly injury report season 2020
+2026-11-29 15:04:24,956 INFO loading weekly injury report season 2021
+2026-11-29 15:04:24,991 INFO loading weekly injury report season 2022
+2026-11-29 15:04:25,027 INFO loading weekly injury report season 2023
+2026-11-29 15:04:25,060 INFO loading weekly injury report season 2024
+2026-11-29 15:04:25,096 INFO loading weekly injury report season 2025
+2026-11-29 15:04:25,130 INFO loading weekly injury report season 2026
+2026-11-29 15:04:25,570 INFO loading weekly roster snapshot season 2016
+2026-11-29 15:04:25,985 INFO loading weekly roster snapshot season 2017
+2026-11-29 15:04:26,382 INFO loading weekly roster snapshot season 2018
+2026-11-29 15:04:26,771 INFO loading weekly roster snapshot season 2019
+2026-11-29 15:04:27,153 INFO loading weekly roster snapshot season 2020
+2026-11-29 15:04:27,545 INFO loading weekly roster snapshot season 2021
+2026-11-29 15:04:27,927 INFO loading weekly roster snapshot season 2022
+2026-11-29 15:04:28,304 INFO loading weekly roster snapshot season 2023
+2026-11-29 15:04:28,681 INFO loading weekly roster snapshot season 2024
+2026-11-29 15:04:29,057 INFO loading weekly roster snapshot season 2025
+2026-11-29 15:04:29,436 INFO loading weekly roster snapshot season 2026
+nflverse population (season/source units): 100%|##########| 108/108 [00:35<00:00,  3.03it/s]
+2026-11-29 15:04:31,164 INFO PIT injury designation rows: 49445
+2026-11-29 15:04:31,165 INFO weekly injury report rows: 59390 | player crosswalk rows: 22708
+2026-11-29 15:04:31,165 INFO weekly roster rows: 495557 | roster-unavailable rows: 134679
+2026-11-29 15:04:31,165 INFO player stats rows: 211552 | ngs rows: 26000
+2026-11-29 15:04:31,165 INFO snap count rows: 340294 | ftn charting rows: 213541
+2026-11-29 15:04:31,165 INFO full-repull replication receipt: schedule=2939 pbp=513587 player_stats=211552 ngs=26000 snaps=340294 ftn=213541 injuries=49445 weekly_injuries=59390 rosters=495557 crosswalk=22708 weather=2089 | cache file(s) removed=0, frames served from disk=0
+2026-11-29 15:04:31,170 INFO decided games: warmup 267, core (OOF population) 2662
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  PHASE 3 — point-in-time feature engine  (443s)
+  PHASE 3 — point-in-time feature engine  (290s)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-27 14:48:38,564 INFO NGS Super Bowl week reconciled: 20 row(s) moved to the schedule's week number
-2026-11-27 14:48:38,816 INFO ftn attribution: 212851 of 212851 charted play(s) bound to possession identity (0 without a PBP key in this window)
+2026-11-29 15:04:41,038 INFO NGS Super Bowl week reconciled: 20 row(s) moved to the schedule's week number
+2026-11-29 15:04:41,283 INFO ftn attribution: 213541 of 213541 charted play(s) bound to possession identity (0 without a PBP key in this window)
 /kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:507: SettingWithCopyWarning: 
 A value is trying to be set on a copy of a slice from a DataFrame.
 Try using .loc[row_indexer,col_indexer] = value instead
@@ -25246,112 +25246,153 @@ Try using .loc[row_indexer,col_indexer] = value instead
 
 See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
   block["net_rating_diff"] = net_diff
-2026-11-27 14:54:53,662 INFO NFL score ratings: 592 causal fits, 32 teams, coverage off_rating_diff 92.9%, off_rating_home 92.9%, off_rating_away 92.9%, def_rating_diff 92.9%, def_rating_home 92.9%, def_rating_away 92.9%, net_rating_diff 100.0%
-2026-11-27 14:54:53,680 INFO feature frame: 2928 decided games, 316 columns
-2026-11-27 14:54:53,742 INFO feature coverage:
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:532: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["off_rating_home"] = home.map(off)
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:533: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["off_rating_away"] = away.map(off)
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:534: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["def_rating_home"] = home.map(dfn)
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:535: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["def_rating_away"] = away.map(dfn)
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:536: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["off_rating_diff"] = (block["off_rating_home"]
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:538: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["def_rating_diff"] = (block["def_rating_home"]
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:555: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["net_rating_diff"] = net_diff
+2026-11-29 15:11:21,961 INFO NFL score ratings: 593 causal fits, 32 teams, coverage off_rating_diff 92.9%, off_rating_home 92.9%, off_rating_away 92.9%, def_rating_diff 92.9%, def_rating_home 92.9%, def_rating_away 92.9%, net_rating_diff 100.0%
+2026-11-29 15:11:21,981 INFO feature frame: 2929 decided games, 316 columns
+2026-11-29 15:11:22,045 INFO feature coverage:
                    feature  n_games  coverage_pct        mean        std
-           off_rating_diff     2928         92.93    0.016372   0.692506
-           def_rating_diff     2928         92.93    0.007659   0.663871
-           net_rating_diff     2928        100.00    0.015236   1.037857
-            rest_days_diff     2928         93.95    0.047619   2.583638
-              is_dome_home     2928        100.00    0.288593   0.453186
-          ewm_net_pts_diff     2928         99.45   -0.307702  10.101285
-              ewm_ypp_diff     2928         99.45   -0.006321   0.689800
-       pace_plays_min_diff     2928         99.45   -0.001797   0.122587
-           rest_short_diff     2928        100.00    0.013320   0.360541
-           rest_short_home     2928        100.00    0.156079   0.362992
-           rest_short_away     2928        100.00    0.142760   0.349887
-                  div_game     2928        100.00    0.352117   0.477712
-         travel_miles_diff     2928         98.74 -933.014640 681.521897
-             altitude_home     2928        100.00  598.624522 965.170170
-                prime_time     2928        100.00    0.220287   0.414511
-              is_turf_home     2928         95.01    0.428469   0.494946
-                    temp_f     2928         71.14   57.813538  17.143263
-                  wind_mph     2928         71.14    7.892559   4.432920
-                 is_precip     2928         71.14    0.012962   0.113138
-                   is_snow     2928         71.14    0.007201   0.084574
-pbp_air_yards_att_ewm_diff     2928         99.45   -0.008078   1.560697
-pbp_air_yards_att_ewm_home     2928         99.45    7.963229   1.122945
-pbp_air_yards_att_ewm_away     2928         99.45    7.971307   1.113139
- pbp_def_epa_play_ewm_diff     2928         99.45   -0.000432   0.090557
- pbp_def_epa_play_ewm_home     2928         99.45   -0.007282   0.063570
- pbp_def_epa_play_ewm_away     2928         99.45   -0.006850   0.066274
-         travel_miles_home     2928         98.84   78.664464 577.165560
-         travel_miles_away     2928         99.25 1013.003868 779.235586
-           off_rating_home     2928         92.93    0.030388   0.500169
-           off_rating_away     2928         92.93    0.014016   0.486578
-           def_rating_home     2928         92.93    0.021469   0.468612
-           def_rating_away     2928         92.93    0.013810   0.469178
-          ewm_net_pts_home     2928         99.45   -0.142774   7.500281
-          ewm_net_pts_away     2928         99.45    0.164929   7.372172
-              ewm_ypp_home     2928         99.45    4.200286   0.502878
-              ewm_ypp_away     2928         99.45    4.206607   0.497244
-            rest_days_home     2928         93.99    7.515625   2.197726
-            rest_days_away     2928         93.99    7.468387   2.082212
-       pace_plays_min_home     2928         99.45    1.355503   0.089135
-       pace_plays_min_away     2928         99.45    1.357300   0.088265
-            pl_epa_qb_home     2928         97.92    0.980562   3.771226
-            pl_epa_qb_away     2928         97.98    0.946611   3.737556
-            pl_epa_qb_diff     2928         96.86    0.034524   5.146546
-            pl_epa_wr_home     2928         99.08    4.207257   2.968166
-            pl_epa_wr_away     2928         99.04    4.148621   2.974129
-            pl_epa_wr_diff     2928         99.04    0.059634   4.011815
-            pl_epa_te_home     2928         98.36    1.466160   1.530001
-            pl_epa_te_away     2928         98.29    1.435957   1.500162
-            pl_epa_te_diff     2928         97.58    0.031843   2.134605
-            pl_epa_rb_home     2928         99.08   -0.862193   2.191523
-            pl_epa_rb_away     2928         99.04   -0.877581   2.132566
-            pl_epa_rb_diff     2928         99.04    0.015823   3.079152
-      pl_exp_pass_yds_home     2928         97.95  242.438296  61.245466
-      pl_exp_pass_yds_away     2928         97.88  243.413081  58.962453
-      pl_exp_pass_yds_diff     2928         96.79   -0.827610  73.461950
-      pl_exp_rush_yds_home     2928         99.08  125.045363  35.293156
-      pl_exp_rush_yds_away     2928         99.08  125.824867  35.825730
-      pl_exp_rush_yds_diff     2928         99.08   -0.779503  45.611377
-           inj_ol_out_home     2928        100.00    2.287227   1.550587
-           inj_ol_out_away     2928        100.00    2.301571   1.530770
-           inj_ol_out_diff     2928        100.00   -0.014344   2.010172
-  ol_snaps_lost_share_home     2928        100.00    1.452210   1.126838
-  ol_snaps_lost_share_away     2928        100.00    1.470679   1.114881
-  ol_snaps_lost_share_diff     2928        100.00   -0.018469   1.492351
-           ol_key_out_home     2928        100.00    0.714822   0.451576
-           ol_key_out_away     2928        100.00    0.730533   0.443759
-           ol_key_out_diff     2928        100.00   -0.015710   0.620589
-          inj_def_out_home     2928        100.00    7.127732   3.264045
-          inj_def_out_away     2928        100.00    7.171448   3.303772
-          inj_def_out_diff     2928        100.00   -0.043716   4.081858
- def_snaps_lost_share_home     2928        100.00    3.079103   1.606735
- def_snaps_lost_share_away     2928        100.00    3.109502   1.606657
- def_snaps_lost_share_diff     2928        100.00   -0.030399   2.115702
-          def_key_out_home     2928        100.00    0.853825   0.353342
-          def_key_out_away     2928        100.00    0.858607   0.348486
-          def_key_out_diff     2928        100.00   -0.004781   0.486206
-    pbp_pbwr_edge_ewm_diff     2928         98.91    0.000356   0.055233
-    pbp_pbwr_edge_ewm_home     2928         98.91    0.658920   0.040685
-    pbp_pbwr_edge_ewm_away     2928         98.91    0.658564   0.040856
-                   is_home     2928        100.00    1.000000   0.000000
-2026-11-27 14:54:53,756 INFO feature subset: 80 served column(s) from config (record-only RFE; a stored state file is never applied)
+           off_rating_diff     2929         92.93    0.016188   0.692445
+           def_rating_diff     2929         92.93    0.007581   0.663762
+           net_rating_diff     2929        100.00    0.014947   1.037798
+            rest_days_diff     2929         93.96    0.047602   2.583169
+              is_dome_home     2929        100.00    0.288494   0.453140
+          ewm_net_pts_diff     2929         99.45   -0.310352  10.100564
+              ewm_ypp_diff     2929         99.45   -0.006349   0.689683
+       pace_plays_min_diff     2929         99.45   -0.001827   0.122576
+           rest_short_diff     2929        100.00    0.013315   0.360480
+           rest_short_home     2929        100.00    0.156367   0.363265
+           rest_short_away     2929        100.00    0.143052   0.350186
+                  div_game     2929        100.00    0.351997   0.477675
+         travel_miles_diff     2929         98.74 -933.147787 681.441637
+             altitude_home     2929        100.00  598.665620 965.007902
+                prime_time     2929        100.00    0.220212   0.414460
+              is_turf_home     2929         94.98    0.428469   0.494946
+                    temp_f     2929         71.15   57.804655  17.143732
+                  wind_mph     2929         71.15    7.897313   4.437166
+                 is_precip     2929         71.15    0.012956   0.113111
+                   is_snow     2929         71.15    0.006718   0.081706
+pbp_air_yards_att_ewm_diff     2929         99.45   -0.008237   1.560452
+pbp_air_yards_att_ewm_home     2929         99.45    7.962823   1.122966
+pbp_air_yards_att_ewm_away     2929         99.45    7.971060   1.113028
+ pbp_def_epa_play_ewm_diff     2929         99.45   -0.000430   0.090541
+ pbp_def_epa_play_ewm_home     2929         99.45   -0.007288   0.063560
+ pbp_def_epa_play_ewm_away     2929         99.45   -0.006858   0.066264
+         travel_miles_home     2929         98.84   78.637292 577.067685
+         travel_miles_away     2929         99.25 1013.108812 779.122046
+           off_rating_home     2929         92.93    0.030383   0.500077
+           off_rating_away     2929         92.93    0.014195   0.486578
+           def_rating_home     2929         92.93    0.021567   0.468553
+           def_rating_away     2929         92.93    0.013986   0.469182
+          ewm_net_pts_home     2929         99.45   -0.142946   7.498999
+          ewm_net_pts_away     2929         99.45    0.167407   7.372119
+              ewm_ypp_home     2929         99.45    4.200088   0.502904
+              ewm_ypp_away     2929         99.45    4.206437   0.497243
+            rest_days_home     2929         93.99    7.514711   2.197850
+            rest_days_away     2929         93.99    7.467490   2.082365
+       pace_plays_min_home     2929         99.45    1.355482   0.089127
+       pace_plays_min_away     2929         99.45    1.357309   0.088251
+            pl_epa_qb_home     2929         97.92    0.980166   3.770628
+            pl_epa_qb_away     2929         97.99    0.946636   3.736905
+            pl_epa_qb_diff     2929         96.86    0.034098   5.145689
+            pl_epa_wr_home     2929         99.08    4.206389   2.968023
+            pl_epa_wr_away     2929         99.04    4.148269   2.973677
+            pl_epa_wr_diff     2929         99.04    0.059117   4.011220
+            pl_epa_te_home     2929         98.36    1.466516   1.529855
+            pl_epa_te_away     2929         98.29    1.435840   1.499914
+            pl_epa_te_diff     2929         97.58    0.032319   2.134383
+            pl_epa_rb_home     2929         99.08   -0.861659   2.191334
+            pl_epa_rb_away     2929         99.04   -0.876719   2.132705
+            pl_epa_rb_diff     2929         99.04    0.015494   3.078672
+      pl_exp_pass_yds_home     2929         97.95  242.450069  61.238035
+      pl_exp_pass_yds_away     2929         97.88  243.396014  58.959248
+      pl_exp_pass_yds_diff     2929         96.79   -0.798488  73.465354
+      pl_exp_rush_yds_home     2929         99.08  125.057478  35.293107
+      pl_exp_rush_yds_away     2929         99.08  125.824847  35.819555
+      pl_exp_rush_yds_diff     2929         99.08   -0.767369  45.608199
+           inj_ol_out_home     2929        100.00    2.287129   1.550331
+           inj_ol_out_away     2929        100.00    2.301468   1.530519
+           inj_ol_out_diff     2929        100.00   -0.014339   2.009829
+  ol_snaps_lost_share_home     2929        100.00    1.452097   1.126662
+  ol_snaps_lost_share_away     2929        100.00    1.470348   1.114835
+  ol_snaps_lost_share_diff     2929        100.00   -0.018251   1.492143
+           ol_key_out_home     2929        100.00    0.714920   0.451530
+           ol_key_out_away     2929        100.00    0.730283   0.443888
+           ol_key_out_diff     2929        100.00   -0.015364   0.620767
+          inj_def_out_home     2929        100.00    7.127347   3.263554
+          inj_def_out_away     2929        100.00    7.171048   3.303278
+          inj_def_out_diff     2929        100.00   -0.043701   4.081161
+ def_snaps_lost_share_home     2929        100.00    3.078762   1.606567
+ def_snaps_lost_share_away     2929        100.00    3.109270   1.606432
+ def_snaps_lost_share_diff     2929        100.00   -0.030508   2.115349
+          def_key_out_home     2929        100.00    0.853875   0.353292
+          def_key_out_away     2929        100.00    0.858655   0.348437
+          def_key_out_diff     2929        100.00   -0.004780   0.486123
+    pbp_pbwr_edge_ewm_diff     2929         98.91    0.000334   0.055236
+    pbp_pbwr_edge_ewm_home     2929         98.91    0.658921   0.040678
+    pbp_pbwr_edge_ewm_away     2929         98.91    0.658587   0.040867
+                   is_home     2929        100.00    1.000000   0.000000
+2026-11-29 15:11:22,057 INFO feature subset: 80 served column(s) from config (record-only RFE; a stored state file is never applied)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  PHASE 4 — walk-forward fold generation  (385s)
+  PHASE 4 — walk-forward fold generation  (411s)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-27 14:54:54,116 WARNING OOF validation population is thin on 98 of 207 window(s) (< MIN_VAL_FOLD_GAMES=15 games): [2017-10-05..2017-10-11 n=14 regular], [2017-10-12..2017-10-18 n=14 regular], [2017-10-26..2017-11-01 n=13 regular], [2017-11-02..2017-11-08 n=13 regular], [2017-11-09..2017-11-15 n=14 regular], +93 more (per-window detail: nfl_fold_table.csv) - retained and scored, but PROVISIONAL: excluded from pooled metrics, blend weights and calibration (playoff weeks, bye weeks and week-straddling blocks are the usual cause)
-2026-11-27 14:54:54,124 INFO OOF season-type split: 36 window(s) carry postseason games (111 rows); their playoff rows are reported as oof_postseason and never grade the blend
-  eligible settled games : 2928
-  game date range        : 2016-09-08 .. 2026-11-26
+2026-11-29 15:11:22,367 WARNING OOF validation population is thin on 98 of 207 window(s) (< MIN_VAL_FOLD_GAMES=15 games): [2017-10-05..2017-10-11 n=14 regular], [2017-10-12..2017-10-18 n=14 regular], [2017-10-26..2017-11-01 n=13 regular], [2017-11-02..2017-11-08 n=13 regular], [2017-11-09..2017-11-15 n=14 regular], +93 more (per-window detail: nfl_fold_table.csv) - retained and scored, but PROVISIONAL: excluded from pooled metrics, blend weights and calibration (playoff weeks, bye weeks and week-straddling blocks are the usual cause)
+2026-11-29 15:11:22,374 INFO OOF season-type split: 36 window(s) carry postseason games (111 rows); their playoff rows are reported as oof_postseason and never grade the blend
+  eligible settled games : 2929
+  game date range        : 2016-09-08 .. 2026-11-27
   warmup seasons         : [2016] (training-only)
   first OOF validation   : 2017-09-07 (fold 0, n_val=15)
-  last OOF validation    : 2026-12-02 (fold 206, n_val=3)
+  last OOF validation    : 2026-12-02 (fold 206, n_val=4)
   validation windows     : 207 (7-calendar-day, non-overlapping, expanding training)
   training observations  : 267 (first) .. 2925 (last)
-  validation observations: 2661
-  n_validation min/max/mean/median: 1 / 18 / 12.855 / 15.0 (windows are 7 CALENDAR days — game counts vary per window)
+  validation observations: 2662
+  n_validation min/max/mean/median: 1 / 18 / 12.86 / 15.0 (windows are 7 CALENDAR days — game counts vary per window)
   complete n_validation distribution:
       1 games: 10 folds
       2 games: 9 folds
-      3 games: 1 folds
-      4 games: 12 folds
+      4 games: 13 folds
       6 games: 6 folds
      13 games: 13 folds
      14 games: 47 folds
@@ -25364,74 +25405,74 @@ pbp_air_yards_att_ewm_away     2928         99.45    7.971307   1.113139
     fold   2  train_end=2017-09-18  val=[2017-09-21 .. 2017-09-27]  n_train=  298  n_val=16
     fold 204  train_end=2026-11-09  val=[2026-11-12 .. 2026-11-18]  n_train= 2897  n_val=14
     fold 205  train_end=2026-11-16  val=[2026-11-19 .. 2026-11-25]  n_train= 2911  n_val=14
-    fold 206  train_end=2026-11-25  val=[2026-11-26 .. 2026-12-02]  n_train= 2925  n_val=3
-2026-11-27 14:54:54,218 INFO folds: {"n_folds": 207, "first_val_start": "2017-09-07", "last_val_end": "2026-12-02", "min_train": 267, "max_train": 2925, "total_val_games": 2661, "n_candidates": 207, "dropped_windows": 0, "dropped_games": 0, "provisional_windows": 98, "provisional_games": 942, "postseason_windows": 36, "min_val_fold_games": 15}
+    fold 206  train_end=2026-11-25  val=[2026-11-26 .. 2026-12-02]  n_train= 2925  n_val=4
+2026-11-29 15:11:22,480 INFO folds: {"n_folds": 207, "first_val_start": "2017-09-07", "last_val_end": "2026-12-02", "min_train": 267, "max_train": 2925, "total_val_games": 2662, "n_candidates": 207, "dropped_windows": 0, "dropped_games": 0, "provisional_windows": 98, "provisional_games": 943, "postseason_windows": 36, "min_val_fold_games": 15}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   PHASE 5 — moneyline walk-forward OOF  (0s)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-27 14:55:26,379 INFO moneyline OOF fold 25/207
-2026-11-27 14:56:06,084 INFO moneyline OOF fold 50/207
-2026-11-27 14:56:53,854 INFO moneyline OOF fold 75/207
-2026-11-27 14:57:43,591 INFO moneyline OOF fold 100/207
-2026-11-27 14:58:44,443 INFO moneyline OOF fold 125/207
-2026-11-27 14:59:40,225 INFO moneyline OOF fold 150/207
-2026-11-27 15:00:38,064 INFO moneyline OOF fold 175/207
-2026-11-27 15:01:40,375 INFO moneyline OOF fold 200/207
-2026-11-27 15:01:56,823 INFO Published blend: 2661 OOF rows retain strictly-prior fold weights — headline metrics grade the causal rolling blend; final serving weights {'elasticnet': '35.6%', 'lightgbm': '4.6%', 'xgboost': '59.8%'} replay only in p_ensemble_retrospective (not OOF)
-2026-11-27 15:01:56,824 INFO moneyline OOF: 2661 scored row(s), 1719 grading / 111 postseason / 942 provisional
-moneyline OOF folds: 100%|##########| 207/207 [07:02<00:00,  2.04s/it]
-2026-11-27 15:01:56,831 INFO moneyline OOF rows: 2661; adaptive weights: {"elasticnet": 0.356, "lightgbm": 0.046, "xgboost": 0.598}
+2026-11-29 15:11:53,076 INFO moneyline OOF fold 25/207
+2026-11-29 15:12:29,999 INFO moneyline OOF fold 50/207
+2026-11-29 15:13:12,290 INFO moneyline OOF fold 75/207
+2026-11-29 15:13:56,603 INFO moneyline OOF fold 100/207
+2026-11-29 15:14:51,138 INFO moneyline OOF fold 125/207
+2026-11-29 15:15:39,790 INFO moneyline OOF fold 150/207
+2026-11-29 15:16:30,121 INFO moneyline OOF fold 175/207
+2026-11-29 15:17:22,769 INFO moneyline OOF fold 200/207
+2026-11-29 15:17:38,080 INFO Published blend: 2662 OOF rows retain strictly-prior fold weights — headline metrics grade the causal rolling blend; final serving weights {'elasticnet': '35.6%', 'lightgbm': '4.6%', 'xgboost': '59.8%'} replay only in p_ensemble_retrospective (not OOF)
+2026-11-29 15:17:38,082 INFO moneyline OOF: 2662 scored row(s), 1719 grading / 111 postseason / 943 provisional
+moneyline OOF folds: 100%|##########| 207/207 [06:15<00:00,  1.81s/it]
+2026-11-29 15:17:38,091 INFO moneyline OOF rows: 2662; adaptive weights: {"elasticnet": 0.356, "lightgbm": 0.046, "xgboost": 0.598}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  PHASE 6-7 — margin/total distribution OOF  (423s)
+  PHASE 6-7 — margin/total distribution OOF  (376s)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-27 15:02:29,652 INFO score-ensemble OOF fold 25/207
-2026-11-27 15:03:06,251 INFO score-ensemble OOF fold 50/207
-2026-11-27 15:03:48,778 INFO score-ensemble OOF fold 75/207
-2026-11-27 15:04:31,831 INFO score-ensemble OOF fold 100/207
-2026-11-27 15:05:18,164 INFO score-ensemble OOF fold 125/207
-2026-11-27 15:06:08,492 INFO score-ensemble OOF fold 150/207
-2026-11-27 15:07:04,651 INFO score-ensemble OOF fold 175/207
-2026-11-27 15:08:02,890 INFO score-ensemble OOF fold 200/207
-distribution OOF folds: 100%|##########| 207/207 [06:23<00:00,  1.85s/it]
-2026-11-27 15:08:20,192 INFO score-ensemble serving weights (OOF-earned): {'elasticnet': 0.3023, 'lightgbm': 0.5173, 'xgboost': 0.1804}
+2026-11-29 15:18:08,295 INFO score-ensemble OOF fold 25/207
+2026-11-29 15:18:43,701 INFO score-ensemble OOF fold 50/207
+2026-11-29 15:19:22,317 INFO score-ensemble OOF fold 75/207
+2026-11-29 15:20:02,244 INFO score-ensemble OOF fold 100/207
+2026-11-29 15:20:45,602 INFO score-ensemble OOF fold 125/207
+2026-11-29 15:21:33,600 INFO score-ensemble OOF fold 150/207
+2026-11-29 15:22:24,215 INFO score-ensemble OOF fold 175/207
+2026-11-29 15:23:15,996 INFO score-ensemble OOF fold 200/207
+distribution OOF folds: 100%|##########| 207/207 [05:52<00:00,  1.70s/it]
+2026-11-29 15:23:30,957 INFO score-ensemble serving weights (OOF-earned): {'elasticnet': 0.3023, 'lightgbm': 0.5173, 'xgboost': 0.1804}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  PHASE 8 — calibration  (383s)
+  PHASE 8 — calibration  (353s)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-27 15:08:20,726 INFO prequential per-fold calibration: 0 fitted, 207 identity
-2026-11-27 15:08:20,752 INFO oof blocks: {"oof_regular": {"n": 1719, "auc": 0.7041241555735555, "logloss": 0.6258046087311087, "brier": 0.21808013241149332, "ece": 0.027151140585987412, "sufficient": true}, "oof_postseason": {"n": 111, "auc": 0.6121463077984817, "logloss": 0.6384869031601069, "brier": 0.2236735229226255, "ece": 0.05965404618707965, "sufficient": true}, "oof_provisional": {"n": 942, "auc": 0.6878147120654191, "logloss": 0.6350838284893929, "brier": 0.22221859296056887, "ece": 0.023509317624309172, "sufficient": true}, "oof_all": {"n": 2661, "auc": 0.6984769095250344, "logloss": 0.6290894734482465, "brier": 0.21954515677723146, "ece": 0.023619009263068085, "sufficient": true}}
-2026-11-27 15:08:20,756 INFO final serving calibrator: identity (raw blend is served); nested gate: gated_no_gain
+2026-11-29 15:23:31,530 INFO prequential per-fold calibration: 0 fitted, 207 identity
+2026-11-29 15:23:31,556 INFO oof blocks: {"oof_regular": {"n": 1719, "auc": 0.7041241555735553, "logloss": 0.625804557360091, "brier": 0.21808010786459467, "ece": 0.02715109262504505, "sufficient": true}, "oof_postseason": {"n": 111, "auc": 0.6121463077984817, "logloss": 0.6384869031601071, "brier": 0.2236735229226255, "ece": 0.05965404618707964, "sufficient": true}, "oof_provisional": {"n": 943, "auc": 0.6872371664733179, "logloss": 0.6352564507887063, "brier": 0.2223033904940139, "ece": 0.022901448316376163, "sufficient": true}, "oof_all": {"n": 2662, "auc": 0.6982755826483524, "logloss": 0.6291528426730828, "brier": 0.21957618431821688, "ece": 0.023403602465968336, "sufficient": true}}
+2026-11-29 15:23:31,560 INFO final serving calibrator: identity (raw blend is served); nested gate: gated_no_gain
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   PHASE 9 — evaluation / diagnostics  (1s)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-27 15:08:20,768 INFO moneyline OOF raw:    {"n": 1719, "auc": 0.7041241555735555, "logloss": 0.6258046087311087, "brier": 0.21808013241149332, "ece": 0.027151140585987412} (causal rolling blend)
-2026-11-27 15:08:20,774 INFO moneyline retrospective final-weight replay (NOT OOF / not selection evidence): {"n": 1719, "auc": 0.7058286901810624, "logloss": 0.6244409985485442, "brier": 0.21739304689630098, "ece": 0.024518147294538245}
-2026-11-27 15:08:20,774 INFO moneyline OOF calib:  {"n": 1719, "auc": 0.7041241555735555, "logloss": 0.6258046087311087, "brier": 0.21808013241149332, "ece": 0.027151140585987412}   [PREQUENTIAL per-fold maps, pooled: pooled auc is NOT comparable to raw]
-2026-11-27 15:08:20,774 INFO serving calibrator: identity (raw blend)
-2026-11-27 15:08:20,791 INFO   member xgboost       w=0.598 auc=0.7034 logloss=0.6258 brier=0.2179
-2026-11-27 15:08:20,791 INFO   member lightgbm      w=0.046 auc=0.6972 logloss=0.6305 brier=0.2200
-2026-11-27 15:08:20,791 INFO   member elasticnet    w=0.356 auc=0.7025 logloss=0.6283 brier=0.2192
+2026-11-29 15:23:31,572 INFO moneyline OOF raw:    {"n": 1719, "auc": 0.7041241555735553, "logloss": 0.625804557360091, "brier": 0.21808010786459467, "ece": 0.02715109262504505} (causal rolling blend)
+2026-11-29 15:23:31,578 INFO moneyline retrospective final-weight replay (NOT OOF / not selection evidence): {"n": 1719, "auc": 0.7058286901810624, "logloss": 0.6244409985485442, "brier": 0.21739304689630098, "ece": 0.02451814729453826}
+2026-11-29 15:23:31,579 INFO moneyline OOF calib:  {"n": 1719, "auc": 0.7041241555735553, "logloss": 0.625804557360091, "brier": 0.21808010786459467, "ece": 0.02715109262504505}   [PREQUENTIAL per-fold maps, pooled: pooled auc is NOT comparable to raw]
+2026-11-29 15:23:31,579 INFO serving calibrator: identity (raw blend)
+2026-11-29 15:23:31,595 INFO   member xgboost       w=0.598 auc=0.7034 logloss=0.6258 brier=0.2179
+2026-11-29 15:23:31,596 INFO   member lightgbm      w=0.046 auc=0.6972 logloss=0.6305 brier=0.2200
+2026-11-29 15:23:31,596 INFO   member elasticnet    w=0.356 auc=0.7025 logloss=0.6283 brier=0.2192
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   PHASE 10 — final full-history refit  (1s)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-final full-history refit: 100%|##########| 2/2 [00:04<00:00,  2.46s/it]
-2026-11-27 15:08:26,931 INFO final refit: 3 members + score-ensemble regressors on 2928 games (weights {'elasticnet': 0.3023, 'lightgbm': 0.5173, 'xgboost': 0.1804})
+final full-history refit: 100%|##########| 2/2 [00:04<00:00,  2.02s/it]
+2026-11-29 15:23:36,846 INFO final refit: 3 members + score-ensemble regressors on 2929 games (weights {'elasticnet': 0.3023, 'lightgbm': 0.5173, 'xgboost': 0.1804})
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  PHASE 11 — current-slate serving  (5s)
+  PHASE 11 — current-slate serving  (4s)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-27 15:08:36,869 INFO NGS Super Bowl week reconciled: 20 row(s) moved to the schedule's week number
-2026-11-27 15:08:37,115 INFO ftn attribution: 212851 of 212851 charted play(s) bound to possession identity (0 without a PBP key in this window)
+2026-11-29 15:23:46,280 INFO NGS Super Bowl week reconciled: 20 row(s) moved to the schedule's week number
+2026-11-29 15:23:46,527 INFO ftn attribution: 213541 of 213541 charted play(s) bound to possession identity (0 without a PBP key in this window)
 /kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:507: SettingWithCopyWarning: 
 A value is trying to be set on a copy of a slice from a DataFrame.
 Try using .loc[row_indexer,col_indexer] = value instead
@@ -50584,33 +50625,75 @@ Try using .loc[row_indexer,col_indexer] = value instead
 
 See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
   block["net_rating_diff"] = net_diff
-2026-11-27 15:14:47,681 INFO NFL score ratings: 593 causal fits, 32 teams, coverage off_rating_diff 100.0%, off_rating_home 100.0%, off_rating_away 100.0%, def_rating_diff 100.0%, def_rating_home 100.0%, def_rating_away 100.0%, net_rating_diff 100.0%
-2026-11-27 15:14:49,081 INFO slate games: 1
-2026-11-27 15:14:49,082 INFO markets: Monte-Carlo distribution over 2661 OOF game(s), MC_DRAWS=50000
-2026-11-27 15:15:11,386 INFO markets: OOF market rows built in 22.3s
-2026-11-27 15:15:11,387 INFO markets: prior-fold market calibration start (2661 OOF row(s))
-2026-11-27 15:15:11,481 INFO causal_distribution_frame: 2661 rows over 207 origins (n_draws=50000)
-2026-11-27 15:15:11,628 INFO causal_distribution_frame: origin 0/207 (0.1s)
-2026-11-27 15:15:19,191 INFO causal_distribution_frame: origin 25/207 (7.7s)
-2026-11-27 15:15:37,123 INFO causal_distribution_frame: origin 50/207 (25.6s)
-2026-11-27 15:16:01,862 INFO causal_distribution_frame: origin 75/207 (50.4s)
-2026-11-27 15:16:32,565 INFO causal_distribution_frame: origin 100/207 (81.1s)
-2026-11-27 15:17:13,805 INFO causal_distribution_frame: origin 125/207 (122.3s)
-2026-11-27 15:18:07,986 INFO causal_distribution_frame: origin 150/207 (176.5s)
-2026-11-27 15:19:09,318 INFO causal_distribution_frame: origin 175/207 (237.8s)
-2026-11-27 15:20:15,608 INFO causal_distribution_frame: origin 200/207 (304.1s)
-2026-11-27 15:21:01,033 INFO split-skew distribution OOF: {"method": "causal_split_skew_crps_mc", "roi_verified": false, "totals": {"n": 2661, "n_pushes": 0, "crps": 7.630536925454942, "auc": 0.5027844406227372, "logloss": 0.6932112912203807, "logscore": 0.6932112912203807, "brier": 0.250032043809395, "predicted_mean": 0.5000305599398722, "actual_win_rate": 0.48102217211574594, "ece_cover": 0.019008387824126297, "reliability": [{"n": 1330, "predicted": 0.4927883308270677, "actual": 0.48045112781954885, "gap": 0.012337203007518838}, {"n": 1331, "predicted": 0.5072673478587528, "actual": 0.48159278737791134, "gap": 0.02567456048084149}], "calibration_in_the_large": 0.019008387824126283, "threshold_policy": "closest_half_point_to_model_50_percent"}, "run_line": {"n": 2661, "n_pushes": 0, "crps": 7.327081683476586, "auc": 0.5069903164935989, "logloss": 0.6931969561865701, "logscore": 0.6931969561865701, "brier": 0.2500247035903796, "predicted_mean": 0.5003829462608042, "actual_win_rate": 0.5054490792934987, "ece_cover": 0.005066133032694481, "reliability": [{"n": 1284, "predicted": 0.49026185358255453, "actual": 0.4976635514018692, "gap": -0.0074016978193146565}, {"n": 1377, "predicted": 0.5098204793028323, "actual": 0.5127087872185911, "gap": -0.002888307915758892}], "calibration_in_the_large": -0.005066133032694542, "threshold_policy": "closest_half_point_to_model_50_percent"}, "derived_moneyline": {"n": 2652, "n_ties": 9, "auc": 0.6997076851461173, "logloss": 0.6291804265718776, "brier": 0.21952119286872493, "settlement": "conditional_non_tie"}, "fixed_thresholds": {"total_38.0": {"n": 2661, "auc": 0.612721346744387, "logloss": 0.604770799693281, "brier": 0.20806943470770387, "reliability": [{"n": 25, "predicted": 0.48162479999999996, "actual": 0.44}, {"n": 293, "predicted": 0.5662324232081911, "actual": 0.590443686006826}, {"n": 1119, "predicted": 0.654653708668454, "actual": 0.6371760500446828}, {"n": 1020, "predicted": 0.7456967058823529, "actual": 0.7382352941176471}, {"n": 203, "predicted": 0.8259290640394087, "actual": 0.8719211822660099}, {"n": 1, "predicted": 0.9057999999999999, "actual": 1.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "total_44.0": {"n": 2661, "auc": 0.6153992603799338, "logloss": 0.6738628664753519, "brier": 0.2405256702946261, "reliability": [{"n": 8, "predicted": 0.28286, "actual": 0.25}, {"n": 192, "predicted": 0.3661992708333333, "actual": 0.3802083333333333}, {"n": 866, "predicted": 0.4571151270207853, "actual": 0.4168591224018476}, {"n": 1005, "predicted": 0.5465656517412935, "actual": 0.5174129353233831}, {"n": 519, "predicted": 0.6393169942196532, "actual": 0.6416184971098265}, {"n": 70, "predicted": 0.7290777142857142, "actual": 0.7428571428571429}, {"n": 1, "predicted": 0.82382, "actual": 1.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "total_50.0": {"n": 2661, "auc": 0.6199595217337153, "logloss": 0.6269950811648447, "brier": 0.21811986445231113, "reliability": [{"n": 47, "predicted": 0.17783787234042553, "actual": 0.1702127659574468}, {"n": 607, "predicted": 0.26358398682042833, "actual": 0.2471169686985173}, {"n": 1123, "predicted": 0.34867195013357083, "actual": 0.3259127337488869}, {"n": 701, "predicted": 0.4442988017118402, "actual": 0.43366619115549215}, {"n": 168, "predicted": 0.5357559523809524, "actual": 0.5357142857142857}, {"n": 14, "predicted": 0.62449, "actual": 0.42857142857142855}, {"n": 1, "predicted": 0.7096, "actual": 1.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "margin_-5.5": {"n": 2661, "auc": 0.6811784460911907, "logloss": 0.5585963894983356, "brier": 0.1888051033862458, "reliability": [{"n": 37, "predicted": 0.3732908108108108, "actual": 0.43243243243243246}, {"n": 162, "predicted": 0.45850864197530866, "actual": 0.5246913580246914}, {"n": 442, "predicted": 0.5518091402714932, "actual": 0.5361990950226244}, {"n": 619, "predicted": 0.652356704361874, "actual": 0.6720516962843296}, {"n": 786, "predicted": 0.7497193129770993, "actual": 0.7620865139949109}, {"n": 529, "predicted": 0.8449918336483931, "actual": 0.8582230623818525}, {"n": 86, "predicted": 0.9173399999999999, "actual": 0.9767441860465116}], "event": "strict_exceedance_including_push_as_nonwin"}, "margin_0.5": {"n": 2661, "auc": 0.7002181696510879, "logloss": 0.6293474190803802, "brier": 0.21957614982983842, "reliability": [{"n": 4, "predicted": 0.1901, "actual": 0.0}, {"n": 111, "predicted": 0.2650236036036036, "actual": 0.32432432432432434}, {"n": 393, "predicted": 0.3579223409669211, "actual": 0.2900763358778626}, {"n": 529, "predicted": 0.45280514177693765, "actual": 0.4158790170132325}, {"n": 645, "predicted": 0.5511864186046512, "actual": 0.5674418604651162}, {"n": 567, "predicted": 0.6462858906525573, "actual": 0.671957671957672}, {"n": 351, "predicted": 0.742908888888889, "actual": 0.7749287749287749}, {"n": 61, "predicted": 0.827664918032787, "actual": 0.9016393442622951}], "event": "strict_exceedance_including_push_as_nonwin"}, "margin_5.5": {"n": 2661, "auc": 0.6953367326411851, "logloss": 0.6073283872939231, "brier": 0.20951537773393464, "reliability": [{"n": 7, "predicted": 0.09318000000000001, "actual": 0.0}, {"n": 261, "predicted": 0.16470068965517243, "actual": 0.16091954022988506}, {"n": 598, "predicted": 0.2515977257525084, "actual": 0.21237458193979933}, {"n": 648, "predicted": 0.352372962962963, "actual": 0.3410493827160494}, {"n": 596, "predicted": 0.44827231543624163, "actual": 0.44798657718120805}, {"n": 390, "predicted": 0.5444994871794873, "actual": 0.5871794871794872}, {"n": 149, "predicted": 0.6381213422818792, "actual": 0.697986577181208}, {"n": 11, "predicted": 0.7363436363636363, "actual": 0.8181818181818182}, {"n": 1, "predicted": 0.8028, "actual": 0.0}], "event": "strict_exceedance_including_push_as_nonwin"}}, "conditional_crps": {"season_2017": {"n": 267, "total": 8.0800698014397, "margin": 7.778485069766292}, "season_2018": {"n": 267, "total": 7.9908853886322095, "margin": 7.389333427334832}, "season_2019": {"n": 267, "total": 7.61708551651985, "margin": 7.547021867204494}, "season_2020": {"n": 269, "total": 7.728547603006691, "margin": 7.246742191216358}, "season_2021": {"n": 285, "total": 7.540406163035789, "margin": 7.912628311052631}, "season_2022": {"n": 284, "total": 7.663239786457746, "margin": 6.553905172925353}, "season_2023": {"n": 285, "total": 7.3720547763621065, "margin": 7.5238191364575435}, "season_2024": {"n": 285, "total": 7.08344777239579, "margin": 7.207366982766316}, "season_2025": {"n": 285, "total": 7.5662274772968425, "margin": 7.119958406329825}, "season_2026": {"n": 167, "total": 7.78205791330539, "margin": 6.82122158970539}}, "tilt_watch": {"tilt": {"slope": 9.344, "intercept": 0.157, "sign_ok": true, "origin_slopes": [7.028, 8.249, 13.09, 11.375, 10.247, 7.36, 2.214, 3.641, 2.598, 1.564, 0.474, 0.71, -0.724, -1.101, -1.522, -1.389, 0.598, 1.19, 1.215, 0.646, 1.195, 1.866, 0.289, -0.747, 0.888, 0.424, 0.925, 0.604, 0.86, 0.838, 1.044, 1.23, 1.571, 1.565, 1.322, 1.966, 2.698, 2.857, 3.617, 3.7, 5.12, 4.732, 5.34, 5.308, 5.23, 5.453, 4.496, 4.711, 4.675, 4.427, 5.625, 4.898, 3.897, 4.045, 3.641, 3.643, 4.524, 4.959, 4.179, 4.288, 4.018, 3.409, 3.406, 3.654, 3.118, 3.367, 4.341, 4.414, 4.124, 3.661, 3.42, 3.634, 4.624, 4.295, 4.298, 4.214, 4.049, 3.199, 2.863, 2.507, 3.326, 3.517, 3.513, 4.239, 4.403, 3.629, 3.4, 3.753, 3.227, 3.503, 3.347, 3.679, 3.96, 4.34, 3.956, 4.288, 4.076, 3.993, 4.299, 4.43, 4.069, 4.315, 4.865, 4.794, 4.844, 4.624, 4.862, 5.221, 5.861, 5.975, 6.736, 7.48, 7.367, 7.458, 7.04, 6.595, 6.896, 7.38, 7.241, 7.129, 7.127, 7.341, 7.716, 7.346, 7.688, 7.461, 7.677, 7.653, 7.761, 7.907, 8.364, 8.221, 7.869, 7.054, 7.578, 7.67, 7.208, 7.725, 7.472, 7.009, 7.457, 7.594, 7.702, 7.873, 7.97, 8.07, 8.376, 8.095, 8.167, 7.791, 7.369, 7.061, 7.395, 7.426, 7.404, 7.388, 7.665, 7.847, 8.099, 8.167, 8.037, 8.04, 7.983, 8.12, 8.125, 8.161, 8.411, 8.541, 8.938, 8.891, 9.071, 9.144, 8.706, 9.02, 9.02, 9.02, 9.02], "origin_sign_flips": 5}, "top_quintile_over_230": {"n": 533, "q80": 48.11, "predicted": 0.5754, "actual": 0.5741, "gap": -0.0013}}}
-2026-11-27 15:21:01,057 INFO markets: prior-fold market calibration applied in 349.7s (2661 OOF row(s))
-2026-11-27 15:21:01,064 INFO RFE: not run (NFL_RFE_FORCE not set)
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:532: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["off_rating_home"] = home.map(off)
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:533: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["off_rating_away"] = away.map(off)
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:534: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["def_rating_home"] = home.map(dfn)
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:535: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["def_rating_away"] = away.map(dfn)
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:536: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["off_rating_diff"] = (block["off_rating_home"]
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:538: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["def_rating_diff"] = (block["def_rating_home"]
+/kaggle/working/sports_prediction_model/nfl-backend/backend/team_score_ratings.py:555: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  block["net_rating_diff"] = net_diff
+2026-11-29 15:30:25,310 INFO NFL score ratings: 594 causal fits, 32 teams, coverage off_rating_diff 100.0%, off_rating_home 100.0%, off_rating_away 100.0%, def_rating_diff 100.0%, def_rating_home 100.0%, def_rating_away 100.0%, net_rating_diff 100.0%
+2026-11-29 15:30:26,690 INFO slate games: 10
+2026-11-29 15:30:26,690 INFO markets: Monte-Carlo distribution over 2662 OOF game(s), MC_DRAWS=50000
+2026-11-29 15:30:43,477 INFO markets: OOF market rows built in 16.8s
+2026-11-29 15:30:43,478 INFO markets: prior-fold market calibration start (2662 OOF row(s))
+2026-11-29 15:30:43,580 INFO causal_distribution_frame: 2662 rows over 207 origins (n_draws=50000)
+2026-11-29 15:30:43,696 INFO causal_distribution_frame: origin 0/207 (0.1s)
+2026-11-29 15:30:50,601 INFO causal_distribution_frame: origin 25/207 (7.0s)
+2026-11-29 15:31:08,043 INFO causal_distribution_frame: origin 50/207 (24.5s)
+2026-11-29 15:31:31,969 INFO causal_distribution_frame: origin 75/207 (48.4s)
+2026-11-29 15:32:01,228 INFO causal_distribution_frame: origin 100/207 (77.6s)
+2026-11-29 15:32:41,064 INFO causal_distribution_frame: origin 125/207 (117.5s)
+2026-11-29 15:33:34,326 INFO causal_distribution_frame: origin 150/207 (170.7s)
+2026-11-29 15:34:34,394 INFO causal_distribution_frame: origin 175/207 (230.8s)
+2026-11-29 15:35:39,086 INFO causal_distribution_frame: origin 200/207 (295.5s)
+2026-11-29 15:36:19,195 INFO split-skew distribution OOF: {"method": "causal_split_skew_crps_mc", "roi_verified": false, "totals": {"n": 2662, "n_pushes": 0, "crps": 7.629312729622089, "auc": 0.5028937907018813, "logloss": 0.693208101975353, "logscore": 0.693208101975353, "brier": 0.25003045008294517, "predicted_mean": 0.5000288204357626, "actual_win_rate": 0.48084147257700977, "ece_cover": 0.01918734785875281, "reliability": [{"n": 1332, "predicted": 0.49278851351351344, "actual": 0.4804804804804805, "gap": 0.012308033033032961}, {"n": 1330, "predicted": 0.507280015037594, "actual": 0.48120300751879697, "gap": 0.026077007518797046}], "calibration_in_the_large": 0.019187347858752812, "threshold_policy": "closest_half_point_to_model_50_percent"}, "run_line": {"n": 2662, "n_pushes": 0, "crps": 7.330045729984372, "auc": 0.507272759092572, "logloss": 0.6931744211732155, "logscore": 0.6931744211732155, "brier": 0.2500134495320811, "predicted_mean": 0.5003939744552968, "actual_win_rate": 0.5056348610067618, "ece_cover": 0.005240886551465078, "reliability": [{"n": 1284, "predicted": 0.49026996884735197, "actual": 0.4976635514018692, "gap": -0.00739358255451722}, {"n": 1378, "predicted": 0.5098273730043542, "actual": 0.5130624092888244, "gap": -0.003235036284470194}], "calibration_in_the_large": -0.0052408865514650405, "threshold_policy": "closest_half_point_to_model_50_percent"}, "derived_moneyline": {"n": 2653, "n_ties": 9, "auc": 0.6996233300488095, "logloss": 0.6291906980714025, "brier": 0.2195256725879092, "settlement": "conditional_non_tie"}, "fixed_thresholds": {"total_38.0": {"n": 2662, "auc": 0.6132063714455132, "logloss": 0.6048190221325255, "brier": 0.2080950456335086, "reliability": [{"n": 25, "predicted": 0.48162799999999995, "actual": 0.44}, {"n": 294, "predicted": 0.5661478231292516, "actual": 0.5884353741496599}, {"n": 1119, "predicted": 0.6546549240393208, "actual": 0.6371760500446828}, {"n": 1020, "predicted": 0.7456863529411765, "actual": 0.7382352941176471}, {"n": 203, "predicted": 0.8259275862068965, "actual": 0.8719211822660099}, {"n": 1, "predicted": 0.90578, "actual": 1.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "total_44.0": {"n": 2662, "auc": 0.6157205437384274, "logloss": 0.6737610053929514, "brier": 0.24047625928925623, "reliability": [{"n": 8, "predicted": 0.282865, "actual": 0.25}, {"n": 193, "predicted": 0.3661448704663212, "actual": 0.37823834196891193}, {"n": 866, "predicted": 0.45711683602771364, "actual": 0.4168591224018476}, {"n": 1006, "predicted": 0.5466182306163022, "actual": 0.5168986083499006}, {"n": 518, "predicted": 0.6393649806949807, "actual": 0.6428571428571429}, {"n": 70, "predicted": 0.7290768571428572, "actual": 0.7428571428571429}, {"n": 1, "predicted": 0.8238, "actual": 1.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "total_50.0": {"n": 2662, "auc": 0.6201913830929374, "logloss": 0.6268371952844332, "brier": 0.21804939095897818, "reliability": [{"n": 47, "predicted": 0.17783914893617025, "actual": 0.1702127659574468}, {"n": 608, "predicted": 0.26349289473684206, "actual": 0.24671052631578946}, {"n": 1123, "predicted": 0.3486727871772039, "actual": 0.3259127337488869}, {"n": 701, "predicted": 0.444277089871612, "actual": 0.43366619115549215}, {"n": 168, "predicted": 0.5357541666666666, "actual": 0.5357142857142857}, {"n": 14, "predicted": 0.6244842857142857, "actual": 0.42857142857142855}, {"n": 1, "predicted": 0.70958, "actual": 1.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "margin_-5.5": {"n": 2662, "auc": 0.681163339831416, "logloss": 0.5585179586119972, "brier": 0.18876711869992485, "reliability": [{"n": 37, "predicted": 0.37329351351351353, "actual": 0.43243243243243246}, {"n": 162, "predicted": 0.45850987654320996, "actual": 0.5246913580246914}, {"n": 442, "predicted": 0.5518087330316742, "actual": 0.5361990950226244}, {"n": 619, "predicted": 0.6523557673667205, "actual": 0.6720516962843296}, {"n": 787, "predicted": 0.7496592376111817, "actual": 0.7623888182973316}, {"n": 529, "predicted": 0.8449962570888468, "actual": 0.8582230623818525}, {"n": 86, "predicted": 0.9173388372093022, "actual": 0.9767441860465116}], "event": "strict_exceedance_including_push_as_nonwin"}, "margin_0.5": {"n": 2662, "auc": 0.7001327787144632, "logloss": 0.6293594375160914, "brier": 0.21958150736558976, "reliability": [{"n": 4, "predicted": 0.19010999999999997, "actual": 0.0}, {"n": 111, "predicted": 0.2650218018018018, "actual": 0.32432432432432434}, {"n": 393, "predicted": 0.35791419847328243, "actual": 0.2900763358778626}, {"n": 529, "predicted": 0.45280431001890364, "actual": 0.4158790170132325}, {"n": 646, "predicted": 0.551123839009288, "actual": 0.5681114551083591}, {"n": 568, "predicted": 0.6463839788732395, "actual": 0.6725352112676056}, {"n": 350, "predicted": 0.7430217714285714, "actual": 0.7742857142857142}, {"n": 61, "predicted": 0.8276468852459016, "actual": 0.9016393442622951}], "event": "strict_exceedance_including_push_as_nonwin"}, "margin_5.5": {"n": 2662, "auc": 0.6951218411552347, "logloss": 0.6075183051856111, "brier": 0.2096062953347859, "reliability": [{"n": 7, "predicted": 0.09318285714285714, "actual": 0.0}, {"n": 261, "predicted": 0.16469785440613027, "actual": 0.16091954022988506}, {"n": 598, "predicted": 0.25159568561872914, "actual": 0.21237458193979933}, {"n": 649, "predicted": 0.3523366409861325, "actual": 0.3420647149460709}, {"n": 596, "predicted": 0.4482739261744966, "actual": 0.44798657718120805}, {"n": 390, "predicted": 0.5444939487179488, "actual": 0.5871794871794872}, {"n": 149, "predicted": 0.6381102013422818, "actual": 0.697986577181208}, {"n": 11, "predicted": 0.7363072727272727, "actual": 0.8181818181818182}, {"n": 1, "predicted": 0.8028, "actual": 0.0}], "event": "strict_exceedance_including_push_as_nonwin"}}, "conditional_crps": {"season_2017": {"n": 267, "total": 8.08007370829663, "margin": 7.778490440038951}, "season_2018": {"n": 267, "total": 7.9908913154471914, "margin": 7.389336673364793}, "season_2019": {"n": 267, "total": 7.617091755397754, "margin": 7.547033333161049}, "season_2020": {"n": 269, "total": 7.728545595857248, "margin": 7.246740363012639}, "season_2021": {"n": 285, "total": 7.540410910348071, "margin": 7.912633457717895}, "season_2022": {"n": 284, "total": 7.663238255314085, "margin": 6.553904579929577}, "season_2023": {"n": 285, "total": 7.37206105, "margin": 7.523818394814037}, "season_2024": {"n": 285, "total": 7.08345370464421, "margin": 7.207365303534034}, "season_2025": {"n": 285, "total": 7.566223864102455, "margin": 7.119961678498246}, "season_2026": {"n": 168, "total": 7.761715956169047, "margin": 6.871160522526191}}, "tilt_watch": {"tilt": {"slope": 9.441, "intercept": 0.154, "sign_ok": true, "origin_slopes": [7.025, 8.247, 13.088, 11.373, 10.245, 7.357, 2.212, 3.639, 2.596, 1.562, 0.472, 0.708, -0.726, -1.102, -1.524, -1.391, 0.596, 1.188, 1.213, 0.644, 1.194, 1.865, 0.287, -0.749, 0.886, 0.423, 0.924, 0.603, 0.858, 0.837, 1.043, 1.228, 1.57, 1.564, 1.321, 1.964, 2.697, 2.856, 3.616, 3.699, 5.119, 4.731, 5.339, 5.307, 5.229, 5.452, 4.495, 4.71, 4.674, 4.426, 5.624, 4.897, 3.897, 4.044, 3.641, 3.642, 4.523, 4.958, 4.179, 4.287, 4.018, 3.409, 3.405, 3.654, 3.117, 3.366, 4.34, 4.414, 4.123, 3.66, 3.419, 3.633, 4.623, 4.294, 4.297, 4.213, 4.048, 3.198, 2.862, 2.506, 3.325, 3.517, 3.513, 4.238, 4.402, 3.628, 3.4, 3.753, 3.226, 3.503, 3.347, 3.679, 3.959, 4.339, 3.956, 4.287, 4.075, 3.992, 4.299, 4.429, 4.069, 4.314, 4.864, 4.794, 4.843, 4.623, 4.861, 5.22, 5.86, 5.975, 6.735, 7.48, 7.367, 7.458, 7.04, 6.595, 6.896, 7.379, 7.24, 7.128, 7.126, 7.34, 7.715, 7.346, 7.687, 7.461, 7.676, 7.652, 7.76, 7.906, 8.363, 8.221, 7.869, 7.054, 7.578, 7.669, 7.208, 7.724, 7.472, 7.009, 7.456, 7.593, 7.701, 7.872, 7.969, 8.069, 8.376, 8.095, 8.167, 7.791, 7.369, 7.06, 7.395, 7.425, 7.404, 7.388, 7.664, 7.847, 8.098, 8.167, 8.037, 8.039, 7.983, 8.119, 8.125, 8.16, 8.41, 8.54, 8.938, 8.891, 9.071, 9.143, 8.706, 9.019, 9.018, 9.018, 9.018], "origin_sign_flips": 5}, "top_quintile_over_230": {"n": 533, "q80": 48.09, "predicted": 0.5754, "actual": 0.5741, "gap": -0.0012}}}
+2026-11-29 15:36:19,274 INFO markets: prior-fold market calibration applied in 335.8s (2662 OOF row(s))
+2026-11-29 15:36:19,282 INFO RFE: not run (NFL_RFE_FORCE not set)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  PHASE 12 — artifact persistence  (754s)
+  PHASE 12 — artifact persistence  (762s)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-27 15:21:02,718 INFO cards history store: 2661 rows rebuilt from this run's OOF under NFL_FULL_REPULL=1 (no prior ledger read) -> nfl_production_cards_history.csv
-2026-11-27 15:21:02,803 INFO dated board snapshots: 1 date(s) -> nfl_board_20261127.csv
-2026-11-27 15:21:15,792 INFO NFL SHAP attributions written for 1 games
-2026-11-27 15:21:15,793 INFO SHAP attribution cards: 1 written this run (123 on disk, all retained)
+2026-11-29 15:36:20,614 INFO cards history store: 2662 rows rebuilt from this run's OOF under NFL_FULL_REPULL=1 (no prior ledger read) -> nfl_production_cards_history.csv
+2026-11-29 15:36:20,644 INFO dated board snapshots: 1 date(s) -> nfl_board_20261129.csv
+2026-11-29 15:36:33,998 INFO NFL SHAP attributions written for 10 games
+2026-11-29 15:36:33,999 INFO SHAP attribution cards: 10 written this run (122 on disk, all retained)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   PHASE 13 — monitoring  (15s)
@@ -50622,81 +50705,71 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
   arrmean = um.true_divide(arrmean, div, out=arrmean,
 /usr/local/lib/python3.12/dist-packages/numpy/_core/_methods.py:210: RuntimeWarning: invalid value encountered in scalar divide
   ret = ret.dtype.type(ret / rcount)
-2026-11-27 15:21:16,671 INFO Feature drift [moneyline]: 80 features, 76 evaluated, 1 STRUCTURAL, 3 INSUFFICIENT, 0 warnings, 2 alerts, 1 seasonal (statuses on noise-adjusted PSI; mean noise floor 0.144)
+2026-11-29 15:36:34,800 INFO Feature drift [moneyline]: 80 features, 76 evaluated, 2 STRUCTURAL, 2 INSUFFICIENT, 0 warnings, 3 alerts, 1 seasonal (statuses on noise-adjusted PSI; mean noise floor 0.144)
 /kaggle/working/sports_prediction_model/nfl-backend/backend/monitoring.py:580: RuntimeWarning: Degrees of freedom <= 0 for slice
   + (n_cur_n - 1) * _cur_vals.var(ddof=1))
 /usr/local/lib/python3.12/dist-packages/numpy/_core/_methods.py:175: RuntimeWarning: invalid value encountered in divide
   arrmean = um.true_divide(arrmean, div, out=arrmean,
 /usr/local/lib/python3.12/dist-packages/numpy/_core/_methods.py:210: RuntimeWarning: invalid value encountered in scalar divide
   ret = ret.dtype.type(ret / rcount)
-2026-11-27 15:21:17,519 INFO Feature drift [run-engine]: 80 features, 76 evaluated, 1 STRUCTURAL, 3 INSUFFICIENT, 0 warnings, 2 alerts, 1 seasonal (statuses on noise-adjusted PSI; mean noise floor 0.144)
-2026-11-27 15:21:18,003 INFO Rolling Brier: 576 points (2017-09-07 -> 2026-11-26), 2661 games, 0 sparse days excluded (<1 games/day), mean 0.2195
-2026-11-27 15:21:18,045 INFO monitoring: 80 features scored, 2 drift (ALERT/WARN), 3 insufficient-window, 1 drift structural, 1 coverage (STARVED/LOW), 8 coverage structural (documented policy)
-2026-11-27 15:21:18,045 WARNING   drift   inj_ol_out_home                    ALERT        psi_adj=0.365 (raw 0.450, null 0.085 med 0.060)
-2026-11-27 15:21:18,045 WARNING   drift   inj_ol_out_away                    ALERT        psi_adj=0.261 (raw 0.346, null 0.084 med 0.057)
-2026-11-27 15:21:18,045 WARNING   drift   is_turf_home                       INSUFFICIENT psi_adj=nan (raw nan, null 0.000 med nan)
-2026-11-27 15:21:18,046 WARNING   drift   is_precip                          INSUFFICIENT psi_adj=nan (raw nan, null 0.137 med nan)
-2026-11-27 15:21:18,046 WARNING   drift   is_snow                            INSUFFICIENT psi_adj=nan (raw nan, null 0.137 med nan)
-2026-11-27 15:21:18,046 INFO   drift   is_home                            STRUCTURAL   constant 1 in both windows (cannot drift)
-2026-11-27 15:21:18,046 WARNING   coverage is_turf_home                     STARVED       0.0%
-2026-11-27 15:21:18,046 WARNING   full tables: run_engine_feature_drift_20261127.csv, run_engine_feature_coverage_20261127.csv
+2026-11-29 15:36:35,600 INFO Feature drift [run-engine]: 80 features, 76 evaluated, 2 STRUCTURAL, 2 INSUFFICIENT, 0 warnings, 3 alerts, 1 seasonal (statuses on noise-adjusted PSI; mean noise floor 0.144)
+2026-11-29 15:36:36,084 INFO Rolling Brier: 577 points (2017-09-07 -> 2026-11-27), 2662 games, 0 sparse days excluded (<1 games/day), mean 0.2196
+2026-11-29 15:36:36,130 INFO monitoring: 80 features scored, 3 drift (ALERT/WARN), 2 insufficient-window, 2 drift structural, 1 coverage (STARVED/LOW), 8 coverage structural (documented policy)
+2026-11-29 15:36:36,130 WARNING   drift   inj_ol_out_home                    ALERT        psi_adj=0.364 (raw 0.449, null 0.085 med 0.060)
+2026-11-29 15:36:36,130 WARNING   drift   inj_ol_out_away                    ALERT        psi_adj=0.268 (raw 0.352, null 0.084 med 0.057)
+2026-11-29 15:36:36,130 WARNING   drift   ol_snaps_lost_share_away           ALERT        psi_adj=0.304 (raw 0.488, null 0.183 med 0.157)
+2026-11-29 15:36:36,130 WARNING   drift   is_turf_home                       INSUFFICIENT psi_adj=nan (raw nan, null 0.000 med nan)
+2026-11-29 15:36:36,130 WARNING   drift   is_precip                          INSUFFICIENT psi_adj=nan (raw nan, null 0.137 med nan)
+2026-11-29 15:36:36,131 INFO   drift   is_snow                            STRUCTURAL   constant 0 in both windows (cannot drift)
+2026-11-29 15:36:36,131 INFO   drift   is_home                            STRUCTURAL   constant 1 in both windows (cannot drift)
+2026-11-29 15:36:36,131 WARNING   coverage is_turf_home                     STARVED       0.0%
+2026-11-29 15:36:36,131 WARNING   full tables: run_engine_feature_drift_20261129.csv, run_engine_feature_coverage_20261129.csv
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   PHASE 14 — schema validation  (2s)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-27 15:21:18,391 INFO gate ml_probability_bounds        PASS
-2026-11-27 15:21:18,392 INFO gate oof_population               PASS
-2026-11-27 15:21:18,392 INFO gate spread_grid_coherent         PASS
-2026-11-27 15:21:18,392 INFO gate totals_grid_coherent         PASS
-2026-11-27 15:21:18,392 INFO gate markets_has_slate            PASS
-2026-11-27 15:21:18,392 INFO gate slate_contract_fields        PASS
-2026-11-27 15:21:18,392 INFO gate fold_geometry                PASS
-2026-11-27 15:21:18,392 INFO gate season_openers_ingested      PASS
-2026-11-27 15:21:18,392 INFO artifacts written: 137
-2026-11-27 15:21:18,392 INFO   -> nfl_moneyline_v1_20261127.json
-2026-11-27 15:21:18,393 INFO   -> nfl_qb_matchup_20261127.json
-2026-11-27 15:21:18,393 INFO   -> nfl_calibration_20261127.json
-2026-11-27 15:21:18,393 INFO   -> nfl_predictions_history_20261127.csv
-2026-11-27 15:21:18,393 INFO   -> nfl_production_cards_history.csv
-2026-11-27 15:21:18,393 INFO   -> nfl_board_20261127.csv
-2026-11-27 15:21:18,393 INFO   -> nfl_power_rankings_20261127.csv
-2026-11-27 15:21:18,393 INFO   -> nfl_run_engine_markets_20261127.csv
-2026-11-27 15:21:18,393 INFO   -> nfl_run_engine_monitor_20261127.json
-2026-11-27 15:21:18,393 INFO   -> nfl_feature_v1_20261127.json
-2026-11-27 15:21:18,393 INFO   -> nfl_ensemble_latest.joblib
-2026-11-27 15:21:18,393 INFO   -> run_engine_feature_drift_20261127.csv
-2026-11-27 15:21:18,394 INFO   -> run_engine_feature_coverage_20261127.csv
-2026-11-27 15:21:18,394 INFO   -> nfl_model_monitor_20261127.json
-2026-11-27 15:21:18,394 INFO   -> nfl_shap_game_*.csv (123 per-game cards, e.g. nfl_shap_game_2026_10_LAC_BAL.csv .. nfl_shap_game_2026_18_TEN_HOU.csv)
-2026-11-27 15:21:18,438 INFO retention: kept 165 protected file(s)
-2026-11-27 15:21:18,438 INFO retention: kept 113 artifact(s) within the window (anchor 20261127 -10d)
-2026-11-27 15:21:18,438 INFO retention: pruned stale artifact nfl_board_20261116.csv
-2026-11-27 15:21:18,439 INFO retention: pruned stale artifact nfl_calibration_20261116.json
-2026-11-27 15:21:18,439 INFO retention: pruned stale artifact nfl_feature_v1_20261116.json
-2026-11-27 15:21:18,440 INFO retention: pruned stale artifact nfl_model_monitor_20261116.json
-2026-11-27 15:21:18,440 INFO retention: pruned stale artifact nfl_moneyline_v1_20261116.json
-2026-11-27 15:21:18,440 INFO retention: pruned stale artifact nfl_power_rankings_20261116.csv
-2026-11-27 15:21:18,440 INFO retention: pruned stale artifact nfl_predictions_history_20261115.csv
-2026-11-27 15:21:18,440 INFO retention: pruned stale artifact nfl_qb_matchup_20261116.json
-2026-11-27 15:21:18,441 INFO retention: pruned stale artifact nfl_run_engine_markets_20261116.csv
-2026-11-27 15:21:18,442 INFO retention: pruned stale artifact nfl_run_engine_markets_20261116.meta.json
-2026-11-27 15:21:18,442 INFO retention: pruned stale artifact nfl_shap_game_2026_10_LAC_BAL.csv
-2026-11-27 15:21:18,442 INFO retention: pruned stale artifact run_engine_feature_coverage_20261116.csv
-2026-11-27 15:21:18,442 INFO retention: pruned stale artifact run_engine_feature_drift_20261116.csv
-2026-11-27 15:21:18,442 INFO retention: removed 13 stale file(s)
+2026-11-29 15:36:36,460 INFO gate ml_probability_bounds        PASS
+2026-11-29 15:36:36,460 INFO gate oof_population               PASS
+2026-11-29 15:36:36,460 INFO gate spread_grid_coherent         PASS
+2026-11-29 15:36:36,460 INFO gate totals_grid_coherent         PASS
+2026-11-29 15:36:36,461 INFO gate markets_has_slate            PASS
+2026-11-29 15:36:36,461 INFO gate slate_contract_fields        PASS
+2026-11-29 15:36:36,461 INFO gate fold_geometry                PASS
+2026-11-29 15:36:36,461 INFO gate season_openers_ingested      PASS
+2026-11-29 15:36:36,461 INFO artifacts written: 136
+2026-11-29 15:36:36,461 INFO   -> nfl_moneyline_v1_20261129.json
+2026-11-29 15:36:36,461 INFO   -> nfl_qb_matchup_20261129.json
+2026-11-29 15:36:36,462 INFO   -> nfl_calibration_20261129.json
+2026-11-29 15:36:36,462 INFO   -> nfl_predictions_history_20261129.csv
+2026-11-29 15:36:36,462 INFO   -> nfl_production_cards_history.csv
+2026-11-29 15:36:36,462 INFO   -> nfl_board_20261129.csv
+2026-11-29 15:36:36,462 INFO   -> nfl_power_rankings_20261129.csv
+2026-11-29 15:36:36,462 INFO   -> nfl_run_engine_markets_20261129.csv
+2026-11-29 15:36:36,463 INFO   -> nfl_run_engine_monitor_20261129.json
+2026-11-29 15:36:36,463 INFO   -> nfl_feature_v1_20261129.json
+2026-11-29 15:36:36,463 INFO   -> nfl_ensemble_latest.joblib
+2026-11-29 15:36:36,463 INFO   -> run_engine_feature_drift_20261129.csv
+2026-11-29 15:36:36,463 INFO   -> run_engine_feature_coverage_20261129.csv
+2026-11-29 15:36:36,463 INFO   -> nfl_model_monitor_20261129.json
+2026-11-29 15:36:36,463 INFO   -> nfl_shap_game_*.csv (122 per-game cards, e.g. nfl_shap_game_2026_11_ARI_KC.csv .. nfl_shap_game_2026_18_TEN_HOU.csv)
+2026-11-29 15:36:36,507 INFO retention: kept 156 protected file(s)
+2026-11-29 15:36:36,507 INFO retention: kept 123 artifact(s) within the window (anchor 20261129 -10d)
+2026-11-29 15:36:36,508 INFO retention: pruned stale artifact nfl_calibration_20261117.json
+2026-11-29 15:36:36,508 INFO retention: pruned stale artifact nfl_feature_v1_20261117.json
+2026-11-29 15:36:36,509 INFO retention: pruned stale artifact nfl_model_monitor_20261117.json
+2026-11-29 15:36:36,509 INFO retention: pruned stale artifact nfl_moneyline_v1_20261117.json
+2026-11-29 15:36:36,509 INFO retention: pruned stale artifact nfl_power_rankings_20261117.csv
+2026-11-29 15:36:36,509 INFO retention: pruned stale artifact nfl_predictions_history_20261116.csv
+2026-11-29 15:36:36,510 INFO retention: pruned stale artifact nfl_predictions_history_20261117.csv
+2026-11-29 15:36:36,510 INFO retention: pruned stale artifact nfl_qb_matchup_20261117.json
+2026-11-29 15:36:36,512 INFO retention: pruned stale artifact nfl_run_engine_markets_20261117.csv
+2026-11-29 15:36:36,512 INFO retention: pruned stale artifact nfl_run_engine_markets_20261117.meta.json
+2026-11-29 15:36:36,512 INFO retention: pruned stale artifact run_engine_feature_coverage_20261117.csv
+2026-11-29 15:36:36,512 INFO retention: pruned stale artifact run_engine_feature_drift_20261117.csv
+2026-11-29 15:36:36,512 INFO retention: removed 12 stale file(s)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  DONE — 137 artifacts in 2414s
+  DONE — 136 artifacts in 2216s
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-NFL artifacts pushed and remotely verified: 23 files
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  run delivery
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-  status ok, 2424s
-  artifacts — 23 file(s) committed to main at 8d022b3c2c, remotely verified
-  run log — this file, re-delivered after the sync so the run's final state ships with it
-  📝 Final run-log delivery — pushing the complete log (the sync staged a snapshot before sync finished)
