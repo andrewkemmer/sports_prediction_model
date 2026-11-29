@@ -4,324 +4,324 @@
   PHASE 1 - configuration (date window, repull, library stack)
 ----------------------------------------------------------------------
 
-2026-11-28 18:41:35,266 INFO NHL API date window: 2023-10-10..2026-11-28 (seasons 2023..2026)
-2026-11-28 18:41:35,266 INFO NHL_FULL_REPULL=1 — NHL API cache cleared for full rebuild
-2026-11-28 18:41:35,288 INFO library stack: {"scipy": "1.16.3", "sklearn": "1.6.1", "xgboost": "3.2.0", "lightgbm": "4.6.0", "pandas": "2.3.3", "numpy": "2.0.2"}
+2026-11-29 15:00:13,688 INFO NHL API date window: 2023-10-10..2026-11-29 (seasons 2023..2026)
+2026-11-29 15:00:13,689 INFO NHL_FULL_REPULL=1 — NHL API cache cleared for full rebuild
+2026-11-29 15:00:13,707 INFO library stack: {"scipy": "1.16.3", "sklearn": "1.6.1", "xgboost": "3.2.0", "lightgbm": "4.6.0", "pandas": "2.3.3", "numpy": "2.0.2"}
 
 ----------------------------------------------------------------------
   PHASE 2 - official NHL API ingestion
 ----------------------------------------------------------------------
 
-2026-11-28 18:41:35,314 INFO score-date span clipped to the 2026-11-28 window: 1044 dates (dropped 229 dates the window would discard anyway)
-2026-11-28 18:41:35,416 INFO score pull: 1044 date(s) in 20 chunk(s) on 8 worker(s)
-2026-11-28 18:41:35,417 INFO score chunk 1/20 [2023-09-01..2023-10-30]: 60 dates
-2026-11-28 18:41:37,119 INFO score chunk 1/20 [2023-09-01..2023-10-30] 50/60 (0 cached, 50 fetched) 1.7s 29.37/s eta 0s
-2026-11-28 18:41:37,509 INFO score chunk 1/20 [2023-09-01..2023-10-30] 60/60 (0 cached, 60 fetched) 2.1s 28.67/s
-2026-11-28 18:41:37,509 INFO score chunk 2/20 [2023-10-31..2023-12-29]: 60 dates
-2026-11-28 18:41:39,208 INFO score chunk 2/20 [2023-10-31..2023-12-29] 50/60 (0 cached, 50 fetched) 1.7s 29.44/s eta 0s
-2026-11-28 18:41:39,496 INFO score chunk 2/20 [2023-10-31..2023-12-29] 60/60 (0 cached, 60 fetched) 2.0s 30.21/s
-2026-11-28 18:41:39,496 INFO score chunk 3/20 [2023-12-30..2024-02-27]: 60 dates
-2026-11-28 18:41:41,213 INFO score chunk 3/20 [2023-12-30..2024-02-27] 50/60 (0 cached, 50 fetched) 1.7s 29.13/s eta 0s
-2026-11-28 18:41:41,528 INFO score chunk 3/20 [2023-12-30..2024-02-27] 60/60 (0 cached, 60 fetched) 2.0s 29.53/s
-2026-11-28 18:41:41,528 INFO score chunk 4/20 [2024-02-28..2024-04-27]: 60 dates
-2026-11-28 18:41:43,112 INFO score chunk 4/20 [2024-02-28..2024-04-27] 50/60 (0 cached, 50 fetched) 1.6s 31.57/s eta 0s
-2026-11-28 18:41:43,483 INFO score chunk 4/20 [2024-02-28..2024-04-27] 60/60 (0 cached, 60 fetched) 2.0s 30.69/s
-2026-11-28 18:41:43,483 INFO score chunk 5/20 [2024-04-28..2024-06-26]: 60 dates
-2026-11-28 18:41:44,883 INFO score chunk 5/20 [2024-04-28..2024-06-26] 50/60 (0 cached, 50 fetched) 1.4s 35.74/s eta 0s
-2026-11-28 18:41:45,089 INFO score chunk 5/20 [2024-04-28..2024-06-26] 60/60 (0 cached, 60 fetched) 1.6s 37.36/s
-2026-11-28 18:41:45,090 INFO score chunk 6/20 [2024-06-27..2024-08-25]: 19 dates
-2026-11-28 18:41:45,616 INFO score chunk 6/20 [2024-06-27..2024-08-25] 19/19 (0 cached, 19 fetched) 0.5s 36.09/s
-2026-11-28 18:41:45,617 INFO score chunk 7/20 [2024-08-26..2024-10-24]: 54 dates
-2026-11-28 18:41:46,931 INFO score page 2024-10-07: 1 game(s) never produced a result (cancelled/postponed) - page cached, games excluded from the decided population
-2026-11-28 18:41:47,303 INFO score chunk 7/20 [2024-08-26..2024-10-24] 50/54 (0 cached, 50 fetched) 1.7s 29.65/s eta 0s
-2026-11-28 18:41:47,417 INFO score chunk 7/20 [2024-08-26..2024-10-24] 54/54 (0 cached, 54 fetched) 1.8s 29.99/s
-2026-11-28 18:41:47,418 INFO score chunk 8/20 [2024-10-25..2024-12-23]: 60 dates
-2026-11-28 18:41:49,044 INFO score chunk 8/20 [2024-10-25..2024-12-23] 50/60 (0 cached, 50 fetched) 1.6s 30.76/s eta 0s
-2026-11-28 18:41:49,389 INFO score chunk 8/20 [2024-10-25..2024-12-23] 60/60 (0 cached, 60 fetched) 2.0s 30.44/s
-2026-11-28 18:41:49,389 INFO score chunk 9/20 [2024-12-24..2025-02-21]: 60 dates
-2026-11-28 18:41:51,021 INFO score chunk 9/20 [2024-12-24..2025-02-21] 50/60 (0 cached, 50 fetched) 1.6s 30.64/s eta 0s
-2026-11-28 18:41:51,261 INFO score chunk 9/20 [2024-12-24..2025-02-21] 60/60 (0 cached, 60 fetched) 1.9s 32.05/s
-2026-11-28 18:41:51,261 INFO score chunk 10/20 [2025-02-22..2025-04-22]: 60 dates
-2026-11-28 18:41:52,942 INFO score chunk 10/20 [2025-02-22..2025-04-22] 50/60 (0 cached, 50 fetched) 1.7s 29.76/s eta 0s
-2026-11-28 18:41:53,303 INFO score chunk 10/20 [2025-02-22..2025-04-22] 60/60 (0 cached, 60 fetched) 2.0s 29.40/s
-2026-11-28 18:41:53,303 INFO score chunk 11/20 [2025-04-23..2025-06-21]: 60 dates
-2026-11-28 18:41:54,738 INFO score chunk 11/20 [2025-04-23..2025-06-21] 50/60 (0 cached, 50 fetched) 1.4s 34.85/s eta 0s
-2026-11-28 18:41:54,970 INFO score chunk 11/20 [2025-04-23..2025-06-21] 60/60 (0 cached, 60 fetched) 1.7s 35.99/s
-2026-11-28 18:41:54,970 INFO score chunk 12/20 [2025-06-22..2025-08-20]: 24 dates
-2026-11-28 18:41:55,536 INFO score chunk 12/20 [2025-06-22..2025-08-20] 24/24 (0 cached, 24 fetched) 0.6s 42.47/s
-2026-11-28 18:41:55,536 INFO score chunk 13/20 [2025-08-21..2025-10-19]: 49 dates
-2026-11-28 18:41:57,020 INFO score chunk 13/20 [2025-08-21..2025-10-19] 49/49 (0 cached, 49 fetched) 1.5s 33.02/s
-2026-11-28 18:41:57,020 INFO score chunk 14/20 [2025-10-20..2025-12-18]: 60 dates
-2026-11-28 18:41:58,807 INFO score chunk 14/20 [2025-10-20..2025-12-18] 50/60 (0 cached, 50 fetched) 1.8s 27.98/s eta 0s
-2026-11-28 18:41:59,155 INFO score chunk 14/20 [2025-10-20..2025-12-18] 60/60 (0 cached, 60 fetched) 2.1s 28.11/s
-2026-11-28 18:41:59,155 INFO score chunk 15/20 [2025-12-19..2026-02-16]: 60 dates
-2026-11-28 18:42:01,146 INFO score chunk 15/20 [2025-12-19..2026-02-16] 50/60 (0 cached, 50 fetched) 2.0s 25.12/s eta 0s
-2026-11-28 18:42:01,399 INFO score chunk 15/20 [2025-12-19..2026-02-16] 60/60 (0 cached, 60 fetched) 2.2s 26.74/s
-2026-11-28 18:42:01,399 INFO score chunk 16/20 [2026-02-17..2026-04-17]: 60 dates
-2026-11-28 18:42:03,110 INFO score chunk 16/20 [2026-02-17..2026-04-17] 50/60 (0 cached, 50 fetched) 1.7s 29.22/s eta 0s
-2026-11-28 18:42:03,393 INFO score chunk 16/20 [2026-02-17..2026-04-17] 60/60 (0 cached, 60 fetched) 2.0s 30.10/s
-2026-11-28 18:42:03,393 INFO score chunk 17/20 [2026-04-18..2026-06-16]: 60 dates
-2026-11-28 18:42:05,012 INFO score chunk 17/20 [2026-04-18..2026-06-16] 50/60 (0 cached, 50 fetched) 1.6s 30.88/s eta 0s
-2026-11-28 18:42:05,211 INFO score chunk 17/20 [2026-04-18..2026-06-16] 60/60 (0 cached, 60 fetched) 1.8s 33.01/s
-2026-11-28 18:42:05,211 INFO score chunk 18/20 [2026-06-17..2026-08-15]: 29 dates
-2026-11-28 18:42:05,901 INFO score chunk 18/20 [2026-06-17..2026-08-15] 29/29 (0 cached, 29 fetched) 0.7s 42.03/s
-2026-11-28 18:42:05,901 INFO score chunk 19/20 [2026-08-16..2026-10-14]: 44 dates
-2026-11-28 18:42:06,912 INFO score chunk 19/20 [2026-08-16..2026-10-14] 44/44 (0 cached, 44 fetched) 1.0s 43.52/s
-2026-11-28 18:42:06,913 INFO score chunk 20/20 [2026-10-15..2026-12-13]: 45 dates
-2026-11-28 18:42:07,853 INFO score page 2026-11-28 carries 13 unplayed or in-progress game(s) - not cached, within the 2-day posting lag
-2026-11-28 18:42:07,859 INFO score chunk 20/20 [2026-10-15..2026-12-13] 45/45 (0 cached, 45 fetched) 0.9s 47.54/s
-scores: 100%|##########| 1044/1044 [00:32<00:00, 32.18game/s, cached=0, fetched=1044]
-2026-11-28 18:42:07,861 INFO score dates resolved: 1044 requested in 20 chunk(s), 0 cache hits, 1044 fetched
-2026-11-28 18:42:07,861 INFO games with no result (excluded from the decided population): 1 — 2024010044@2024-10-07
-2026-11-28 18:42:08,220 INFO schedule rows (date window): 4619
-2026-11-28 18:42:08,224 INFO decided games: core (OOF population) 4606
-2026-11-28 18:43:24,122 INFO odds history: 4624 rows (+0 new, 47 moved) from 47 price request(s) in 75.9s
+2026-11-29 15:00:13,732 INFO score-date span clipped to the 2026-11-29 window: 1045 dates (dropped 228 dates the window would discard anyway)
+2026-11-29 15:00:13,828 INFO score pull: 1045 date(s) in 20 chunk(s) on 8 worker(s)
+2026-11-29 15:00:13,828 INFO score chunk 1/20 [2023-09-01..2023-10-30]: 60 dates
+2026-11-29 15:00:16,868 INFO score chunk 1/20 [2023-09-01..2023-10-30] 50/60 (0 cached, 50 fetched) 3.0s 16.45/s eta 1s
+2026-11-29 15:00:17,334 INFO score chunk 1/20 [2023-09-01..2023-10-30] 60/60 (0 cached, 60 fetched) 3.5s 17.11/s
+2026-11-29 15:00:17,335 INFO score chunk 2/20 [2023-10-31..2023-12-29]: 60 dates
+2026-11-29 15:00:20,230 INFO score chunk 2/20 [2023-10-31..2023-12-29] 50/60 (0 cached, 50 fetched) 2.9s 17.27/s eta 1s
+2026-11-29 15:00:21,038 INFO score chunk 2/20 [2023-10-31..2023-12-29] 60/60 (0 cached, 60 fetched) 3.7s 16.20/s
+2026-11-29 15:00:21,039 INFO score chunk 3/20 [2023-12-30..2024-02-27]: 60 dates
+2026-11-29 15:00:23,893 INFO score chunk 3/20 [2023-12-30..2024-02-27] 50/60 (0 cached, 50 fetched) 2.9s 17.52/s eta 1s
+2026-11-29 15:00:24,357 INFO score chunk 3/20 [2023-12-30..2024-02-27] 60/60 (0 cached, 60 fetched) 3.3s 18.08/s
+2026-11-29 15:00:24,357 INFO score chunk 4/20 [2024-02-28..2024-04-27]: 60 dates
+2026-11-29 15:00:27,128 INFO score chunk 4/20 [2024-02-28..2024-04-27] 50/60 (0 cached, 50 fetched) 2.8s 18.04/s eta 1s
+2026-11-29 15:00:27,571 INFO score chunk 4/20 [2024-02-28..2024-04-27] 60/60 (0 cached, 60 fetched) 3.2s 18.67/s
+2026-11-29 15:00:27,572 INFO score chunk 5/20 [2024-04-28..2024-06-26]: 60 dates
+2026-11-29 15:00:30,179 INFO score chunk 5/20 [2024-04-28..2024-06-26] 50/60 (0 cached, 50 fetched) 2.6s 19.18/s eta 1s
+2026-11-29 15:00:30,608 INFO score chunk 5/20 [2024-04-28..2024-06-26] 60/60 (0 cached, 60 fetched) 3.0s 19.76/s
+2026-11-29 15:00:30,608 INFO score chunk 6/20 [2024-06-27..2024-08-25]: 19 dates
+2026-11-29 15:00:31,592 INFO score chunk 6/20 [2024-06-27..2024-08-25] 19/19 (0 cached, 19 fetched) 1.0s 19.31/s
+2026-11-29 15:00:31,592 INFO score chunk 7/20 [2024-08-26..2024-10-24]: 54 dates
+2026-11-29 15:00:33,651 INFO score page 2024-10-07: 1 game(s) never produced a result (cancelled/postponed) - page cached, games excluded from the decided population
+2026-11-29 15:00:34,245 INFO score chunk 7/20 [2024-08-26..2024-10-24] 50/54 (0 cached, 50 fetched) 2.7s 18.85/s eta 0s
+2026-11-29 15:00:34,428 INFO score chunk 7/20 [2024-08-26..2024-10-24] 54/54 (0 cached, 54 fetched) 2.8s 19.04/s
+2026-11-29 15:00:34,428 INFO score chunk 8/20 [2024-10-25..2024-12-23]: 60 dates
+2026-11-29 15:00:37,340 INFO score chunk 8/20 [2024-10-25..2024-12-23] 50/60 (0 cached, 50 fetched) 2.9s 17.17/s eta 1s
+2026-11-29 15:00:37,868 INFO score chunk 8/20 [2024-10-25..2024-12-23] 60/60 (0 cached, 60 fetched) 3.4s 17.44/s
+2026-11-29 15:00:37,869 INFO score chunk 9/20 [2024-12-24..2025-02-21]: 60 dates
+2026-11-29 15:00:40,575 INFO score chunk 9/20 [2024-12-24..2025-02-21] 50/60 (0 cached, 50 fetched) 2.7s 18.47/s eta 1s
+2026-11-29 15:00:40,998 INFO score chunk 9/20 [2024-12-24..2025-02-21] 60/60 (0 cached, 60 fetched) 3.1s 19.17/s
+2026-11-29 15:00:40,999 INFO score chunk 10/20 [2025-02-22..2025-04-22]: 60 dates
+2026-11-29 15:00:43,803 INFO score chunk 10/20 [2025-02-22..2025-04-22] 50/60 (0 cached, 50 fetched) 2.8s 17.83/s eta 1s
+2026-11-29 15:00:45,293 INFO score chunk 10/20 [2025-02-22..2025-04-22] 60/60 (0 cached, 60 fetched) 4.3s 13.97/s
+2026-11-29 15:00:45,293 INFO score chunk 11/20 [2025-04-23..2025-06-21]: 60 dates
+2026-11-29 15:00:47,982 INFO score chunk 11/20 [2025-04-23..2025-06-21] 50/60 (0 cached, 50 fetched) 2.7s 18.60/s eta 1s
+2026-11-29 15:00:48,311 INFO score chunk 11/20 [2025-04-23..2025-06-21] 60/60 (0 cached, 60 fetched) 3.0s 19.88/s
+2026-11-29 15:00:48,311 INFO score chunk 12/20 [2025-06-22..2025-08-20]: 24 dates
+2026-11-29 15:00:49,328 INFO score chunk 12/20 [2025-06-22..2025-08-20] 24/24 (0 cached, 24 fetched) 1.0s 23.59/s
+2026-11-29 15:00:49,328 INFO score chunk 13/20 [2025-08-21..2025-10-19]: 49 dates
+2026-11-29 15:00:51,798 INFO score chunk 13/20 [2025-08-21..2025-10-19] 49/49 (0 cached, 49 fetched) 2.5s 19.84/s
+2026-11-29 15:00:51,798 INFO score chunk 14/20 [2025-10-20..2025-12-18]: 60 dates
+2026-11-29 15:00:54,661 INFO score chunk 14/20 [2025-10-20..2025-12-18] 50/60 (0 cached, 50 fetched) 2.9s 17.47/s eta 1s
+2026-11-29 15:00:55,194 INFO score chunk 14/20 [2025-10-20..2025-12-18] 60/60 (0 cached, 60 fetched) 3.4s 17.67/s
+2026-11-29 15:00:55,194 INFO score chunk 15/20 [2025-12-19..2026-02-16]: 60 dates
+2026-11-29 15:00:57,926 INFO score chunk 15/20 [2025-12-19..2026-02-16] 50/60 (0 cached, 50 fetched) 2.7s 18.30/s eta 1s
+2026-11-29 15:00:58,340 INFO score chunk 15/20 [2025-12-19..2026-02-16] 60/60 (0 cached, 60 fetched) 3.1s 19.07/s
+2026-11-29 15:00:58,340 INFO score chunk 16/20 [2026-02-17..2026-04-17]: 60 dates
+2026-11-29 15:01:01,080 INFO score chunk 16/20 [2026-02-17..2026-04-17] 50/60 (0 cached, 50 fetched) 2.7s 18.25/s eta 1s
+2026-11-29 15:01:01,505 INFO score chunk 16/20 [2026-02-17..2026-04-17] 60/60 (0 cached, 60 fetched) 3.2s 18.96/s
+2026-11-29 15:01:01,505 INFO score chunk 17/20 [2026-04-18..2026-06-16]: 60 dates
+2026-11-29 15:01:04,099 INFO score chunk 17/20 [2026-04-18..2026-06-16] 50/60 (0 cached, 50 fetched) 2.6s 19.28/s eta 1s
+2026-11-29 15:01:04,454 INFO score chunk 17/20 [2026-04-18..2026-06-16] 60/60 (0 cached, 60 fetched) 2.9s 20.35/s
+2026-11-29 15:01:04,454 INFO score chunk 18/20 [2026-06-17..2026-08-15]: 29 dates
+2026-11-29 15:01:05,770 INFO score chunk 18/20 [2026-06-17..2026-08-15] 29/29 (0 cached, 29 fetched) 1.3s 22.04/s
+2026-11-29 15:01:05,770 INFO score chunk 19/20 [2026-08-16..2026-10-14]: 44 dates
+2026-11-29 15:01:07,875 INFO score chunk 19/20 [2026-08-16..2026-10-14] 44/44 (0 cached, 44 fetched) 2.1s 20.90/s
+2026-11-29 15:01:07,875 INFO score chunk 20/20 [2026-10-15..2026-12-13]: 46 dates
+2026-11-29 15:01:09,396 INFO score page 2026-11-29 carries 2 unplayed or in-progress game(s) - not cached, within the 2-day posting lag
+2026-11-29 15:01:09,519 INFO score chunk 20/20 [2026-10-15..2026-12-13] 46/46 (0 cached, 46 fetched) 1.6s 27.98/s
+scores: 100%|##########| 1045/1045 [00:55<00:00, 18.76game/s, cached=0, fetched=1045]
+2026-11-29 15:01:09,521 INFO score dates resolved: 1045 requested in 20 chunk(s), 0 cache hits, 1045 fetched
+2026-11-29 15:01:09,521 INFO games with no result (excluded from the decided population): 1 — 2024010044@2024-10-07
+2026-11-29 15:01:09,800 INFO schedule rows (date window): 4621
+2026-11-29 15:01:09,803 INFO decided games: core (OOF population) 4619
+2026-11-29 15:03:16,800 INFO odds history: 4628 rows (+4 new, 33 moved) from 37 price request(s) in 127.0s
 
 ----------------------------------------------------------------------
   PHASE 3 - point-in-time feature engine
 ----------------------------------------------------------------------
 
-2026-11-28 18:43:35,732 INFO pregame backfill: 50/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:43:46,345 INFO pregame backfill: 100/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:43:57,254 INFO pregame backfill: 150/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:44:07,706 INFO pregame backfill: 200/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:44:18,134 INFO pregame backfill: 250/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:44:28,744 INFO pregame backfill: 300/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:44:40,789 INFO pregame backfill: 350/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:44:52,172 INFO pregame backfill: 400/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:45:02,910 INFO pregame backfill: 450/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:45:13,728 INFO pregame backfill: 500/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:45:24,412 INFO pregame backfill: 550/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:45:35,054 INFO pregame backfill: 600/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:45:45,882 INFO pregame backfill: 650/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:45:56,773 INFO pregame backfill: 700/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:46:06,871 INFO pregame backfill: 750/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:46:17,884 INFO pregame backfill: 800/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:46:28,447 INFO pregame backfill: 850/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:46:38,928 INFO pregame backfill: 900/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:46:49,836 INFO pregame backfill: 950/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:47:00,827 INFO pregame backfill: 1000/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:47:11,871 INFO pregame backfill: 1050/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:47:22,475 INFO pregame backfill: 1100/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:47:33,494 INFO pregame backfill: 1150/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:47:43,973 INFO pregame backfill: 1200/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:47:55,101 INFO pregame backfill: 1250/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:48:05,463 INFO pregame backfill: 1300/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:48:14,468 INFO pregame backfill: 1350/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:48:22,994 INFO pregame backfill: 1400/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:48:33,666 INFO pregame backfill: 1450/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:48:44,286 INFO pregame backfill: 1500/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:48:54,858 INFO pregame backfill: 1550/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:49:05,873 INFO pregame backfill: 1600/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:49:16,998 INFO pregame backfill: 1650/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:49:27,520 INFO pregame backfill: 1700/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:49:38,054 INFO pregame backfill: 1750/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:49:48,623 INFO pregame backfill: 1800/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:49:59,473 INFO pregame backfill: 1850/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:50:10,011 INFO pregame backfill: 1900/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:50:20,589 INFO pregame backfill: 1950/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:50:30,939 INFO pregame backfill: 2000/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:50:42,009 INFO pregame backfill: 2050/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:50:52,913 INFO pregame backfill: 2100/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:51:03,705 INFO pregame backfill: 2150/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:51:14,428 INFO pregame backfill: 2200/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:51:25,000 INFO pregame backfill: 2250/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:51:35,769 INFO pregame backfill: 2300/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:51:46,390 INFO pregame backfill: 2350/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:51:57,161 INFO pregame backfill: 2400/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:52:07,833 INFO pregame backfill: 2450/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:52:18,186 INFO pregame backfill: 2500/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:52:29,504 INFO pregame backfill: 2550/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:52:39,895 INFO pregame backfill: 2600/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:52:50,623 INFO pregame backfill: 2650/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:53:01,241 INFO pregame backfill: 2700/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:53:10,169 INFO pregame backfill: 2750/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:53:18,908 INFO pregame backfill: 2800/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:53:27,371 INFO pregame backfill: 2850/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:53:36,107 INFO pregame backfill: 2900/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:53:44,653 INFO pregame backfill: 2950/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:53:53,092 INFO pregame backfill: 3000/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:54:01,897 INFO pregame backfill: 3050/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:54:10,384 INFO pregame backfill: 3100/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:54:18,871 INFO pregame backfill: 3150/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:54:27,557 INFO pregame backfill: 3200/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:54:36,298 INFO pregame backfill: 3250/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:54:45,035 INFO pregame backfill: 3300/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:54:54,024 INFO pregame backfill: 3350/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:55:02,751 INFO pregame backfill: 3400/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:55:11,265 INFO pregame backfill: 3450/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:55:20,257 INFO pregame backfill: 3500/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:55:28,393 INFO pregame backfill: 3550/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:55:37,232 INFO pregame backfill: 3600/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:55:46,064 INFO pregame backfill: 3650/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:55:54,863 INFO pregame backfill: 3700/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:56:03,757 INFO pregame backfill: 3750/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:56:12,195 INFO pregame backfill: 3800/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:56:20,894 INFO pregame backfill: 3850/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:56:29,449 INFO pregame backfill: 3900/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:56:38,129 INFO pregame backfill: 3950/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:56:46,616 INFO pregame backfill: 4000/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:56:55,323 INFO pregame backfill: 4050/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:57:03,739 INFO pregame backfill: 4100/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:57:12,397 INFO pregame backfill: 4150/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:57:20,915 INFO pregame backfill: 4200/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:57:29,595 INFO pregame backfill: 4250/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:57:38,215 INFO pregame backfill: 4300/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:57:46,874 INFO pregame backfill: 4350/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:57:55,560 INFO pregame backfill: 4400/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:58:03,952 INFO pregame backfill: 4450/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:58:12,532 INFO pregame backfill: 4500/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:58:21,151 INFO pregame backfill: 4550/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:58:29,332 INFO pregame backfill: 4600/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:58:32,223 INFO pregame backfill: 4619/4619 games crawled (0 frozen skipped, 6 worker(s))
-2026-11-28 18:58:32,508 INFO confirmed-goalie channel: 8320 row(s)
-2026-11-28 18:58:32,546 INFO availability coverage: 4190/4619 games (90.7%) backed by pre-game evidence
-2026-11-28 18:58:32,599 INFO pregame refresh (FULL REPOPULATE): 4619 game(s) re-resolved, 4619 report(s) (4190 with evidence) — artifacts replaced
-2026-11-28 18:58:32,691 INFO leave-ledger sync: 34 pre-game personal row(s) -> 13 leave group(s), 13 auto event(s) added, 3 curated row(s) kept, 16 total event(s)
-2026-11-28 18:58:32,745 INFO boxscore pull: 4606 game(s) in 17 chunk(s) on 8 worker(s)
-2026-11-28 18:58:32,745 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08]: 407 games
-2026-11-28 18:58:36,877 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 50/407 (0 cached, 50 fetched) 4.1s 12.10/s eta 30s
-2026-11-28 18:58:40,586 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 100/407 (0 cached, 100 fetched) 7.8s 12.75/s eta 24s
-2026-11-28 18:58:44,258 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 150/407 (0 cached, 150 fetched) 11.5s 13.03/s eta 20s
-2026-11-28 18:58:47,729 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 200/407 (0 cached, 200 fetched) 15.0s 13.35/s eta 16s
-2026-11-28 18:58:51,394 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 250/407 (0 cached, 250 fetched) 18.6s 13.41/s eta 12s
-2026-11-28 18:58:54,907 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 300/407 (0 cached, 300 fetched) 22.2s 13.54/s eta 8s
-2026-11-28 18:58:58,487 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 350/407 (0 cached, 350 fetched) 25.7s 13.60/s eta 4s
-2026-11-28 18:59:02,344 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 400/407 (0 cached, 400 fetched) 29.6s 13.51/s eta 1s
-2026-11-28 18:59:02,917 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 407/407 (0 cached, 407 fetched) 30.2s 13.49/s
-2026-11-28 18:59:02,917 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06]: 383 games
-2026-11-28 18:59:06,952 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 50/383 (0 cached, 50 fetched) 4.0s 12.39/s eta 27s
-2026-11-28 18:59:10,413 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 100/383 (0 cached, 100 fetched) 7.5s 13.34/s eta 21s
-2026-11-28 18:59:14,098 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 150/383 (0 cached, 150 fetched) 11.2s 13.42/s eta 17s
-2026-11-28 18:59:17,806 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 200/383 (0 cached, 200 fetched) 14.9s 13.43/s eta 14s
-2026-11-28 18:59:21,212 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 250/383 (0 cached, 250 fetched) 18.3s 13.67/s eta 10s
-2026-11-28 18:59:24,962 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 300/383 (0 cached, 300 fetched) 22.0s 13.61/s eta 6s
-2026-11-28 18:59:28,347 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 350/383 (0 cached, 350 fetched) 25.4s 13.76/s eta 2s
-2026-11-28 18:59:30,612 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 383/383 (0 cached, 383 fetched) 27.7s 13.83/s
-2026-11-28 18:59:30,612 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06]: 437 games
-2026-11-28 18:59:34,711 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 50/437 (0 cached, 50 fetched) 4.1s 12.20/s eta 32s
-2026-11-28 18:59:38,544 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 100/437 (0 cached, 100 fetched) 7.9s 12.61/s eta 27s
-2026-11-28 18:59:41,998 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 150/437 (0 cached, 150 fetched) 11.4s 13.17/s eta 22s
-2026-11-28 18:59:45,400 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 200/437 (0 cached, 200 fetched) 14.8s 13.52/s eta 18s
-2026-11-28 18:59:48,692 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 250/437 (0 cached, 250 fetched) 18.1s 13.83/s eta 14s
-2026-11-28 18:59:52,168 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 300/437 (0 cached, 300 fetched) 21.6s 13.92/s eta 10s
-2026-11-28 18:59:55,988 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 350/437 (0 cached, 350 fetched) 25.4s 13.79/s eta 6s
-2026-11-28 18:59:59,806 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 400/437 (0 cached, 400 fetched) 29.2s 13.70/s eta 3s
-2026-11-28 19:00:02,785 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 437/437 (0 cached, 437 fetched) 32.2s 13.58/s
-2026-11-28 19:00:02,786 INFO boxscore chunk 4/17 [2024-04-07..2024-06-05]: 166 games
-2026-11-28 19:00:06,756 INFO boxscore chunk 4/17 [2024-04-07..2024-06-05] 50/166 (0 cached, 50 fetched) 4.0s 12.59/s eta 9s
-2026-11-28 19:00:10,215 INFO boxscore chunk 4/17 [2024-04-07..2024-06-05] 100/166 (0 cached, 100 fetched) 7.4s 13.46/s eta 5s
-2026-11-28 19:00:13,593 INFO boxscore chunk 4/17 [2024-04-07..2024-06-05] 150/166 (0 cached, 150 fetched) 10.8s 13.88/s eta 1s
-2026-11-28 19:00:15,063 INFO boxscore chunk 4/17 [2024-04-07..2024-06-05] 166/166 (0 cached, 166 fetched) 12.3s 13.52/s
-2026-11-28 19:00:15,064 INFO boxscore chunk 5/17 [2024-06-06..2024-08-04]: 7 games
-2026-11-28 19:00:15,716 INFO boxscore chunk 5/17 [2024-06-06..2024-08-04] 7/7 (0 cached, 7 fetched) 0.7s 10.74/s
-2026-11-28 19:00:15,716 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02]: 394 games
-2026-11-28 19:00:19,742 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 50/394 (0 cached, 50 fetched) 4.0s 12.42/s eta 28s
-2026-11-28 19:00:23,240 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 100/394 (0 cached, 100 fetched) 7.5s 13.29/s eta 22s
-2026-11-28 19:00:26,802 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 150/394 (0 cached, 150 fetched) 11.1s 13.53/s eta 18s
-2026-11-28 19:00:30,304 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 200/394 (0 cached, 200 fetched) 14.6s 13.71/s eta 14s
-2026-11-28 19:00:34,150 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 250/394 (0 cached, 250 fetched) 18.4s 13.56/s eta 11s
-2026-11-28 19:00:37,767 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 300/394 (0 cached, 300 fetched) 22.1s 13.60/s eta 7s
-2026-11-28 19:00:41,684 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 350/394 (0 cached, 350 fetched) 26.0s 13.48/s eta 3s
-2026-11-28 19:00:44,984 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 394/394 (0 cached, 394 fetched) 29.3s 13.46/s
-2026-11-28 19:00:44,984 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31]: 430 games
-2026-11-28 19:00:48,900 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 50/430 (0 cached, 50 fetched) 3.9s 12.77/s eta 30s
-2026-11-28 19:00:52,416 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 100/430 (0 cached, 100 fetched) 7.4s 13.45/s eta 25s
-2026-11-28 19:00:55,802 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 150/430 (0 cached, 150 fetched) 10.8s 13.87/s eta 20s
-2026-11-28 19:00:59,416 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 200/430 (0 cached, 200 fetched) 14.4s 13.86/s eta 17s
-2026-11-28 19:01:02,990 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 250/430 (0 cached, 250 fetched) 18.0s 13.88/s eta 13s
-2026-11-28 19:01:06,504 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 300/430 (0 cached, 300 fetched) 21.5s 13.94/s eta 9s
-2026-11-28 19:01:09,969 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 350/430 (0 cached, 350 fetched) 25.0s 14.01/s eta 6s
-2026-11-28 19:01:13,955 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 400/430 (0 cached, 400 fetched) 29.0s 13.81/s eta 2s
-2026-11-28 19:01:16,117 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 430/430 (0 cached, 430 fetched) 31.1s 13.81/s
-2026-11-28 19:01:16,118 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01]: 366 games
-2026-11-28 19:01:20,018 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 50/366 (0 cached, 50 fetched) 3.9s 12.82/s eta 25s
-2026-11-28 19:01:23,616 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 100/366 (0 cached, 100 fetched) 7.5s 13.34/s eta 20s
-2026-11-28 19:01:27,339 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 150/366 (0 cached, 150 fetched) 11.2s 13.37/s eta 16s
-2026-11-28 19:01:30,798 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 200/366 (0 cached, 200 fetched) 14.7s 13.62/s eta 12s
-2026-11-28 19:01:34,127 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 250/366 (0 cached, 250 fetched) 18.0s 13.88/s eta 8s
-2026-11-28 19:01:37,591 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 300/366 (0 cached, 300 fetched) 21.5s 13.97/s eta 5s
-2026-11-28 19:01:41,209 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 350/366 (0 cached, 350 fetched) 25.1s 13.95/s eta 1s
-2026-11-28 19:01:42,915 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 366/366 (0 cached, 366 fetched) 26.8s 13.66/s
-2026-11-28 19:01:42,916 INFO boxscore chunk 9/17 [2025-04-02..2025-05-31]: 202 games
-2026-11-28 19:01:46,853 INFO boxscore chunk 9/17 [2025-04-02..2025-05-31] 50/202 (0 cached, 50 fetched) 3.9s 12.70/s eta 12s
-2026-11-28 19:01:50,870 INFO boxscore chunk 9/17 [2025-04-02..2025-05-31] 100/202 (0 cached, 100 fetched) 8.0s 12.57/s eta 8s
-2026-11-28 19:01:54,198 INFO boxscore chunk 9/17 [2025-04-02..2025-05-31] 150/202 (0 cached, 150 fetched) 11.3s 13.29/s eta 4s
-2026-11-28 19:01:57,668 INFO boxscore chunk 9/17 [2025-04-02..2025-05-31] 200/202 (0 cached, 200 fetched) 14.8s 13.56/s eta 0s
-2026-11-28 19:01:57,918 INFO boxscore chunk 9/17 [2025-04-02..2025-05-31] 202/202 (0 cached, 202 fetched) 15.0s 13.46/s
-2026-11-28 19:01:57,919 INFO boxscore chunk 10/17 [2025-06-01..2025-07-30]: 6 games
-2026-11-28 19:01:58,546 INFO boxscore chunk 10/17 [2025-06-01..2025-07-30] 6/6 (0 cached, 6 fetched) 0.6s 9.56/s
-2026-11-28 19:01:58,546 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27]: 375 games
-2026-11-28 19:02:02,709 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 50/375 (0 cached, 50 fetched) 4.2s 12.01/s eta 27s
-2026-11-28 19:02:06,600 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 100/375 (0 cached, 100 fetched) 8.1s 12.42/s eta 22s
-2026-11-28 19:02:10,370 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 150/375 (0 cached, 150 fetched) 11.8s 12.69/s eta 18s
-2026-11-28 19:02:14,071 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 200/375 (0 cached, 200 fetched) 15.5s 12.88/s eta 14s
-2026-11-28 19:02:17,821 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 250/375 (0 cached, 250 fetched) 19.3s 12.97/s eta 10s
-2026-11-28 19:02:21,596 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 300/375 (0 cached, 300 fetched) 23.0s 13.02/s eta 6s
-2026-11-28 19:02:25,136 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 350/375 (0 cached, 350 fetched) 26.6s 13.16/s eta 2s
-2026-11-28 19:02:26,944 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 375/375 (0 cached, 375 fetched) 28.4s 13.21/s
-2026-11-28 19:02:26,944 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26]: 453 games
-2026-11-28 19:02:31,223 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 50/453 (0 cached, 50 fetched) 4.3s 11.68/s eta 34s
-2026-11-28 19:02:35,089 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 100/453 (0 cached, 100 fetched) 8.1s 12.28/s eta 29s
-2026-11-28 19:02:39,780 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 150/453 (0 cached, 150 fetched) 12.8s 11.69/s eta 26s
-2026-11-28 19:02:43,419 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 200/453 (0 cached, 200 fetched) 16.5s 12.14/s eta 21s
-2026-11-28 19:02:47,669 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 250/453 (0 cached, 250 fetched) 20.7s 12.06/s eta 17s
-2026-11-28 19:02:51,430 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 300/453 (0 cached, 300 fetched) 24.5s 12.25/s eta 12s
-2026-11-28 19:02:55,166 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 350/453 (0 cached, 350 fetched) 28.2s 12.40/s eta 8s
-2026-11-28 19:02:58,930 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 400/453 (0 cached, 400 fetched) 32.0s 12.51/s eta 4s
-2026-11-28 19:03:02,848 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 450/453 (0 cached, 450 fetched) 35.9s 12.53/s eta 0s
-2026-11-28 19:03:03,136 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 453/453 (0 cached, 453 fetched) 36.2s 12.52/s
-2026-11-28 19:03:03,137 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27]: 323 games
-2026-11-28 19:03:07,132 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 50/323 (0 cached, 50 fetched) 4.0s 12.51/s eta 22s
-2026-11-28 19:03:10,712 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 100/323 (0 cached, 100 fetched) 7.6s 13.20/s eta 17s
-2026-11-28 19:03:14,640 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 150/323 (0 cached, 150 fetched) 11.5s 13.04/s eta 13s
-2026-11-28 19:03:18,545 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 200/323 (0 cached, 200 fetched) 15.4s 12.98/s eta 9s
-2026-11-28 19:03:22,357 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 250/323 (0 cached, 250 fetched) 19.2s 13.01/s eta 6s
-2026-11-28 19:03:25,972 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 300/323 (0 cached, 300 fetched) 22.8s 13.14/s eta 2s
-2026-11-28 19:03:27,667 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 323/323 (0 cached, 323 fetched) 24.5s 13.17/s
-2026-11-28 19:03:27,667 INFO boxscore chunk 14/17 [2026-03-28..2026-05-26]: 235 games
-2026-11-28 19:03:31,750 INFO boxscore chunk 14/17 [2026-03-28..2026-05-26] 50/235 (0 cached, 50 fetched) 4.1s 12.25/s eta 15s
-2026-11-28 19:03:36,532 INFO boxscore chunk 14/17 [2026-03-28..2026-05-26] 100/235 (0 cached, 100 fetched) 8.9s 11.28/s eta 12s
-2026-11-28 19:03:40,484 INFO boxscore chunk 14/17 [2026-03-28..2026-05-26] 150/235 (0 cached, 150 fetched) 12.8s 11.70/s eta 7s
-2026-11-28 19:03:44,060 INFO boxscore chunk 14/17 [2026-03-28..2026-05-26] 200/235 (0 cached, 200 fetched) 16.4s 12.20/s eta 3s
-2026-11-28 19:03:46,739 INFO boxscore chunk 14/17 [2026-03-28..2026-05-26] 235/235 (0 cached, 235 fetched) 19.1s 12.32/s
-2026-11-28 19:03:46,739 INFO boxscore chunk 15/17 [2026-05-27..2026-07-25]: 8 games
-2026-11-28 19:03:47,409 INFO boxscore chunk 15/17 [2026-05-27..2026-07-25] 8/8 (0 cached, 8 fetched) 0.7s 11.94/s
-2026-11-28 19:03:47,410 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22]: 377 games
-2026-11-28 19:03:51,180 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 50/377 (0 cached, 50 fetched) 3.8s 13.26/s eta 25s
-2026-11-28 19:03:54,224 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 100/377 (0 cached, 100 fetched) 6.8s 14.68/s eta 19s
-2026-11-28 19:03:57,290 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 150/377 (0 cached, 150 fetched) 9.9s 15.18/s eta 15s
-2026-11-28 19:04:00,598 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 200/377 (0 cached, 200 fetched) 13.2s 15.17/s eta 12s
-2026-11-28 19:04:04,047 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 250/377 (0 cached, 250 fetched) 16.6s 15.03/s eta 8s
-2026-11-28 19:04:07,251 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 300/377 (0 cached, 300 fetched) 19.8s 15.12/s eta 5s
-2026-11-28 19:04:09,769 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 350/377 (0 cached, 350 fetched) 22.4s 15.65/s eta 2s
-2026-11-28 19:04:10,993 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 377/377 (0 cached, 377 fetched) 23.6s 15.99/s
-2026-11-28 19:04:10,993 INFO boxscore chunk 17/17 [2026-11-23..2027-01-21]: 37 games
-2026-11-28 19:04:12,546 INFO boxscore chunk 17/17 [2026-11-23..2027-01-21] 37/37 (0 cached, 37 fetched) 1.6s 23.83/s
-boxscores: 100%|##########| 4606/4606 [05:39<00:00, 13.55game/s, cached=0, fetched=4606]
-2026-11-28 19:04:12,549 INFO boxscores resolved: 4606 requested in 17 chunk(s), 0 cache hits, 4606 fetched
-2026-11-28 19:04:17,225 INFO boxscore rows: 4606
-2026-11-28 19:04:17,225 INFO MoneyPuck download start: 17 season(s) [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
-2026-11-28 19:04:24,519 INFO MoneyPuck download progress: 256 MB in 7s
-2026-11-28 19:04:25,417 INFO MoneyPuck download complete: 349.1 MB in 8s
-2026-11-28 19:05:29,903 INFO MoneyPuck historical player games: cached 2920620 rows for seasons [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
-2026-11-28 19:05:29,904 INFO MoneyPuck download start: 1 season(s) [2025]
-2026-11-28 19:05:30,386 INFO MoneyPuck download complete: 22.5 MB in 0s
-2026-11-28 19:05:34,058 INFO MoneyPuck player games 2025: cached 188848 rows
-2026-11-28 19:05:34,058 INFO MoneyPuck download start: 1 season(s) [2026]
-2026-11-28 19:05:34,430 INFO MoneyPuck download complete: 7.2 MB in 0s
-2026-11-28 19:05:35,582 INFO MoneyPuck player games 2026: cached 59612 rows
-2026-11-28 19:05:47,596 INFO player ratings: combined 5on5+5on4+4on5+other inside each player-game (3169080 source rows -> 792270 player-games)
-2026-11-28 19:06:09,514 INFO player ratings: 792270 raw game rows -> 792270 rolling rows across 3101 players (0 bad/dropped source rows)
-2026-11-28 19:06:09,514 INFO player rating shrinkage arm: bayesian (k = 0.20 * mean prior-season ice time per position/situation)
-2026-11-28 19:06:09,514 INFO player rating metric: xpm (xg = individual offense; xpm = on-ice expected differential, signed); pool structure: combined; served rate: raw
-2026-11-28 19:06:09,841 INFO ESPN injury archive: 27531 row(s) over 225 captured snapshot(s), window 2026-09-28 21:50:57.483534 .. 2026-11-28 19:06:09.684353 — exclusions can bind only on games after the first captured snapshot
-2026-11-28 19:06:13,563 INFO injury id bridge: 22343/27531 reports matched (81.2%), 68 ambiguous, 5120 unmatched
-2026-11-28 19:06:31,822 INFO leave-events ledger: 16 event(s) loaded (0 refused; ledger as-of 2026-11-28T18:58:32.689749Z)
-2026-11-28 19:06:41,594 INFO pre-game lineup channel: 40211 interval(s)
-2026-11-28 19:06:41,594 INFO leave channel: 16 interval(s) (0 resolved by id, 15 by name, 1 unresolved; ledger as-of 2026-11-28 18:58:32.689749)
-2026-11-28 19:06:54,081 INFO team roster snapshot: 808 player-team row(s) across 32/32 team(s) through 2026-11-28T19:06:52.217686+00:00
-2026-11-28 19:06:54,084 INFO team roster snapshot applied: 808 player-team row(s) through 2026-11-28 19:06:52.217686+00:00
+2026-11-29 15:03:34,750 INFO pregame backfill: 50/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:03:51,173 INFO pregame backfill: 100/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:04:07,608 INFO pregame backfill: 150/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:04:23,911 INFO pregame backfill: 200/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:04:40,126 INFO pregame backfill: 250/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:04:56,435 INFO pregame backfill: 300/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:05:13,928 INFO pregame backfill: 350/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:05:29,922 INFO pregame backfill: 400/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:05:46,644 INFO pregame backfill: 450/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:06:03,389 INFO pregame backfill: 500/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:06:19,768 INFO pregame backfill: 550/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:06:36,640 INFO pregame backfill: 600/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:06:52,820 INFO pregame backfill: 650/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:07:09,212 INFO pregame backfill: 700/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:07:25,627 INFO pregame backfill: 750/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:07:42,523 INFO pregame backfill: 800/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:07:58,727 INFO pregame backfill: 850/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:08:15,446 INFO pregame backfill: 900/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:08:31,232 INFO pregame backfill: 950/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:08:48,381 INFO pregame backfill: 1000/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:09:04,397 INFO pregame backfill: 1050/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:09:21,295 INFO pregame backfill: 1100/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:09:37,704 INFO pregame backfill: 1150/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:09:54,133 INFO pregame backfill: 1200/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:10:10,903 INFO pregame backfill: 1250/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:10:27,144 INFO pregame backfill: 1300/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:10:42,770 INFO pregame backfill: 1350/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:10:56,685 INFO pregame backfill: 1400/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:11:12,754 INFO pregame backfill: 1450/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:11:30,113 INFO pregame backfill: 1500/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:11:46,588 INFO pregame backfill: 1550/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:12:02,664 INFO pregame backfill: 1600/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:12:19,866 INFO pregame backfill: 1650/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:12:36,037 INFO pregame backfill: 1700/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:12:52,325 INFO pregame backfill: 1750/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:13:09,395 INFO pregame backfill: 1800/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:13:25,317 INFO pregame backfill: 1850/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:13:41,746 INFO pregame backfill: 1900/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:13:58,620 INFO pregame backfill: 1950/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:14:14,642 INFO pregame backfill: 2000/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:14:31,340 INFO pregame backfill: 2050/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:14:48,583 INFO pregame backfill: 2100/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:15:04,690 INFO pregame backfill: 2150/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:15:20,871 INFO pregame backfill: 2200/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:15:37,883 INFO pregame backfill: 2250/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:15:54,118 INFO pregame backfill: 2300/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:16:10,316 INFO pregame backfill: 2350/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:16:26,798 INFO pregame backfill: 2400/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:16:43,467 INFO pregame backfill: 2450/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:16:59,672 INFO pregame backfill: 2500/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:17:16,190 INFO pregame backfill: 2550/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:17:32,198 INFO pregame backfill: 2600/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:17:49,178 INFO pregame backfill: 2650/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:18:05,600 INFO pregame backfill: 2700/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:18:20,336 INFO pregame backfill: 2750/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:18:34,994 INFO pregame backfill: 2800/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:18:46,134 INFO pregame backfill: 2850/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:18:57,681 INFO pregame backfill: 2900/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:19:09,347 INFO pregame backfill: 2950/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:19:21,221 INFO pregame backfill: 3000/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:19:32,614 INFO pregame backfill: 3050/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:19:44,647 INFO pregame backfill: 3100/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:19:56,212 INFO pregame backfill: 3150/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:20:07,913 INFO pregame backfill: 3200/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:20:19,328 INFO pregame backfill: 3250/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:20:30,999 INFO pregame backfill: 3300/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:20:42,528 INFO pregame backfill: 3350/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:20:53,884 INFO pregame backfill: 3400/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:21:05,422 INFO pregame backfill: 3450/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:21:17,562 INFO pregame backfill: 3500/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:21:29,076 INFO pregame backfill: 3550/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:21:40,423 INFO pregame backfill: 3600/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:21:51,741 INFO pregame backfill: 3650/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:22:03,643 INFO pregame backfill: 3700/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:22:14,853 INFO pregame backfill: 3750/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:22:26,014 INFO pregame backfill: 3800/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:22:37,777 INFO pregame backfill: 3850/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:22:49,134 INFO pregame backfill: 3900/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:23:00,983 INFO pregame backfill: 3950/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:23:12,169 INFO pregame backfill: 4000/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:23:23,980 INFO pregame backfill: 4050/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:23:35,715 INFO pregame backfill: 4100/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:23:49,504 INFO pregame backfill: 4150/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:24:03,048 INFO pregame backfill: 4200/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:24:15,349 INFO pregame backfill: 4250/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:24:26,389 INFO pregame backfill: 4300/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:24:38,115 INFO pregame backfill: 4350/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:24:49,604 INFO pregame backfill: 4400/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:25:00,905 INFO pregame backfill: 4450/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:25:13,063 INFO pregame backfill: 4500/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:25:24,117 INFO pregame backfill: 4550/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:25:35,281 INFO pregame backfill: 4600/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:25:39,762 INFO pregame backfill: 4621/4621 games crawled (0 frozen skipped, 6 worker(s))
+2026-11-29 15:25:39,996 INFO confirmed-goalie channel: 8333 row(s)
+2026-11-29 15:25:40,031 INFO availability coverage: 4196/4621 games (90.8%) backed by pre-game evidence
+2026-11-29 15:25:40,075 INFO pregame refresh (FULL REPOPULATE): 4621 game(s) re-resolved, 4621 report(s) (4196 with evidence) — artifacts replaced
+2026-11-29 15:25:40,161 INFO leave-ledger sync: 34 pre-game personal row(s) -> 13 leave group(s), 13 auto event(s) added, 3 curated row(s) kept, 16 total event(s)
+2026-11-29 15:25:40,208 INFO boxscore pull: 4619 game(s) in 17 chunk(s) on 8 worker(s)
+2026-11-29 15:25:40,208 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08]: 407 games
+2026-11-29 15:25:46,724 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 50/407 (0 cached, 50 fetched) 6.5s 7.67/s eta 47s
+2026-11-29 15:25:52,195 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 100/407 (0 cached, 100 fetched) 12.0s 8.34/s eta 37s
+2026-11-29 15:25:58,154 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 150/407 (0 cached, 150 fetched) 17.9s 8.36/s eta 31s
+2026-11-29 15:26:03,950 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 200/407 (0 cached, 200 fetched) 23.7s 8.42/s eta 25s
+2026-11-29 15:26:09,791 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 250/407 (0 cached, 250 fetched) 29.6s 8.45/s eta 19s
+2026-11-29 15:26:15,358 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 300/407 (0 cached, 300 fetched) 35.1s 8.53/s eta 13s
+2026-11-29 15:26:21,028 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 350/407 (0 cached, 350 fetched) 40.8s 8.57/s eta 7s
+2026-11-29 15:26:27,200 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 400/407 (0 cached, 400 fetched) 47.0s 8.51/s eta 1s
+2026-11-29 15:26:28,344 INFO boxscore chunk 1/17 [2023-10-10..2023-12-08] 407/407 (0 cached, 407 fetched) 48.1s 8.46/s
+2026-11-29 15:26:28,345 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06]: 383 games
+2026-11-29 15:26:34,934 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 50/383 (0 cached, 50 fetched) 6.6s 7.59/s eta 44s
+2026-11-29 15:26:40,987 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 100/383 (0 cached, 100 fetched) 12.6s 7.91/s eta 36s
+2026-11-29 15:26:46,612 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 150/383 (0 cached, 150 fetched) 18.3s 8.21/s eta 28s
+2026-11-29 15:26:52,189 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 200/383 (0 cached, 200 fetched) 23.8s 8.39/s eta 22s
+2026-11-29 15:26:58,665 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 250/383 (0 cached, 250 fetched) 30.3s 8.25/s eta 16s
+2026-11-29 15:27:04,704 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 300/383 (0 cached, 300 fetched) 36.4s 8.25/s eta 10s
+2026-11-29 15:27:11,053 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 350/383 (0 cached, 350 fetched) 42.7s 8.20/s eta 4s
+2026-11-29 15:27:14,734 INFO boxscore chunk 2/17 [2023-12-09..2024-02-06] 383/383 (0 cached, 383 fetched) 46.4s 8.26/s
+2026-11-29 15:27:14,734 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06]: 437 games
+2026-11-29 15:27:21,205 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 50/437 (0 cached, 50 fetched) 6.5s 7.73/s eta 50s
+2026-11-29 15:27:26,951 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 100/437 (0 cached, 100 fetched) 12.2s 8.19/s eta 41s
+2026-11-29 15:27:32,576 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 150/437 (0 cached, 150 fetched) 17.8s 8.41/s eta 34s
+2026-11-29 15:27:38,666 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 200/437 (0 cached, 200 fetched) 23.9s 8.36/s eta 28s
+2026-11-29 15:27:44,397 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 250/437 (0 cached, 250 fetched) 29.7s 8.43/s eta 22s
+2026-11-29 15:27:49,882 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 300/437 (0 cached, 300 fetched) 35.1s 8.54/s eta 16s
+2026-11-29 15:27:55,945 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 350/437 (0 cached, 350 fetched) 41.2s 8.49/s eta 10s
+2026-11-29 15:28:01,761 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 400/437 (0 cached, 400 fetched) 47.0s 8.51/s eta 4s
+2026-11-29 15:28:06,188 INFO boxscore chunk 3/17 [2024-02-07..2024-04-06] 437/437 (0 cached, 437 fetched) 51.5s 8.49/s
+2026-11-29 15:28:06,188 INFO boxscore chunk 4/17 [2024-04-07..2024-06-05]: 166 games
+2026-11-29 15:28:12,839 INFO boxscore chunk 4/17 [2024-04-07..2024-06-05] 50/166 (0 cached, 50 fetched) 6.7s 7.52/s eta 15s
+2026-11-29 15:28:18,587 INFO boxscore chunk 4/17 [2024-04-07..2024-06-05] 100/166 (0 cached, 100 fetched) 12.4s 8.07/s eta 8s
+2026-11-29 15:28:24,376 INFO boxscore chunk 4/17 [2024-04-07..2024-06-05] 150/166 (0 cached, 150 fetched) 18.2s 8.25/s eta 2s
+2026-11-29 15:28:26,241 INFO boxscore chunk 4/17 [2024-04-07..2024-06-05] 166/166 (0 cached, 166 fetched) 20.1s 8.28/s
+2026-11-29 15:28:26,241 INFO boxscore chunk 5/17 [2024-06-06..2024-08-04]: 7 games
+2026-11-29 15:28:27,344 INFO boxscore chunk 5/17 [2024-06-06..2024-08-04] 7/7 (0 cached, 7 fetched) 1.1s 6.35/s
+2026-11-29 15:28:27,344 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02]: 394 games
+2026-11-29 15:28:33,607 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 50/394 (0 cached, 50 fetched) 6.3s 7.98/s eta 43s
+2026-11-29 15:28:39,848 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 100/394 (0 cached, 100 fetched) 12.5s 8.00/s eta 37s
+2026-11-29 15:28:45,896 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 150/394 (0 cached, 150 fetched) 18.6s 8.09/s eta 30s
+2026-11-29 15:28:51,563 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 200/394 (0 cached, 200 fetched) 24.2s 8.26/s eta 23s
+2026-11-29 15:28:57,520 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 250/394 (0 cached, 250 fetched) 30.2s 8.28/s eta 17s
+2026-11-29 15:29:03,127 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 300/394 (0 cached, 300 fetched) 35.8s 8.38/s eta 11s
+2026-11-29 15:29:09,174 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 350/394 (0 cached, 350 fetched) 41.8s 8.37/s eta 5s
+2026-11-29 15:29:14,146 INFO boxscore chunk 6/17 [2024-10-04..2024-12-02] 394/394 (0 cached, 394 fetched) 46.8s 8.42/s
+2026-11-29 15:29:14,146 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31]: 430 games
+2026-11-29 15:29:21,084 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 50/430 (0 cached, 50 fetched) 6.9s 7.21/s eta 53s
+2026-11-29 15:29:26,828 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 100/430 (0 cached, 100 fetched) 12.7s 7.88/s eta 42s
+2026-11-29 15:29:32,468 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 150/430 (0 cached, 150 fetched) 18.3s 8.19/s eta 34s
+2026-11-29 15:29:38,164 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 200/430 (0 cached, 200 fetched) 24.0s 8.33/s eta 28s
+2026-11-29 15:29:43,805 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 250/430 (0 cached, 250 fetched) 29.7s 8.43/s eta 21s
+2026-11-29 15:29:49,322 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 300/430 (0 cached, 300 fetched) 35.2s 8.53/s eta 15s
+2026-11-29 15:29:55,105 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 350/430 (0 cached, 350 fetched) 41.0s 8.55/s eta 9s
+2026-11-29 15:30:01,584 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 400/430 (0 cached, 400 fetched) 47.4s 8.43/s eta 4s
+2026-11-29 15:30:04,837 INFO boxscore chunk 7/17 [2024-12-03..2025-01-31] 430/430 (0 cached, 430 fetched) 50.7s 8.48/s
+2026-11-29 15:30:04,837 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01]: 366 games
+2026-11-29 15:30:12,075 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 50/366 (0 cached, 50 fetched) 7.2s 6.91/s eta 46s
+2026-11-29 15:30:17,971 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 100/366 (0 cached, 100 fetched) 13.1s 7.61/s eta 35s
+2026-11-29 15:30:23,924 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 150/366 (0 cached, 150 fetched) 19.1s 7.86/s eta 27s
+2026-11-29 15:30:29,809 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 200/366 (0 cached, 200 fetched) 25.0s 8.01/s eta 21s
+2026-11-29 15:30:35,724 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 250/366 (0 cached, 250 fetched) 30.9s 8.09/s eta 14s
+2026-11-29 15:30:41,600 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 300/366 (0 cached, 300 fetched) 36.8s 8.16/s eta 8s
+2026-11-29 15:30:47,543 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 350/366 (0 cached, 350 fetched) 42.7s 8.20/s eta 2s
+2026-11-29 15:30:49,410 INFO boxscore chunk 8/17 [2025-02-01..2025-04-01] 366/366 (0 cached, 366 fetched) 44.6s 8.21/s
+2026-11-29 15:30:49,410 INFO boxscore chunk 9/17 [2025-04-02..2025-05-31]: 202 games
+2026-11-29 15:30:55,893 INFO boxscore chunk 9/17 [2025-04-02..2025-05-31] 50/202 (0 cached, 50 fetched) 6.5s 7.71/s eta 20s
+2026-11-29 15:31:01,655 INFO boxscore chunk 9/17 [2025-04-02..2025-05-31] 100/202 (0 cached, 100 fetched) 12.2s 8.17/s eta 12s
+2026-11-29 15:31:07,548 INFO boxscore chunk 9/17 [2025-04-02..2025-05-31] 150/202 (0 cached, 150 fetched) 18.1s 8.27/s eta 6s
+2026-11-29 15:31:13,880 INFO boxscore chunk 9/17 [2025-04-02..2025-05-31] 200/202 (0 cached, 200 fetched) 24.5s 8.17/s eta 0s
+2026-11-29 15:31:13,890 INFO boxscore chunk 9/17 [2025-04-02..2025-05-31] 202/202 (0 cached, 202 fetched) 24.5s 8.25/s
+2026-11-29 15:31:13,890 INFO boxscore chunk 10/17 [2025-06-01..2025-07-30]: 6 games
+2026-11-29 15:31:14,943 INFO boxscore chunk 10/17 [2025-06-01..2025-07-30] 6/6 (0 cached, 6 fetched) 1.1s 5.70/s
+2026-11-29 15:31:14,943 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27]: 375 games
+2026-11-29 15:31:21,105 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 50/375 (0 cached, 50 fetched) 6.2s 8.11/s eta 40s
+2026-11-29 15:31:26,524 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 100/375 (0 cached, 100 fetched) 11.6s 8.64/s eta 32s
+2026-11-29 15:31:32,589 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 150/375 (0 cached, 150 fetched) 17.6s 8.50/s eta 26s
+2026-11-29 15:31:38,080 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 200/375 (0 cached, 200 fetched) 23.1s 8.64/s eta 20s
+2026-11-29 15:31:43,720 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 250/375 (0 cached, 250 fetched) 28.8s 8.69/s eta 14s
+2026-11-29 15:31:49,925 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 300/375 (0 cached, 300 fetched) 35.0s 8.58/s eta 9s
+2026-11-29 15:31:55,788 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 350/375 (0 cached, 350 fetched) 40.8s 8.57/s eta 3s
+2026-11-29 15:31:58,621 INFO boxscore chunk 11/17 [2025-09-29..2025-11-27] 375/375 (0 cached, 375 fetched) 43.7s 8.59/s
+2026-11-29 15:31:58,621 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26]: 453 games
+2026-11-29 15:32:04,919 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 50/453 (0 cached, 50 fetched) 6.3s 7.94/s eta 51s
+2026-11-29 15:32:10,742 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 100/453 (0 cached, 100 fetched) 12.1s 8.25/s eta 43s
+2026-11-29 15:32:16,835 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 150/453 (0 cached, 150 fetched) 18.2s 8.24/s eta 37s
+2026-11-29 15:32:22,307 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 200/453 (0 cached, 200 fetched) 23.7s 8.44/s eta 30s
+2026-11-29 15:32:29,027 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 250/453 (0 cached, 250 fetched) 30.4s 8.22/s eta 25s
+2026-11-29 15:32:35,049 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 300/453 (0 cached, 300 fetched) 36.4s 8.24/s eta 19s
+2026-11-29 15:32:40,955 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 350/453 (0 cached, 350 fetched) 42.3s 8.27/s eta 12s
+2026-11-29 15:32:46,737 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 400/453 (0 cached, 400 fetched) 48.1s 8.31/s eta 6s
+2026-11-29 15:32:52,434 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 450/453 (0 cached, 450 fetched) 53.8s 8.36/s eta 0s
+2026-11-29 15:32:52,635 INFO boxscore chunk 12/17 [2025-11-28..2026-01-26] 453/453 (0 cached, 453 fetched) 54.0s 8.39/s
+2026-11-29 15:32:52,635 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27]: 323 games
+2026-11-29 15:32:59,100 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 50/323 (0 cached, 50 fetched) 6.5s 7.73/s eta 35s
+2026-11-29 15:33:05,118 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 100/323 (0 cached, 100 fetched) 12.5s 8.01/s eta 28s
+2026-11-29 15:33:11,390 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 150/323 (0 cached, 150 fetched) 18.8s 8.00/s eta 22s
+2026-11-29 15:33:17,194 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 200/323 (0 cached, 200 fetched) 24.6s 8.14/s eta 15s
+2026-11-29 15:33:22,624 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 250/323 (0 cached, 250 fetched) 30.0s 8.34/s eta 9s
+2026-11-29 15:33:28,684 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 300/323 (0 cached, 300 fetched) 36.0s 8.32/s eta 3s
+2026-11-29 15:33:31,462 INFO boxscore chunk 13/17 [2026-01-27..2026-03-27] 323/323 (0 cached, 323 fetched) 38.8s 8.32/s
+2026-11-29 15:33:31,462 INFO boxscore chunk 14/17 [2026-03-28..2026-05-26]: 235 games
+2026-11-29 15:33:37,875 INFO boxscore chunk 14/17 [2026-03-28..2026-05-26] 50/235 (0 cached, 50 fetched) 6.4s 7.80/s eta 24s
+2026-11-29 15:33:44,040 INFO boxscore chunk 14/17 [2026-03-28..2026-05-26] 100/235 (0 cached, 100 fetched) 12.6s 7.95/s eta 17s
+2026-11-29 15:33:49,458 INFO boxscore chunk 14/17 [2026-03-28..2026-05-26] 150/235 (0 cached, 150 fetched) 18.0s 8.34/s eta 10s
+2026-11-29 15:33:55,340 INFO boxscore chunk 14/17 [2026-03-28..2026-05-26] 200/235 (0 cached, 200 fetched) 23.9s 8.38/s eta 4s
+2026-11-29 15:33:59,300 INFO boxscore chunk 14/17 [2026-03-28..2026-05-26] 235/235 (0 cached, 235 fetched) 27.8s 8.44/s
+2026-11-29 15:33:59,300 INFO boxscore chunk 15/17 [2026-05-27..2026-07-25]: 8 games
+2026-11-29 15:34:00,262 INFO boxscore chunk 15/17 [2026-05-27..2026-07-25] 8/8 (0 cached, 8 fetched) 1.0s 8.32/s
+2026-11-29 15:34:00,262 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22]: 377 games
+2026-11-29 15:34:07,339 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 50/377 (0 cached, 50 fetched) 7.1s 7.07/s eta 46s
+2026-11-29 15:34:12,968 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 100/377 (0 cached, 100 fetched) 12.7s 7.87/s eta 35s
+2026-11-29 15:34:18,513 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 150/377 (0 cached, 150 fetched) 18.3s 8.22/s eta 28s
+2026-11-29 15:34:24,504 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 200/377 (0 cached, 200 fetched) 24.2s 8.25/s eta 21s
+2026-11-29 15:34:30,303 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 250/377 (0 cached, 250 fetched) 30.0s 8.32/s eta 15s
+2026-11-29 15:34:35,357 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 300/377 (0 cached, 300 fetched) 35.1s 8.55/s eta 9s
+2026-11-29 15:34:39,226 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 350/377 (0 cached, 350 fetched) 39.0s 8.98/s eta 3s
+2026-11-29 15:34:41,919 INFO boxscore chunk 16/17 [2026-09-24..2026-11-22] 377/377 (0 cached, 377 fetched) 41.7s 9.05/s
+2026-11-29 15:34:41,919 INFO boxscore chunk 17/17 [2026-11-23..2027-01-21]: 50 games
+2026-11-29 15:34:46,419 INFO boxscore chunk 17/17 [2026-11-23..2027-01-21] 50/50 (0 cached, 50 fetched) 4.5s 11.11/s
+boxscores: 100%|##########| 4619/4619 [09:06<00:00,  8.46game/s, cached=0, fetched=4619]
+2026-11-29 15:34:46,421 INFO boxscores resolved: 4619 requested in 17 chunk(s), 0 cache hits, 4619 fetched
+2026-11-29 15:34:50,177 INFO boxscore rows: 4619
+2026-11-29 15:34:50,178 INFO MoneyPuck download start: 17 season(s) [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+2026-11-29 15:34:51,525 INFO MoneyPuck download progress: 256 MB in 1s
+2026-11-29 15:34:51,751 INFO MoneyPuck download complete: 349.1 MB in 2s
+2026-11-29 15:35:41,344 INFO MoneyPuck historical player games: cached 2920620 rows for seasons [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+2026-11-29 15:35:41,345 INFO MoneyPuck download start: 1 season(s) [2025]
+2026-11-29 15:35:41,909 INFO MoneyPuck download complete: 22.5 MB in 1s
+2026-11-29 15:35:44,688 INFO MoneyPuck player games 2025: cached 188848 rows
+2026-11-29 15:35:44,689 INFO MoneyPuck download start: 1 season(s) [2026]
+2026-11-29 15:35:47,174 INFO MoneyPuck download complete: 7.4 MB in 2s
+2026-11-29 15:35:48,068 INFO MoneyPuck player games 2026: cached 61484 rows
+2026-11-29 15:35:57,801 INFO player ratings: combined 5on5+5on4+4on5+other inside each player-game (3170952 source rows -> 792738 player-games)
+2026-11-29 15:36:16,163 INFO player ratings: 792738 raw game rows -> 792738 rolling rows across 3103 players (0 bad/dropped source rows)
+2026-11-29 15:36:16,163 INFO player rating shrinkage arm: bayesian (k = 0.20 * mean prior-season ice time per position/situation)
+2026-11-29 15:36:16,163 INFO player rating metric: xpm (xg = individual offense; xpm = on-ice expected differential, signed); pool structure: combined; served rate: raw
+2026-11-29 15:36:16,495 INFO ESPN injury archive: 27652 row(s) over 226 captured snapshot(s), window 2026-09-28 21:50:57.483534 .. 2026-11-29 15:36:16.360535 — exclusions can bind only on games after the first captured snapshot
+2026-11-29 15:36:19,708 INFO injury id bridge: 22451/27652 reports matched (81.2%), 70 ambiguous, 5131 unmatched
+2026-11-29 15:36:32,620 INFO leave-events ledger: 16 event(s) loaded (0 refused; ledger as-of 2026-11-29T15:25:40.159384Z)
+2026-11-29 15:36:41,190 INFO pre-game lineup channel: 40281 interval(s)
+2026-11-29 15:36:41,190 INFO leave channel: 16 interval(s) (0 resolved by id, 15 by name, 1 unresolved; ledger as-of 2026-11-29 15:25:40.159384)
+2026-11-29 15:36:56,964 INFO team roster snapshot: 806 player-team row(s) across 32/32 team(s) through 2026-11-29T15:36:48.227015+00:00
+2026-11-29 15:36:56,966 INFO team roster snapshot applied: 806 player-team row(s) through 2026-11-29 15:36:48.227015+00:00
 /kaggle/working/sports_prediction_model/nhl-backend/backend/team_goal_ratings.py:445: SettingWithCopyWarning: 
 A value is trying to be set on a copy of a slice from a DataFrame.
 Try using .loc[row_indexer,col_indexer] = value instead
@@ -5074,146 +5074,146 @@ Try using .loc[row_indexer,col_indexer] = value instead
 
 See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
   block["net_rating_diff"] = home.map(net) - away.map(net)
-2026-11-28 19:13:06,848 INFO injury source 'espn': 630 stints bound through 2026-11-28 19:06:09.684353
-2026-11-28 19:13:06,963 INFO injury source 'pregame_lineups': 40211 stints bound through 2026-11-28 17:49:00
-2026-11-28 19:13:07,039 INFO injury source 'leave_events': 16 stints bound through 2026-11-28 18:58:32.689749
-2026-11-28 19:13:07,046 INFO player pool build: 9212 side-date(s), 40857 injury interval(s) -> healthy-pool rates
-2026-11-28 19:17:37,637 INFO player pool: 36231 rows, 40857 stints, 28795 player-removals across 9089 sides, il_bound=True, roster: 0 covered game(s) (-0 leavers +0 joiners), wrong-team guard dropped 7953, 248/9212 side(s) served >=1 position prior (no pool row)
-2026-11-28 19:17:44,175 INFO MoneyPuck download start: 1 season(s) [2026]
-2026-11-28 19:17:44,533 INFO MoneyPuck download complete: 7.2 MB in 0s
-2026-11-28 19:18:20,011 INFO player rating metric: xg (xg = individual offense; xpm = on-ice expected differential, signed); pool structure: combined; served rate: raw
-2026-11-28 19:18:20,465 INFO player pool build: 9212 side-date(s), 40857 injury interval(s) -> healthy-pool rates
-2026-11-28 19:22:57,621 INFO player pool: 36231 rows, 40857 stints, 28795 player-removals across 9089 sides, il_bound=True, roster: 0 covered game(s) (-0 leavers +0 joiners), wrong-team guard dropped 7953, 248/9212 side(s) served >=1 position prior (no pool row)
-2026-11-28 19:22:57,684 INFO feature frame: 4606 decided games, 144 columns
-2026-11-28 19:22:57,719 INFO feature coverage:
+2026-11-29 15:42:30,046 INFO injury source 'espn': 630 stints bound through 2026-11-29 15:36:16.360535
+2026-11-29 15:42:30,138 INFO injury source 'pregame_lineups': 40281 stints bound through 2026-11-29 00:14:45.826000
+2026-11-29 15:42:30,199 INFO injury source 'leave_events': 16 stints bound through 2026-11-29 15:25:40.159384
+2026-11-29 15:42:30,205 INFO player pool build: 9238 side-date(s), 40927 injury interval(s) -> healthy-pool rates
+2026-11-29 15:46:26,111 INFO player pool: 36332 rows, 40927 stints, 28898 player-removals across 9115 sides, il_bound=True, roster: 0 covered game(s) (-0 leavers +0 joiners), wrong-team guard dropped 7963, 251/9238 side(s) served >=1 position prior (no pool row)
+2026-11-29 15:46:31,639 INFO MoneyPuck download start: 1 season(s) [2026]
+2026-11-29 15:46:31,742 INFO MoneyPuck download complete: 7.4 MB in 0s
+2026-11-29 15:47:01,231 INFO player rating metric: xg (xg = individual offense; xpm = on-ice expected differential, signed); pool structure: combined; served rate: raw
+2026-11-29 15:47:01,580 INFO player pool build: 9238 side-date(s), 40927 injury interval(s) -> healthy-pool rates
+2026-11-29 15:51:02,101 INFO player pool: 36332 rows, 40927 stints, 28898 player-removals across 9115 sides, il_bound=True, roster: 0 covered game(s) (-0 leavers +0 joiners), wrong-team guard dropped 7963, 251/9238 side(s) served >=1 position prior (no pool row)
+2026-11-29 15:51:02,156 INFO feature frame: 4619 decided games, 144 columns
+2026-11-29 15:51:02,183 INFO feature coverage:
                     feature  n_games  coverage_pct      mean       std
-            off_rating_diff     4606         95.05 -0.000384  0.222973
-            def_rating_diff     4606         95.05  0.002196  0.198107
-            net_rating_diff     4606         95.05  0.001812  0.345493
-             rest_days_diff     4606         99.57  0.278020 12.890483
-         ewm_net_goals_diff     4606         99.57 -0.023501  1.448640
-        ewm_goal_share_diff     4606         99.57 -0.002107  0.132196
-           ga_per_game_diff     4606         99.57  0.019709  1.181114
-    shots_for_per_game_diff     4606         99.57 -0.114860  5.048425
-shots_against_per_game_diff     4606         99.57  0.070617  4.906180
-            pp_success_diff     4606         99.57 -0.001663  0.161107
-           faceoff_win_diff     4606         99.57  0.000274  0.060950
-          back_to_back_diff     4606         99.57 -0.094200  0.428867
-  nhl_giveaways_pg_ewm_diff     4606         99.57  0.028855  2.417890
-  nhl_takeaways_pg_ewm_diff     4606         99.57  0.000525  1.556810
-         goalie_sv_pct_diff     4606         98.05  0.001568  0.044988
-            goalie_gaa_diff     4606         98.05 -0.043765  1.348053
-         goalie_starts_diff     4606         98.05  0.775908 11.891604
-                is_playoffs     4606        100.00  0.055580  0.229133
-             net_rating_sum     4606         95.05  0.031086  0.357096
-         ewm_net_goals_home     4606         99.61 -0.011557  1.013687
-         ewm_net_goals_away     4606         99.67  0.010475  1.022554
-        ewm_goal_share_home     4606         99.61  0.498956  0.092159
-        ewm_goal_share_away     4606         99.67  0.500937  0.093937
-             rest_days_home     4606         99.61  4.084568 16.028242
-             rest_days_away     4606         99.67  3.842954 16.034004
-           ga_per_game_home     4606         99.61  3.104348  0.835258
-           ga_per_game_away     4606         99.67  3.085334  0.845129
-    shots_for_per_game_home     4606         99.61 28.601573  3.654098
-    shots_for_per_game_away     4606         99.67 28.717788  3.759355
-shots_against_per_game_home     4606         99.61 28.697450  3.648315
-shots_against_per_game_away     4606         99.67 28.632640  3.634685
-            pp_success_home     4606         99.61  0.211714  0.114116
-            pp_success_away     4606         99.67  0.213241  0.112006
-           faceoff_win_home     4606         99.61  0.500163  0.042125
-           faceoff_win_away     4606         99.67  0.499875  0.042309
-          back_to_back_home     4606         99.61  0.091979  0.289028
-          back_to_back_away     4606         99.67  0.186016  0.389162
-  nhl_giveaways_pg_ewm_home     4606         99.61 12.522582  3.856054
-  nhl_giveaways_pg_ewm_away     4606         99.67 12.488891  3.824433
-  nhl_takeaways_pg_ewm_home     4606         99.61  5.364461  1.547139
-  nhl_takeaways_pg_ewm_away     4606         99.67  5.367865  1.561855
-         goalie_sv_pct_home     4606         98.42  0.894204  0.031989
-         goalie_sv_pct_away     4606         98.59  0.892621  0.031597
-            goalie_gaa_home     4606         98.42  2.976695  0.943597
-            goalie_gaa_away     4606         98.59  3.022547  0.959788
-         goalie_starts_home     4606         98.42 21.936245 16.466652
-         goalie_starts_away     4606         98.59 21.138956 16.217121
-                    is_home     4606        100.00  1.000000  0.000000
-                pl_xpm_away     4606        100.00  0.201915  0.462984
-                pl_xpm_home     4606        100.00  0.192708  0.457787
-                pl_xpm_diff     4606        100.00 -0.009207  0.653736
-                 pl_xg_away     4606        100.00  0.726618  0.081661
-                 pl_xg_home     4606        100.00  0.724881  0.080203
-                 pl_xg_diff     4606        100.00 -0.001737  0.113870
-2026-11-28 19:22:57,727 INFO feature subset: {'applied': False, 'n_cols': 54, 'reason': 'no adopted state'}
+            off_rating_diff     4619         95.06 -0.000377  0.222887
+            def_rating_diff     4619         95.06  0.002404  0.197942
+            net_rating_diff     4619         95.06  0.002027  0.345254
+             rest_days_diff     4619         99.57  0.277234 12.872324
+         ewm_net_goals_diff     4619         99.57 -0.021641  1.447968
+        ewm_goal_share_diff     4619         99.57 -0.001946  0.132105
+           ga_per_game_diff     4619         99.57  0.017696  1.181969
+    shots_for_per_game_diff     4619         99.57 -0.112187  5.048633
+shots_against_per_game_diff     4619         99.57  0.068765  4.904398
+            pp_success_diff     4619         99.57 -0.001483  0.161028
+           faceoff_win_diff     4619         99.57  0.000220  0.060934
+          back_to_back_diff     4619         99.57 -0.093933  0.428797
+  nhl_giveaways_pg_ewm_diff     4619         99.57  0.029086  2.416550
+  nhl_takeaways_pg_ewm_diff     4619         99.57  0.000288  1.555002
+         goalie_sv_pct_diff     4619         98.05  0.001616  0.044985
+            goalie_gaa_diff     4619         98.05 -0.045248  1.348638
+         goalie_starts_diff     4619         98.05  0.769706 11.879166
+                is_playoffs     4619        100.00  0.055423  0.228829
+             net_rating_sum     4619         95.06  0.031101  0.356831
+         ewm_net_goals_home     4619         99.61 -0.010403  1.013633
+         ewm_net_goals_away     4619         99.68  0.009775  1.021972
+        ewm_goal_share_home     4619         99.61  0.499067  0.092155
+        ewm_goal_share_away     4619         99.68  0.500888  0.093873
+             rest_days_home     4619         99.61  4.076288 16.006359
+             rest_days_away     4619         99.68  3.835361 16.012007
+           ga_per_game_home     4619         99.61  3.103706  0.835347
+           ga_per_game_away     4619         99.68  3.086700  0.845126
+    shots_for_per_game_home     4619         99.61 28.599482  3.654724
+    shots_for_per_game_away     4619         99.68 28.713025  3.756868
+shots_against_per_game_home     4619         99.61 28.690263  3.648190
+shots_against_per_game_away     4619         99.68 28.627291  3.633374
+            pp_success_home     4619         99.61  0.211779  0.114017
+            pp_success_away     4619         99.68  0.213125  0.111958
+           faceoff_win_home     4619         99.61  0.500136  0.042106
+           faceoff_win_away     4619         99.68  0.499902  0.042360
+          back_to_back_home     4619         99.61  0.094327  0.292315
+          back_to_back_away     4619         99.68  0.188097  0.390832
+  nhl_giveaways_pg_ewm_home     4619         99.61 12.528784  3.853142
+  nhl_giveaways_pg_ewm_away     4619         99.68 12.494872  3.821569
+  nhl_takeaways_pg_ewm_home     4619         99.61  5.360240  1.547235
+  nhl_takeaways_pg_ewm_away     4619         99.68  5.363872  1.561759
+         goalie_sv_pct_home     4619         98.42  0.894178  0.031981
+         goalie_sv_pct_away     4619         98.59  0.892547  0.031635
+            goalie_gaa_home     4619         98.42  2.977085  0.943655
+            goalie_gaa_away     4619         98.59  3.024405  0.961180
+         goalie_starts_home     4619         98.42 21.904531 16.455097
+         goalie_starts_away     4619         98.59 21.113527 16.202135
+                    is_home     4619        100.00  1.000000  0.000000
+                pl_xpm_away     4619        100.00  0.201655  0.462818
+                pl_xpm_home     4619        100.00  0.193259  0.457954
+                pl_xpm_diff     4619        100.00 -0.008396  0.653356
+                 pl_xg_away     4619        100.00  0.726559  0.081634
+                 pl_xg_home     4619        100.00  0.724892  0.080200
+                 pl_xg_diff     4619        100.00 -0.001666  0.113803
+2026-11-29 15:51:02,190 INFO feature subset: {'applied': False, 'n_cols': 54, 'reason': 'no adopted state'}
 
 ----------------------------------------------------------------------
   PHASE 4 - walk-forward fold generation
 ----------------------------------------------------------------------
 
-2026-11-28 19:22:57,814 WARNING OOF validation population is thin on 23 of 100 window(s) (< MIN_VAL_FOLD_GAMES=40 games): [2024-01-30..2024-02-09 n=28 regular], [2024-04-21..2024-04-27 n=25 postseason], [2024-04-28..2024-05-04 n=16 postseason], [2024-05-05..2024-05-11 n=13 postseason], [2024-05-12..2024-05-18 n=12 postseason], +18 more - retained for evidence, but PROVISIONAL: excluded from pooled metrics, blend weights and calibration (playoff weeks and season ramps are the usual cause)
-2026-11-28 19:22:57,818 INFO OOF season-type split: 22 window(s) carry postseason games (256 rows); their playoff rows are reported as oof_postseason and never grade the blend
-2026-11-28 19:22:57,889 INFO fold geometry:
-  eligible settled games : 4606
-  game date range        : 2023-10-10 .. 2026-11-27
+2026-11-29 15:51:02,256 WARNING OOF validation population is thin on 22 of 100 window(s) (< MIN_VAL_FOLD_GAMES=40 games): [2024-01-30..2024-02-09 n=28 regular], [2024-04-21..2024-04-27 n=25 postseason], [2024-04-28..2024-05-04 n=16 postseason], [2024-05-05..2024-05-11 n=13 postseason], [2024-05-12..2024-05-18 n=12 postseason], +17 more - retained for evidence, but PROVISIONAL: excluded from pooled metrics, blend weights and calibration (playoff weeks and season ramps are the usual cause)
+2026-11-29 15:51:02,260 INFO OOF season-type split: 22 window(s) carry postseason games (256 rows); their playoff rows are reported as oof_postseason and never grade the blend
+2026-11-29 15:51:02,313 INFO fold geometry:
+  eligible settled games : 4619
+  game date range        : 2023-10-10 .. 2026-11-28
   warm-up                : 30 days (MLB-style; first OOF validation 2023-11-09)
-  last OOF validation    : 2026-11-27 (last of 100 windows, fold_id 99, n_val=29)
+  last OOF validation    : 2026-11-28 (last of 100 windows, fold_id 99, n_val=42)
   validation windows     : 100 (7-observed-date, non-overlapping, expanding training)
   training observations  : 192 (first) .. 4577 (last)
-  validation observations: 4414
-2026-11-28 19:22:57,891 INFO folds: {"n_folds": 100, "first_val_start": "2023-11-09", "last_val_end": "2026-11-27", "min_train": 192, "max_train": 4577, "total_val_games": 4414, "n_candidates": 100, "dropped_windows": 0, "dropped_games": 0, "provisional_windows": 23, "provisional_games": 360, "postseason_windows": 22, "min_val_fold_games": 40} (oof_* blocks: computed after Phase 5)
-2026-11-28 19:22:57,891 INFO OOF reach: 4414 of 4606 eligible games validated (95.8%)
+  validation observations: 4427
+2026-11-29 15:51:02,314 INFO folds: {"n_folds": 100, "first_val_start": "2023-11-09", "last_val_end": "2026-11-28", "min_train": 192, "max_train": 4577, "total_val_games": 4427, "n_candidates": 100, "dropped_windows": 0, "dropped_games": 0, "provisional_windows": 22, "provisional_games": 331, "postseason_windows": 22, "min_val_fold_games": 40} (oof_* blocks: computed after Phase 5)
+2026-11-29 15:51:02,315 INFO OOF reach: 4427 of 4619 eligible games validated (95.8%)
 
 ----------------------------------------------------------------------
   PHASE 5 - moneyline walk-forward OOF
 ----------------------------------------------------------------------
 
-2026-11-28 19:23:21,522 INFO moneyline OOF fold 25/100
-2026-11-28 19:23:52,907 INFO moneyline OOF fold 50/100
-2026-11-28 19:24:31,526 INFO moneyline OOF fold 75/100
-2026-11-28 19:25:20,952 INFO moneyline OOF fold 100/100
-2026-11-28 19:25:20,969 INFO moneyline member OOF (weight-earning evidence): xgboost ll=0.67121, lightgbm ll=0.67032, elasticnet ll=0.66790 | rolling-blend pooled logloss 0.66772 | xgb causal fold budgets: median 152 over 100 fold(s), range 1-687
-2026-11-28 19:25:20,970 WARNING moneyline blend: xgboost earned 0.000 weight (member pooled logloss 0.67121 vs best other 0.66790) — no simplex blend of the members beats dropping it on this machine's OOF; the evidence lines above are the audit trail
-2026-11-28 19:25:20,970 INFO moneyline OOF complete: 100 fold(s), 4414 scored row(s), 4045 grading / 256 postseason / 360 provisional, final weights elasticnet=0.707, lightgbm=0.293, xgboost=0.000
-2026-11-28 19:25:20,972 INFO Published blend: 4414 OOF rows retain strictly-prior fold weights — headline metrics grade the causal rolling blend; final serving weights {'elasticnet': '70.7%', 'lightgbm': '29.3%', 'xgboost': '0.0%'} replay only in p_ensemble_retrospective (not OOF)
-2026-11-28 19:25:20,990 INFO moneyline OOF rows: 4414; adaptive weights: {"elasticnet": 0.707, "lightgbm": 0.293, "xgboost": 0.0}
+2026-11-29 15:51:23,317 INFO moneyline OOF fold 25/100
+2026-11-29 15:51:48,864 INFO moneyline OOF fold 50/100
+2026-11-29 15:52:20,628 INFO moneyline OOF fold 75/100
+2026-11-29 15:53:06,507 INFO moneyline OOF fold 100/100
+2026-11-29 15:53:06,521 INFO moneyline member OOF (weight-earning evidence): xgboost ll=0.67140, lightgbm ll=0.67057, elasticnet ll=0.66802 | rolling-blend pooled logloss 0.66788 | xgb causal fold budgets: median 152 over 100 fold(s), range 1-687
+2026-11-29 15:53:06,521 WARNING moneyline blend: xgboost earned 0.000 weight (member pooled logloss 0.67140 vs best other 0.66802) — no simplex blend of the members beats dropping it on this machine's OOF; the evidence lines above are the audit trail
+2026-11-29 15:53:06,522 INFO moneyline OOF complete: 100 fold(s), 4427 scored row(s), 4087 grading / 256 postseason / 331 provisional, final weights elasticnet=0.720, lightgbm=0.280, xgboost=0.000
+2026-11-29 15:53:06,523 INFO Published blend: 4427 OOF rows retain strictly-prior fold weights — headline metrics grade the causal rolling blend; final serving weights {'elasticnet': '72.0%', 'lightgbm': '28.0%', 'xgboost': '0.0%'} replay only in p_ensemble_retrospective (not OOF)
+2026-11-29 15:53:06,538 INFO moneyline OOF rows: 4427; adaptive weights: {"elasticnet": 0.72, "lightgbm": 0.28, "xgboost": 0.0}
 
 ----------------------------------------------------------------------
   PHASE 6-7 - goal margin/total distribution OOF
 ----------------------------------------------------------------------
 
-2026-11-28 19:25:56,246 INFO score-ensemble OOF fold 25/100
-2026-11-28 19:26:40,735 INFO score-ensemble OOF fold 50/100
-2026-11-28 19:27:32,917 INFO score-ensemble OOF fold 75/100
-2026-11-28 19:28:32,839 INFO score-ensemble OOF fold 100/100
-2026-11-28 19:28:32,875 INFO score-ensemble serving weights (OOF-earned): {'elasticnet': 0.0457, 'lightgbm': 0.9543, 'xgboost': 0.0}
-2026-11-28 19:28:32,875 INFO run-line feature contract: strict_active_moneyline, 54 active moneyline feature(s) + 2 tree categorical(s) = 56 fitted column(s), resolved via moneyline.member_matrix('lightgbm')
-2026-11-28 19:28:32,875 INFO run-line OOF folds: 100 (shared with the moneyline walk-forward)
-2026-11-28 19:28:32,877 INFO run-line fit check (MLB diagnostics shape): home pearson 0.9536 dev 1.05616 (baseline 1.08213) | away pearson 0.9850 dev 1.10670 (baseline 1.12224)
+2026-11-29 15:53:35,811 INFO score-ensemble OOF fold 25/100
+2026-11-29 15:54:13,680 INFO score-ensemble OOF fold 50/100
+2026-11-29 15:54:59,196 INFO score-ensemble OOF fold 75/100
+2026-11-29 15:55:51,447 INFO score-ensemble OOF fold 100/100
+2026-11-29 15:55:51,476 INFO score-ensemble serving weights (OOF-earned): {'elasticnet': 0.0426, 'lightgbm': 0.9574, 'xgboost': 0.0}
+2026-11-29 15:55:51,477 INFO run-line feature contract: strict_active_moneyline, 54 active moneyline feature(s) + 2 tree categorical(s) = 56 fitted column(s), resolved via moneyline.member_matrix('lightgbm')
+2026-11-29 15:55:51,477 INFO run-line OOF folds: 100 (shared with the moneyline walk-forward)
+2026-11-29 15:55:51,479 INFO run-line fit check (MLB diagnostics shape): home pearson 0.9551 dev 1.05717 (baseline 1.08302) | away pearson 0.9832 dev 1.10523 (baseline 1.12133)
 
 ----------------------------------------------------------------------
   PHASE 8 - calibration
 ----------------------------------------------------------------------
 
-2026-11-28 19:28:33,290 INFO prequential per-fold calibration: 4 fitted, 96 identity (folds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99]: served uncalibrated — thin start [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] lacks fittable prior OOF rows; gated [10, 11, 12, 13, 14, 15, 17, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99] had prior evidence but no out-of-sample gain)
-2026-11-28 19:28:33,290 INFO prequential calib gate (nested holdout): 4 of 100 folds kept a map — candidate fitted on the earlier 75% of prior OOF evidence, scored against raw on the most recent slice (>= 200 rows), kept only if out-of-sample logloss beat raw by > 5e-03 nats
-2026-11-28 19:28:33,323 INFO folds oof blocks: {"oof_regular": {"n": 4045, "auc": 0.618066806976086, "logloss": 0.6681498144648657, "brier": 0.23781785083379967, "ece": 0.009961942911279017, "sufficient": true}, "oof_postseason": {"n": 256, "auc": 0.6270554434867658, "logloss": 0.6695530807054426, "brier": 0.23843673276423102, "ece": 0.04181476319409098, "sufficient": true}, "oof_provisional": {"n": 360, "auc": 0.590781389892254, "logloss": 0.6925577362242683, "brier": 0.24709439620024165, "ece": 0.038294086095552356, "sufficient": true}, "oof_all": {"n": 4414, "auc": 0.6159228011687028, "logloss": 0.6700458177707985, "brier": 0.238528066303395, "ece": 0.011616093894112245, "sufficient": true}}
-2026-11-28 19:28:33,329 INFO final pooled calibrator: identity (raw blend is served); same causal gate: gated_no_gain
+2026-11-29 15:55:51,919 INFO prequential per-fold calibration: 4 fitted, 96 identity (folds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99]: served uncalibrated — thin start [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] lacks fittable prior OOF rows; gated [10, 11, 12, 13, 14, 15, 17, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99] had prior evidence but no out-of-sample gain)
+2026-11-29 15:55:51,919 INFO prequential calib gate (nested holdout): 4 of 100 folds kept a map — candidate fitted on the earlier 75% of prior OOF evidence, scored against raw on the most recent slice (>= 200 rows), kept only if out-of-sample logloss beat raw by > 5e-03 nats
+2026-11-29 15:55:51,951 INFO folds oof blocks: {"oof_regular": {"n": 4087, "auc": 0.6177284200020732, "logloss": 0.6683062731006503, "brier": 0.23790097049027437, "ece": 0.011655185316502838, "sufficient": true}, "oof_postseason": {"n": 256, "auc": 0.6275444709334311, "logloss": 0.6696556474283296, "brier": 0.23848605232252623, "ece": 0.04191283528855502, "sufficient": true}, "oof_provisional": {"n": 331, "auc": 0.5949561403508772, "logloss": 0.691082932617425, "brier": 0.24612472980631428, "ece": 0.02846741985833675, "sufficient": true}, "oof_all": {"n": 4427, "auc": 0.616100384435299, "logloss": 0.6699143399315916, "brier": 0.23846934599664366, "ece": 0.012370433143879233, "sufficient": true}}
+2026-11-29 15:55:51,960 INFO final pooled calibrator: identity (raw blend is served); same causal gate: gated_no_gain
 
 ----------------------------------------------------------------------
   PHASE 9 - evaluation / diagnostics
 ----------------------------------------------------------------------
 
-2026-11-28 19:28:33,344 INFO moneyline OOF raw:    {"n": 4045, "auc": 0.6183079176359093, "logloss": 0.6677202446208247, "brier": 0.237663350819764, "ece": 0.007712147041276805, "calibrator_gated_out": true} (causal rolling blend)
-2026-11-28 19:28:33,352 INFO moneyline retrospective final-weight replay (NOT OOF / not selection evidence): {"n": 4045, "auc": 0.6188280471144261, "logloss": 0.667405198645153, "brier": 0.23751671964645044, "ece": 0.009295012456784003}
-2026-11-28 19:28:33,353 INFO moneyline OOF calib:  {"n": 4045, "auc": 0.618066806976086, "logloss": 0.6681498144648657, "brier": 0.23781785083379967, "ece": 0.009961942911279017} (prequential per-fold layer; the pooled calibrator is what serves the slate)
-2026-11-28 19:28:33,353 WARNING prequential calibration layer measures WORSE than raw on logloss and brier and ece (logloss 0.66772->0.66815, brier 0.23766->0.23782, ece 0.00771->0.00996) — per-fold Platt fit on rolling prior evidence is adding variance without signal; final serving uses the same prior-evidence gate at the next origin
-2026-11-28 19:28:33,375 INFO   member xgboost       w=0.000 auc=0.6082 brier=0.2393
-2026-11-28 19:28:33,375 INFO   member lightgbm      w=0.293 auc=0.6091 brier=0.2389
-2026-11-28 19:28:33,375 INFO   member elasticnet    w=0.707 auc=0.6183 brier=0.2378
+2026-11-29 15:55:51,979 INFO moneyline OOF raw:    {"n": 4087, "auc": 0.617959967889455, "logloss": 0.6678813195857902, "brier": 0.23774809589618448, "ece": 0.010364327043796029, "calibrator_gated_out": true} (causal rolling blend)
+2026-11-29 15:55:51,987 INFO moneyline retrospective final-weight replay (NOT OOF / not selection evidence): {"n": 4087, "auc": 0.6185489022870326, "logloss": 0.6675663770084034, "brier": 0.2376017605654345, "ece": 0.011252712478959221}
+2026-11-29 15:55:51,987 INFO moneyline OOF calib:  {"n": 4087, "auc": 0.6177284200020732, "logloss": 0.6683062731006503, "brier": 0.23790097049027437, "ece": 0.011655185316502838} (prequential per-fold layer; the pooled calibrator is what serves the slate)
+2026-11-29 15:55:51,988 WARNING prequential calibration layer measures WORSE than raw on logloss and brier and ece (logloss 0.66788->0.66831, brier 0.23775->0.23790, ece 0.01036->0.01166) — per-fold Platt fit on rolling prior evidence is adding variance without signal; final serving uses the same prior-evidence gate at the next origin
+2026-11-29 15:55:52,015 INFO   member xgboost       w=0.000 auc=0.6078 brier=0.2394
+2026-11-29 15:55:52,016 INFO   member lightgbm      w=0.280 auc=0.6086 brier=0.2390
+2026-11-29 15:55:52,017 INFO   member elasticnet    w=0.720 auc=0.6180 brier=0.2378
 
 ----------------------------------------------------------------------
   PHASE 10 - final full-history refit
 ----------------------------------------------------------------------
 
-2026-11-28 19:28:38,209 INFO final moneyline policy: xgb 145 fixed rounds from 100 prior probe(s); shared fit representation/categoricals
-2026-11-28 19:28:40,693 INFO final refit: 3 moneyline member(s) ['elasticnet', 'lightgbm', 'xgboost'] + 1 distribution regressor on 4606 decided games
+2026-11-29 15:55:56,222 INFO final moneyline policy: xgb 145 fixed rounds from 100 prior probe(s); shared fit representation/categoricals
+2026-11-29 15:55:58,308 INFO final refit: 3 moneyline member(s) ['elasticnet', 'lightgbm', 'xgboost'] + 1 distribution regressor on 4619 decided games
 
 ----------------------------------------------------------------------
   PHASE 11 - current-slate serving
@@ -9971,82 +9971,85 @@ Try using .loc[row_indexer,col_indexer] = value instead
 
 See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
   block["net_rating_diff"] = home.map(net) - away.map(net)
-2026-11-28 19:35:01,708 INFO player pool build: 26 side-date(s), 40857 injury interval(s) -> healthy-pool rates
-2026-11-28 19:39:25,054 INFO player pool: 101 rows, 40857 stints, 83 player-removals across 26 sides, il_bound=True, roster: 13 covered game(s) (-0 leavers +0 joiners), wrong-team guard dropped 10, 3/26 side(s) served >=1 position prior (no pool row)
-2026-11-28 19:39:31,605 INFO MoneyPuck download start: 1 season(s) [2026]
-2026-11-28 19:39:31,962 INFO MoneyPuck download complete: 7.2 MB in 0s
-2026-11-28 19:40:07,535 INFO player pool build: 26 side-date(s), 40857 injury interval(s) -> healthy-pool rates
-2026-11-28 19:44:19,906 INFO player pool: 101 rows, 40857 stints, 83 player-removals across 26 sides, il_bound=True, roster: 13 covered game(s) (-0 leavers +0 joiners), wrong-team guard dropped 10, 3/26 side(s) served >=1 position prior (no pool row)
-2026-11-28 19:44:20,116 INFO slate build + predict + distribution: 13 game(s) 939.4s
-2026-11-28 19:44:20,120 INFO slate games: 13
-2026-11-28 19:44:37,887 INFO causal_distribution_frame: 4414 rows over 100 origins (n_draws=50000)
-2026-11-28 19:44:38,101 INFO causal_distribution_frame: origin 0/100 (0.2s)
-2026-11-28 19:44:48,299 INFO causal_distribution_frame: origin 25/100 (10.4s)
-2026-11-28 19:45:05,378 INFO causal_distribution_frame: origin 50/100 (27.5s)
-2026-11-28 19:45:29,669 INFO causal_distribution_frame: origin 75/100 (51.8s)
-2026-11-28 19:46:18,051 INFO split-skew distribution OOF: {"method": "causal_split_skew_crps_mc", "roi_verified": false, "totals": {"n": 4414, "n_pushes": 0, "crps": 1.2860928114961487, "auc": 0.5523735309487656, "logloss": 0.6882023170456998, "logscore": 0.6882023170456998, "brier": 0.2475319033711826, "predicted_mean": 0.4995897100135931, "actual_win_rate": 0.493656547349343, "ece_cover": 0.007921762573629384, "reliability": [{"n": 2259, "predicted": 0.4593084639220894, "actual": 0.4457724656927844, "gap": 0.013535998229305013}, {"n": 2154, "predicted": 0.5417815877437325, "actual": 0.5436397400185701, "gap": -0.0018581522748375434}, {"n": 1, "predicted": 0.61362, "actual": 1.0, "gap": -0.38637999999999995}], "calibration_in_the_large": 0.005933162664250091, "threshold_policy": "closest_half_point_to_model_50_percent"}, "run_line": {"n": 4414, "n_pushes": 0, "crps": 1.441430675710376, "auc": 0.5687978885905048, "logloss": 0.6861567881396251, "logscore": 0.6861567881396251, "brier": 0.24652315536193933, "predicted_mean": 0.5095913230629814, "actual_win_rate": 0.5029451744449479, "ece_cover": 0.012708096964204758, "reliability": [{"n": 175, "predicted": 0.393016, "actual": 0.38857142857142857, "gap": 0.004444571428571409}, {"n": 1618, "predicted": 0.45273480840543884, "actual": 0.45859085290482077, "gap": -0.005856044499381929}, {"n": 2393, "predicted": 0.5474036857501045, "actual": 0.5298788132051818, "gap": 0.01752487254492263}, {"n": 228, "predicted": 0.6056857894736843, "actual": 0.6228070175438597, "gap": -0.017121228070175354}], "calibration_in_the_large": 0.006646148618033476, "threshold_policy": "closest_half_point_to_model_50_percent"}, "derived_moneyline": {"n": 4414, "n_ties": 0, "auc": 0.6039790220118089, "logloss": 0.6738344307523441, "brier": 0.24052559385727232, "settlement": "final_score_no_tie"}, "fixed_thresholds": {"total_5.0": {"n": 4414, "auc": 0.5107699853380849, "logloss": 0.6849962704192071, "brier": 0.2459408072444948, "reliability": [{"n": 1, "predicted": 0.38402000000000003, "actual": 1.0}, {"n": 9, "predicted": 0.47293999999999997, "actual": 0.5555555555555556}, {"n": 4126, "predicted": 0.5577200436257878, "actual": 0.5613184682501212}, {"n": 277, "predicted": 0.6191774007220217, "actual": 0.5992779783393501}, {"n": 1, "predicted": 0.70346, "actual": 1.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "total_6.0": {"n": 4414, "auc": 0.506782652520499, "logloss": 0.6886538642431302, "brier": 0.24774409294046212, "reliability": [{"n": 1, "predicted": 0.27381999999999995, "actual": 1.0}, {"n": 94, "predicted": 0.39161191489361713, "actual": 0.46808510638297873}, {"n": 4118, "predicted": 0.44497313744536177, "actual": 0.4470616804273919}, {"n": 200, "predicted": 0.5150758999999999, "actual": 0.49}, {"n": 1, "predicted": 0.60138, "actual": 1.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "total_7.0": {"n": 4414, "auc": 0.5010875311116496, "logloss": 0.5611248311590507, "brier": 0.18683373702763933, "reliability": [{"n": 38, "predicted": 0.18817105263157893, "actual": 0.21052631578947367}, {"n": 4233, "predicted": 0.24028935506732815, "actual": 0.247578549492086}, {"n": 141, "predicted": 0.31290014184397164, "actual": 0.2695035460992908}, {"n": 2, "predicted": 0.40530999999999995, "actual": 0.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "margin_-1.5": {"n": 4414, "auc": 0.595616443683883, "logloss": 0.5746591292351302, "brier": 0.1938592762614409, "reliability": [{"n": 44, "predicted": 0.573039090909091, "actual": 0.6136363636363636}, {"n": 842, "predicted": 0.6670858432304038, "actual": 0.6365795724465558}, {"n": 2786, "predicted": 0.7502930868628858, "actual": 0.7304379038047379}, {"n": 740, "predicted": 0.8261364864864866, "actual": 0.8297297297297297}, {"n": 2, "predicted": 0.90574, "actual": 1.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "margin_0.5": {"n": 4414, "auc": 0.6039790220118089, "logloss": 0.6738344307523441, "brier": 0.24052559385727232, "reliability": [{"n": 90, "predicted": 0.3744544444444444, "actual": 0.3111111111111111}, {"n": 1078, "predicted": 0.4620705565862709, "actual": 0.4554730983302412}, {"n": 2313, "predicted": 0.5473405706874189, "actual": 0.5287505404236922}, {"n": 868, "predicted": 0.6339898156682027, "actual": 0.6808755760368663}, {"n": 65, "predicted": 0.7200603076923076, "actual": 0.7076923076923077}], "event": "strict_exceedance_including_push_as_nonwin"}, "margin_1.5": {"n": 4414, "auc": 0.5947332903683777, "logloss": 0.6187945275637668, "brier": 0.21425844078396014, "reliability": [{"n": 100, "predicted": 0.18328200000000003, "actual": 0.15}, {"n": 1674, "predicted": 0.26307879330943845, "actual": 0.26224611708482676}, {"n": 2064, "predicted": 0.34531124031007754, "actual": 0.34738372093023256}, {"n": 537, "predicted": 0.43400901303538175, "actual": 0.46368715083798884}, {"n": 39, "predicted": 0.5245692307692307, "actual": 0.5128205128205128}], "event": "strict_exceedance_including_push_as_nonwin"}}, "conditional_crps": {"season_2023": {"n": 1208, "total": 1.2870706284665563, "margin": 1.4564008096096028}, "season_2024": {"n": 1398, "total": 1.2972389663690989, "margin": 1.447313785806867}, "season_2025": {"n": 1394, "total": 1.2743015795374464, "margin": 1.4264484727959827}, "season_2026": {"n": 414, "total": 1.2853040432299516, "margin": 1.4283308718396135}}}
-2026-11-28 19:46:18,051 INFO sealed holdout gate: {"cutoff": "2026-11-06", "n_pre": 4261, "n_holdout": 153, "holdout_days": 21, "fitted_on": "strictly prior pre-holdout origins"}
+2026-11-29 16:02:01,663 INFO player pool build: 4 side-date(s), 40927 injury interval(s) -> healthy-pool rates
+2026-11-29 16:06:03,896 INFO player pool: 16 rows, 40927 stints, 17 player-removals across 4 sides, il_bound=True, roster: 2 covered game(s) (-0 leavers +0 joiners), wrong-team guard dropped 2, 0/4 side(s) served >=1 position prior (no pool row)
+2026-11-29 16:06:09,586 INFO MoneyPuck download start: 1 season(s) [2026]
+2026-11-29 16:06:09,766 INFO MoneyPuck download complete: 7.4 MB in 0s
+2026-11-29 16:06:40,441 INFO player pool build: 4 side-date(s), 40927 injury interval(s) -> healthy-pool rates
+2026-11-29 16:10:35,973 INFO player pool: 16 rows, 40927 stints, 17 player-removals across 4 sides, il_bound=True, roster: 2 covered game(s) (-0 leavers +0 joiners), wrong-team guard dropped 2, 0/4 side(s) served >=1 position prior (no pool row)
+2026-11-29 16:10:36,107 INFO slate build + predict + distribution: 2 game(s) 877.8s
+2026-11-29 16:10:36,110 INFO slate games: 2
+2026-11-29 16:10:54,515 INFO causal_distribution_frame: 4427 rows over 100 origins (n_draws=50000)
+2026-11-29 16:10:54,732 INFO causal_distribution_frame: origin 0/100 (0.2s)
+2026-11-29 16:11:05,823 INFO causal_distribution_frame: origin 25/100 (11.3s)
+2026-11-29 16:11:24,069 INFO causal_distribution_frame: origin 50/100 (29.6s)
+2026-11-29 16:11:48,869 INFO causal_distribution_frame: origin 75/100 (54.4s)
+2026-11-29 16:12:39,072 INFO split-skew distribution OOF: {"method": "causal_split_skew_crps_mc", "roi_verified": false, "totals": {"n": 4427, "n_pushes": 0, "crps": 1.2872457711259997, "auc": 0.5566815144766147, "logloss": 0.6876754551038325, "logscore": 0.6876754551038325, "brier": 0.24726955867784056, "predicted_mean": 0.49912765755590693, "actual_win_rate": 0.49288457194488366, "ece_cover": 0.010312179805737443, "reliability": [{"n": 2284, "predicted": 0.4591265674255692, "actual": 0.44308231173380036, "gap": 0.016044255691768816}, {"n": 2142, "predicted": 0.5417270961718021, "actual": 0.545751633986928, "gap": -0.004024537815125906}, {"n": 1, "predicted": 0.61362, "actual": 1.0, "gap": -0.38637999999999995}], "calibration_in_the_large": 0.006243085611023269, "threshold_policy": "closest_half_point_to_model_50_percent"}, "run_line": {"n": 4427, "n_pushes": 0, "crps": 1.4400238229140276, "auc": 0.5705891489766444, "logloss": 0.685754536503061, "logscore": 0.685754536503061, "brier": 0.24632470179137114, "predicted_mean": 0.5099416941495369, "actual_win_rate": 0.5032753557714028, "ece_cover": 0.011053029139371996, "reliability": [{"n": 174, "predicted": 0.39330264367816087, "actual": 0.39080459770114945, "gap": 0.0024980459770114205}, {"n": 1620, "predicted": 0.45300937037037037, "actual": 0.4580246913580247, "gap": -0.005015320987654337}, {"n": 2398, "predicted": 0.5474508590492076, "actual": 0.5312760633861552, "gap": 0.016174795663052466}, {"n": 235, "predicted": 0.6060207659574468, "actual": 0.6127659574468085, "gap": -0.0067451914893617015}], "calibration_in_the_large": 0.006666338378134129, "threshold_policy": "closest_half_point_to_model_50_percent"}, "derived_moneyline": {"n": 4427, "n_ties": 0, "auc": 0.6045011993067021, "logloss": 0.6736100740151135, "brier": 0.24042025420465327, "settlement": "final_score_no_tie"}, "fixed_thresholds": {"total_5.0": {"n": 4427, "auc": 0.5104348017261154, "logloss": 0.6852018331527612, "brier": 0.2460430503520217, "reliability": [{"n": 1, "predicted": 0.38402000000000003, "actual": 1.0}, {"n": 9, "predicted": 0.47293999999999997, "actual": 0.5555555555555556}, {"n": 4139, "predicted": 0.5577242522348393, "actual": 0.5605218651848273}, {"n": 277, "predicted": 0.6191754512635379, "actual": 0.5992779783393501}, {"n": 1, "predicted": 0.70346, "actual": 1.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "total_6.0": {"n": 4427, "auc": 0.5067146376440398, "logloss": 0.6885699114827415, "brier": 0.24770219958897668, "reliability": [{"n": 1, "predicted": 0.27381999999999995, "actual": 1.0}, {"n": 92, "predicted": 0.3914128260869566, "actual": 0.4891304347826087}, {"n": 4133, "predicted": 0.44494477135252847, "actual": 0.4461650133075248}, {"n": 200, "predicted": 0.5150749, "actual": 0.49}, {"n": 1, "predicted": 0.60138, "actual": 1.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "total_7.0": {"n": 4427, "auc": 0.500897888566612, "logloss": 0.5613360029282441, "brier": 0.18692813717461035, "reliability": [{"n": 39, "predicted": 0.1884620512820513, "actual": 0.20512820512820512}, {"n": 4245, "predicted": 0.24028933333333333, "actual": 0.24782096584216726}, {"n": 141, "predicted": 0.3128988652482269, "actual": 0.2695035460992908}, {"n": 2, "predicted": 0.40530999999999995, "actual": 0.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "margin_-1.5": {"n": 4427, "auc": 0.5962032827572394, "logloss": 0.5738764694647294, "brier": 0.19352471193629997, "reliability": [{"n": 45, "predicted": 0.5737239999999999, "actual": 0.6}, {"n": 839, "predicted": 0.6669849821215733, "actual": 0.6388557806912991}, {"n": 2784, "predicted": 0.7499390301724137, "actual": 0.7309626436781609}, {"n": 757, "predicted": 0.8257105944517834, "actual": 0.8269484808454426}, {"n": 2, "predicted": 0.9058299999999999, "actual": 1.0}], "event": "strict_exceedance_including_push_as_nonwin"}, "margin_0.5": {"n": 4427, "auc": 0.6045011993067021, "logloss": 0.6736100740151135, "brier": 0.24042025420465327, "reliability": [{"n": 90, "predicted": 0.374262, "actual": 0.3111111111111111}, {"n": 1086, "predicted": 0.46221292817679555, "actual": 0.4576427255985267}, {"n": 2314, "predicted": 0.5474196888504754, "actual": 0.5298184961106309}, {"n": 869, "predicted": 0.6338738089758343, "actual": 0.6743383199079401}, {"n": 68, "predicted": 0.7196158823529412, "actual": 0.7352941176470589}], "event": "strict_exceedance_including_push_as_nonwin"}, "margin_1.5": {"n": 4427, "auc": 0.5944911321922045, "logloss": 0.6185784690598924, "brier": 0.21415268083279873, "reliability": [{"n": 100, "predicted": 0.18314539999999999, "actual": 0.15}, {"n": 1676, "predicted": 0.26301079952267303, "actual": 0.26431980906921243}, {"n": 2078, "predicted": 0.345332531280077, "actual": 0.34600577478344563}, {"n": 531, "predicted": 0.4342026741996234, "actual": 0.4576271186440678}, {"n": 42, "predicted": 0.5231980952380952, "actual": 0.5476190476190477}], "event": "strict_exceedance_including_push_as_nonwin"}}, "conditional_crps": {"season_2023": {"n": 1208, "total": 1.2870712239894042, "margin": 1.4563617695185431}, "season_2024": {"n": 1398, "total": 1.2972469035261802, "margin": 1.4470781477321888}, "season_2025": {"n": 1394, "total": 1.2744864414941177, "margin": 1.426272576896413}, "season_2026": {"n": 427, "total": 1.296650397244028, "margin": 1.4156000555943795}}}
+2026-11-29 16:12:39,073 INFO sealed holdout gate: {"cutoff": "2026-11-07", "n_pre": 4264, "n_holdout": 163, "holdout_days": 21, "fitted_on": "strictly prior pre-holdout origins"}
 
 ----------------------------------------------------------------------
   PHASE 12 - artifact persistence
 ----------------------------------------------------------------------
 
-2026-11-28 19:46:24,361 INFO serve quotes: 13/13 game(s) priced (refreshed), oldest quote 30.8 min against a 10-min bar
-2026-11-28 19:46:24,362 WARNING serve quotes: oldest quote is 30.8 min old after the refresh - the feed is lagging, so the card carries the last number it published, not a fresh one
-2026-11-28 19:46:24,820 INFO cards history store: 4414 rows (0 added this run) -> nhl_production_cards_history.csv
-2026-11-28 19:46:24,942 INFO injury history artifact: 27531 rows over 225 captured snapshot(s) (2026-09-28 21:50:57.483534+00:00 .. 2026-11-28 19:06:09.684353+00:00) -> nhl_injury_snapshot_history.parquet
-2026-11-28 19:46:33,473 INFO phase-12 writers: power-rankings + markets csv 8.5s
-2026-11-28 19:46:35,359 INFO phase-12 writers: monitor json 1.9s
-2026-11-28 19:46:35,603 INFO phase-12 writers: oof stores + feature json 0.2s
-2026-11-28 19:46:40,111 INFO NHL SHAP attributions written for 13 games
-2026-11-28 19:46:40,112 INFO SHAP attributions written: 13 (4.5s)
+2026-11-29 16:12:40,505 INFO serve quotes: 2/2 game(s) priced (refreshed), oldest quote 57.2 min against a 10-min bar
+2026-11-29 16:12:40,505 WARNING serve quotes: oldest quote is 57.2 min old after the refresh - the feed is lagging, so the card carries the last number it published, not a fresh one
+2026-11-29 16:12:41,068 INFO cards history store: 4427 rows (13 added this run) -> nhl_production_cards_history.csv
+2026-11-29 16:12:41,176 INFO injury history artifact: 27652 rows over 226 captured snapshot(s) (2026-09-28 21:50:57.483534+00:00 .. 2026-11-29 15:36:16.360535+00:00) -> nhl_injury_snapshot_history.parquet
+2026-11-29 16:12:48,221 INFO phase-12 writers: power-rankings + markets csv 7.0s
+2026-11-29 16:12:49,796 INFO phase-12 writers: monitor json 1.6s
+2026-11-29 16:12:49,980 INFO phase-12 writers: oof stores + feature json 0.2s
+2026-11-29 16:12:54,289 INFO NHL SHAP attributions written for 2 games
+2026-11-29 16:12:54,290 INFO SHAP attributions written: 2 (4.3s)
 
 ----------------------------------------------------------------------
   PHASE 13 - schema validation
 ----------------------------------------------------------------------
 
-2026-11-28 19:46:40,427 INFO gate ml_probability_bounds        PASS
-2026-11-28 19:46:40,427 INFO gate oof_population               PASS
-2026-11-28 19:46:40,427 INFO gate spread_grid_coherent         PASS
-2026-11-28 19:46:40,427 INFO gate totals_grid_coherent         PASS
-2026-11-28 19:46:40,427 INFO gate markets_has_slate            PASS
-2026-11-28 19:46:40,427 INFO gate slate_contract_fields        PASS
-2026-11-28 19:46:40,427 INFO gate fold_geometry                PASS
-2026-11-28 19:46:40,427 INFO gate season_openers_ingested      PASS
-2026-11-28 19:46:40,428 INFO gate oof_reach                    PASS
-2026-11-28 19:46:40,428 INFO gate sealed_holdout_gate          PASS
-2026-11-28 19:46:40,428 INFO gate delivery_consistency         PASS
+2026-11-29 16:12:54,542 INFO gate ml_probability_bounds        PASS
+2026-11-29 16:12:54,542 INFO gate oof_population               PASS
+2026-11-29 16:12:54,542 INFO gate spread_grid_coherent         PASS
+2026-11-29 16:12:54,542 INFO gate totals_grid_coherent         PASS
+2026-11-29 16:12:54,542 INFO gate markets_has_slate            PASS
+2026-11-29 16:12:54,542 INFO gate slate_contract_fields        PASS
+2026-11-29 16:12:54,542 INFO gate fold_geometry                PASS
+2026-11-29 16:12:54,542 INFO gate season_openers_ingested      PASS
+2026-11-29 16:12:54,542 INFO gate oof_reach                    PASS
+2026-11-29 16:12:54,542 INFO gate sealed_holdout_gate          PASS
+2026-11-29 16:12:54,542 INFO gate delivery_consistency         PASS
 
 ----------------------------------------------------------------------
   PHASE 14 - monitoring
 ----------------------------------------------------------------------
 
-2026-11-28 19:46:40,518 INFO Feature drift [moneyline]: 54 features, 50 evaluated, 4 INSUFFICIENT, 0 warnings, 0 alerts, 3 seasonal (statuses on noise-adjusted PSI; mean noise floor 0.093)
-2026-11-28 19:46:40,640 INFO coverage [baseline]: 54/54 features, 99.778% measured on eligible games, 0 cold null(s) by design (team debut or season opener)
-2026-11-28 19:46:40,640 WARNING coverage [baseline]: 3 feature(s) carry default-filled values counted as UNMEASURED — a warm gap, not a warm-up: pl_xpm_away(7 default-filled), pl_xpm_home(8 default-filled), pl_xpm_diff(15 default-filled)
-2026-11-28 19:46:40,640 INFO coverage [baseline]: no warm nulls — every warm game measured
-2026-11-28 19:46:40,641 INFO coverage [current]: 54/54 features, 99.505% measured on eligible games, 0 cold null(s) by design (team debut or season opener)
-2026-11-28 19:46:40,641 WARNING coverage [current]: 3 feature(s) carry default-filled values counted as UNMEASURED — a warm gap, not a warm-up: pl_xpm_away(5 default-filled), pl_xpm_home(6 default-filled), pl_xpm_diff(11 default-filled)
-2026-11-28 19:46:40,641 INFO coverage [current]: no warm nulls — every warm game measured
-2026-11-28 19:46:40,641 INFO coverage [serving slate]: 54/54 features, 99.145% measured on eligible games, 0 cold null(s) by design (team debut or season opener)
-2026-11-28 19:46:40,641 WARNING coverage [serving slate]: 3 feature(s) carry default-filled values counted as UNMEASURED — a warm gap, not a warm-up: pl_xpm_away(1 default-filled), pl_xpm_home(2 default-filled), pl_xpm_diff(3 default-filled)
-2026-11-28 19:46:40,641 INFO coverage [serving slate]: no warm nulls — every warm game measured
-2026-11-28 19:46:40,728 INFO Feature drift [run-engine]: 54 features, 50 evaluated, 4 INSUFFICIENT, 0 warnings, 0 alerts, 3 seasonal (statuses on noise-adjusted PSI; mean noise floor 0.093)
-2026-11-28 19:46:40,998 INFO retention: kept 10 protected file(s)
-2026-11-28 19:46:40,998 INFO retention: kept 201 artifact(s) within the window (anchor 20261128 -10d; the anchor is the DATA WINDOW END, which a backfill can push past today - files newer than it are never touched)
-2026-11-28 19:46:40,998 INFO retention: no stale files
+2026-11-29 16:12:54,613 INFO Feature drift [moneyline]: 54 features, 50 evaluated, 4 INSUFFICIENT, 0 warnings, 0 alerts, 3 seasonal (statuses on noise-adjusted PSI; mean noise floor 0.093)
+2026-11-29 16:12:54,707 INFO coverage [baseline]: 54/54 features, 99.763% measured on eligible games, 0 cold null(s) by design (team debut or season opener)
+2026-11-29 16:12:54,707 WARNING coverage [baseline]: 3 feature(s) carry default-filled values counted as UNMEASURED — a warm gap, not a warm-up: pl_xpm_away(7 default-filled), pl_xpm_home(9 default-filled), pl_xpm_diff(16 default-filled)
+2026-11-29 16:12:54,708 INFO coverage [baseline]: no warm nulls — every warm game measured
+2026-11-29 16:12:54,708 INFO coverage [current]: 54/54 features, 99.382% measured on eligible games, 0 cold null(s) by design (team debut or season opener)
+2026-11-29 16:12:54,708 WARNING coverage [current]: 3 feature(s) carry default-filled values counted as UNMEASURED — a warm gap, not a warm-up: pl_xpm_away(6 default-filled), pl_xpm_home(7 default-filled), pl_xpm_diff(13 default-filled)
+2026-11-29 16:12:54,708 INFO coverage [current]: no warm nulls — every warm game measured
+2026-11-29 16:12:54,708 INFO coverage [serving slate]: 54/54 features, 100.000% measured on eligible games, 0 cold null(s) by design (team debut or season opener)
+2026-11-29 16:12:54,708 INFO coverage [serving slate]: no warm nulls — every warm game measured
+2026-11-29 16:12:54,777 INFO Feature drift [run-engine]: 54 features, 50 evaluated, 4 INSUFFICIENT, 0 warnings, 0 alerts, 3 seasonal (statuses on noise-adjusted PSI; mean noise floor 0.093)
+2026-11-29 16:12:54,996 INFO retention: kept 10 protected file(s)
+2026-11-29 16:12:54,996 INFO retention: kept 201 artifact(s) within the window (anchor 20261129 -10d; the anchor is the DATA WINDOW END, which a backfill can push past today - files newer than it are never touched)
+2026-11-29 16:12:54,996 INFO retention: pruned stale artifact nhl_calibration_20261118.json
+2026-11-29 16:12:54,997 INFO retention: pruned stale artifact nhl_feature_v1_20261118.json
+2026-11-29 16:12:54,997 INFO retention: pruned stale artifact nhl_goalie_matchup_20261118.json
+2026-11-29 16:12:54,997 INFO retention: pruned stale artifact nhl_model_monitor_20261118.json
+2026-11-29 16:12:54,997 INFO retention: pruned stale artifact nhl_moneyline_v1_20261118.json
+2026-11-29 16:12:54,997 INFO retention: pruned stale artifact nhl_power_rankings_20261118.csv
+2026-11-29 16:12:54,998 INFO retention: pruned stale artifact nhl_run_engine_markets_20261118.csv
+2026-11-29 16:12:54,998 INFO retention: pruned stale artifact nhl_run_engine_markets_20261118.meta.json
+2026-11-29 16:12:54,998 INFO retention: pruned stale artifact nhl_run_engine_monitor_20261118.json
+2026-11-29 16:12:54,998 INFO retention: pruned stale artifact nhl_shap_game_2026020344.csv
+2026-11-29 16:12:54,998 INFO retention: pruned stale artifact nhl_shap_game_2026020345.csv
+2026-11-29 16:12:54,999 INFO retention: pruned stale artifact nhl_shap_game_2026020346.csv
+2026-11-29 16:12:54,999 INFO retention: pruned stale artifact run_engine_feature_coverage_20261118.csv
+2026-11-29 16:12:54,999 INFO retention: pruned stale artifact run_engine_feature_drift_20261118.csv
+2026-11-29 16:12:54,999 INFO retention: removed 14 stale file(s)
 
 ----------------------------------------------------------------------
-  DONE - 14 artifacts written in 3906s
+  DONE - 14 artifacts written in 4361s
 ----------------------------------------------------------------------
 
-NHL artifacts pushed and remotely verified: 24 files
-
-----------------------------------------------------------------------
-  run delivery
-----------------------------------------------------------------------
-
-  status ok, 3910s
-  artifacts — 24 file(s) committed to main at 5faff43e71, remotely verified
-  run log — this file, re-delivered after the sync so the run's final state ships with it
-  📝 Final run-log delivery — pushing the complete log (the sync staged a snapshot before sync finished)
