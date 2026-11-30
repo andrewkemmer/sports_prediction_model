@@ -296,6 +296,48 @@ def _keep_prior_quotes(fresh: pd.DataFrame, prior: pd.DataFrame) -> pd.DataFrame
     return out
 
 
+def _attach_serve_quotes(slate: pd.DataFrame, attach=None) -> pd.DataFrame:
+    """Attach the live quote to the CARD frame, whatever the offset arm is doing.
+
+    The published market pair is DISPLAY: the price a bettor can actually take
+    (novig when that near-zero-margin book quotes the match, else TAB). It is
+    not the offset. Gating this attach on ``_market_col`` meant any run with
+    ``NBA_MARKET_OFFSET`` off - or below the coverage floor, which raises and
+    never reaches here - published a card with every market field blank. That
+    is the 2026-11-28 artefact: all five games ``market_book=None``,
+    ``market_home_odds=None``, while the same night's NHL cards carried novig
+    for all thirteen. The offset arm may be absent; the market caption may not.
+
+    A feed outage prices nothing and must never fail the run: the columns stay
+    NaN and the caller scores arm A exactly as it did before.
+    """
+    if slate is None or not len(slate):
+        return slate
+    attach = attach or market_rundown.attach_live
+    try:
+        fresh = attach(slate)
+    except Exception as exc:  # noqa: BLE001 - a feed outage never fails a run
+        logger.warning("serve quotes: live attach unavailable (%s) - "
+                       "publishing no market price", exc)
+        return slate
+    if fresh is None or len(fresh) != len(slate):
+        logger.warning("serve quotes: live attach returned %s row(s) for %d "
+                       "game(s) - publishing no market price",
+                       (0 if fresh is None else len(fresh)), len(slate))
+        return slate
+    priced = int(pd.to_numeric(
+        fresh.get("market_p_home", pd.Series(dtype=float)),
+        errors="coerce").notna().sum())
+    shown = int(pd.to_numeric(
+        fresh.get("market_home_odds", pd.Series(dtype=float)),
+        errors="coerce").notna().sum())
+    books = fresh.get("market_book", pd.Series(dtype=object)).dropna()
+    book = (str(books.mode().iloc[0]) if len(books) else "none")
+    logger.info("serve quotes: %d/%d game(s) priced, %d with a display pair "
+                "(%s)", priced, len(fresh), shown, book)
+    return fresh
+
+
 def _refresh_serve_quotes(slate: pd.DataFrame, max_age: float,
                           attach=None) -> tuple[pd.DataFrame, bool]:
     """Re-pull the live TAB quote on the frame the CARD is written from.
@@ -2151,16 +2193,12 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
             # BEFORE scoring: a member fitted on the residual to the price
             # has no prediction without it. A feed outage leaves NaN and the
             # run continues - it must never substitute a 50% prior.
-            if _market_col:
-                try:
-                    slate = market_rundown.attach_live(slate)
-                    logger.info("slate market offset: %d/%d game(s) priced",
-                                int(pd.to_numeric(slate.get("market_logit",
-                                                  pd.Series(dtype=float)),
-                                                  errors="coerce").notna().sum()),
-                                len(slate))
-                except Exception as exc:  # noqa: BLE001
-                    logger.warning("slate market offset unavailable: %s", exc)
+            #
+            # Unconditional on purpose (2026-11-30): the same attach carries
+            # the DISPLAY pair the card publishes, and that must exist whether
+            # or not the offset arm is running. Only the scoring below is
+            # gated on ``_market_col``.
+            slate = _attach_serve_quotes(slate)
             # An absent price column must reach predict_slate as an ABSENT
             # OFFSET (all NaN, which yields NaN), never as None: None means
             # "no offset supplied" and would silently score arm A under the
@@ -2193,10 +2231,10 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
             # the CARD frame, and a price that moved re-scores the offset
             # arm: otherwise the card pairs a fresh quote with a probability
             # computed from the old one.
+            slate, _quote_moved = _refresh_serve_quotes(
+                slate, float(os.environ.get(
+                    "NBA_SERVE_QUOTE_MAX_AGE_MIN", "10")))
             if _market_col:
-                slate, _quote_moved = _refresh_serve_quotes(
-                    slate, float(os.environ.get(
-                        "NBA_SERVE_QUOTE_MAX_AGE_MIN", "10")))
                 if _quote_moved:
                     slate["home_win_prob_model"] = ml_mod.predict_slate(
                         final_models, slate, ml["member_weights"],

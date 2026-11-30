@@ -23,6 +23,7 @@ import pytest
 
 try:  # run from nba-backend/backend, as the pipeline's own docstring says
     from master_pipeline import (
+        _attach_serve_quotes,
         _keep_prior_quotes,
         _needs_quote_refresh,
         _quote_age_minutes,
@@ -31,6 +32,7 @@ try:  # run from nba-backend/backend, as the pipeline's own docstring says
     from serving import started_mask
 except ImportError:  # run from nba-backend
     from backend.master_pipeline import (
+        _attach_serve_quotes,
         _keep_prior_quotes,
         _needs_quote_refresh,
         _quote_age_minutes,
@@ -184,3 +186,47 @@ def test_a_fresh_quote_is_not_refetched():
         _quoted(age_min=2.0), 10.0,
         attach=lambda frame: calls.append(1) or frame)
     assert calls == [] and moved is False
+
+
+# 2026-11-30: the NBA card published no market caption for a whole slate.
+# ``_attach_serve_quotes`` used to be reached only under ``if _market_col``, so
+# a run with NBA_MARKET_OFFSET off (or below its coverage floor) shipped every
+# game with market_book=None - including the novig display pair, which is not
+# the offset and does not depend on it. The 2026-11-28 artefact is the proof:
+# five NBA games blank, thirteen NHL games with novig on the same night.
+
+def test_the_display_pair_attaches_without_the_offset_arm():
+    slate = pd.DataFrame({"game_id": ["401910101", "401910102"]})
+
+    def attach(frame):
+        out = frame.copy()
+        out["market_p_home"] = [0.55, 0.40]
+        out["market_logit"] = [-0.18, -0.40]
+        out["market_home_odds"] = [1.83333, 2.25]
+        out["market_away_odds"] = [2.17, 1.76923]
+        out["market_book"] = ["novig", "novig"]
+        return out
+
+    out = _attach_serve_quotes(slate, attach=attach)
+    assert list(out["market_book"]) == ["novig", "novig"]
+    assert out["market_home_odds"].notna().all()
+    # The frame still carries no offset decision: that stays the caller's.
+    assert list(out["game_id"]) == ["401910101", "401910102"]
+
+
+def test_a_failing_feed_leaves_the_card_untouched():
+    slate = pd.DataFrame({"game_id": ["401910101"]})
+
+    def boom(_frame):
+        raise RuntimeError("feed down")
+
+    out = _attach_serve_quotes(slate, attach=boom)
+    assert "market_book" not in out.columns
+    assert list(out["game_id"]) == ["401910101"]
+
+
+def test_a_short_feed_answer_is_refused_rather_than_misaligned():
+    slate = pd.DataFrame({"game_id": ["a", "b"]})
+    out = _attach_serve_quotes(
+        slate, attach=lambda f: f.head(1).assign(market_book="novig"))
+    assert "market_book" not in out.columns
