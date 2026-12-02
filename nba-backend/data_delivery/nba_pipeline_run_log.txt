@@ -3,332 +3,322 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   PHASE 1-3  NBA data acquisition - ESPN schedule, stats.nba.com features, play-by-play
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-2026-12-01 22:03:30,748 INFO NBA window 2023-10-24..2026-12-01 (download allowed)
-2026-12-01 22:03:30,749 INFO NBA_FULL_REPULL is set; every schedule day is refetched
-2026-12-01 22:03:30,749 INFO schedule: 1135 day(s) from 2023-10-24 to 2026-12-01, one request per day (ESPN's scoreboard has no date range); 4 worker(s), at most one request start every 0.10s
-2026-12-01 22:03:30,825 INFO preflight: ESPN's scoreboard (site.api.espn.com) answered in 0.07s
-2026-12-01 22:03:31,313 INFO   Chunk: 2023-10-24 -> 2023-12-22
-2026-12-01 22:03:37,053 INFO     -> 418 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:05<00:00, 10.45day/s]
-2026-12-01 22:03:37,054 INFO   Chunk: 2023-12-23 -> 2024-02-20
-2026-12-01 22:03:42,743 WARNING dropping 401623259 on 2024-02-18 00:00:00 (EAST vs WEST): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
-2026-12-01 22:03:43,035 INFO     -> 405 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:05<00:00, 10.03day/s]
-2026-12-01 22:03:43,036 INFO   Chunk: 2024-02-21 -> 2024-04-20
-2026-12-01 22:03:49,718 INFO     -> 414 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00,  8.98day/s]
-2026-12-01 22:03:49,719 INFO   Chunk: 2024-04-21 -> 2024-06-19
-2026-12-01 22:03:55,720 INFO     -> 78 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00, 10.00day/s]
-2026-12-01 22:03:55,721 INFO   Chunk: 2024-06-20 -> 2024-08-18
-2026-12-01 22:04:01,873 INFO     -> 0 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00,  9.75day/s]
-2026-12-01 22:04:01,874 INFO   Chunk: 2024-08-19 -> 2024-10-17
-2026-12-01 22:04:07,865 INFO     -> 0 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:05<00:00, 10.02day/s]
-2026-12-01 22:04:07,866 INFO   Chunk: 2024-10-18 -> 2024-12-16
-2026-12-01 22:04:14,368 INFO     -> 389 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00,  9.23day/s]
-2026-12-01 22:04:14,369 INFO   Chunk: 2024-12-17 -> 2025-02-14
-2026-12-01 22:04:20,651 INFO     -> 431 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00,  9.55day/s]
-2026-12-01 22:04:20,651 INFO   Chunk: 2025-02-15 -> 2025-04-15
-2026-12-01 22:04:20,791 WARNING dropping 401752955 on 2025-02-16 00:00:00 (CHK vs KEN): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
-2026-12-01 22:04:20,793 WARNING dropping 401752956 on 2025-02-16 00:00:00 (SHQ vs CAN): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
-2026-12-01 22:04:20,794 WARNING dropping 401752957 on 2025-02-16 00:00:00 (CHK vs SHQ): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
-2026-12-01 22:04:26,712 INFO     -> 416 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00,  9.90day/s]
-2026-12-01 22:04:26,713 INFO   Chunk: 2025-04-16 -> 2025-06-14
-2026-12-01 22:04:32,716 INFO     -> 81 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00, 10.00day/s]
-2026-12-01 22:04:32,717 INFO   Chunk: 2025-06-15 -> 2025-08-13
-2026-12-01 22:04:38,734 INFO     -> 3 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00,  9.97day/s]
-2026-12-01 22:04:38,735 INFO   Chunk: 2025-08-14 -> 2025-10-12
-2026-12-01 22:04:45,046 INFO     -> 0 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00,  9.51day/s]
-2026-12-01 22:04:45,047 INFO   Chunk: 2025-10-13 -> 2025-12-11
-2026-12-01 22:04:51,294 INFO     -> 365 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00,  9.60day/s]
-2026-12-01 22:04:51,294 INFO   Chunk: 2025-12-12 -> 2026-02-09
-2026-12-01 22:04:57,484 INFO     -> 438 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00,  9.69day/s]
-2026-12-01 22:04:57,485 INFO   Chunk: 2026-02-10 -> 2026-04-10
-2026-12-01 22:04:57,956 WARNING dropping 401838140 on 2026-02-15 00:00:00 (STARS vs WORLD): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
-2026-12-01 22:04:57,958 WARNING dropping 401838141 on 2026-02-15 00:00:00 (STRIPES vs STARS): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
-2026-12-01 22:04:57,961 WARNING dropping 401838142 on 2026-02-15 00:00:00 (STRIPES vs WORLD): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
-2026-12-01 22:04:57,963 WARNING dropping 401838143 on 2026-02-15 00:00:00 (STRIPES vs STARS): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
-2026-12-01 22:05:03,659 INFO     -> 417 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00,  9.72day/s]
-2026-12-01 22:05:03,659 INFO   Chunk: 2026-04-11 -> 2026-06-09
-2026-12-01 22:05:09,961 INFO     -> 98 game(s) over 60 day(s) (60 fetched, 0 from cache)
+2026-12-02 17:43:20,369 INFO NBA window 2023-10-24..2026-12-02 (download allowed)
+2026-12-02 17:43:20,370 INFO NBA_FULL_REPULL is set; every schedule day is refetched
+2026-12-02 17:43:20,370 INFO schedule: 1136 day(s) from 2023-10-24 to 2026-12-02, one request per day (ESPN's scoreboard has no date range); 4 worker(s), at most one request start every 0.10s
+2026-12-02 17:43:21,181 INFO preflight: ESPN's scoreboard (site.api.espn.com) answered in 0.81s
+2026-12-02 17:43:21,727 INFO   Chunk: 2023-10-24 -> 2023-12-22
+2026-12-02 17:43:28,561 INFO     -> 418 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  8.78day/s]
+2026-12-02 17:43:28,562 INFO   Chunk: 2023-12-23 -> 2024-02-20
+2026-12-02 17:43:35,208 WARNING dropping 401623259 on 2024-02-18 00:00:00 (EAST vs WEST): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
+2026-12-02 17:43:35,378 INFO     -> 405 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  8.80day/s]
+2026-12-02 17:43:35,379 INFO   Chunk: 2024-02-21 -> 2024-04-20
+2026-12-02 17:43:42,008 INFO     -> 414 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  9.05day/s]
+2026-12-02 17:43:42,009 INFO   Chunk: 2024-04-21 -> 2024-06-19
+2026-12-02 17:43:48,707 INFO     -> 78 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  8.96day/s]
+2026-12-02 17:43:48,708 INFO   Chunk: 2024-06-20 -> 2024-08-18
+2026-12-02 17:43:59,785 INFO     -> 0 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:11<00:00,  5.42day/s]
+2026-12-02 17:43:59,786 INFO   Chunk: 2024-08-19 -> 2024-10-17
+2026-12-02 17:44:06,853 INFO     -> 0 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:07<00:00,  8.49day/s]
+2026-12-02 17:44:06,853 INFO   Chunk: 2024-10-18 -> 2024-12-16
+2026-12-02 17:44:13,309 INFO     -> 389 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  9.29day/s]
+2026-12-02 17:44:13,310 INFO   Chunk: 2024-12-17 -> 2025-02-14
+2026-12-02 17:44:20,753 WARNING dropping 401752955 on 2025-02-16 00:00:00 (CHK vs KEN): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
+2026-12-02 17:44:20,755 WARNING dropping 401752956 on 2025-02-16 00:00:00 (SHQ vs CAN): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
+2026-12-02 17:44:20,756 WARNING dropping 401752957 on 2025-02-16 00:00:00 (CHK vs SHQ): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
+2026-12-02 17:44:20,998 INFO     -> 431 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:07<00:00,  7.80day/s]
+2026-12-02 17:44:20,999 INFO   Chunk: 2025-02-15 -> 2025-04-15
+2026-12-02 17:44:27,846 INFO     -> 416 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  8.76day/s]
+2026-12-02 17:44:27,847 INFO   Chunk: 2025-04-16 -> 2025-06-14
+2026-12-02 17:44:33,919 INFO     -> 81 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  9.88day/s]
+2026-12-02 17:44:33,920 INFO   Chunk: 2025-06-15 -> 2025-08-13
+2026-12-02 17:44:39,999 INFO     -> 3 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  9.87day/s]
+2026-12-02 17:44:39,999 INFO   Chunk: 2025-08-14 -> 2025-10-12
+2026-12-02 17:44:46,237 INFO     -> 0 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  9.62day/s]
+2026-12-02 17:44:46,238 INFO   Chunk: 2025-10-13 -> 2025-12-11
+2026-12-02 17:44:52,338 INFO     -> 365 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  9.84day/s]
+2026-12-02 17:44:52,339 INFO   Chunk: 2025-12-12 -> 2026-02-09
+2026-12-02 17:44:58,559 INFO     -> 438 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  9.65day/s]
+2026-12-02 17:44:58,560 INFO   Chunk: 2026-02-10 -> 2026-04-10
+2026-12-02 17:44:59,022 WARNING dropping 401838140 on 2026-02-15 00:00:00 (STARS vs WORLD): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
+2026-12-02 17:44:59,024 WARNING dropping 401838141 on 2026-02-15 00:00:00 (STRIPES vs STARS): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
+2026-12-02 17:44:59,025 WARNING dropping 401838142 on 2026-02-15 00:00:00 (STRIPES vs WORLD): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
+2026-12-02 17:44:59,027 WARNING dropping 401838143 on 2026-02-15 00:00:00 (STRIPES vs STARS): a side is not one of the 30 franchises, and the season log has no player lines for it, so it is not a game this model can score
+2026-12-02 17:45:04,923 INFO     -> 417 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  9.43day/s]
+2026-12-02 17:45:04,924 INFO   Chunk: 2026-04-11 -> 2026-06-09
+2026-12-02 17:45:11,211 INFO     -> 98 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  9.54day/s]
+2026-12-02 17:45:11,212 INFO   Chunk: 2026-06-10 -> 2026-08-08
+2026-12-02 17:45:17,439 INFO     -> 2 game(s) over 60 day(s) (60 fetched, 0 from cache)
+schedule: 100%|##########| 60/60 [00:06<00:00,  9.63day/s]
+2026-12-02 17:45:17,440 INFO   Chunk: 2026-08-09 -> 2026-10-07
+2026-12-02 17:45:23,739 INFO     -> 0 game(s) over 60 day(s) (60 fetched, 0 from cache)
 schedule: 100%|##########| 60/60 [00:06<00:00,  9.52day/s]
-2026-12-01 22:05:09,962 INFO   Chunk: 2026-06-10 -> 2026-08-08
-2026-12-01 22:05:16,357 INFO     -> 2 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00,  9.38day/s]
-2026-12-01 22:05:16,359 INFO   Chunk: 2026-08-09 -> 2026-10-07
-2026-12-01 22:05:22,842 INFO     -> 0 game(s) over 60 day(s) (60 fetched, 0 from cache)
-schedule: 100%|##########| 60/60 [00:06<00:00,  9.25day/s]
-2026-12-01 22:05:22,844 INFO   Chunk: 2026-10-08 -> 2026-12-01
-2026-12-01 22:05:28,288 INFO     -> 311 game(s) over 55 day(s) (55 fetched, 0 from cache)
-schedule: 100%|##########| 55/55 [00:05<00:00, 10.10day/s]
-2026-12-01 22:05:28,422 INFO schedule: 4266 games over 1135 days (1135 fetched, 0 from cache); 9.65 day/s against a 10.00/s gate (96% of ceiling)
-2026-12-01 22:05:28,459 INFO season log: 38 request(s) of up to 60 day(s) over 2023-10-24..2026-12-01 (NBA_SLICE_DAYS overrides the width); 4 worker(s)
-2026-12-01 22:05:29,227 INFO preflight: stats.nba.com answered in 0.76s
-2026-12-01 22:05:31,690 INFO   Chunk: 2023-10-24 -> 2023-12-22  2023-24 Regular Season
-2026-12-01 22:05:31,691 INFO 2023-24 Regular Season 2023-10-24..2023-12-22: 8975 player rows
-2026-12-01 22:05:31,691 INFO   Chunk: 2023-10-24 -> 2023-12-22  2023-24 Playoffs
-2026-12-01 22:05:31,692 INFO 2023-24 Playoffs 2023-10-24..2023-12-22: no rows (no games in this window)
-2026-12-01 22:05:32,800 INFO   Chunk: 2023-12-23 -> 2024-02-20  2023-24 Regular Season
-2026-12-01 22:05:32,802 INFO 2023-24 Regular Season 2023-12-23..2024-02-20: 8662 player rows
-2026-12-01 22:05:32,803 INFO   Chunk: 2023-12-23 -> 2024-02-20  2023-24 Playoffs
-2026-12-01 22:05:32,805 INFO 2023-24 Playoffs 2023-12-23..2024-02-20: no rows (no games in this window)
-2026-12-01 22:05:34,498 INFO   Chunk: 2024-02-21 -> 2024-04-20  2023-24 Regular Season
-2026-12-01 22:05:34,499 INFO 2023-24 Regular Season 2024-02-21..2024-04-20: 8764 player rows
-2026-12-01 22:05:34,500 INFO   Chunk: 2024-02-21 -> 2024-04-20  2023-24 Playoffs
-2026-12-01 22:05:34,502 INFO 2023-24 Playoffs 2024-02-21..2024-04-20: 81 player rows
-2026-12-01 22:05:34,504 INFO   Chunk: 2024-04-21 -> 2024-06-19  2023-24 Regular Season
-2026-12-01 22:05:34,507 INFO 2023-24 Regular Season 2024-04-21..2024-06-19: no rows (no games in this window)
-2026-12-01 22:05:35,005 INFO   Chunk: 2024-04-21 -> 2024-06-19  2023-24 Playoffs
-2026-12-01 22:05:35,005 INFO 2023-24 Playoffs 2024-04-21..2024-06-19: 1604 player rows
-2026-12-01 22:05:35,222 INFO   Chunk: 2024-06-20 -> 2024-07-31  2023-24 Regular Season
-2026-12-01 22:05:35,223 INFO 2023-24 Regular Season 2024-06-20..2024-07-31: no rows (no games in this window)
-2026-12-01 22:05:36,021 INFO   Chunk: 2024-06-20 -> 2024-07-31  2023-24 Playoffs
-2026-12-01 22:05:36,021 INFO 2023-24 Playoffs 2024-06-20..2024-07-31: no rows (no games in this window)
-2026-12-01 22:05:37,553 INFO   Chunk: 2024-10-01 -> 2024-11-29  2024-25 Regular Season
-2026-12-01 22:05:37,554 INFO 2024-25 Regular Season 2024-10-01..2024-11-29: 6274 player rows
-2026-12-01 22:05:37,555 INFO   Chunk: 2024-10-01 -> 2024-11-29  2024-25 Playoffs
-2026-12-01 22:05:37,556 INFO 2024-25 Playoffs 2024-10-01..2024-11-29: no rows (no games in this window)
-2026-12-01 22:05:38,742 INFO   Chunk: 2024-11-30 -> 2025-01-28  2024-25 Regular Season
-2026-12-01 22:05:38,743 INFO 2024-25 Regular Season 2024-11-30..2025-01-28: 8550 player rows
-2026-12-01 22:05:38,744 INFO   Chunk: 2024-11-30 -> 2025-01-28  2024-25 Playoffs
-2026-12-01 22:05:38,746 INFO 2024-25 Playoffs 2024-11-30..2025-01-28: no rows (no games in this window)
-2026-12-01 22:05:39,525 INFO   Chunk: 2025-01-29 -> 2025-03-29  2024-25 Regular Season
-2026-12-01 22:05:39,526 INFO 2024-25 Regular Season 2025-01-29..2025-03-29: 8926 player rows
-2026-12-01 22:05:39,526 INFO   Chunk: 2025-01-29 -> 2025-03-29  2024-25 Playoffs
-2026-12-01 22:05:39,527 INFO 2024-25 Playoffs 2025-01-29..2025-03-29: no rows (no games in this window)
-2026-12-01 22:05:40,350 INFO   Chunk: 2025-03-30 -> 2025-05-28  2024-25 Regular Season
-2026-12-01 22:05:40,351 INFO 2024-25 Regular Season 2025-03-30..2025-05-28: 2556 player rows
-2026-12-01 22:05:40,909 INFO   Chunk: 2025-03-30 -> 2025-05-28  2024-25 Playoffs
-2026-12-01 22:05:40,909 INFO 2024-25 Playoffs 2025-03-30..2025-05-28: 1595 player rows
-2026-12-01 22:05:40,910 INFO   Chunk: 2025-05-29 -> 2025-07-27  2024-25 Regular Season
-2026-12-01 22:05:40,912 INFO 2024-25 Regular Season 2025-05-29..2025-07-27: no rows (no games in this window)
-2026-12-01 22:05:41,574 INFO   Chunk: 2025-05-29 -> 2025-07-27  2024-25 Playoffs
-2026-12-01 22:05:41,576 INFO 2024-25 Playoffs 2025-05-29..2025-07-27: 209 player rows
-2026-12-01 22:05:41,577 INFO   Chunk: 2025-07-28 -> 2025-07-31  2024-25 Regular Season
-2026-12-01 22:05:41,579 INFO 2024-25 Regular Season 2025-07-28..2025-07-31: no rows (no games in this window)
-2026-12-01 22:05:42,083 INFO   Chunk: 2025-07-28 -> 2025-07-31  2024-25 Playoffs
-2026-12-01 22:05:42,084 INFO 2024-25 Playoffs 2025-07-28..2025-07-31: no rows (no games in this window)
-2026-12-01 22:05:43,808 INFO   Chunk: 2025-10-01 -> 2025-11-29  2025-26 Regular Season
-2026-12-01 22:05:43,809 INFO 2025-26 Regular Season 2025-10-01..2025-11-29: 6403 player rows
-2026-12-01 22:05:43,810 INFO   Chunk: 2025-10-01 -> 2025-11-29  2025-26 Playoffs
-2026-12-01 22:05:43,811 INFO 2025-26 Playoffs 2025-10-01..2025-11-29: no rows (no games in this window)
-2026-12-01 22:05:44,921 INFO   Chunk: 2025-11-30 -> 2026-01-28  2025-26 Regular Season
-2026-12-01 22:05:44,922 INFO 2025-26 Regular Season 2025-11-30..2026-01-28: 8937 player rows
-2026-12-01 22:05:44,923 INFO   Chunk: 2025-11-30 -> 2026-01-28  2025-26 Playoffs
-2026-12-01 22:05:44,924 INFO 2025-26 Playoffs 2025-11-30..2026-01-28: no rows (no games in this window)
-2026-12-01 22:05:46,026 INFO   Chunk: 2026-01-29 -> 2026-03-29  2025-26 Regular Season
-2026-12-01 22:05:46,027 INFO 2025-26 Regular Season 2026-01-29..2026-03-29: 8921 player rows
-2026-12-01 22:05:46,028 INFO   Chunk: 2026-01-29 -> 2026-03-29  2025-26 Playoffs
-2026-12-01 22:05:46,031 INFO 2025-26 Playoffs 2026-01-29..2026-03-29: no rows (no games in this window)
-2026-12-01 22:05:46,726 INFO   Chunk: 2026-03-30 -> 2026-05-28  2025-26 Regular Season
-2026-12-01 22:05:46,727 INFO 2025-26 Regular Season 2026-03-30..2026-05-28: 2390 player rows
-2026-12-01 22:05:46,940 INFO   Chunk: 2026-03-30 -> 2026-05-28  2025-26 Playoffs
-2026-12-01 22:05:46,941 INFO 2025-26 Playoffs 2026-03-30..2026-05-28: 1801 player rows
-2026-12-01 22:05:46,980 INFO   Chunk: 2026-05-29 -> 2026-07-27  2025-26 Regular Season
-2026-12-01 22:05:46,980 INFO 2025-26 Regular Season 2026-05-29..2026-07-27: no rows (no games in this window)
-2026-12-01 22:05:47,640 INFO   Chunk: 2026-05-29 -> 2026-07-27  2025-26 Playoffs
-2026-12-01 22:05:47,641 INFO 2025-26 Playoffs 2026-05-29..2026-07-27: 120 player rows
-2026-12-01 22:05:48,012 INFO   Chunk: 2026-07-28 -> 2026-07-31  2025-26 Regular Season
-2026-12-01 22:05:48,013 INFO 2025-26 Regular Season 2026-07-28..2026-07-31: no rows (no games in this window)
-2026-12-01 22:05:48,373 INFO   Chunk: 2026-07-28 -> 2026-07-31  2025-26 Playoffs
-2026-12-01 22:05:48,373 INFO 2025-26 Playoffs 2026-07-28..2026-07-31: no rows (no games in this window)
-2026-12-01 22:05:49,998 INFO   Chunk: 2026-10-01 -> 2026-11-29  2026-27 Regular Season
-2026-12-01 22:05:49,999 INFO 2026-27 Regular Season 2026-10-01..2026-11-29: 6581 player rows
-2026-12-01 22:05:50,000 INFO   Chunk: 2026-10-01 -> 2026-11-29  2026-27 Playoffs
-2026-12-01 22:05:50,001 INFO 2026-27 Playoffs 2026-10-01..2026-11-29: no rows (no games in this window)
-2026-12-01 22:05:50,319 INFO   Chunk: 2026-11-30 -> 2026-12-01  2026-27 Regular Season
-2026-12-01 22:05:50,320 INFO 2026-27 Regular Season 2026-11-30..2026-12-01: 148 player rows
-2026-12-01 22:05:50,406 INFO   Chunk: 2026-11-30 -> 2026-12-01  2026-27 Playoffs
-2026-12-01 22:05:50,407 INFO 2026-27 Playoffs 2026-11-30..2026-12-01: no rows (no games in this window)
-season log slices: 100%|##########| 38/38 [00:21<00:00,  1.73slice/s]
-2026-12-01 22:05:50,410 INFO season log: 91497 player row(s) over 38 slice(s); 1.73 slice/s against a 2.00/s gate (87% of ceiling)
-2026-12-01 22:05:53,355 WARNING 3 settled game(s) have no season-log match; they have no player lines and no play-by-play: 401607495 (2023-12-09 LAL@IND), 401734908 (2024-12-17 OKC@MIL), 401809839 (2025-12-16 NYK@SAS)
-2026-12-01 22:05:53,357 INFO 19 scheduled game(s) are not yet played, so they have no season-log row yet (gamedays 2024-01-17..2026-12-01); that is a pending slate, not a join failure
-2026-12-01 22:05:53,662 WARNING 22 game(s) carry no NBA game id; they have no play-by-play to fetch and are not swept: 401607495 (2023-12-09 LAL@IND), 401585204 (2024-01-17 UTA@GSW), 401585217 (2024-01-19 GSW@DAL), 401734908 (2024-12-17 OKC@MIL), 401705090 (2025-01-09 LAL@CHA), 401705098 (2025-01-11 ATL@HOU), 401705103 (2025-01-11 LAL@SAS), 401705104 (2025-01-11 LAC@CHA), 401705183 (2025-01-22 NOP@MIL), 401809839 (2025-12-16 NYK@SAS), 401810384 (2026-01-08 CHI@MIA), 401810499 (2026-01-24 MIN@GSW), 401810506 (2026-01-25 MEM@DEN), 401810507 (2026-01-25 MIL@DAL), 401910068 (2026-12-01 CLE@IND), 401910069 (2026-12-01 PHI@MEM), 401910070 (2026-12-01 MIA@ATL), 401910071 (2026-12-01 CHI@NYK), 401910072 (2026-12-01 HOU@TOR), 401910073 (2026-12-01 PHX@LAC), 401910075 (2026-12-01 GSW@UTA), 401910074 (2026-12-01 POR@MIN)
-2026-12-01 22:05:53,763 INFO play-by-play backfill: 4244 game(s) have no cached rollup; the sweep covers the full window
-2026-12-01 22:05:53,763 INFO play-by-play: 4244 candidate game(s), sweeping 4244 on 4 worker(s), at most one request start every 0.25s
-play-by-play: 100%|##########| 4244/4244 [19:36<00:00,  3.61game/s, 0022600318]
-2026-12-01 22:25:30,429 INFO play-by-play: 4244 fetched, 0 from cache, 0 unavailable; 3.61 game/s against a 4.00/s gate (90% of ceiling)
-2026-12-01 22:26:22,421 INFO event rollup archive not absorbed under NBA_FULL_REPULL; this run's sweep of 8488 team-game(s) is the only source
-2026-12-01 22:26:22,542 INFO 3 finished game(s) have no season-log player lines and so no features; they are excluded from training. These are the postponed, neutral-site and all-star games, not a join failure: 2023-12-09 IND@LAL, 2024-12-17 MIL@OKC, 2025-12-16 SAS@NYK
-2026-12-01 22:26:22,580 INFO NBA facts: 4266 games, 8488 team rows, 91497 player rows, 2106475 play-by-play actions, 8488 event rows
-2026-12-01 22:26:22,580 INFO ingest timing: 1372s = schedule 118s + season log 22s + play-by-play 1182s + contract 1s + archive 49s (download allowed; 4266 game(s), 91497 player row(s), 2106475 play-by-play action(s))
-  ✅ facts: 4266 games, 91497 player rows, 8488 event rows, 2106475 play-by-play actions
-2026-12-01 22:26:23,203 INFO   phase 1/10  ingest schedule  (1m57s)
-2026-12-01 22:26:23,204 INFO   phase 2/10  ingest features  (22s)
-2026-12-01 22:26:23,204 INFO   phase 3/10  ingest play-by-play  (20m31s)
-2026-12-01 22:26:23,231 INFO 3 finished game(s) have no season-log player lines and so no features; they are excluded from training. These are the postponed, neutral-site and all-star games, not a join failure: 2023-12-09 IND@LAL, 2024-12-17 MIL@OKC, 2025-12-16 SAS@NYK
-2026-12-01 22:26:23,241 INFO excluding 11 postponed game(s) from the slate: 401585204, 401585217, 401705090, 401705098, 401705103, 401705104, 401705183, 401810384, 401810499, 401810506, 401810507
-2026-12-01 22:26:32,123 INFO game feature build: 9s (4244 decided game(s), 185 column(s))
-2026-12-01 22:26:33,440 INFO positions for 2023-24 written: 572 players from 3 of 3 positions
-2026-12-01 22:26:34,784 INFO positions for 2024-25 written: 569 players from 3 of 3 positions
-2026-12-01 22:26:39,425 INFO positions for 2025-26 written: 582 players from 3 of 3 positions
-2026-12-01 22:26:42,276 INFO positions for 2026-27 written: 484 players from 3 of 3 positions
-2026-12-01 22:26:45,633 INFO designation archive repopulate: resolving 665 decided day(s) 2023-10-24..2026-11-30 (archive covers 663 day(s))
-2026-12-01 22:28:22,072 INFO designation archive repopulate: 25/665 day(s) resolved (25 with rows)
-2026-12-01 22:28:27,516 WARNING no filing lists BOS@NYK before tipoff on 2023-10-25: game uncovered
-2026-12-01 22:29:57,711 INFO designation archive repopulate: 50/665 day(s) resolved (50 with rows)
-2026-12-01 22:31:59,703 INFO designation archive repopulate: 75/665 day(s) resolved (75 with rows)
-2026-12-01 22:33:59,375 INFO designation archive repopulate: 100/665 day(s) resolved (100 with rows)
-2026-12-01 22:34:25,540 WARNING no filing lists DAL@GSW before tipoff on 2024-01-19: game uncovered
-2026-12-01 22:35:53,867 INFO designation archive repopulate: 125/665 day(s) resolved (125 with rows)
-2026-12-01 22:37:45,116 INFO designation archive repopulate: 150/665 day(s) resolved (150 with rows)
-2026-12-01 22:39:05,121 INFO designation archive repopulate: 175/665 day(s) resolved (175 with rows)
-2026-12-01 22:39:25,926 INFO designation archive repopulate: 200/665 day(s) resolved (200 with rows)
-2026-12-01 22:41:00,080 INFO designation archive repopulate: 225/665 day(s) resolved (225 with rows)
-2026-12-01 22:43:04,434 INFO designation archive repopulate: 250/665 day(s) resolved (250 with rows)
-2026-12-01 22:44:50,595 INFO designation archive repopulate: 275/665 day(s) resolved (275 with rows)
-2026-12-01 22:46:48,398 INFO designation archive repopulate: 300/665 day(s) resolved (300 with rows)
-2026-12-01 22:48:59,952 INFO designation archive repopulate: 325/665 day(s) resolved (325 with rows)
-2026-12-01 22:51:28,643 INFO designation archive repopulate: 350/665 day(s) resolved (350 with rows)
-2026-12-01 22:53:28,175 INFO designation archive repopulate: 375/665 day(s) resolved (375 with rows)
-2026-12-01 22:53:58,147 INFO designation archive repopulate: 400/665 day(s) resolved (400 with rows)
-2026-12-01 22:54:56,862 INFO designation archive repopulate: 425/665 day(s) resolved (425 with rows)
-2026-12-01 22:55:36,798 WARNING no filing lists NYK@BOS before tipoff on 2025-05-05: game uncovered
-2026-12-01 22:56:49,345 INFO designation archive repopulate: 450/665 day(s) resolved (450 with rows)
-2026-12-01 22:58:26,871 INFO designation archive repopulate: 475/665 day(s) resolved (475 with rows)
-2026-12-01 23:01:05,004 INFO designation archive repopulate: 500/665 day(s) resolved (500 with rows)
-2026-12-01 23:03:42,576 INFO designation archive repopulate: 525/665 day(s) resolved (525 with rows)
-2026-12-01 23:06:22,843 INFO designation archive repopulate: 550/665 day(s) resolved (550 with rows)
-2026-12-01 23:09:00,628 INFO designation archive repopulate: 575/665 day(s) resolved (575 with rows)
-2026-12-01 23:10:08,914 INFO designation archive repopulate: 600/665 day(s) resolved (600 with rows)
-2026-12-01 23:11:03,848 INFO designation archive repopulate: 625/665 day(s) resolved (625 with rows)
-2026-12-01 23:12:22,776 WARNING no filing lists CLE@NYK before tipoff on 2026-05-21: game uncovered
-2026-12-01 23:12:25,172 WARNING no filing lists NYK@CLE before tipoff on 2026-05-23: game uncovered
-2026-12-01 23:13:37,999 INFO designation archive repopulate: 650/665 day(s) resolved (648 with rows)
-2026-12-01 23:14:53,625 INFO designation archive repopulate: 665/665 day(s) resolved (663 with rows)
-consolidated 44874 records from 55 shard(s) -> /root/.cache/sports_prediction_model/nba/nba_designations.parquet
-2026-12-01 23:14:56,288 INFO designation archive full: 663 day(s) resolved, 44874 new row(s), archive now 44874 row(s) -> /kaggle/working/sports_prediction_model/nba-backend/data_delivery/nba_designations.parquet (injury-report host answered 423 403(s) during refresh)
-2026-12-01 23:14:56,289 INFO designation archive full timing: 2892s phase = resolve 2888s + merge 1s + write 2s; filings 5065 parsed in 2624s (518 ms each, 0 unparseable), pdfs 4360 disk-hit / 4589 fetched; requests 5012 in 6692s worker-time, 423 403(s), 84 known-missing skip(s)
-2026-12-01 23:14:56,290 WARNING injury-report host answered 423 403(s) resolving the archive; days it throttled are uncovered, not filled - a rate-limited refresh looks like an empty archive
-2026-12-01 23:14:56,787 INFO PIT designations: 44874 record(s) from the published archive
-2026-12-01 23:14:57,032 INFO PIT designations loaded from the delivery archive at /kaggle/working/sports_prediction_model/nba-backend/data_delivery (machine cache had none)
-2026-12-01 23:15:39,830 WARNING no filing lists DAL@GSW before tipoff on 2024-01-19: game uncovered
-2026-12-01 23:15:58,131 WARNING injury-report host answered 423 403(s) resolving the slate; designation coverage may be incomplete
-2026-12-01 23:15:58,134 INFO slate designations resolved live: 206 record(s) across 8 date(s), 205 with a submission status
-2026-12-01 23:15:59,438 WARNING current roster unresolved (ValueError: incomplete or ambiguous official league roster); using dated history/strict-prior appearances
-2026-12-01 23:19:45,190 WARNING DARKO history: 1 of 877 player(s) unavailable (first: (1630611, 'no data node'))
-2026-12-01 23:19:49,587 INFO DARKO history: 357232 rows for 876 player(s)
-2026-12-01 23:19:50,524 INFO DARKO rating: 99.8% of rows carry a DPM value
-2026-12-01 23:20:06,275 INFO DARKO expected minutes: 39.6% of rows carry x_minutes
-2026-12-01 23:26:38,804 INFO waterfall minutes redistribution (position-feature build): 12828 donor(s), 283110.5 minute(s) absorbed, 20972.9 vanished (498 no-survivor), 31856 spill(s)
-2026-12-01 23:26:38,919 INFO projected-lineup feature build: 3607s (4247 row(s), 23 feature column(s))
-2026-12-01 23:26:38,949 INFO pl_dpm features attached: 4221/4244 decided rows carry them
-2026-12-01 23:26:38,950 INFO star-out features attached: 4229/4244 decided rows carry them
-2026-12-01 23:26:38,951 INFO o-pts features attached: 4229/4244 decided rows carry them
-2026-12-01 23:26:38,980 INFO pl_dpm coverage gap: 23/4244 decided rows lack position-rapm features; by days into their season: 23 within the 10-day pool lookback, 0 more within the 30-day recency window, 0 beyond it - early-season rows are structural, not a build failure
-2026-12-01 23:27:23,443 INFO odds history: 5582 rows (+0 new, 32 moved) from 32 request(s) in 44.4s
-2026-12-01 23:27:23,569 WARNING OOF validation population is thin on 22 of 91 window(s) (< MIN_VAL_FOLD_GAMES=40 games): [2024-04-23..2024-04-29 n=22 postseason], [2024-04-30..2024-05-06 n=13 postseason], [2024-05-07..2024-05-13 n=13 postseason], [2024-05-14..2024-05-21 n=10 postseason], [2024-05-22..2024-05-28 n=7 postseason], +17 more - retained and scored, but PROVISIONAL: excluded from pooled metrics, blend weights and calibration (playoff weeks and season ramps are the usual cause)
-2026-12-01 23:27:23,575 INFO OOF season-type split: 21 window(s) carry postseason games (251 rows); their playoff rows are reported as oof_postseason and never grade the blend
+2026-12-02 17:45:23,740 INFO   Chunk: 2026-10-08 -> 2026-12-02
+2026-12-02 17:45:33,312 INFO     -> 322 game(s) over 56 day(s) (56 fetched, 0 from cache)
+schedule: 100%|##########| 56/56 [00:09<00:00,  5.85day/s]
+2026-12-02 17:45:33,381 INFO schedule: 4277 games over 1136 days (1136 fetched, 0 from cache); 8.54 day/s against a 10.00/s gate (85% of ceiling)
+2026-12-02 17:45:33,407 INFO season log: 38 request(s) of up to 60 day(s) over 2023-10-24..2026-12-02 (NBA_SLICE_DAYS overrides the width); 4 worker(s)
+2026-12-02 17:45:34,103 INFO preflight: stats.nba.com answered in 0.69s
+2026-12-02 17:45:37,571 INFO   Chunk: 2023-10-24 -> 2023-12-22  2023-24 Regular Season
+2026-12-02 17:45:37,572 INFO 2023-24 Regular Season 2023-10-24..2023-12-22: 8975 player rows
+2026-12-02 17:45:37,573 INFO   Chunk: 2023-10-24 -> 2023-12-22  2023-24 Playoffs
+2026-12-02 17:45:37,573 INFO 2023-24 Playoffs 2023-10-24..2023-12-22: no rows (no games in this window)
+2026-12-02 17:45:37,575 INFO   Chunk: 2023-12-23 -> 2024-02-20  2023-24 Regular Season
+2026-12-02 17:45:37,576 INFO 2023-24 Regular Season 2023-12-23..2024-02-20: 8662 player rows
+2026-12-02 17:45:37,576 INFO   Chunk: 2023-12-23 -> 2024-02-20  2023-24 Playoffs
+2026-12-02 17:45:37,576 INFO 2023-24 Playoffs 2023-12-23..2024-02-20: no rows (no games in this window)
+2026-12-02 17:45:39,396 INFO   Chunk: 2024-02-21 -> 2024-04-20  2023-24 Regular Season
+2026-12-02 17:45:39,396 INFO 2023-24 Regular Season 2024-02-21..2024-04-20: 8764 player rows
+2026-12-02 17:45:39,397 INFO   Chunk: 2024-02-21 -> 2024-04-20  2023-24 Playoffs
+2026-12-02 17:45:39,398 INFO 2023-24 Playoffs 2024-02-21..2024-04-20: 81 player rows
+2026-12-02 17:45:39,540 INFO   Chunk: 2024-04-21 -> 2024-06-19  2023-24 Regular Season
+2026-12-02 17:45:39,541 INFO 2023-24 Regular Season 2024-04-21..2024-06-19: no rows (no games in this window)
+2026-12-02 17:45:40,431 INFO   Chunk: 2024-04-21 -> 2024-06-19  2023-24 Playoffs
+2026-12-02 17:45:40,432 INFO 2023-24 Playoffs 2024-04-21..2024-06-19: 1604 player rows
+2026-12-02 17:45:40,433 INFO   Chunk: 2024-06-20 -> 2024-07-31  2023-24 Regular Season
+2026-12-02 17:45:40,434 INFO 2023-24 Regular Season 2024-06-20..2024-07-31: no rows (no games in this window)
+2026-12-02 17:45:41,098 INFO   Chunk: 2024-06-20 -> 2024-07-31  2023-24 Playoffs
+2026-12-02 17:45:41,099 INFO 2023-24 Playoffs 2024-06-20..2024-07-31: no rows (no games in this window)
+2026-12-02 17:45:42,246 INFO   Chunk: 2024-10-01 -> 2024-11-29  2024-25 Regular Season
+2026-12-02 17:45:42,247 INFO 2024-25 Regular Season 2024-10-01..2024-11-29: 6274 player rows
+2026-12-02 17:45:42,248 INFO   Chunk: 2024-10-01 -> 2024-11-29  2024-25 Playoffs
+2026-12-02 17:45:42,250 INFO 2024-25 Playoffs 2024-10-01..2024-11-29: no rows (no games in this window)
+2026-12-02 17:45:43,569 INFO   Chunk: 2024-11-30 -> 2025-01-28  2024-25 Regular Season
+2026-12-02 17:45:43,570 INFO 2024-25 Regular Season 2024-11-30..2025-01-28: 8550 player rows
+2026-12-02 17:45:43,570 INFO   Chunk: 2024-11-30 -> 2025-01-28  2024-25 Playoffs
+2026-12-02 17:45:43,571 INFO 2024-25 Playoffs 2024-11-30..2025-01-28: no rows (no games in this window)
+2026-12-02 17:45:44,370 INFO   Chunk: 2025-01-29 -> 2025-03-29  2024-25 Regular Season
+2026-12-02 17:45:44,371 INFO 2024-25 Regular Season 2025-01-29..2025-03-29: 8926 player rows
+2026-12-02 17:45:44,372 INFO   Chunk: 2025-01-29 -> 2025-03-29  2024-25 Playoffs
+2026-12-02 17:45:44,373 INFO 2024-25 Playoffs 2025-01-29..2025-03-29: no rows (no games in this window)
+2026-12-02 17:45:44,777 INFO   Chunk: 2025-03-30 -> 2025-05-28  2024-25 Regular Season
+2026-12-02 17:45:44,778 INFO 2024-25 Regular Season 2025-03-30..2025-05-28: 2556 player rows
+2026-12-02 17:45:45,396 INFO   Chunk: 2025-03-30 -> 2025-05-28  2024-25 Playoffs
+2026-12-02 17:45:45,397 INFO 2024-25 Playoffs 2025-03-30..2025-05-28: 1595 player rows
+2026-12-02 17:45:45,397 INFO   Chunk: 2025-05-29 -> 2025-07-27  2024-25 Regular Season
+2026-12-02 17:45:45,399 INFO 2024-25 Regular Season 2025-05-29..2025-07-27: no rows (no games in this window)
+2026-12-02 17:45:45,805 INFO   Chunk: 2025-05-29 -> 2025-07-27  2024-25 Playoffs
+2026-12-02 17:45:45,805 INFO 2024-25 Playoffs 2025-05-29..2025-07-27: 209 player rows
+2026-12-02 17:45:46,239 INFO   Chunk: 2025-07-28 -> 2025-07-31  2024-25 Regular Season
+2026-12-02 17:45:46,239 INFO 2024-25 Regular Season 2025-07-28..2025-07-31: no rows (no games in this window)
+2026-12-02 17:45:46,767 INFO   Chunk: 2025-07-28 -> 2025-07-31  2024-25 Playoffs
+2026-12-02 17:45:46,768 INFO 2024-25 Playoffs 2025-07-28..2025-07-31: no rows (no games in this window)
+2026-12-02 17:45:47,800 INFO   Chunk: 2025-10-01 -> 2025-11-29  2025-26 Regular Season
+2026-12-02 17:45:47,800 INFO 2025-26 Regular Season 2025-10-01..2025-11-29: 6403 player rows
+2026-12-02 17:45:47,801 INFO   Chunk: 2025-10-01 -> 2025-11-29  2025-26 Playoffs
+2026-12-02 17:45:47,802 INFO 2025-26 Playoffs 2025-10-01..2025-11-29: no rows (no games in this window)
+2026-12-02 17:45:49,460 INFO   Chunk: 2025-11-30 -> 2026-01-28  2025-26 Regular Season
+2026-12-02 17:45:49,461 INFO 2025-26 Regular Season 2025-11-30..2026-01-28: 8937 player rows
+2026-12-02 17:45:49,462 INFO   Chunk: 2025-11-30 -> 2026-01-28  2025-26 Playoffs
+2026-12-02 17:45:49,462 INFO 2025-26 Playoffs 2025-11-30..2026-01-28: no rows (no games in this window)
+2026-12-02 17:45:49,971 INFO   Chunk: 2026-01-29 -> 2026-03-29  2025-26 Regular Season
+2026-12-02 17:45:49,971 INFO 2025-26 Regular Season 2026-01-29..2026-03-29: 8921 player rows
+2026-12-02 17:45:49,972 INFO   Chunk: 2026-01-29 -> 2026-03-29  2025-26 Playoffs
+2026-12-02 17:45:49,973 INFO 2025-26 Playoffs 2026-01-29..2026-03-29: no rows (no games in this window)
+2026-12-02 17:45:51,331 INFO   Chunk: 2026-03-30 -> 2026-05-28  2025-26 Regular Season
+2026-12-02 17:45:51,332 INFO 2025-26 Regular Season 2026-03-30..2026-05-28: 2390 player rows
+2026-12-02 17:45:51,332 INFO   Chunk: 2026-03-30 -> 2026-05-28  2025-26 Playoffs
+2026-12-02 17:45:51,333 INFO 2025-26 Playoffs 2026-03-30..2026-05-28: 1801 player rows
+2026-12-02 17:45:52,034 INFO   Chunk: 2026-05-29 -> 2026-07-27  2025-26 Regular Season
+2026-12-02 17:45:52,035 INFO 2025-26 Regular Season 2026-05-29..2026-07-27: no rows (no games in this window)
+2026-12-02 17:45:52,036 INFO   Chunk: 2026-05-29 -> 2026-07-27  2025-26 Playoffs
+2026-12-02 17:45:52,036 INFO 2025-26 Playoffs 2026-05-29..2026-07-27: 120 player rows
+2026-12-02 17:45:52,299 INFO   Chunk: 2026-07-28 -> 2026-07-31  2025-26 Regular Season
+2026-12-02 17:45:52,300 INFO 2025-26 Regular Season 2026-07-28..2026-07-31: no rows (no games in this window)
+2026-12-02 17:45:52,863 INFO   Chunk: 2026-07-28 -> 2026-07-31  2025-26 Playoffs
+2026-12-02 17:45:52,864 INFO 2025-26 Playoffs 2026-07-28..2026-07-31: no rows (no games in this window)
+2026-12-02 17:45:54,243 INFO   Chunk: 2026-10-01 -> 2026-11-29  2026-27 Regular Season
+2026-12-02 17:45:54,244 INFO 2026-27 Regular Season 2026-10-01..2026-11-29: 6581 player rows
+2026-12-02 17:45:54,244 INFO   Chunk: 2026-10-01 -> 2026-11-29  2026-27 Playoffs
+2026-12-02 17:45:54,245 INFO 2026-27 Playoffs 2026-10-01..2026-11-29: no rows (no games in this window)
+2026-12-02 17:45:54,406 INFO   Chunk: 2026-11-30 -> 2026-12-02  2026-27 Regular Season
+2026-12-02 17:45:54,407 INFO 2026-27 Regular Season 2026-11-30..2026-12-02: 307 player rows
+2026-12-02 17:45:54,921 INFO   Chunk: 2026-11-30 -> 2026-12-02  2026-27 Playoffs
+2026-12-02 17:45:54,922 INFO 2026-27 Playoffs 2026-11-30..2026-12-02: no rows (no games in this window)
+season log slices: 100%|##########| 38/38 [00:21<00:00,  1.77slice/s]
+2026-12-02 17:45:54,925 INFO season log: 91656 player row(s) over 38 slice(s); 1.77 slice/s against a 2.00/s gate (88% of ceiling)
+2026-12-02 17:45:58,314 WARNING 3 settled game(s) have no season-log match; they have no player lines and no play-by-play: 401607495 (2023-12-09 LAL@IND), 401734908 (2024-12-17 OKC@MIL), 401809839 (2025-12-16 NYK@SAS)
+2026-12-02 17:45:58,316 INFO 22 scheduled game(s) are not yet played, so they have no season-log row yet (gamedays 2024-01-17..2026-12-02); that is a pending slate, not a join failure
+2026-12-02 17:45:58,571 WARNING 25 game(s) carry no NBA game id; they have no play-by-play to fetch and are not swept: 401607495 (2023-12-09 LAL@IND), 401585204 (2024-01-17 UTA@GSW), 401585217 (2024-01-19 GSW@DAL), 401734908 (2024-12-17 OKC@MIL), 401705090 (2025-01-09 LAL@CHA), 401705098 (2025-01-11 ATL@HOU), 401705103 (2025-01-11 LAL@SAS), 401705104 (2025-01-11 LAC@CHA), 401705183 (2025-01-22 NOP@MIL), 401809839 (2025-12-16 NYK@SAS), 401810384 (2026-01-08 CHI@MIA), 401810499 (2026-01-24 MIN@GSW), 401810506 (2026-01-25 MEM@DEN), 401810507 (2026-01-25 MIL@DAL), 401910076 (2026-12-02 DET@MEM), 401910077 (2026-12-02 PHI@DEN), 401910078 (2026-12-02 BOS@CHA), 401910079 (2026-12-02 DAL@ORL), 401910080 (2026-12-02 MIL@NYK), 401910081 (2026-12-02 NOP@LAL), 401910082 (2026-12-02 OKC@BKN), 401910085 (2026-12-02 ATL@IND), 401910088 (2026-12-02 SAS@TOR), 401910083 (2026-12-02 PHX@SAC), 401910084 (2026-12-02 LAC@MIN)
+2026-12-02 17:45:58,662 INFO play-by-play backfill: 4252 game(s) have no cached rollup; the sweep covers the full window
+2026-12-02 17:45:58,663 INFO play-by-play: 4252 candidate game(s), sweeping 4252 on 4 worker(s), at most one request start every 0.25s
+play-by-play: 100%|##########| 4252/4252 [17:46<00:00,  3.99game/s, 0022600325]
+2026-12-02 18:03:44,701 INFO play-by-play: 4252 fetched, 0 from cache, 0 unavailable; 3.99 game/s against a 4.00/s gate (100% of ceiling)
+2026-12-02 18:04:34,079 INFO event rollup archive not absorbed under NBA_FULL_REPULL; this run's sweep of 8504 team-game(s) is the only source
+2026-12-02 18:04:34,192 INFO 3 finished game(s) have no season-log player lines and so no features; they are excluded from training. These are the postponed, neutral-site and all-star games, not a join failure: 2023-12-09 IND@LAL, 2024-12-17 MIL@OKC, 2025-12-16 SAS@NYK
+2026-12-02 18:04:34,227 INFO NBA facts: 4277 games, 8504 team rows, 91656 player rows, 2110503 play-by-play actions, 8504 event rows
+2026-12-02 18:04:34,228 INFO ingest timing: 1274s = schedule 133s + season log 22s + play-by-play 1072s + contract 0s + archive 47s (download allowed; 4277 game(s), 91656 player row(s), 2110503 play-by-play action(s))
+  ✅ facts: 4277 games, 91656 player rows, 8504 event rows, 2110503 play-by-play actions
+2026-12-02 18:04:34,826 INFO   phase 1/10  ingest schedule  (2m13s)
+2026-12-02 18:04:34,827 INFO   phase 2/10  ingest features  (22s)
+2026-12-02 18:04:34,827 INFO   phase 3/10  ingest play-by-play  (18m38s)
+2026-12-02 18:04:34,854 INFO 3 finished game(s) have no season-log player lines and so no features; they are excluded from training. These are the postponed, neutral-site and all-star games, not a join failure: 2023-12-09 IND@LAL, 2024-12-17 MIL@OKC, 2025-12-16 SAS@NYK
+2026-12-02 18:04:34,863 INFO excluding 11 postponed game(s) from the slate: 401585204, 401585217, 401705090, 401705098, 401705103, 401705104, 401705183, 401810384, 401810499, 401810506, 401810507
+2026-12-02 18:04:43,235 INFO game feature build: 8s (4252 decided game(s), 185 column(s))
+2026-12-02 18:04:43,691 INFO positions for 2023-24 written: 572 players from 3 of 3 positions
+2026-12-02 18:04:43,983 INFO positions for 2024-25 written: 569 players from 3 of 3 positions
+2026-12-02 18:04:47,330 INFO positions for 2025-26 written: 582 players from 3 of 3 positions
+2026-12-02 18:04:49,787 INFO positions for 2026-27 written: 485 players from 3 of 3 positions
+2026-12-02 18:04:50,882 INFO designation archive repopulate: resolving 666 decided day(s) 2023-10-24..2026-12-01 (archive covers 663 day(s))
+2026-12-02 18:06:18,187 INFO designation archive repopulate: 25/666 day(s) resolved (25 with rows)
+2026-12-02 18:06:28,340 WARNING no filing lists BOS@NYK before tipoff on 2023-10-25: game uncovered
+2026-12-02 18:07:44,071 INFO designation archive repopulate: 50/666 day(s) resolved (50 with rows)
+2026-12-02 18:09:21,745 INFO designation archive repopulate: 75/666 day(s) resolved (75 with rows)
+2026-12-02 18:11:08,386 INFO designation archive repopulate: 100/666 day(s) resolved (100 with rows)
+2026-12-02 18:11:29,042 WARNING no filing lists DAL@GSW before tipoff on 2024-01-19: game uncovered
+2026-12-02 18:12:51,964 INFO designation archive repopulate: 125/666 day(s) resolved (125 with rows)
+2026-12-02 18:14:33,144 INFO designation archive repopulate: 150/666 day(s) resolved (150 with rows)
+2026-12-02 18:15:47,844 INFO designation archive repopulate: 175/666 day(s) resolved (175 with rows)
+2026-12-02 18:16:08,312 INFO designation archive repopulate: 200/666 day(s) resolved (200 with rows)
+2026-12-02 18:17:29,309 INFO designation archive repopulate: 225/666 day(s) resolved (225 with rows)
+2026-12-02 18:19:16,629 INFO designation archive repopulate: 250/666 day(s) resolved (250 with rows)
+2026-12-02 18:20:52,270 INFO designation archive repopulate: 275/666 day(s) resolved (275 with rows)
+2026-12-02 18:22:44,218 INFO designation archive repopulate: 300/666 day(s) resolved (300 with rows)
+2026-12-02 18:24:37,054 INFO designation archive repopulate: 325/666 day(s) resolved (325 with rows)
+2026-12-02 18:26:45,159 INFO designation archive repopulate: 350/666 day(s) resolved (350 with rows)
+2026-12-02 18:28:19,484 INFO designation archive repopulate: 375/666 day(s) resolved (375 with rows)
+2026-12-02 18:28:50,281 INFO designation archive repopulate: 400/666 day(s) resolved (400 with rows)
+2026-12-02 18:29:44,800 INFO designation archive repopulate: 425/666 day(s) resolved (425 with rows)
+2026-12-02 18:30:17,313 WARNING no filing lists NYK@BOS before tipoff on 2025-05-05: game uncovered
+2026-12-02 18:31:25,231 INFO designation archive repopulate: 450/666 day(s) resolved (450 with rows)
+2026-12-02 18:32:46,943 INFO designation archive repopulate: 475/666 day(s) resolved (475 with rows)
+2026-12-02 18:34:54,755 INFO designation archive repopulate: 500/666 day(s) resolved (500 with rows)
+2026-12-02 18:37:08,501 INFO designation archive repopulate: 525/666 day(s) resolved (525 with rows)
+2026-12-02 18:39:09,982 INFO designation archive repopulate: 550/666 day(s) resolved (550 with rows)
+2026-12-02 18:41:24,046 INFO designation archive repopulate: 575/666 day(s) resolved (575 with rows)
+2026-12-02 18:42:24,470 INFO designation archive repopulate: 600/666 day(s) resolved (600 with rows)
+2026-12-02 18:43:17,628 INFO designation archive repopulate: 625/666 day(s) resolved (625 with rows)
+2026-12-02 18:44:37,292 WARNING no filing lists CLE@NYK before tipoff on 2026-05-21: game uncovered
+2026-12-02 18:44:38,821 WARNING no filing lists NYK@CLE before tipoff on 2026-05-23: game uncovered
+2026-12-02 18:45:41,746 INFO designation archive repopulate: 650/666 day(s) resolved (648 with rows)
+2026-12-02 18:46:46,764 INFO designation archive repopulate: 666/666 day(s) resolved (664 with rows)
+consolidated 44961 records from 56 shard(s) -> /root/.cache/sports_prediction_model/nba/nba_designations.parquet
+2026-12-02 18:46:48,810 INFO designation archive full: 664 day(s) resolved, 44961 new row(s), archive now 44961 row(s) -> /kaggle/working/sports_prediction_model/nba-backend/data_delivery/nba_designations.parquet (injury-report host answered 423 403(s) during refresh)
+2026-12-02 18:46:48,810 INFO designation archive full timing: 2518s phase = resolve 2516s + merge 0s + write 2s; filings 5076 parsed in 2281s (449 ms each, 0 unparseable), pdfs 4365 disk-hit / 4600 fetched; requests 5023 in 5933s worker-time, 423 403(s), 84 known-missing skip(s)
+2026-12-02 18:46:48,811 WARNING injury-report host answered 423 403(s) resolving the archive; days it throttled are uncovered, not filled - a rate-limited refresh looks like an empty archive
+2026-12-02 18:46:49,202 INFO PIT designations: 44961 record(s) from the published archive
+2026-12-02 18:46:49,381 INFO PIT designations loaded from the delivery archive at /kaggle/working/sports_prediction_model/nba-backend/data_delivery (machine cache had none)
+2026-12-02 18:47:21,711 WARNING no filing lists DAL@GSW before tipoff on 2024-01-19: game uncovered
+2026-12-02 18:48:00,174 INFO no filing lists MIN@LAC before tipoff on 2026-12-02: pre-submission - no designations yet
+2026-12-02 18:48:00,178 WARNING injury-report host answered 423 403(s) resolving the slate; designation coverage may be incomplete
+2026-12-02 18:48:00,180 INFO slate designations resolved live: 217 record(s) across 8 date(s), 207 with a submission status
+2026-12-02 18:48:01,488 WARNING current roster unresolved (ValueError: incomplete or ambiguous official league roster); using dated history/strict-prior appearances
+2026-12-02 18:52:04,593 INFO DARKO history: 357782 rows for 877 player(s)
+2026-12-02 18:52:05,470 INFO DARKO rating: 100.0% of rows carry a DPM value
+2026-12-02 18:52:19,354 INFO DARKO expected minutes: 39.8% of rows carry x_minutes
+2026-12-02 18:58:01,340 INFO waterfall minutes redistribution (position-feature build): 12856 donor(s), 283765.5 minute(s) absorbed, 21038.1 vanished (499 no-survivor), 31949 spill(s)
+2026-12-02 18:58:01,398 INFO projected-lineup feature build: 3198s (4255 row(s), 23 feature column(s))
+2026-12-02 18:58:01,421 INFO pl_dpm features attached: 4229/4252 decided rows carry them
+2026-12-02 18:58:01,422 INFO star-out features attached: 4237/4252 decided rows carry them
+2026-12-02 18:58:01,423 INFO o-pts features attached: 4237/4252 decided rows carry them
+2026-12-02 18:58:01,443 INFO pl_dpm coverage gap: 23/4252 decided rows lack position-rapm features; by days into their season: 23 within the 10-day pool lookback, 0 more within the 30-day recency window, 0 beyond it - early-season rows are structural, not a build failure
+2026-12-02 18:59:33,211 INFO odds history: 5593 rows (+11 new, 29 moved) from 40 request(s) in 91.8s
+2026-12-02 18:59:33,339 WARNING OOF validation population is thin on 22 of 91 window(s) (< MIN_VAL_FOLD_GAMES=40 games): [2024-04-23..2024-04-29 n=22 postseason], [2024-04-30..2024-05-06 n=13 postseason], [2024-05-07..2024-05-13 n=13 postseason], [2024-05-14..2024-05-21 n=10 postseason], [2024-05-22..2024-05-28 n=7 postseason], +17 more - retained and scored, but PROVISIONAL: excluded from pooled metrics, blend weights and calibration (playoff weeks and season ramps are the usual cause)
+2026-12-02 18:59:33,344 INFO OOF season-type split: 21 window(s) carry postseason games (251 rows); their playoff rows are reported as oof_postseason and never grade the blend
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   features
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-2026-12-01 23:27:23,577 INFO   phase 4/10  features  (1h01m)
-  ✅ 4244 games, 92 features, 91 folds
-2026-12-01 23:27:56,023 INFO moneyline OOF fold 25/91
-2026-12-01 23:28:24,338 INFO moneyline OOF fold 50/91
-2026-12-01 23:29:01,081 INFO moneyline OOF fold 75/91
-2026-12-01 23:29:35,317 INFO Published blend: 4014 OOF rows — headline metrics grade the causal rolling blend; final weights {'elasticnet': '88.0%', 'lightgbm': '12.0%', 'xgboost': '0.0%'} replay only in p_ensemble_retrospective (NOT OOF)
-2026-12-01 23:29:35,413 INFO moneyline retrospective final-weight replay (NOT OOF): {'n': 3639, 'auc': 0.7462744250073092, 'logloss': 0.5922304802937332, 'brier': 0.20328593739637635, 'ece': 0.02480968479226169}
-2026-12-01 23:29:35,414 INFO final serving calibration gate: identity (gated_no_gain)
-2026-12-01 23:29:35,415 INFO final serving calibrator: identity map (no fitted correction)
-2026-12-01 23:31:21,655 INFO score-ensemble OOF fold 25/91
-2026-12-01 23:33:35,131 INFO score-ensemble OOF fold 50/91
-2026-12-01 23:36:02,039 INFO score-ensemble OOF fold 75/91
-2026-12-01 23:38:01,317 INFO score-ensemble serving weights (OOF-earned): {'elasticnet': 0.7309, 'lightgbm': 0.0, 'xgboost': 0.2691}
-2026-12-01 23:38:01,342 INFO run-line fit check: home pearson 1.1855 dev 1.19079 (baseline 1.44098) | away pearson 1.2120 dev 1.21471 (baseline 1.49181)
-2026-12-01 23:38:01,374 INFO marketize (expand=False merge): 0.0s over 4014 rows
-2026-12-01 23:38:01,431 INFO causal_distribution_frame: 4014 rows over 91 origins (n_draws=50000)
-2026-12-01 23:38:01,853 INFO causal_distribution_frame: origin 0/91 (0.4s)
-2026-12-01 23:39:04,894 INFO causal_distribution_frame: origin 25/91 (63.5s)
-2026-12-01 23:41:11,922 INFO causal_distribution_frame: origin 50/91 (190.5s)
-2026-12-01 23:44:17,208 INFO causal_distribution_frame: origin 75/91 (375.8s)
-2026-12-01 23:46:45,586 INFO calibrate_market_frame: 524.2s over 4014 rows (91 origins)
+2026-12-02 18:59:33,346 INFO   phase 4/10  features  (54m58s)
+  ✅ 4252 games, 92 features, 91 folds
+2026-12-02 19:00:02,222 INFO moneyline OOF fold 25/91
+2026-12-02 19:00:27,297 INFO moneyline OOF fold 50/91
+2026-12-02 19:01:00,645 INFO moneyline OOF fold 75/91
+2026-12-02 19:01:33,761 INFO Published blend: 4022 OOF rows — headline metrics grade the causal rolling blend; final weights {'elasticnet': '89.2%', 'lightgbm': '10.8%', 'xgboost': '0.0%'} replay only in p_ensemble_retrospective (NOT OOF)
+2026-12-02 19:01:33,849 INFO moneyline retrospective final-weight replay (NOT OOF): {'n': 3639, 'auc': 0.7463399035181756, 'logloss': 0.5921760978635854, 'brier': 0.20327016453105579, 'ece': 0.02488489139656363}
+2026-12-02 19:01:33,849 INFO final serving calibration gate: identity (gated_no_gain)
+2026-12-02 19:01:33,850 INFO final serving calibrator: identity map (no fitted correction)
+2026-12-02 19:03:04,211 INFO score-ensemble OOF fold 25/91
+2026-12-02 19:04:57,798 INFO score-ensemble OOF fold 50/91
+2026-12-02 19:07:07,453 INFO score-ensemble OOF fold 75/91
+2026-12-02 19:08:39,077 INFO score-ensemble serving weights (OOF-earned): {'elasticnet': 0.739, 'lightgbm': 0.0, 'xgboost': 0.261}
+2026-12-02 19:08:39,099 INFO run-line fit check: home pearson 1.1833 dev 1.18905 (baseline 1.44030) | away pearson 1.2063 dev 1.20998 (baseline 1.49031)
+2026-12-02 19:08:39,130 INFO marketize (expand=False merge): 0.0s over 4022 rows
+2026-12-02 19:08:39,186 INFO causal_distribution_frame: 4022 rows over 91 origins (n_draws=50000)
+2026-12-02 19:08:39,579 INFO causal_distribution_frame: origin 0/91 (0.4s)
+2026-12-02 19:09:36,029 INFO causal_distribution_frame: origin 25/91 (56.8s)
+2026-12-02 19:11:34,782 INFO causal_distribution_frame: origin 50/91 (175.6s)
+2026-12-02 19:14:21,635 INFO causal_distribution_frame: origin 75/91 (342.4s)
+2026-12-02 19:16:39,533 INFO calibrate_market_frame: 480.4s over 4022 rows (91 origins)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   walk-forward
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-2026-12-01 23:46:45,625 INFO   phase 5/10  walk-forward  (19m22s)
-  ✅ 4014 out-of-fold rows over 91 folds
-market_rundown.attach_live: resolved 315 match id(s) from the live round listing (no history file)
-2026-12-01 23:47:06,450 INFO serve quotes: 8/8 game(s) priced, 8 with a display pair (novig)
-market_rundown.attach_live: resolved 315 match id(s) from the live round listing (no history file)
-2026-12-01 23:47:09,325 INFO serve quotes: 8/8 game(s) priced (refreshed), oldest quote 14.1 min against a 10-min bar
-2026-12-01 23:47:09,328 WARNING serve quotes: 8 game(s) still quote a price older than 10 min after the refresh (401910068, 401910069, 401910070, 401910071, 401910072, 401910073, 401910074, 401910075) - the feed is lagging, so the card carries the last number it published, not a fresh one
+2026-12-02 19:16:39,571 INFO   phase 5/10  walk-forward  (17m06s)
+  ✅ 4022 out-of-fold rows over 91 folds
+market_rundown.attach_live: resolved 326 match id(s) from the live round listing (no history file)
+2026-12-02 19:17:10,951 INFO serve quotes: 11/11 game(s) priced, 11 with a display pair (novig)
+market_rundown.attach_live: resolved 326 match id(s) from the live round listing (no history file)
+2026-12-02 19:17:27,451 INFO serve quotes: 11/11 game(s) priced (refreshed), oldest quote 104.4 min against a 10-min bar
+2026-12-02 19:17:27,453 WARNING serve quotes: 11 game(s) still quote a price older than 10 min after the refresh (401910076, 401910077, 401910078, 401910079, 401910080, 401910081, 401910082, 401910083, 401910084, 401910085, 401910088) - the feed is lagging, so the card carries the last number it published, not a fresh one
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   final fit
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-2026-12-01 23:47:12,787 INFO   phase 6/10  final fit  (27s)
-  ✅ 3 ensemble member(s), 8 upcoming game(s) scored
-2026-12-01 23:47:16,171 INFO markets strip: 0 started game(s) keep their last pre-tip legs; 8 pre-tip game(s) re-priced
-2026-12-01 23:47:46,275 WARNING DARKO history: 1 of 484 player(s) unavailable (first: (1630611, 'no data node'))
-2026-12-01 23:47:48,801 INFO DARKO history: 209822 rows for 483 player(s)
-2026-12-01 23:47:48,968 INFO DARKO rating: 99.8% of rows carry a DPM value
-2026-12-01 23:47:49,102 INFO DARKO expected minutes: 52.9% of rows carry x_minutes
-2026-12-01 23:48:02,572 INFO waterfall minutes redistribution (rating writer): 0 donor(s), 0.0 minute(s) absorbed, 0.0 vanished (0 no-survivor), 0 spill(s)
-2026-12-01 23:48:02,722 INFO projected lineups: 8532 team-game(s) (16 priced, 8516 pool-refusal mask rows), mean pool 16.0 / healthy 13.2 over priced rows
-2026-12-01 23:48:06,178 INFO   lineup_rapm_mean_diff            8/4266 rows  distinct 8
-2026-12-01 23:48:06,179 INFO   lineup_rapm_top3_diff            8/4266 rows  distinct 8
-2026-12-01 23:48:06,179 INFO   lineup_rapm_std_diff             8/4266 rows  distinct 8
-2026-12-01 23:48:06,180 INFO   lineup_rapm_rest_count_diff      8/4266 rows  distinct 1  CONSTANT
-2026-12-01 23:48:06,181 INFO   lineup_out_count_diff            8/4266 rows  distinct 4
-2026-12-01 23:48:06,181 INFO   lineup_healthy_frac_diff         8/4266 rows  distinct 8
-2026-12-01 23:48:06,182 INFO   lineup_rapm_concentration_diff   8/4266 rows  distinct 8
-2026-12-01 23:48:11,909 INFO NBA SHAP attributions written for 8 game(s)
-2026-12-01 23:48:11,910 INFO SHAP attributions written: 8
+2026-12-02 19:17:31,713 INFO   phase 6/10  final fit  (52s)
+  ✅ 3 ensemble member(s), 11 upcoming game(s) scored
+2026-12-02 19:17:34,726 INFO markets strip: 0 started game(s) keep their last pre-tip legs; 11 pre-tip game(s) re-priced
+2026-12-02 19:18:15,288 INFO DARKO history: 210759 rows for 485 player(s)
+2026-12-02 19:18:15,446 INFO DARKO rating: 100.0% of rows carry a DPM value
+2026-12-02 19:18:15,575 INFO DARKO expected minutes: 74.0% of rows carry x_minutes
+2026-12-02 19:18:28,078 INFO waterfall minutes redistribution (rating writer): 0 donor(s), 0.0 minute(s) absorbed, 0.0 vanished (0 no-survivor), 0 spill(s)
+2026-12-02 19:18:28,214 INFO projected lineups: 8554 team-game(s) (22 priced, 8532 pool-refusal mask rows), mean pool 16.2 / healthy 13.0 over priced rows
+2026-12-02 19:18:31,559 INFO   lineup_rapm_mean_diff            11/4277 rows  distinct 11
+2026-12-02 19:18:31,560 INFO   lineup_rapm_top3_diff            11/4277 rows  distinct 11
+2026-12-02 19:18:31,560 INFO   lineup_rapm_std_diff             11/4277 rows  distinct 11
+2026-12-02 19:18:31,561 INFO   lineup_rapm_rest_count_diff      11/4277 rows  distinct 1  CONSTANT
+2026-12-02 19:18:31,561 INFO   lineup_out_count_diff            11/4277 rows  distinct 7
+2026-12-02 19:18:31,562 INFO   lineup_healthy_frac_diff         11/4277 rows  distinct 10
+2026-12-02 19:18:31,562 INFO   lineup_rapm_concentration_diff   11/4277 rows  distinct 11
+2026-12-02 19:18:36,723 INFO NBA SHAP attributions written for 11 game(s)
+2026-12-02 19:18:36,724 INFO SHAP attributions written: 11
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   serve
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-2026-12-01 23:48:11,911 INFO   phase 7/10  serve  (59s)
-  ✅ 17 artifact(s) written to /kaggle/working/sports_prediction_model/nba-backend/data_delivery
-2026-12-01 23:48:12,297 INFO feature importance weights are blend-weighted across 3 member(s) with shares {'xgboost': 0.0, 'lightgbm': 0.12, 'elasticnet': 0.88}; each member's own elo_diff importance {'xgboost': None, 'lightgbm': None, 'elasticnet': None} - a concentrated share means the MODEL WEIGHT column is that member's profile
-2026-12-01 23:48:12,773 INFO feature drift: 130 features, 130 evaluated, 0 INSUFFICIENT, 1 warning(s), 6 alert(s); statuses on noise-adjusted PSI with a location gate [alerts: ewm_pace_home, event_possessions_home, projected_game_pace_total, projected_game_pace_home, projected_game_pace_away, ewm_tov_forced_home; warnings: event_shooting_fouls_home]
-2026-12-01 23:48:12,951 INFO run-engine drift/coverage view: DISTRIBUTION model - pooled per-side Poisson importances over 130 feature(s) summing to 100.0000%; 130 input(s) in the monitoring view
+2026-12-02 19:18:36,725 INFO   phase 7/10  serve  (1m05s)
+  ✅ 20 artifact(s) written to /kaggle/working/sports_prediction_model/nba-backend/data_delivery
+2026-12-02 19:18:37,290 INFO feature importance weights are blend-weighted across 3 member(s) with shares {'xgboost': 0.0, 'lightgbm': 0.108, 'elasticnet': 0.892}; each member's own elo_diff importance {'xgboost': None, 'lightgbm': None, 'elasticnet': None} - a concentrated share means the MODEL WEIGHT column is that member's profile
+2026-12-02 19:18:37,465 INFO feature drift: 130 features, 130 evaluated, 0 INSUFFICIENT, 2 warning(s), 7 alert(s); statuses on noise-adjusted PSI with a location gate [alerts: ewm_pace_home, ewm_pace_away, event_possessions_home, projected_game_pace_total, projected_game_pace_home, projected_game_pace_away, ewm_tov_forced_home; warnings: event_possessions_away, event_shooting_fouls_away]
+2026-12-02 19:18:37,630 INFO run-engine drift/coverage view: DISTRIBUTION model - pooled per-side Poisson importances over 130 feature(s) summing to 100.0000%; 130 input(s) in the monitoring view
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   feature report
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-2026-12-01 23:48:12,952 INFO   phase 8/10  feature report  (1s)
-  ✅ selection nba_feature_selection_20261201.json, 2 drift/coverage file(s)
-2026-12-01 23:48:13,304 INFO feature drift: 92 features, 92 evaluated, 0 INSUFFICIENT, 1 warning(s), 5 alert(s); statuses on noise-adjusted PSI with a location gate [alerts: ewm_pace_home, event_possessions_home, projected_game_pace_total, projected_game_pace_home, projected_game_pace_away; warnings: event_shooting_fouls_home]
-2026-12-01 23:48:13,617 INFO run-line OOF:  {"n": 4014, "n_pushes": 0, "crps": 7.977033541296462, "auc": 0.5145618482456645, "logloss": 0.6928543982180894, "logscore": 0.6928543982180894, "brier": 0.24985363731659196, "predicted_mean": 0.4999927952167414, "actual_win_rate": 0.5087194818136522, "ece_cover": 0.008726686596910789, "reliability": [{"n": 2004, "predicted": 0.49273025948103794, "actual": 0.5039920159680639, "gap": -0.011261756487025931}, {"n": 2010, "predicted": 0.5072336517412935, "actual": 0.5134328358208955, "gap": -0.00619918407960196}], "calibration_in_the_large": -0.008726686596910838, "threshold_policy": "closest_half_point_to_model_50_percent"}
-2026-12-01 23:48:13,618 INFO totals OOF:    {"n": 4014, "n_pushes": 0, "crps": 10.410396564319981, "auc": 0.5243234305734306, "logloss": 0.6926828106578518, "logscore": 0.6926828106578518, "brier": 0.24976783505680117, "predicted_mean": 0.49977546088689584, "actual_win_rate": 0.4977578475336323, "ece_cover": 0.018896885899352234, "reliability": [{"n": 2105, "predicted": 0.4945251306413301, "actual": 0.47458432304038006, "gap": 0.019940807600950017}, {"n": 1909, "predicted": 0.5055648507071765, "actual": 0.5233106338397067, "gap": -0.01774578313253017}], "calibration_in_the_large": 0.0020176133532635587, "threshold_policy": "closest_half_point_to_model_50_percent"}
+2026-12-02 19:18:37,630 INFO   phase 8/10  feature report  (0s)
+  ✅ selection nba_feature_selection_20261202.json, 2 drift/coverage file(s)
+2026-12-02 19:18:37,891 INFO feature drift: 92 features, 92 evaluated, 0 INSUFFICIENT, 2 warning(s), 6 alert(s); statuses on noise-adjusted PSI with a location gate [alerts: ewm_pace_home, ewm_pace_away, event_possessions_home, projected_game_pace_total, projected_game_pace_home, projected_game_pace_away; warnings: event_possessions_away, event_shooting_fouls_away]
+2026-12-02 19:18:38,198 INFO run-line OOF:  {"n": 4022, "n_pushes": 0, "crps": 7.971968816890702, "auc": 0.501646934860925, "logloss": 0.693239984479389, "logscore": 0.693239984479389, "brier": 0.2500463957786176, "predicted_mean": 0.49995702635504724, "actual_win_rate": 0.508453505718548, "ece_cover": 0.010354639482844347, "reliability": [{"n": 2011, "predicted": 0.49283460964694187, "actual": 0.511685728493287, "gap": -0.018851118846345105}, {"n": 2011, "predicted": 0.5070794430631527, "actual": 0.5052212829438091, "gap": 0.0018581601193435882}], "calibration_in_the_large": -0.00849647936350073, "threshold_policy": "closest_half_point_to_model_50_percent"}
+2026-12-02 19:18:38,199 INFO totals OOF:    {"n": 4022, "n_pushes": 0, "crps": 10.387674552163203, "auc": 0.5150752271527428, "logloss": 0.6928982939441063, "logscore": 0.6928982939441063, "brier": 0.24987556663848834, "predicted_mean": 0.4999161710591745, "actual_win_rate": 0.4985082048731974, "ece_cover": 0.008187856787667829, "reliability": [{"n": 2051, "predicted": 0.4945378839590444, "actual": 0.48512920526572406, "gap": 0.00940867869332035}, {"n": 1971, "predicted": 0.5055127549467275, "actual": 0.5124302384576357, "gap": -0.006917483510908151}], "calibration_in_the_large": 0.0014079661859771053, "threshold_policy": "closest_half_point_to_model_50_percent"}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   monitor
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-2026-12-01 23:48:25,505 INFO   phase 9/10  monitor  (12s)
-  ✅ rolling Brier: 0.2054 games-weighted over 632 day(s) (4014 game(s)); last day 2026-11-30 0.2357 over 7 game(s), 3 ensemble member(s)
-2026-12-01 23:48:26,521 INFO score-means stability vs prior delivery: {'status': 'ok', 'prior_file': 'nba_run_engine_markets_20261130.csv', 'n_common': 4007, 'mean_abs_dmu_home': 0.2148, 'mean_abs_dmu_away': 0.2035, 'derived_auc_new': 0.7372, 'derived_logloss_new': 0.59948, 'derived_auc_prior': 0.7377, 'derived_logloss_prior': 0.59916, 'derived_auc_delta_bps': -5.0, 'derived_logloss_delta_bps': 3.2}
-2026-12-01 23:48:26,567 INFO PIT designations: 44874 record(s) from the published archive
-2026-12-01 23:48:26,870 INFO designation archive published: 44874 record(s)
-2026-12-01 23:48:27,071 INFO event rollup archive published: 10024 team-game(s)
+2026-12-02 19:18:49,308 INFO   phase 9/10  monitor  (11s)
+  ✅ rolling Brier: 0.2056 games-weighted over 633 day(s) (4022 game(s)); last day 2026-12-01 0.3263 over 8 game(s), 3 ensemble member(s)
+2026-12-02 19:18:50,042 INFO score-means stability vs prior delivery: {'status': 'ok', 'prior_file': 'nba_run_engine_markets_20261201.csv', 'n_common': 4014, 'mean_abs_dmu_home': 0.2129, 'mean_abs_dmu_away': 0.2005, 'derived_auc_new': 0.7374, 'derived_logloss_new': 0.59942, 'derived_auc_prior': 0.7372, 'derived_logloss_prior': 0.59964, 'derived_auc_delta_bps': 2.0, 'derived_logloss_delta_bps': -2.2}
+2026-12-02 19:18:50,080 INFO PIT designations: 44961 record(s) from the published archive
+2026-12-02 19:18:50,371 INFO designation archive published: 44961 record(s)
+2026-12-02 19:18:50,529 INFO event rollup archive published: 10040 team-game(s)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   publish
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-2026-12-01 23:48:27,119 INFO   phase 10/10  publish  (1s)
-  ✅ status ok, 6295.86s
-publish: 100%|##########| 10/10, total 1h46m
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  run delivery
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  status ok, 6295.86s
-  artifacts — 481 file(s) committed to main at 81b0a74f09, remotely verified
-  run log — this file, re-delivered after the sync so the run's final state ships with it
-  📝 Final run-log delivery — pushing the complete log (the sync staged a snapshot before sync finished)
+2026-12-02 19:18:50,585 INFO   phase 10/10  publish  (1s)
+  ✅ status ok, 5729.75s
