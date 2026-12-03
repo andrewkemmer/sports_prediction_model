@@ -163,12 +163,15 @@ def _slug(sport: str) -> str:
     return f"sports-prediction-model-si-abc-{sport}"
 
 
-def push_one(sport: str, user: str, wait_min: int, poll_s: int = 60) -> str:
-    """Push one notebook and block until its kernel leaves the running state.
+def push_one(sport: str, user: str, wait_min: int, poll_s: int = 60,
+             wait: bool = True) -> str:
+    """Push one notebook; optionally block until its kernel leaves the run.
 
-    The wait happens inside this one command (``kaggle kernels status``
-    every ``poll_s`` seconds) so the caller never polls a chat: it exits
-    when the kernel is COMPLETE, and raises when it errors or times out.
+    With ``wait=False`` this submits and returns the kernel ref without
+    ever asking for status -- the submit-and-move-on path when the caller
+    has no way to hold a long-lived process open. The wait, when asked for,
+    happens inside this one command (``kaggle kernels status`` every
+    ``poll_s`` seconds), so the caller never polls a chat.
     """
     stage = Path(tempfile.mkdtemp(prefix=f"si_abc_{sport}_"))
     nb = NOTEBOOKS[sport]
@@ -191,6 +194,9 @@ def push_one(sport: str, user: str, wait_min: int, poll_s: int = 60) -> str:
     (stage / "kernel-metadata.json").write_text(json.dumps(meta, indent=1))
     print(f"[{sport}] pushing {ref}", flush=True)
     subprocess.run(["kaggle", "kernels", "push", "-p", str(stage)], check=True)
+    if not wait:
+        print(f"[{sport}] submitted {ref} (not waiting)", flush=True)
+        return ref
     deadline = time.time() + wait_min * 60
     while time.time() < deadline:
         st = subprocess.run(["kaggle", "kernels", "status", ref],
@@ -212,6 +218,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--push", action="store_true",
                     help="submit NBA, wait, then NHL (one kernel at a time)")
     ap.add_argument("--only", default="", choices=("", "nba", "nhl"))
+    ap.add_argument("--no-wait", action="store_true",
+                    help="submit and return immediately; never poll status")
     ap.add_argument("--wait-min", type=int, default=300,
                     help="per-kernel wait budget (default 300)")
     ap.add_argument("--poll-s", type=int, default=60)
@@ -230,7 +238,10 @@ def main(argv: list[str] | None = None) -> int:
     user = kaggle_username()
     out_root = ROOT / args.out_dir
     for sport in ([args.only] if args.only else list(ORDER)):
-        ref = push_one(sport, user, args.wait_min, args.poll_s)
+        ref = push_one(sport, user, args.wait_min, args.poll_s,
+                       wait=not args.no_wait)
+        if args.no_wait:
+            continue
         dest = out_root / sport
         dest.mkdir(parents=True, exist_ok=True)
         print(f"[{sport}] downloading outputs -> {dest}", flush=True)
