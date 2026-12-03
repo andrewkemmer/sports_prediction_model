@@ -18,10 +18,22 @@ proportionally de-vigged behind the production [1.0, 1.10] overround gate.
 The ONLY SI model series is ``PreData`` Pythag. Novig / FanDuel / any other
 book never reaches any arm.
 
-Metrics: pooled AUC / Brier / logloss per arm, plus ROI staked at TAB
-decimals: bet the side whose edge vs the de-vigged market clears the band
-(1 unit, profit ``odds-1`` on a win else ``-1``). Reported pooled (every
-priced graded game) and per edge band.
+Metrics: pooled AUC / Brier / logloss per arm, plus ROI at 1 unit: bet the
+side whose edge vs the de-vigged market clears the band, profit ``odds-1``
+on a win else ``-1``. Reported pooled (every priced graded game) and per
+edge band.
+
+ROI is settled TWO ways from the same TAB quote, because the edge is
+defined on the de-vigged probability and must not be paid out at a
+vig-bearing price:
+
+* ``roi``      payout at the TAB decimal actually offered -- the money a
+                bettor would have lost/won, which carries the book's margin.
+* ``roi_fair`` payout at the same quote's de-vigged fair price
+                (``odds * overround`` == ``1 / p_market``), i.e. the arm's
+                edge over the closing line with the vig removed. This is the
+                like-for-like companion to the edge bands: a calibrated arm
+                betting at zero edge breaks even here, not at ``-margin``.
 
 Runs on Kaggle (the frame is built there from the cloned repo; nothing
 large is pulled into the local session)::
@@ -220,6 +232,11 @@ def roi_table(merged: pd.DataFrame, arm: str) -> tuple[list[dict], list[dict]]:
     ok = (np.isfinite(p) & np.isfinite(m) & np.isfinite(ho) & np.isfinite(ao)
           & np.isfinite(y) & (ho > 1) & (ao > 1))
     p, m, ho, ao, y = p[ok], m[ok], ho[ok], ao[ok], y[ok]
+    # De-vigged fair price of the same quote.  Proportional de-vig scales the
+    # implied probabilities by 1/overround, so the fair decimal is the offered
+    # decimal times the overround (shared by both sides): 1/p_market_home.
+    ov = 1.0 / ho + 1.0 / ao
+    fair_h, fair_a = ho * ov, ao * ov
     eh = p - m          # edge on home
     ea = (1 - p) - (1 - m)  # edge on away (= -eh)
     by_thresh: list[dict] = []
@@ -232,14 +249,21 @@ def roi_table(merged: pd.DataFrame, arm: str) -> tuple[list[dict], list[dict]]:
         n = int(pick_h.sum() + pick_a.sum())
         if not n:
             by_thresh.append({"arm": arm, "threshold": t, "n": 0,
-                              "profit": 0.0, "roi": np.nan, "win_rate": np.nan})
+                              "profit": 0.0, "roi": np.nan,
+                              "profit_fair": 0.0, "roi_fair": np.nan,
+                              "win_rate": np.nan})
             continue
         profit = np.where(pick_h, np.where(y == 1, ho - 1, -1.0), 0.0) \
             + np.where(pick_a, np.where(y == 0, ao - 1, -1.0), 0.0)
+        profit_fair = np.where(
+            pick_h, np.where(y == 1, fair_h - 1, -1.0), 0.0) \
+            + np.where(pick_a, np.where(y == 0, fair_a - 1, -1.0), 0.0)
         staked = pick_h | pick_a
         by_thresh.append({"arm": arm, "threshold": t, "n": n,
                           "profit": float(profit[staked].sum()),
                           "roi": float(profit[staked].mean()),
+                          "profit_fair": float(profit_fair[staked].sum()),
+                          "roi_fair": float(profit_fair[staked].mean()),
                           "win_rate": float(((pick_h & (y == 1))
                                              | (pick_a & (y == 0))).sum() / n)})
     by_band: list[dict] = []
@@ -250,17 +274,22 @@ def roi_table(merged: pd.DataFrame, arm: str) -> tuple[list[dict], list[dict]]:
         if not n:
             by_band.append({"arm": arm, "band": f"{lo:.0%}-{hi:.0%}" if hi < 2 else f"{lo:.0%}+",
                             "n": 0, "profit": 0.0, "roi": np.nan,
+                            "profit_fair": 0.0, "roi_fair": np.nan,
                             "win_rate": np.nan, "auc": np.nan, "logloss": np.nan})
             continue
         side_h = eh[sel] >= 0
         bet_odds = np.where(side_h, ho[sel], ao[sel])
+        bet_fair = np.where(side_h, fair_h[sel], fair_a[sel])
         won = np.where(side_h, y[sel] == 1, y[sel] == 0)
         profit = np.where(won, bet_odds - 1, -1.0)
+        profit_fair = np.where(won, bet_fair - 1, -1.0)
         sc = _score(p[sel], y[sel])
         by_band.append({"arm": arm,
                         "band": f"{lo:.0%}-{hi:.0%}" if hi < 2 else f"{lo:.0%}+",
                         "n": n, "profit": float(profit.sum()),
                         "roi": float(profit.mean()),
+                        "profit_fair": float(profit_fair.sum()),
+                        "roi_fair": float(profit_fair.mean()),
                         "win_rate": float(won.mean()),
                         "auc": sc["auc"], "logloss": sc["logloss"]})
     return by_thresh, by_band
