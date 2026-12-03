@@ -89,6 +89,144 @@ print((OUT / "summary.json").read_text()[:30000])
 '''
 
 
+#: Pushed by the final cell: the A-F answer set without the heavy OOF frame.
+#: oof_merged.csv is the graded per-game frame (one row per game, every arm);
+#: the four light files carry the metrics and the ROI tables themselves.
+PUSH_TEMPLATE = '''# Push the light A-F results to kaggle/daily-<date> so a cancelled or
+# disconnected session cannot lose them. oof_merged.csv is deliberately left
+# behind. Token: env -> /kaggle/input dataset file -> MY_GITHUB_TOKEN secret.
+import base64, os, traceback
+from datetime import datetime, timezone
+import requests
+
+REPO = "andrewkemmer/sports_prediction_model"
+API = "https://api.github.com"
+SPORT = "__SPORT__"
+OUT = "/kaggle/working/sport_si_abc/" + SPORT
+LIGHT = ["summary.json", "metrics.csv", "roi_bands.csv", "roi_threshold.csv"]
+
+NOW = datetime.now(timezone.utc)
+BRANCH = "kaggle/daily-" + NOW.strftime("%Y-%m-%d")
+PREFIX = "kaggle_logs/si_abc/" + SPORT + "/" + NOW.strftime("%Y-%m-%d")
+
+
+def token():
+    for name in ("GITHUB_TOKEN", "MY_GITHUB_TOKEN"):
+        val = os.environ.get(name)
+        if val and val.strip():
+            return val.strip(), "env:" + name
+    import glob as _glob
+    for path in sorted(_glob.glob("/kaggle/input/**/*", recursive=True)):
+        if not os.path.isfile(path):
+            continue
+        if os.path.basename(path) not in ("github_token.txt", "gh_token.txt",
+                                          "token.txt", "github_token", "gh_token"):
+            continue
+        try:
+            val = open(path).read().strip().splitlines()[0].strip()
+        except (OSError, IndexError):
+            continue
+        if val:
+            return val, "dataset:" + os.path.relpath(path, "/kaggle/input")
+    try:
+        from kaggle_secrets import UserSecretsClient
+    except Exception as exc:
+        return "", "no secret runtime:" + type(exc).__name__
+    client = UserSecretsClient()
+    for name in ("MY_GITHUB_TOKEN", "GITHUB_TOKEN"):
+        try:
+            val = client.get_secret(name)
+        except Exception:
+            continue
+        if val and val.strip():
+            return val.strip(), "kaggle_secret:" + name
+    return "", "missing: no token in env, /kaggle/input or attached secret"
+
+
+def hdr(tok):
+    return {"Authorization": "Bearer " + tok,
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28"}
+
+
+def ensure_branch(tok):
+    r = requests.get(API + "/repos/" + REPO + "/git/ref/heads/" + BRANCH,
+                     headers=hdr(tok), timeout=30)
+    if r.status_code == 200:
+        return "exists"
+    if r.status_code != 404:
+        raise RuntimeError("branch lookup " + str(r.status_code) + ": " + r.text[:200])
+    r = requests.get(API + "/repos/" + REPO + "/git/ref/heads/main",
+                     headers=hdr(tok), timeout=30)
+    r.raise_for_status()
+    sha = r.json()["object"]["sha"]
+    r = requests.post(API + "/repos/" + REPO + "/git/refs", headers=hdr(tok),
+                      timeout=30, json={"ref": "refs/heads/" + BRANCH, "sha": sha})
+    if r.status_code not in (201, 422):
+        raise RuntimeError("branch create " + str(r.status_code) + ": " + r.text[:200])
+    return "created"
+
+
+def put(tok, path, data, message):
+    url = API + "/repos/" + REPO + "/contents/" + path
+    body = {"message": message, "branch": BRANCH,
+            "content": base64.b64encode(data).decode("ascii")}
+    r = requests.get(url, headers=hdr(tok), params={"ref": BRANCH}, timeout=30)
+    if r.status_code == 200:
+        body["sha"] = r.json()["sha"]
+    elif r.status_code != 404:
+        raise RuntimeError("lookup " + path + " " + str(r.status_code))
+    r = requests.put(url, headers=hdr(tok), json=body, timeout=120)
+    if r.status_code not in (200, 201):
+        raise RuntimeError("put " + path + " " + str(r.status_code) + ": " + r.text[:200])
+    return r.json()["content"]["sha"]
+
+
+print("result dir " + OUT + " -> "
+      + (str(sorted(os.listdir(OUT))) if os.path.isdir(OUT) else "MISSING"), flush=True)
+present = [n for n in LIGHT if os.path.exists(os.path.join(OUT, n))]
+missing = [n for n in LIGHT if n not in present]
+if not present:
+    raise SystemExit("no result files in " + OUT + ": the run cell did not get far "
+                     "enough to write results")
+
+tok, src = token()
+print("token_source " + src, flush=True)
+if not tok:
+    raise SystemExit("no GitHub token attached: cannot push results to " + BRANCH)
+
+stamp = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
+print("branch " + BRANCH + " (" + ensure_branch(tok) + ")", flush=True)
+note = ["sport " + SPORT, "branch " + BRANCH, "prefix " + PREFIX,
+        "started " + str(present), "missing " + str(missing)]
+for name in present:
+    with open(os.path.join(OUT, name), "rb") as fh:
+        data = fh.read()
+    sha = put(tok, PREFIX + "/" + name, data,
+              "si_abc " + SPORT + " " + name + " " + stamp)
+    note.append(name + " " + str(len(data)) + " B sha " + sha[:10])
+    print("pushed " + name + " (" + str(len(data)) + " B)", flush=True)
+
+put(tok, PREFIX + "/push_note.txt", ("\\n".join(note) + "\\n").encode(),
+    "si_abc " + SPORT + " push note " + stamp)
+
+verified = 0
+for name in present + ["push_note.txt"]:
+    r = requests.get(API + "/repos/" + REPO + "/contents/" + PREFIX + "/" + name,
+                     headers=hdr(tok), params={"ref": BRANCH}, timeout=30)
+    if r.status_code == 200:
+        verified += 1
+print("verified " + str(verified) + "/" + str(len(present) + 1) + " on " + BRANCH
+      + " under " + PREFIX, flush=True)
+if verified != len(present) + 1:
+    raise SystemExit("push verification failed: " + str(verified) + " readable back")
+'''
+
+
+def push_cell(sport: str) -> str:
+    return PUSH_TEMPLATE.replace("__SPORT__", sport)
+
+
 def notebook(sport: str, title: str, description: str, packages: str) -> dict:
     return {
         "cells": [
@@ -100,6 +238,8 @@ def notebook(sport: str, title: str, description: str, packages: str) -> dict:
              "outputs": [], "source": [install(packages)]},
             {"cell_type": "code", "execution_count": None, "metadata": {},
              "outputs": [], "source": [run_cell(sport)]},
+            {"cell_type": "code", "execution_count": None, "metadata": {},
+             "outputs": [], "source": [push_cell(sport)]},
         ],
         "metadata": {
             "kernelspec": {"display_name": "Python 3", "language": "python",
@@ -139,6 +279,11 @@ SPECS = {
 
 NOTEBOOKS = {"nba": "kaggle_nba_si_abc_v1.ipynb",
              "nhl": "kaggle_nhl_si_abc_v1.ipynb"}
+#: Kaggle rejects a kernel whose title does not slugify to its id, so the
+#: published title is the slug in words -- the descriptive title lives in the
+#: notebook's first markdown cell instead.
+KERNEL_TITLES = {"nba": "Sports Prediction Model SI ABC NBA",
+                 "nhl": "Sports Prediction Model SI ABC NHL"}
 #: Order matters: NBA first, NHL only after NBA reports COMPLETE.
 ORDER = ("nba", "nhl")
 
@@ -179,7 +324,7 @@ def push_one(sport: str, user: str, wait_min: int, poll_s: int = 60,
     ref = f"{user}/{_slug(sport)}"
     meta = {
         "id": ref,
-        "title": SPECS[sport][0],
+        "title": KERNEL_TITLES[sport],
         "code_file": nb,
         "language": "python",
         "kernel_type": "notebook",
