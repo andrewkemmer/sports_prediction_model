@@ -5,8 +5,10 @@ Structurally mirrors the production odds pulls
 ``nhl-backend/backend/odds_history.py``) so the two series share one
 vintage per game:
 
-* one GET per match to ``/pre/{match_id}`` with
-  ``bookmakers=novig,tab`` (the same query the production pulls use),
+* one GET per match to ``/pre/{match_id}`` with ``bookmakers=tab`` --
+  TAB is the only book requested, so no other price is even on the wire
+  (the production pulls ask for ``novig,tab``; the extra book is never
+  read here and is not asked for),
 * the market series is ``BettingData.tab`` ``HomeOdds``/``AwayOdds``
   (TAB ONLY -- guardrail: no other book ever reaches the model),
 * the SI model series is ``PreData.PythagHome`` / ``PythagAway``
@@ -29,7 +31,11 @@ sense as the moneyline target:
 The stored column is ``si_p_home`` = ``PythagHome`` normalized by
 ``PythagHome + PythagAway``. Normalization is a no-op when the pair sums
 to 1 (the common case) and keeps a malformed pair inside [0, 1] instead
-of leaking it into the evaluation.
+of leaking it into the evaluation. Verified against the live feed: NBA
+``PythagHome + PythagAway == 1.000000`` (``PythagDraw`` is 0), NHL sums to
+0.99984 with ``RegularTimeDraw`` reported separately, i.e. the pair is the
+post-overtime moneyline the same way ``tab``'s ``HomeOdds``/``AwayOdds``
+are.
 
 Vintage stamps
 --------------
@@ -46,8 +52,18 @@ for the market series and the capture time breaks ties, so a replayed run
 from a stale clone can never regress a row that already holds the closing
 line. The SI model travels with its row: a row is replaced only when the
 incoming capture is at least as recent as the stored one by the same
-(book-stamp, capture-time) ordering, so the closing MODEL odds arrive in
-the same ingestion as the closing MARKET odds.
+(book-stamp, capture-time) ordering.
+
+Closing the model series
+------------------------
+Storing both series in one row is not by itself enough to get the CLOSING
+model odds: a sidecar that only ever fills missing match ids would freeze
+the model probability at its first capture. ``_refresh_targets`` therefore
+treats the production history as the clock -- an id is re-fetched when the
+sidecar has no row, when its stored ``si_p_home`` is unusable, or when the
+production market stamp (``tab_last_updated``) has advanced past the stamp
+captured with the model row. The ingestion that picks up the closing TAB
+quote picks up the closing model probability in the same pass.
 
 Guardrails (enforced, not documented-and-hoped):
 * market: TAB decimals only, proportional de-vig, overround gate
@@ -155,7 +171,7 @@ def fetch_one(match_id: str, sport: str) -> dict | None:
     """
     sparam = _SPORT_PARAM[sport]
     p = _get(f"{BASE}/pre/{match_id}?Sport={sparam}"
-             f"&best_bets=true&bookmakers=novig,tab")
+             f"&best_bets=true&bookmakers=tab")
     if not p:
         return None
     md = p.get("MatchData") or {}
@@ -346,15 +362,55 @@ def attach_si_and_market(game_df: pd.DataFrame, sport: str,
     return out, cov
 
 
+def _refresh_targets(base: pd.DataFrame, side: pd.DataFrame,
+                     max_fetch: int) -> list[str]:
+    """Ids whose stored snapshot is missing, unusable, or behind the market.
+
+    The production history is the clock: its per-match ``tab_last_updated``
+    is the market series' vintage.  An id is re-fetched when the sidecar
+    has no row for it, when the stored ``si_p_home`` is unusable, or when
+    the production stamp has advanced past the stamp captured with the
+    model row -- which is what carries the closing MODEL odds in the same
+    ingestion as the closing MARKET odds instead of freezing at the first
+    capture of a freshly listed game.
+    """
+    b = base.copy()
+    b["match_id"] = b["match_id"].astype(str)
+    b["_lu"] = pd.to_datetime(b.get("tab_last_updated"), errors="coerce",
+                              utc=True)
+    b = b.sort_values("_lu", na_position="first").drop_duplicates(
+        "match_id", keep="last")
+    stamps: dict[str, tuple] = {}
+    if len(side) and "match_id" in side.columns:
+        s = side.copy()
+        s["match_id"] = s["match_id"].astype(str)
+        s["_lu"] = pd.to_datetime(s.get("tab_last_updated"), errors="coerce",
+                                  utc=True)
+        s["_ok"] = pd.to_numeric(s.get("si_p_home"), errors="coerce").between(
+            0, 1, inclusive="neither")
+        for mid, grp in s.groupby("match_id", sort=False):
+            stamps[mid] = (grp["_lu"].max(), bool(grp["_ok"].any()))
+    out: list[str] = []
+    for mid, lu in zip(b["match_id"], b["_lu"]):
+        prev = stamps.get(mid)
+        if prev is None or not prev[1]:
+            out.append(mid)          # absent, or captured without a model p
+        elif pd.notna(lu) and (pd.isna(prev[0]) or lu > prev[0]):
+            out.append(mid)          # market line moved: follow it to closing
+    return out[:max_fetch]
+
+
 def refresh_from_base(sport: str, max_fetch: int = 20000,
                       workers: int = 20) -> dict:
-    """Fill the SI sidecar for every match id the production history knows.
+    """Bring the SI sidecar level with the production history's market clock.
 
     The Kaggle path: clone the repo (the committed ``*_odds_history.csv``
-    travels with it), fetch one ``/pre`` per match id missing from the
-    sidecar, and merge keep-newest. One GET per match captures BOTH series,
-    so the closing model odds land in the same ingestion as production's
-    closing market odds. Resumable: re-running heals only the missing ids.
+    travels with it), fetch one ``/pre`` per id that is missing, model-less
+    or behind the production line, and merge keep-newest. One GET per match
+    captures BOTH series, so the closing model odds land in the same
+    ingestion as production's closing market odds. Resumable: re-running
+    heals only what is behind, so a mid-week run and a closing re-run are
+    the same command.
     """
     if sport not in SPORTS:
         raise SystemExit(f"unknown sport {sport!r}")
@@ -367,9 +423,10 @@ def refresh_from_base(sport: str, max_fetch: int = 20000,
         raise SystemExit(f"{base_p} has no match_id column")
     side_p = si_history_path(sport)
     side = pd.read_csv(side_p) if side_p.exists() else pd.DataFrame()
-    known = set(side["match_id"].astype(str)) if len(side) and "match_id" in side else set()
-    targets = [m for m in base[mid_col].astype(str).unique().tolist()
-               if m not in known][:max_fetch]
+    clock = pd.DataFrame({"match_id": base[mid_col].astype(str)})
+    clock["tab_last_updated"] = base.get(
+        "tab_last_updated", pd.Series(pd.NaT, index=base.index))
+    targets = _refresh_targets(clock, side, max_fetch)
     summary = {"sport": sport, "base_rows": int(len(base)),
                "side_rows": int(len(side)), "targets": int(len(targets)),
                "fetched": 0, "kept": 0, "added": 0, "updated": 0}

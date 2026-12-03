@@ -382,6 +382,11 @@ def main(argv: list[str] | None = None) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     mods = abc.load_modules(args.sport)
 
+    # Refresh the SI/market sidecar FIRST: it is one GET per match, so a
+    # network or feed problem surfaces before the multi-minute frame build.
+    if args.refresh_si:
+        print(si_odds.refresh_from_base(args.sport), flush=True)
+
     if args.frame and Path(args.frame).exists():
         frame = pd.read_parquet(args.frame)
         print(f"loaded frame cache {args.frame}: {frame.shape}", flush=True)
@@ -394,8 +399,6 @@ def main(argv: list[str] | None = None) -> int:
             frame.to_parquet(Path(args.frame or out_dir / "frame.parquet"),
                              index=False)
 
-    if args.refresh_si:
-        print(si_odds.refresh_from_base(args.sport), flush=True)
     evaluate(args.sport, mods, frame, out_dir, max_folds=args.max_folds)
     return 0
 

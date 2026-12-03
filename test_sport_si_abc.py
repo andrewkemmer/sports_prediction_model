@@ -117,3 +117,25 @@ def test_roi_table_pays_two_to_one():
     assert row0["n"] == 2
     assert row0["profit"] == abs(2.0)
     assert row0["roi"] == abs(1.0)
+
+
+def test_refresh_targets_follow_the_closing_market_stamp():
+    """The model series must chase the market stamp, not freeze on first pull."""
+    base = pd.DataFrame({
+        "match_id": ["m_new", "m_moved", "m_current", "m_nomodel"],
+        "tab_last_updated": ["2023-01-02T00:00:00Z", "2023-01-03T12:00:00Z",
+                             "2023-01-01T00:00:00Z", "2023-01-01T00:00:00Z"],
+    })
+    side = pd.DataFrame({
+        "match_id": ["m_moved", "m_current", "m_nomodel"],
+        "tab_last_updated": ["2023-01-01T00:00:00Z", "2023-01-01T00:00:00Z",
+                             "2023-01-01T00:00:00Z"],
+        "si_p_home": [0.55, 0.55, None],
+    })
+    got = si._refresh_targets(base, side, 100)
+    # m_current is already at the production stamp; the other three are behind
+    # (absent, market line moved, or captured without a model probability).
+    assert set(got) == {"m_new", "m_moved", "m_nomodel"}
+    assert "m_current" not in got
+    # The cap is honoured so a first run cannot sweep an unbounded backlog.
+    assert len(si._refresh_targets(base, side, 2)) == 2
