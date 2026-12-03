@@ -42,7 +42,16 @@ def clone_cell() -> str:
 REPO = "{REPO}"
 URL = "{URL}"
 BRANCH = "{BRANCH}"
-if not os.path.isdir(REPO):
+if os.path.isdir(REPO):
+    # A restored interactive session keeps the previous /kaggle/working, so an
+    # existing clone can be an older commit. Trusting it is how a pre-de-vig
+    # run once re-pushed stale files: refresh the tracked tree instead.
+    subprocess.run(["git", "-C", REPO, "fetch", "--quiet", "--depth", "1",
+                    "origin", BRANCH], check=True)
+    subprocess.run(["git", "-C", REPO, "reset", "--hard", "--quiet", "FETCH_HEAD"],
+                   check=True)
+    print("refreshed existing clone", flush=True)
+else:
     subprocess.run(["git", "clone", "--quiet", "--depth", "1",
                     "--branch", BRANCH, "--single-branch", URL, REPO],
                    check=True)
@@ -54,6 +63,14 @@ missing = [f for f in need if not os.path.exists(os.path.join(REPO, f))]
 if missing:
     raise SystemExit(f"branch {{BRANCH}} is missing {{missing}}: push or merge "
                      f"the trial files, or change BRANCH in make_si_abc_notebooks.py")
+# The whole point of this trial's re-run is the de-vig settlement; a clone that
+# predates it would silently report vig-payout ROI under the same filenames.
+harness = open(os.path.join(REPO, "sport_si_abc.py"), encoding="utf-8").read()
+if "profit_fair" not in harness:
+    raise SystemExit("branch {{BRANCH}} predates the de-vig settlement "
+                     "(no profit_fair in sport_si_abc.py): pull main before "
+                     "running, or the ROI tables would be vig payouts")
+print("harness has de-vig settlement: profit_fair present", flush=True)
 print("trial files present:", need, flush=True)
 '''
 
@@ -95,7 +112,7 @@ print((OUT / "summary.json").read_text()[:30000])
 PUSH_TEMPLATE = '''# Push the light A-F results to kaggle/daily-<date> so a cancelled or
 # disconnected session cannot lose them. oof_merged.csv is deliberately left
 # behind. Token: env -> /kaggle/input dataset file -> MY_GITHUB_TOKEN secret.
-import base64, os, traceback
+import base64, os, time, traceback
 from datetime import datetime, timezone
 import requests
 
@@ -189,6 +206,24 @@ missing = [n for n in LIGHT if n not in present]
 if not present:
     raise SystemExit("no result files in " + OUT + ": the run cell did not get far "
                      "enough to write results")
+
+# Kaggle keeps executing later cells after an exception, and a restored session
+# keeps the previous /kaggle/working. Together those re-pushed a PREVIOUS run's
+# files as if they were fresh. Refuse anything old or pre-de-vig.
+FRESH_MIN = 180
+for name in present:
+    age = (time.time() - os.path.getmtime(os.path.join(OUT, name))) / 60
+    print("  %-18s %7.1f min old" % (name, age), flush=True)
+stale = [n for n in present
+         if (time.time() - os.path.getmtime(os.path.join(OUT, n))) / 60 > FRESH_MIN]
+if stale:
+    raise SystemExit("refusing to push stale results (older than " + str(FRESH_MIN)
+                     + " min): " + ", ".join(stale)
+                     + " -- the fit cell did not run in this session")
+bands = os.path.join(OUT, "roi_bands.csv")
+if "roi_fair" not in open(bands, encoding="utf-8").readline():
+    raise SystemExit("refusing to push: roi_bands.csv has no roi_fair column, "
+                     "so these are vig-payout results, not the de-vig build")
 
 tok, src = token()
 print("token_source " + src, flush=True)
