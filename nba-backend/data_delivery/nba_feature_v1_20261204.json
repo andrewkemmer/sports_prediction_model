@@ -1,5 +1,5 @@
 {
- "created_utc": "2026-12-04T18:17:43.616438+00:00",
+ "created_utc": "2026-12-04T21:59:07.704132+00:00",
  "feature_set_version": "nba-prod-v3.7-ondaydarko",
  "manifest": {
   "elo_diff": {
@@ -1293,36 +1293,54 @@
   "postseason_windows": 21,
   "min_val_fold_games": 40,
   "oof_regular": {
-   "n": 3639,
-   "auc": 0.7457326283987915,
-   "logloss": 0.5927709956837158,
-   "brier": 0.20338777434697913,
-   "ece": 0.0256313482951689,
+   "n": 3613,
+   "auc": 0.7584887068475548,
+   "logloss": 0.5789623242348264,
+   "brier": 0.19812960574724547,
+   "ece": 0.01425606530373224,
    "sufficient": true
   },
   "oof_postseason": {
    "n": 251,
-   "auc": 0.6492488992488993,
-   "logloss": 0.6493313197058208,
-   "brier": 0.2276313245363093,
-   "ece": 0.05453610791515206,
+   "auc": 0.6451696451696453,
+   "logloss": 0.6602289269393903,
+   "brier": 0.23248197319410477,
+   "ece": 0.08950458056095091,
    "sufficient": true
   },
   "oof_provisional": {
-   "n": 370,
-   "auc": 0.6742466476922624,
-   "logloss": 0.644075427783225,
-   "brier": 0.22579547563482327,
-   "ece": 0.05199327070886564,
+   "n": 362,
+   "auc": 0.6840911181285833,
+   "logloss": 0.6405631230215431,
+   "brier": 0.224361736326404,
+   "ece": 0.06482323312451217,
    "sufficient": true
   },
   "oof_all": {
-   "n": 4036,
-   "auc": 0.7390111039872971,
-   "logloss": 0.5977241213783744,
-   "brier": 0.20552131212795663,
-   "ece": 0.02574309395852901,
+   "n": 4002,
+   "auc": 0.7513315068686338,
+   "logloss": 0.5849061060273343,
+   "brier": 0.2006523323364158,
+   "ece": 0.014485072748596698,
    "sufficient": true
+  },
+  "market_offset_f0": {
+   "form": "clean_f0",
+   "bA": -0.10002832159271041,
+   "bSI": 0.0,
+   "si_used": false,
+   "lam_scale": 2.0,
+   "n": 4002,
+   "si_coverage": 0.0,
+   "folds_scored": 87,
+   "fallback_folds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bA_mean": -0.09129591079192784,
+   "bSI_mean": 0.0
   },
   "calibration_gate": {
    "folds": [
@@ -1343,7 +1361,7 @@
      "fold_id": 1
     },
     {
-     "n_prior": 104,
+     "n_prior": 103,
      "decision": "identity",
      "reason": "insufficient_prior_evidence",
      "raw_logloss": null,
@@ -1351,7 +1369,7 @@
      "fold_id": 2
     },
     {
-     "n_prior": 159,
+     "n_prior": 158,
      "decision": "identity",
      "reason": "insufficient_prior_evidence",
      "raw_logloss": null,
@@ -1359,7 +1377,7 @@
      "fold_id": 3
     },
     {
-     "n_prior": 214,
+     "n_prior": 213,
      "decision": "identity",
      "reason": "insufficient_prior_evidence",
      "raw_logloss": null,
@@ -1367,7 +1385,7 @@
      "fold_id": 4
     },
     {
-     "n_prior": 264,
+     "n_prior": 263,
      "decision": "identity",
      "reason": "insufficient_prior_evidence",
      "raw_logloss": null,
@@ -1375,7 +1393,7 @@
      "fold_id": 5
     },
     {
-     "n_prior": 316,
+     "n_prior": 315,
      "decision": "identity",
      "reason": "insufficient_prior_evidence",
      "raw_logloss": null,
@@ -1383,7 +1401,7 @@
      "fold_id": 6
     },
     {
-     "n_prior": 368,
+     "n_prior": 367,
      "decision": "identity",
      "reason": "insufficient_prior_evidence",
      "raw_logloss": null,
@@ -1391,7 +1409,7 @@
      "fold_id": 7
     },
     {
-     "n_prior": 416,
+     "n_prior": 415,
      "decision": "identity",
      "reason": "insufficient_prior_evidence",
      "raw_logloss": null,
@@ -1399,7 +1417,7 @@
      "fold_id": 8
     },
     {
-     "n_prior": 471,
+     "n_prior": 470,
      "decision": "identity",
      "reason": "insufficient_prior_evidence",
      "raw_logloss": null,
@@ -1407,668 +1425,668 @@
      "fold_id": 9
     },
     {
-     "n_prior": 523,
+     "n_prior": 522,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5948032143486454,
-     "nested_holdout_logloss": 0.5915775905492692,
+     "raw_logloss": 0.5796980559019008,
+     "nested_holdout_logloss": 0.5781219830391439,
      "fold_id": 10
     },
     {
-     "n_prior": 574,
+     "n_prior": 573,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6112088932812503,
-     "nested_holdout_logloss": 0.609432603531568,
+     "raw_logloss": 0.5947734839019619,
+     "nested_holdout_logloss": 0.5921083123845812,
      "fold_id": 11
     },
     {
-     "n_prior": 630,
+     "n_prior": 629,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6142231500561356,
-     "nested_holdout_logloss": 0.6147440784819996,
+     "raw_logloss": 0.5966744855003103,
+     "nested_holdout_logloss": 0.5973170077933639,
      "fold_id": 12
     },
     {
-     "n_prior": 683,
+     "n_prior": 682,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5935416794378634,
-     "nested_holdout_logloss": 0.5936234006219904,
+     "raw_logloss": 0.5716745626819173,
+     "nested_holdout_logloss": 0.5741328543108373,
      "fold_id": 13
     },
     {
-     "n_prior": 737,
+     "n_prior": 736,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6229359664177417,
-     "nested_holdout_logloss": 0.6286229301681879,
+     "raw_logloss": 0.6144110292792093,
+     "nested_holdout_logloss": 0.6166677706613047,
      "fold_id": 14
     },
     {
-     "n_prior": 789,
+     "n_prior": 788,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6106836370613035,
-     "nested_holdout_logloss": 0.6117753646726658,
+     "raw_logloss": 0.5861957909621962,
+     "nested_holdout_logloss": 0.590196633925715,
      "fold_id": 15
     },
     {
-     "n_prior": 842,
+     "n_prior": 841,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5906653983328081,
-     "nested_holdout_logloss": 0.5880943143552624,
+     "raw_logloss": 0.5663803281810157,
+     "nested_holdout_logloss": 0.5679283837366715,
      "fold_id": 16
     },
     {
-     "n_prior": 891,
+     "n_prior": 890,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6138829007093052,
-     "nested_holdout_logloss": 0.6135730932135625,
+     "raw_logloss": 0.5826852041335099,
+     "nested_holdout_logloss": 0.5877571015019296,
      "fold_id": 17
     },
     {
-     "n_prior": 957,
+     "n_prior": 956,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5903116422867837,
-     "nested_holdout_logloss": 0.5876119313469752,
+     "raw_logloss": 0.5645345576082366,
+     "nested_holdout_logloss": 0.5656607341643008,
      "fold_id": 18
     },
     {
-     "n_prior": 1000,
+     "n_prior": 999,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5731517676606129,
-     "nested_holdout_logloss": 0.5700400471840238,
+     "raw_logloss": 0.5472575952051606,
+     "nested_holdout_logloss": 0.5499037093432386,
      "fold_id": 19
     },
     {
-     "n_prior": 1000,
+     "n_prior": 999,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5731517676606129,
-     "nested_holdout_logloss": 0.5700400471840238,
+     "raw_logloss": 0.5472575952051606,
+     "nested_holdout_logloss": 0.5499037093432386,
      "fold_id": 20
     },
     {
-     "n_prior": 1000,
+     "n_prior": 999,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5731517676606129,
-     "nested_holdout_logloss": 0.5700400471840238,
+     "raw_logloss": 0.5472575952051606,
+     "nested_holdout_logloss": 0.5499037093432386,
      "fold_id": 21
     },
     {
-     "n_prior": 1000,
+     "n_prior": 999,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5731517676606129,
-     "nested_holdout_logloss": 0.5700400471840238,
+     "raw_logloss": 0.5472575952051606,
+     "nested_holdout_logloss": 0.5499037093432386,
      "fold_id": 22
     },
     {
-     "n_prior": 1000,
+     "n_prior": 999,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5731517676606129,
-     "nested_holdout_logloss": 0.5700400471840238,
+     "raw_logloss": 0.5472575952051606,
+     "nested_holdout_logloss": 0.5499037093432386,
      "fold_id": 23
     },
     {
-     "n_prior": 1000,
+     "n_prior": 999,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5731517676606129,
-     "nested_holdout_logloss": 0.5700400471840238,
+     "raw_logloss": 0.5472575952051606,
+     "nested_holdout_logloss": 0.5499037093432386,
      "fold_id": 24
     },
     {
-     "n_prior": 1000,
+     "n_prior": 999,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5731517676606129,
-     "nested_holdout_logloss": 0.5700400471840238,
+     "raw_logloss": 0.5472575952051606,
+     "nested_holdout_logloss": 0.5499037093432386,
      "fold_id": 25
     },
     {
-     "n_prior": 1054,
+     "n_prior": 1053,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5860313141736918,
-     "nested_holdout_logloss": 0.5844742879724114,
+     "raw_logloss": 0.5701137554534066,
+     "nested_holdout_logloss": 0.5706570380179742,
      "fold_id": 26
     },
     {
-     "n_prior": 1118,
+     "n_prior": 1117,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6099058146157957,
-     "nested_holdout_logloss": 0.6129974526772533,
+     "raw_logloss": 0.5990318681274297,
+     "nested_holdout_logloss": 0.5997373173495018,
      "fold_id": 27
     },
     {
-     "n_prior": 1173,
+     "n_prior": 1172,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6001576154276371,
-     "nested_holdout_logloss": 0.6018902411994932,
+     "raw_logloss": 0.5897095829990837,
+     "nested_holdout_logloss": 0.5894824532862531,
      "fold_id": 28
     },
     {
-     "n_prior": 1223,
+     "n_prior": 1222,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5910900513242652,
-     "nested_holdout_logloss": 0.5914292612874631,
+     "raw_logloss": 0.5807275089381471,
+     "nested_holdout_logloss": 0.5806858576996122,
      "fold_id": 29
     },
     {
-     "n_prior": 1276,
+     "n_prior": 1274,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6097839817252017,
-     "nested_holdout_logloss": 0.6128276639112182,
+     "raw_logloss": 0.6053258698099829,
+     "nested_holdout_logloss": 0.6050302396245103,
      "fold_id": 30
     },
     {
-     "n_prior": 1330,
+     "n_prior": 1328,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6017739177785213,
-     "nested_holdout_logloss": 0.603166683852981,
+     "raw_logloss": 0.5934627488376588,
+     "nested_holdout_logloss": 0.5940441759173664,
      "fold_id": 31
     },
     {
-     "n_prior": 1330,
+     "n_prior": 1328,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6017739177785213,
-     "nested_holdout_logloss": 0.603166683852981,
+     "raw_logloss": 0.5934627488376588,
+     "nested_holdout_logloss": 0.5940441759173664,
      "fold_id": 32
     },
     {
-     "n_prior": 1381,
+     "n_prior": 1379,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6046802449956071,
-     "nested_holdout_logloss": 0.6056593630675344,
+     "raw_logloss": 0.6013058133487413,
+     "nested_holdout_logloss": 0.601393415584985,
      "fold_id": 33
     },
     {
-     "n_prior": 1435,
+     "n_prior": 1433,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6032458125837424,
-     "nested_holdout_logloss": 0.6038165818234396,
+     "raw_logloss": 0.5920087687149299,
+     "nested_holdout_logloss": 0.5925211872013109,
      "fold_id": 34
     },
     {
-     "n_prior": 1486,
+     "n_prior": 1478,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.606197372994907,
-     "nested_holdout_logloss": 0.6059510357315938,
+     "raw_logloss": 0.5931317929448997,
+     "nested_holdout_logloss": 0.5933557675559997,
      "fold_id": 35
     },
     {
-     "n_prior": 1537,
+     "n_prior": 1529,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6095450323114083,
-     "nested_holdout_logloss": 0.6093082379723298,
+     "raw_logloss": 0.5914545722483632,
+     "nested_holdout_logloss": 0.5914640220874692,
      "fold_id": 36
     },
     {
-     "n_prior": 1588,
+     "n_prior": 1580,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6067042633512819,
-     "nested_holdout_logloss": 0.6057556295493184,
+     "raw_logloss": 0.588093713849525,
+     "nested_holdout_logloss": 0.5884795086134941,
      "fold_id": 37
     },
     {
-     "n_prior": 1636,
+     "n_prior": 1627,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6082113593918795,
-     "nested_holdout_logloss": 0.6080253339343387,
+     "raw_logloss": 0.5927562883877006,
+     "nested_holdout_logloss": 0.5931386513427824,
      "fold_id": 38
     },
     {
-     "n_prior": 1689,
+     "n_prior": 1680,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6116298867568533,
-     "nested_holdout_logloss": 0.6116529893367751,
+     "raw_logloss": 0.5905452077839891,
+     "nested_holdout_logloss": 0.5908883186685268,
      "fold_id": 39
     },
     {
-     "n_prior": 1744,
+     "n_prior": 1735,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6170533658934774,
-     "nested_holdout_logloss": 0.6174904921638401,
+     "raw_logloss": 0.5991826549784044,
+     "nested_holdout_logloss": 0.5989132960357775,
      "fold_id": 40
     },
     {
-     "n_prior": 1797,
+     "n_prior": 1788,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6230154683908764,
-     "nested_holdout_logloss": 0.624357185250594,
+     "raw_logloss": 0.6088603811363333,
+     "nested_holdout_logloss": 0.6082228770339736,
      "fold_id": 41
     },
     {
-     "n_prior": 1851,
+     "n_prior": 1842,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6146294596124678,
-     "nested_holdout_logloss": 0.6146135401377567,
+     "raw_logloss": 0.6001715891404755,
+     "nested_holdout_logloss": 0.5995897666808209,
      "fold_id": 42
     },
     {
-     "n_prior": 1904,
+     "n_prior": 1895,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6033296505923189,
-     "nested_holdout_logloss": 0.6020951468217393,
+     "raw_logloss": 0.5892973019608088,
+     "nested_holdout_logloss": 0.589154003224051,
      "fold_id": 43
     },
     {
-     "n_prior": 1960,
+     "n_prior": 1951,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6023689043216364,
-     "nested_holdout_logloss": 0.6012095835103546,
+     "raw_logloss": 0.591096805573643,
+     "nested_holdout_logloss": 0.5907434145821873,
      "fold_id": 44
     },
     {
-     "n_prior": 2016,
+     "n_prior": 2007,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5968917081883515,
-     "nested_holdout_logloss": 0.5953846872310457,
+     "raw_logloss": 0.591245044509059,
+     "nested_holdout_logloss": 0.5906383400075265,
      "fold_id": 45
     },
     {
-     "n_prior": 2066,
+     "n_prior": 2056,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5880416442508251,
-     "nested_holdout_logloss": 0.5862012334197594,
+     "raw_logloss": 0.5845609875144167,
+     "nested_holdout_logloss": 0.5842477441151653,
      "fold_id": 46
     },
     {
-     "n_prior": 2121,
+     "n_prior": 2110,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5797650891473419,
-     "nested_holdout_logloss": 0.5773370163269009,
+     "raw_logloss": 0.5740658672959563,
+     "nested_holdout_logloss": 0.573951546585808,
      "fold_id": 47
     },
     {
-     "n_prior": 2179,
+     "n_prior": 2167,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5726777058913093,
-     "nested_holdout_logloss": 0.5693752719259264,
+     "raw_logloss": 0.5645148359339464,
+     "nested_holdout_logloss": 0.5647103980724354,
      "fold_id": 48
     },
     {
-     "n_prior": 2179,
+     "n_prior": 2167,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5726777058913093,
-     "nested_holdout_logloss": 0.5693752719259264,
+     "raw_logloss": 0.5645148359339464,
+     "nested_holdout_logloss": 0.5647103980724354,
      "fold_id": 49
     },
     {
-     "n_prior": 2179,
+     "n_prior": 2167,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5726777058913093,
-     "nested_holdout_logloss": 0.5693752719259264,
+     "raw_logloss": 0.5645148359339464,
+     "nested_holdout_logloss": 0.5647103980724354,
      "fold_id": 50
     },
     {
-     "n_prior": 2179,
+     "n_prior": 2167,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5726777058913093,
-     "nested_holdout_logloss": 0.5693752719259264,
+     "raw_logloss": 0.5645148359339464,
+     "nested_holdout_logloss": 0.5647103980724354,
      "fold_id": 51
     },
     {
-     "n_prior": 2179,
+     "n_prior": 2167,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5726777058913093,
-     "nested_holdout_logloss": 0.5693752719259264,
+     "raw_logloss": 0.5645148359339464,
+     "nested_holdout_logloss": 0.5647103980724354,
      "fold_id": 52
     },
     {
-     "n_prior": 2179,
+     "n_prior": 2167,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5726777058913093,
-     "nested_holdout_logloss": 0.5693752719259264,
+     "raw_logloss": 0.5645148359339464,
+     "nested_holdout_logloss": 0.5647103980724354,
      "fold_id": 53
     },
     {
-     "n_prior": 2179,
+     "n_prior": 2167,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5726777058913093,
-     "nested_holdout_logloss": 0.5693752719259264,
+     "raw_logloss": 0.5645148359339464,
+     "nested_holdout_logloss": 0.5647103980724354,
      "fold_id": 54
     },
     {
-     "n_prior": 2179,
+     "n_prior": 2167,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5726777058913093,
-     "nested_holdout_logloss": 0.5693752719259264,
+     "raw_logloss": 0.5645148359339464,
+     "nested_holdout_logloss": 0.5647103980724354,
      "fold_id": 55
     },
     {
-     "n_prior": 2235,
+     "n_prior": 2209,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5771640576056561,
-     "nested_holdout_logloss": 0.5746350270829216,
+     "raw_logloss": 0.5659105476795209,
+     "nested_holdout_logloss": 0.5661705721699126,
      "fold_id": 56
     },
     {
-     "n_prior": 2286,
+     "n_prior": 2260,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5715441695180775,
-     "nested_holdout_logloss": 0.5686885132408636,
+     "raw_logloss": 0.5615112522501734,
+     "nested_holdout_logloss": 0.5623414119104896,
      "fold_id": 57
     },
     {
-     "n_prior": 2339,
+     "n_prior": 2313,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5671298870354613,
-     "nested_holdout_logloss": 0.5641062196538598,
+     "raw_logloss": 0.5517627437439778,
+     "nested_holdout_logloss": 0.553463876373111,
      "fold_id": 58
     },
     {
-     "n_prior": 2390,
+     "n_prior": 2364,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5594858486977816,
-     "nested_holdout_logloss": 0.5563237425961134,
+     "raw_logloss": 0.5454982895995313,
+     "nested_holdout_logloss": 0.5478210828354741,
      "fold_id": 59
     },
     {
-     "n_prior": 2440,
+     "n_prior": 2414,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5625896541039791,
-     "nested_holdout_logloss": 0.559434345586806,
+     "raw_logloss": 0.5450196722170058,
+     "nested_holdout_logloss": 0.5470198417802128,
      "fold_id": 60
     },
     {
-     "n_prior": 2500,
+     "n_prior": 2474,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5684748967519563,
-     "nested_holdout_logloss": 0.5655379782913954,
+     "raw_logloss": 0.5586807040529495,
+     "nested_holdout_logloss": 0.5596113911189212,
      "fold_id": 61
     },
     {
-     "n_prior": 2500,
+     "n_prior": 2474,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5684748967519563,
-     "nested_holdout_logloss": 0.5655379782913954,
+     "raw_logloss": 0.5586807040529495,
+     "nested_holdout_logloss": 0.5596113911189212,
      "fold_id": 62
     },
     {
-     "n_prior": 2540,
+     "n_prior": 2514,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5864489380932019,
-     "nested_holdout_logloss": 0.5851617930531837,
+     "raw_logloss": 0.5752147732103636,
+     "nested_holdout_logloss": 0.5755454850537456,
      "fold_id": 63
     },
     {
-     "n_prior": 2596,
+     "n_prior": 2570,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5930143708530315,
-     "nested_holdout_logloss": 0.5922592180089525,
+     "raw_logloss": 0.5845852826886998,
+     "nested_holdout_logloss": 0.5846001614990359,
      "fold_id": 64
     },
     {
-     "n_prior": 2650,
+     "n_prior": 2624,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5976547448116912,
-     "nested_holdout_logloss": 0.5973027990290004,
+     "raw_logloss": 0.5864706207028698,
+     "nested_holdout_logloss": 0.5866457521382967,
      "fold_id": 65
     },
     {
-     "n_prior": 2705,
+     "n_prior": 2679,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6043675396780166,
-     "nested_holdout_logloss": 0.6045585659899645,
+     "raw_logloss": 0.5908828384376908,
+     "nested_holdout_logloss": 0.5909707788259592,
      "fold_id": 66
     },
     {
-     "n_prior": 2756,
+     "n_prior": 2730,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6134913132026226,
-     "nested_holdout_logloss": 0.6142641495390737,
+     "raw_logloss": 0.6005607370272679,
+     "nested_holdout_logloss": 0.6000477134595307,
      "fold_id": 67
     },
     {
-     "n_prior": 2810,
+     "n_prior": 2784,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6193300926080806,
-     "nested_holdout_logloss": 0.6205568054998278,
+     "raw_logloss": 0.6083972819601744,
+     "nested_holdout_logloss": 0.6077292690193963,
      "fold_id": 68
     },
     {
-     "n_prior": 2862,
+     "n_prior": 2836,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6226578199450602,
-     "nested_holdout_logloss": 0.6247470455885995,
+     "raw_logloss": 0.6143063433263142,
+     "nested_holdout_logloss": 0.6138993793909864,
      "fold_id": 69
     },
     {
-     "n_prior": 2913,
+     "n_prior": 2887,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6246983836610277,
-     "nested_holdout_logloss": 0.6268572400464424,
+     "raw_logloss": 0.6225122725243674,
+     "nested_holdout_logloss": 0.622211557416727,
      "fold_id": 70
     },
     {
-     "n_prior": 2968,
+     "n_prior": 2942,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6250501283509027,
-     "nested_holdout_logloss": 0.6270958995531943,
+     "raw_logloss": 0.6213931817546833,
+     "nested_holdout_logloss": 0.6211845178749484,
      "fold_id": 71
     },
     {
-     "n_prior": 3024,
+     "n_prior": 2998,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6250541527007383,
-     "nested_holdout_logloss": 0.6269676981678669,
+     "raw_logloss": 0.6152224923385073,
+     "nested_holdout_logloss": 0.6150597009324696,
      "fold_id": 72
     },
     {
-     "n_prior": 3074,
+     "n_prior": 3048,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6175143038411459,
-     "nested_holdout_logloss": 0.6182271767816623,
+     "raw_logloss": 0.6093294944169201,
+     "nested_holdout_logloss": 0.6093081405649474,
      "fold_id": 73
     },
     {
-     "n_prior": 3128,
+     "n_prior": 3102,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6195648204659471,
-     "nested_holdout_logloss": 0.6205960142727177,
+     "raw_logloss": 0.6084765494710013,
+     "nested_holdout_logloss": 0.6083326941371799,
      "fold_id": 74
     },
     {
-     "n_prior": 3183,
+     "n_prior": 3157,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.616125999257854,
-     "nested_holdout_logloss": 0.6172188853568599,
+     "raw_logloss": 0.6049042712091622,
+     "nested_holdout_logloss": 0.6048670175411254,
      "fold_id": 75
     },
     {
-     "n_prior": 3233,
+     "n_prior": 3207,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6110143443554966,
-     "nested_holdout_logloss": 0.6113460634817418,
+     "raw_logloss": 0.6004414023419391,
+     "nested_holdout_logloss": 0.6004375535882558,
      "fold_id": 76
     },
     {
-     "n_prior": 3288,
+     "n_prior": 3262,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.6016730633831743,
-     "nested_holdout_logloss": 0.601481339687184,
+     "raw_logloss": 0.5874606492337441,
+     "nested_holdout_logloss": 0.5874451174837457,
      "fold_id": 77
     },
     {
-     "n_prior": 3339,
+     "n_prior": 3313,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5832734987639198,
-     "nested_holdout_logloss": 0.581084357766414,
+     "raw_logloss": 0.5683006301236212,
+     "nested_holdout_logloss": 0.5684963731888114,
      "fold_id": 78
     },
     {
-     "n_prior": 3369,
+     "n_prior": 3343,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5728699845327013,
-     "nested_holdout_logloss": 0.5697207849416012,
+     "raw_logloss": 0.5599934431658842,
+     "nested_holdout_logloss": 0.5604064351750145,
      "fold_id": 79
     },
     {
-     "n_prior": 3369,
+     "n_prior": 3343,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5728699845327013,
-     "nested_holdout_logloss": 0.5697207849416012,
+     "raw_logloss": 0.5599934431658842,
+     "nested_holdout_logloss": 0.5604064351750145,
      "fold_id": 80
     },
     {
-     "n_prior": 3369,
+     "n_prior": 3343,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5728699845327013,
-     "nested_holdout_logloss": 0.5697207849416012,
+     "raw_logloss": 0.5599934431658842,
+     "nested_holdout_logloss": 0.5604064351750145,
      "fold_id": 81
     },
     {
-     "n_prior": 3369,
+     "n_prior": 3343,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5728699845327013,
-     "nested_holdout_logloss": 0.5697207849416012,
+     "raw_logloss": 0.5599934431658842,
+     "nested_holdout_logloss": 0.5604064351750145,
      "fold_id": 82
     },
     {
-     "n_prior": 3369,
+     "n_prior": 3343,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5728699845327013,
-     "nested_holdout_logloss": 0.5697207849416012,
+     "raw_logloss": 0.5599934431658842,
+     "nested_holdout_logloss": 0.5604064351750145,
      "fold_id": 83
     },
     {
-     "n_prior": 3369,
+     "n_prior": 3343,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5728699845327013,
-     "nested_holdout_logloss": 0.5697207849416012,
+     "raw_logloss": 0.5599934431658842,
+     "nested_holdout_logloss": 0.5604064351750145,
      "fold_id": 84
     },
     {
-     "n_prior": 3369,
+     "n_prior": 3343,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5728699845327013,
-     "nested_holdout_logloss": 0.5697207849416012,
+     "raw_logloss": 0.5599934431658842,
+     "nested_holdout_logloss": 0.5604064351750145,
      "fold_id": 85
     },
     {
-     "n_prior": 3424,
+     "n_prior": 3398,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5721692146183961,
-     "nested_holdout_logloss": 0.5694686848635809,
+     "raw_logloss": 0.5567404109482468,
+     "nested_holdout_logloss": 0.557423365164157,
      "fold_id": 86
     },
     {
-     "n_prior": 3485,
+     "n_prior": 3459,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5609832738444148,
-     "nested_holdout_logloss": 0.5579138560523825,
+     "raw_logloss": 0.5470397778173118,
+     "nested_holdout_logloss": 0.5484975078945451,
      "fold_id": 87
     },
     {
-     "n_prior": 3536,
+     "n_prior": 3510,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5586236521819352,
-     "nested_holdout_logloss": 0.555390823250349,
+     "raw_logloss": 0.5417551877713211,
+     "nested_holdout_logloss": 0.5433837463776106,
      "fold_id": 88
     },
     {
-     "n_prior": 3588,
+     "n_prior": 3562,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5590542952294763,
-     "nested_holdout_logloss": 0.5560360873774721,
+     "raw_logloss": 0.5430071316303022,
+     "nested_holdout_logloss": 0.5448076072572997,
      "fold_id": 89
     },
     {
-     "n_prior": 3639,
+     "n_prior": 3613,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.557892452728862,
-     "nested_holdout_logloss": 0.5558892499436402,
+     "raw_logloss": 0.5441724485323267,
+     "nested_holdout_logloss": 0.5463632285212713,
      "fold_id": 90
     }
    ],
    "final_serving": {
-    "n_prior": 3639,
+    "n_prior": 3613,
     "decision": "identity",
     "reason": "gated_no_gain",
-    "raw_logloss": 0.557892452728862,
-    "nested_holdout_logloss": 0.5558892499436402
+    "raw_logloss": 0.5437739088703715,
+    "nested_holdout_logloss": 0.5430185793759272
    }
   },
   "moneyline_retrospective_not_oof": {
-   "n": 3639,
-   "auc": 0.7467921620699737,
-   "logloss": 0.5919712155014996,
-   "brier": 0.20316112509551673,
-   "ece": 0.024714867650940185
+   "n": 3613,
+   "auc": 0.7591157609904366,
+   "logloss": 0.5783778856107668,
+   "brier": 0.19789310738058294,
+   "ece": 0.009996016234042022
   }
  },
  "config": {
