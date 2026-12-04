@@ -20,8 +20,9 @@ book never reaches any arm.
 
 Metrics: pooled AUC / Brier / logloss per arm, plus ROI at 1 unit: bet the
 side whose edge vs the de-vigged market clears the band, profit ``odds-1``
-on a win else ``-1``. Reported pooled (every priced graded game) and per
-edge band.
+on a win else ``-1``. Reported pooled (every priced graded game), per
+edge band, and per probability band (the arm's own probability on the side
+it bets, with the edge kept as a column).
 
 ROI is settled TWO ways from the same TAB quote, because the edge is
 defined on the de-vigged probability and must not be paid out at a
@@ -62,6 +63,13 @@ EPS = 1e-6
 #: Edge bands (absolute probability points vs the de-vigged market).
 EDGE_BANDS = [(0.0, 0.02), (0.02, 0.05), (0.05, 0.10), (0.10, 2.0)]
 EDGE_THRESHOLDS = [0.0, 0.02, 0.05, 0.10]
+#: Probability bands on the arm's own pick (the side it would bet). Full
+#: 0-100% coverage, because a value bet can sit on a side the model rates
+#: BELOW 50% (a longshot the market rates even lower), so a 50%+ cut would
+#: silently drop those bets instead of banding them.
+PROB_BANDS = [(0.0, 0.10), (0.10, 0.20), (0.20, 0.30), (0.30, 0.40),
+              (0.40, 0.50), (0.50, 0.60), (0.60, 0.70), (0.70, 0.80),
+              (0.80, 0.90), (0.90, 1.01)]
 
 
 def _logit(p: np.ndarray) -> np.ndarray:
@@ -295,6 +303,55 @@ def roi_table(merged: pd.DataFrame, arm: str) -> tuple[list[dict], list[dict]]:
     return by_thresh, by_band
 
 
+def prob_table(merged: pd.DataFrame, arm: str) -> list[dict]:
+    """ROI by the arm's own probability on the side it bets.
+
+    The edge bands group by ``|model - market|``, so a 52% pick with a 3-point
+    edge and a 70% pick with a 3-point edge land in the same row. This cut keeps
+    the edge as a reported column and bands the PROBABILITY instead, so the two
+    picks are no longer averaged together: same bets, same settlement, different
+    grouping.
+    """
+    p = pd.to_numeric(merged[f"p_{arm}"], errors="coerce").to_numpy(float)
+    m = pd.to_numeric(merged["market_p_home"], errors="coerce").to_numpy(float)
+    ho = pd.to_numeric(merged["tab_homeodds"], errors="coerce").to_numpy(float)
+    ao = pd.to_numeric(merged["tab_awayodds"], errors="coerce").to_numpy(float)
+    y = pd.to_numeric(merged["home_win"], errors="coerce").to_numpy(float)
+    ok = (np.isfinite(p) & np.isfinite(m) & np.isfinite(ho) & np.isfinite(ao)
+          & np.isfinite(y) & (ho > 1) & (ao > 1))
+    p, m, ho, ao, y = p[ok], m[ok], ho[ok], ao[ok], y[ok]
+    ov = 1.0 / ho + 1.0 / ao
+    fair_h, fair_a = ho * ov, ao * ov
+    side_h = (p - m) >= 0                      # the side with the larger edge
+    prob_pick = np.where(side_h, p, 1.0 - p)   # probability of that side
+    edge_pick = np.where(side_h, p - m, m - p)
+    rows: list[dict] = []
+    for lo, hi in PROB_BANDS:
+        sel = (prob_pick >= lo) & (prob_pick < hi)
+        n = int(sel.sum())
+        label = f"{lo:.0%}-{hi:.0%}" if hi <= 0.90 else f"{lo:.0%}+"
+        if not n:
+            rows.append({"arm": arm, "prob_band": label, "n": 0,
+                         "mean_prob": np.nan, "mean_edge": np.nan,
+                         "profit": 0.0, "roi": np.nan, "profit_fair": 0.0,
+                         "roi_fair": np.nan, "win_rate": np.nan})
+            continue
+        bet_odds = np.where(side_h[sel], ho[sel], ao[sel])
+        bet_fair = np.where(side_h[sel], fair_h[sel], fair_a[sel])
+        won = np.where(side_h[sel], y[sel] == 1, y[sel] == 0)
+        profit = np.where(won, bet_odds - 1, -1.0)
+        profit_fair = np.where(won, bet_fair - 1, -1.0)
+        rows.append({"arm": arm, "prob_band": label, "n": n,
+                     "mean_prob": float(prob_pick[sel].mean()),
+                     "mean_edge": float(edge_pick[sel].mean()),
+                     "profit": float(profit.sum()),
+                     "roi": float(profit.mean()),
+                     "profit_fair": float(profit_fair.sum()),
+                     "roi_fair": float(profit_fair.mean()),
+                     "win_rate": float(won.mean())})
+    return rows
+
+
 def evaluate(sport: str, mods, frame: pd.DataFrame, out_dir: Path,
              max_folds: int = 0) -> dict:
     if sport not in ("nba", "nhl"):
@@ -368,6 +425,10 @@ def evaluate(sport: str, mods, frame: pd.DataFrame, out_dir: Path,
         band_rows.extend(bb)
     pd.DataFrame(thresh_rows).to_csv(out_dir / "roi_threshold.csv", index=False)
     pd.DataFrame(band_rows).to_csv(out_dir / "roi_bands.csv", index=False)
+    prob_rows: list[dict] = []
+    for arm in ARMS:
+        prob_rows.extend(prob_table(merged[merged["grades_pooled"]], arm))
+    pd.DataFrame(prob_rows).to_csv(out_dir / "roi_prob_bands.csv", index=False)
 
     summary = {
         "sport": sport,
@@ -382,6 +443,7 @@ def evaluate(sport: str, mods, frame: pd.DataFrame, out_dir: Path,
         "metrics": metrics.to_dict(orient="records"),
         "roi_threshold": thresh_rows,
         "roi_bands": band_rows,
+        "roi_prob_bands": prob_rows,
     }
     (out_dir / "summary.json").write_text(
         json.dumps(summary, indent=2, default=float))
@@ -391,6 +453,7 @@ def evaluate(sport: str, mods, frame: pd.DataFrame, out_dir: Path,
     with pd.option_context("display.width", 200, "display.max_rows", 100):
         print(metrics.to_string(index=False), flush=True)
         print(pd.DataFrame(thresh_rows).to_string(index=False), flush=True)
+        print(pd.DataFrame(prob_rows).to_string(index=False), flush=True)
     return summary
 
 
