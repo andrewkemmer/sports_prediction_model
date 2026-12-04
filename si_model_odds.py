@@ -190,8 +190,6 @@ def fetch_one(match_id: str, sport: str) -> dict | None:
         "date": md.get("Date"),
         "home": team("HomeTeam"),
         "away": team("AwayTeam"),
-        "home_score": md.get("HomeScore"),
-        "away_score": md.get("AwayScore"),
         "fetched_utc": datetime.now(timezone.utc).isoformat(),
         # Market series (TAB only -- guardrail).
         "tab_homeodds": _num(tab.get("HomeOdds")),
