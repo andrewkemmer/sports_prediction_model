@@ -76,7 +76,7 @@ def test_attach_si_keeps_every_row_and_fills_the_series():
 # scoring: a missing SI probability is not a missing probability
 # ---------------------------------------------------------------------------
 
-def test_nan_si_falls_back_to_the_price_only_probability():
+def test_nan_si_keeps_the_price_only_probability():
     coef = {"bA": 0.20, "bSI": 0.50, "si_used": True}
     m = np.array([0.30, -0.20])
     pa = np.array([0.60, 0.45])
@@ -86,9 +86,11 @@ def test_nan_si_falls_back_to_the_price_only_probability():
     price_only = f0.apply(m, pa, coef)
     picked = np.where(np.isfinite(psi), with_si, price_only)
 
-    # Unguarded, the NaN would have propagated into the card.
-    assert not np.isfinite(with_si[1])
-    assert np.isfinite(picked).all()
+    # A missing vendor number carries exactly zero disagreement (2026-12-04
+    # review), so the row keeps the price-only probability itself: there is
+    # nothing to fall back for, and no NaN can reach the board either way.
+    assert with_si[1] == pytest.approx(price_only[1])
+    assert np.isfinite(with_si).all()
     assert picked[0] != pytest.approx(price_only[0])   # SI moved this game
     assert picked[1] == pytest.approx(price_only[1])   # fallback kept this one
 

@@ -2247,12 +2247,22 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
                 "fallback_folds": _f0_diag["fallback_folds"],
                 "bA_mean": _f0_diag["bA_mean"],
                 "bSI_mean": _f0_diag["bSI_mean"],
+                # Vendor scale against the price (1.0 = same spread) and the
+                # folds where b_SI was pinned at 0 because the vendor
+                # disagreement anti-predicted (NHL 2026-12-04 review).
+                "si_scale": round(float(_f0_diag.get("si_scale_mean", 1.0)), 4),
+                "si_pinned_folds": int(_f0_diag.get("si_pinned_folds", 0)),
             }
             logger.info(
-                "market offset form: clean F0 (b_A %+.4f, b_SI %+.4f, %d folds "
-                "scored, %d fell back to the price; raw stack kept as "
-                "p_ensemble_raw_offset)", f0_coef["bA"], f0_coef["bSI"],
-                _f0_diag["folds_scored"], len(_f0_diag["fallback_folds"]))
+                "market offset form: clean F0 (b_A %+.4f, b_SI %+.4f, market "
+                "weight %.3f, %d folds scored, %d fell back to the price; SI "
+                "scale %.3f%s; raw stack kept as p_ensemble_raw_offset)",
+                f0_coef["bA"], f0_coef["bSI"],
+                1.0 - f0_coef["bA"] - f0_coef["bSI"],
+                _f0_diag["folds_scored"], len(_f0_diag["fallback_folds"]),
+                float(_f0_diag.get("si_scale_mean", 1.0)),
+                ", b_SI pinned at 0 (vendor disagreement anti-predicts)"
+                if f0_coef.get("si_used") and f0_coef["bSI"] <= 0.0 else "")
         # The SHIPPED Platt map is fitted on the GRADING population only:
         # regular-season rows from windows at or above MIN_VAL_FOLD_GAMES.
         # Fitting it on every OOF row would let 169 postseason rows and 16

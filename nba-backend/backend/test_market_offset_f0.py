@@ -91,7 +91,57 @@ def test_known_weight_is_recovered():
     coef = f0.final_coefficients(y, p_a, p_mkt, p_si=p_si)
     assert coef["si_used"] is True
     assert 0.6 < coef["bA"] < 1.0, coef
-    assert abs(coef["bSI"]) < 0.25, coef
+    assert 0.0 <= coef["bSI"] < 0.25, coef
+
+
+def _shrunken_vendor(n=4000, seed=5):
+    """A vendor series that is a shrunken copy of the price, and anti-predicts.
+
+    This is the 2026-12-04 NHL shape: logit(p_si) ~ 0.82*logit(m), so
+    corr(m, d_SI) = -0.78 and a free b_SI mostly buys a market-LEVEL
+    correction -- the rescaling clean F0 exists to remove.
+    """
+    rng = np.random.default_rng(seed)
+    m = rng.normal(0.0, 0.9, n)
+    eps = rng.normal(0.0, 0.06, n)
+    p_mkt = _sig(m)
+    p_si = _sig(0.82 * m + eps)
+    p_a = _sig(m + rng.normal(0.0, 0.35, n))
+    y = (rng.random(n) < _sig(m - 2.0 * eps)).astype(float)
+    return m, y, p_a, p_mkt, p_si
+
+
+def test_shrunken_anti_predictive_vendor_is_pinned_at_zero():
+    m, y, p_a, p_mkt, p_si = _shrunken_vendor()
+    coef = f0.final_coefficients(y, p_a, p_mkt, p_si=p_si)
+    assert coef["si_used"] is True      # the column is present ...
+    assert 0.0 <= coef["bSI"] <= 1e-12  # ... and adds nothing
+    assert coef["si_level_b"] < -0.05   # ... because the shrinkage is removed
+    got = f0.apply(_logit(p_mkt), p_a, coef, p_si=p_si)
+    ref = f0.apply(_logit(p_mkt), p_a, coef)
+    np.testing.assert_allclose(got, ref, atol=1e-9)
+
+
+def test_vendor_signal_that_predicts_is_still_recovered():
+    rng = np.random.default_rng(9)
+    n = 8000
+    m = rng.normal(0.0, 0.8, n)
+    eps = rng.normal(0.0, 0.5, n)
+    p_mkt = _sig(m)
+    p_si = _sig(0.85 * m + eps)  # shrunken, but genuinely informative
+    p_a = _sig(m + rng.normal(0.0, 0.4, n))
+    y = (rng.random(n) < _sig(m + 0.7 * eps)).astype(float)
+    coef = f0.final_coefficients(y, p_a, p_mkt, p_si=p_si)
+    assert coef["si_used"] is True
+    assert 0.4 < coef["bSI"] < 1.2, coef
+
+
+def test_walk_forward_reports_the_vendor_scale_and_pin_count():
+    m, y, p_a, p_mkt, p_si = _shrunken_vendor()
+    fold = np.arange(len(y)) // 150
+    _, diag = f0.walk_forward(fold, y, p_a, p_mkt, p_si=p_si)
+    assert diag["si_pinned_folds"] >= 1
+    assert 0.75 < diag["si_scale_mean"] < 0.90
 
 
 def test_deterministic():

@@ -868,14 +868,24 @@ def main(argv: list[str] | None = None) -> int:
                     "bA_mean": _f0_diag["bA_mean"],
                     "bSI_mean": _f0_diag["bSI_mean"],
                     "si_coverage": round(float(_si_cov), 4),
+                    # Vendor scale against the price (1.0 = same spread) and
+                    # the folds where b_SI was pinned at 0 because the vendor
+                    # disagreement anti-predicted (2026-12-04 review).
+                    "si_scale": round(float(_f0_diag.get("si_scale_mean", 1.0)), 4),
+                    "si_pinned_folds": int(_f0_diag.get("si_pinned_folds", 0)),
                 }
             logger.info(
-                "market offset form: clean F0 (b_A %+.4f, b_SI %+.4f, %d folds "
-                "scored, %d fell back to the price; SI joined %.1f%%%s; raw "
-                "stack kept as p_ensemble_raw_offset)", f0_coef["bA"],
-                f0_coef["bSI"], _f0_diag["folds_scored"],
-                len(_f0_diag["fallback_folds"]), 100.0 * _si_cov,
-                "" if f0_coef.get("si_used") else ", b_SI not identified")
+                "market offset form: clean F0 (b_A %+.4f, b_SI %+.4f, market "
+                "weight %.3f, %d folds scored, %d fell back to the price; SI "
+                "joined %.1f%%%s, SI scale %.3f%s; raw stack kept as "
+                "p_ensemble_raw_offset)", f0_coef["bA"], f0_coef["bSI"],
+                1.0 - f0_coef["bA"] - f0_coef["bSI"],
+                _f0_diag["folds_scored"], len(_f0_diag["fallback_folds"]),
+                100.0 * _si_cov,
+                "" if f0_coef.get("si_used") else ", b_SI not identified",
+                float(_f0_diag.get("si_scale_mean", 1.0)),
+                ", b_SI pinned at 0 (vendor disagreement anti-predicts)"
+                if f0_coef.get("si_used") and f0_coef["bSI"] <= 0.0 else "")
         else:
             f0_coef = None
             logger.info("market offset form: raw logit stack (NHL_OFFSET_FORM=raw)")
