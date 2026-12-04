@@ -38,7 +38,8 @@ try:
                         feature_selection, feature_workbook, features as feat_mod,
                         folds as folds_mod, ingestion, monitoring,
                         market_rundown, moneyline as ml_mod, player_enrichment,
-                        progress, retention_policy, serving)
+                        progress, retention_policy, serving,
+                        market_offset_f0 as _f0_mod)
 except ImportError:
     import config
     import distributions as dist_mod
@@ -51,12 +52,55 @@ except ImportError:
     import market_rundown
     import monitoring
     import moneyline as ml_mod
+    import market_offset_f0 as _f0_mod
     import player_enrichment
     import progress
     import retention_policy
     import serving
 
+# Stats Insider model series (repo-root module, shared with the harness).
+# The SI probability is an ADDITIONAL offset input -- the price stays at
+# coefficient 1 inside F0. An absent module means the pipeline behaves
+# exactly as it did before this adoption.
+try:
+    _ROOT_DIR = Path(__file__).resolve().parents[2]
+    if str(_ROOT_DIR) not in sys.path:
+        sys.path.insert(0, str(_ROOT_DIR))
+    import si_model_odds as _si_odds
+except Exception:  # noqa: BLE001
+    _si_odds = None
+
 logger = logging.getLogger("nba_master_pipeline")
+
+
+def _attach_si(frame: pd.DataFrame, sport: str = "nba"):
+    """``frame`` with the SI model probability attached, or None.
+
+    ``attach_si_and_market`` joins on (away, home, ET-normalised date) and
+    refuses ambiguous pairs, so the row count and order survive; a caller
+    may therefore read ``si_p_home`` positionally. It also recomputes
+    ``market_p_home``, which this pipeline already has -- only the SI column
+    is consumed here.
+    """
+    if _si_odds is None or frame is None or not len(frame):
+        return None
+    date_col = next((c for c in ("gameday", "date", "target_date")
+                     if c in frame.columns), None)
+    if date_col is None or "game_id" not in frame.columns:
+        return None
+    try:
+        out, _cov = _si_odds.attach_si_and_market(frame, sport,
+                                                  date_col=date_col)
+    except Exception as _exc:  # noqa: BLE001
+        logger.warning("SI model: attach failed, continuing without it: %s",
+                       _exc)
+        return None
+    if out is None or len(out) != len(frame) or "si_p_home" not in out.columns:
+        return None
+    logger.info("SI model: %d/%d game(s) carry an SI probability (%.1f%%)",
+                int(pd.to_numeric(out["si_p_home"], errors="coerce").notna().sum()),
+                len(out), 100 * float(_cov.get("si", 0.0)))
+    return out
 # ``stream=sys.stdout``, matching MLB's ``master_pipeline``. Not a style
 # choice: a log stream a host may drop is how a run ends up silent while it
 # works, and the run this was written for produced no visible output for ten
@@ -2038,6 +2082,7 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
     phase_error: Exception | None = None
     ml: dict | None = None
     ml_oof = platt = dist_oof = None
+    f0_coef = None
     oof_markets = market_calibration = None
     _fit_check: dict | None = None
     _mc_meta: dict = {}
@@ -2053,6 +2098,11 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
         # TAB de-vigged PROPORTIONALLY is the offset series (coefficient
         # pinned at 1.0); Novig is the raw display price. FanDuel is
         # deliberately absent from this adoption.
+        # Shipped FORM of the offset (adopted 2026-12-04). "clean" is the
+        # market-anchored stack (market_offset_f0); "raw" restores the
+        # pre-adoption raw-logit stack without a deploy.
+        _offset_form = (os.environ.get("NBA_OFFSET_FORM", "clean")
+                        .strip().lower() or "clean")
         _offset_on = os.environ.get("NBA_MARKET_OFFSET", "1").strip().lower() \
             not in ("0", "false", "no", "off")
         _market_col = None
@@ -2072,6 +2122,40 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
             logger.info("market offset: TAB priced %d/%d (%.1f%%)",
                         int(game_df["market_p_home"].notna().sum()),
                         len(game_df), 100 * _mkt_cov)
+            # ── SI model refresh (2026-12-04) ───────────────────────────
+            # Same clock as the price refresh above: one ``/pre`` per id
+            # that is missing, model-less, or behind the production line,
+            # merged keep-newest into the SI sidecar. Incremental by
+            # construction, so a run with nothing to heal costs nothing. A
+            # failure leaves the stored sidecar in place and never fails
+            # the run.
+            if (_si_odds is not None and not skip_pull
+                    and os.environ.get("NBA_SI_REFRESH", "1").strip().lower()
+                    not in ("0", "false", "no", "off")):
+                try:
+                    _si_sum = _si_odds.refresh_from_base("nba")
+                    logger.info(
+                        "SI model refresh: %d target(s), fetched %d, added "
+                        "%d, updated %d (sidecar %d row(s))",
+                        _si_sum["targets"], _si_sum["fetched"],
+                        _si_sum["added"], _si_sum["updated"],
+                        _si_sum["side_rows"])
+                except Exception as _si_exc:  # noqa: BLE001
+                    logger.warning("SI model refresh failed, keeping the "
+                                   "stored sidecar: %s", _si_exc)
+        # Materialise the series onto the history file's own columns (no
+        # network): the price refresh appends rows with those columns blank,
+        # and the file is what the analysis/parquet view reads.
+        if (_si_odds is not None
+                and os.environ.get("NBA_SI_MODEL", "1").strip().lower()
+                not in ("0", "false", "no", "off")):
+            try:
+                _sy = _si_odds.sync_from_sidecar("nba")
+                logger.info("SI model: history file carries the series on "
+                            "%d row(s) (%d updated, %d newly filled)",
+                            _sy["rows"], _sy["updated"], _sy["new"])
+            except Exception as _sy_exc:  # noqa: BLE001
+                logger.warning("SI model: history sync failed: %s", _sy_exc)
         ml = ml_mod.walk_forward_oof(
             game_df, fold_list=fold_list,
             arm="offset" if _market_col else "incumbent",
@@ -2082,6 +2166,93 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
         ml_oof = _merge_oof_metadata(ml["oof"], game_df)
         if not len(ml_oof):
             raise RuntimeError("NBA moneyline walk-forward produced no OOF rows")
+        # ── Clean F0 (adopted 2026-12-04) ────────────────────────────────
+        # Runs BEFORE the Platt map so the calibrator is fitted on the model
+        # that actually serves. The market enters at exactly 1 with no
+        # intercept; the raw-logit stack this replaces ran an effective
+        # market coefficient of (1+b1+b2) = 1.08 here and handed a >=1% edge
+        # to 52% of the slate out of agreement alone.
+        if _market_col and _offset_form != "raw" and \
+                {"fold_id", "p_ensemble", "home_win"} <= set(ml_oof.columns):
+            _mk = game_df[["game_id", "market_p_home"]].drop_duplicates("game_id")
+            _pm = pd.to_numeric(
+                ml_oof[["game_id"]].merge(_mk, on="game_id", how="left")
+                ["market_p_home"], errors="coerce").to_numpy(float)
+            _cov = float(np.isfinite(_pm).mean()) if len(_pm) else 0.0
+            if _cov < 0.5:
+                # A dtype/join mismatch here would otherwise fit the stack on
+                # an all-NaN price column and silently publish p = market.
+                raise RuntimeError(
+                    f"clean F0: market join coverage {_cov:.1%} is below 50% "
+                    "- refusing to fit the offset on unjoined prices")
+            # ── SI model probability (Stats Insider) ────────────────────
+            # Additional F0 input: b_SI is earned on top of a price held at
+            # exactly 1. Below the coverage floor the term is dropped rather
+            # than fitted on a partly-joined column -- F0 masks rows on the
+            # SI series, so a thin join would fit and score on two
+            # different populations. NBA_SI_MODEL=0 reproduces the
+            # price-only fit.
+            _psi = None
+            _si_cov = 0.0
+            if (_si_odds is not None
+                    and os.environ.get("NBA_SI_MODEL", "1").strip().lower()
+                    not in ("0", "false", "no", "off")):
+                _sg = _attach_si(game_df)
+                if _sg is not None:
+                    _psi = pd.to_numeric(
+                        ml_oof[["game_id"]].merge(
+                            _sg[["game_id", "si_p_home"]].drop_duplicates(
+                                "game_id"),
+                            on="game_id", how="left")["si_p_home"],
+                        errors="coerce").to_numpy(float)
+                    _si_cov = (float(np.isfinite(_psi).mean())
+                               if len(_psi) else 0.0)
+                    _si_floor = float(os.environ.get(
+                        "NBA_SI_MIN_COVERAGE", "0.90"))
+                    if _si_cov < _si_floor:
+                        logger.warning(
+                            "SI model: %.1f%% of OOF rows joined an SI "
+                            "probability (floor %.0f%%) - fitting b_A only",
+                            100 * _si_cov, 100 * _si_floor)
+                        _psi = None
+                    else:
+                        # F0's usable-row mask tests the price and the model,
+                        # not the SI series, so a NaN would enter the design
+                        # matrix and poison the fold fit. A game with no
+                        # vendor number contributes EXACTLY zero disagreement
+                        # (d_SI = 0) instead: the fit population stays the
+                        # one the price-only run used, and the row cannot
+                        # blank its own probability.
+                        _miss_si = ~np.isfinite(_psi)
+                        if _miss_si.any():
+                            _psi[_miss_si] = _pm[_miss_si]
+                        logger.info(
+                            "SI model: %.1f%% of OOF rows joined an SI "
+                            "probability (%d row(s) treated as zero "
+                            "disagreement)", 100 * _si_cov, int(_miss_si.sum()))
+            _p_f0, _f0_diag = _f0_mod.walk_forward(
+                ml_oof["fold_id"].to_numpy(),
+                ml_oof["home_win"].to_numpy(float),
+                ml_oof["p_ensemble"].to_numpy(float), _pm, p_si=_psi)
+            ml_oof["p_ensemble_raw_offset"] = ml_oof["p_ensemble"]
+            ml_oof["p_ensemble"] = _p_f0
+            f0_coef = _f0_mod.final_coefficients(
+                ml_oof["home_win"].to_numpy(float),
+                ml_oof["p_ensemble_raw_offset"].to_numpy(float), _pm,
+                p_si=_psi)
+            fold_info["market_offset_f0"] = {
+                "form": "clean_f0", **f0_coef,
+                "si_coverage": round(float(_si_cov), 4),
+                "folds_scored": _f0_diag["folds_scored"],
+                "fallback_folds": _f0_diag["fallback_folds"],
+                "bA_mean": _f0_diag["bA_mean"],
+                "bSI_mean": _f0_diag["bSI_mean"],
+            }
+            logger.info(
+                "market offset form: clean F0 (b_A %+.4f, b_SI %+.4f, %d folds "
+                "scored, %d fell back to the price; raw stack kept as "
+                "p_ensemble_raw_offset)", f0_coef["bA"], f0_coef["bSI"],
+                _f0_diag["folds_scored"], len(_f0_diag["fallback_folds"]))
         # The SHIPPED Platt map is fitted on the GRADING population only:
         # regular-season rows from windows at or above MIN_VAL_FOLD_GAMES.
         # Fitting it on every OOF row would let 169 postseason rows and 16
@@ -2220,6 +2391,28 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
             slate["home_win_prob_model"] = ml_mod.predict_slate(
                 final_models, slate, ml["member_weights"],
                 base_margin=_slate_bm)
+            if f0_coef is not None:
+                # Clean F0 (adopted 2026-12-04): the price is held at
+                # coefficient 1 and only model-market disagreement moves it.
+                slate["home_win_raw_offset"] = slate["home_win_prob_model"]
+                _slate_pa = slate["home_win_prob_model"].to_numpy(float)
+                _slate_p = _f0_mod.apply(_slate_bm, _slate_pa, f0_coef)
+                if f0_coef.get("si_used"):
+                    # The card needs the vendor's CURRENT number, so the SI
+                    # series is attached to the slate rather than reused from
+                    # training. A game without one keeps the price-only
+                    # result: a NaN probability would blank the card.
+                    _sg_slate = _attach_si(slate)
+                    if _sg_slate is not None:
+                        slate["si_p_home"] = pd.to_numeric(
+                            _sg_slate["si_p_home"],
+                            errors="coerce").to_numpy(float)
+                        _slate_si = slate["si_p_home"].to_numpy(float)
+                        _with_si = _f0_mod.apply(_slate_bm, _slate_pa, f0_coef,
+                                                 p_si=_slate_si)
+                        _slate_p = np.where(np.isfinite(_slate_si), _with_si,
+                                            _slate_p)
+                slate["home_win_prob_model"] = _slate_p
             slate["p_ensemble"] = slate.home_win_prob_model
             slate["p_ensemble_calibrated"] = ml_mod.moneyline_apply(
                 slate.home_win_prob_model.to_numpy(float), platt)
@@ -2236,11 +2429,28 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
                     "NBA_SERVE_QUOTE_MAX_AGE_MIN", "10")))
             if _market_col:
                 if _quote_moved:
-                    slate["home_win_prob_model"] = ml_mod.predict_slate(
+                    _bm_now = pd.to_numeric(
+                        slate["market_logit"], errors="coerce").to_numpy(float)
+                    _raw_now = ml_mod.predict_slate(
                         final_models, slate, ml["member_weights"],
-                        base_margin=pd.to_numeric(
-                            slate["market_logit"], errors="coerce")
-                        .to_numpy(float))
+                        base_margin=_bm_now)
+                    if f0_coef is not None:
+                        slate["home_win_raw_offset"] = _raw_now
+                        _re_pa = _raw_now
+                        _raw_now = _f0_mod.apply(_bm_now, _re_pa, f0_coef)
+                        if (f0_coef.get("si_used")
+                                and "si_p_home" in slate.columns):
+                            # Same vendor number as the first score: only the
+                            # price moved. Missing SI keeps the price-only
+                            # result instead of blanking the row.
+                            _re_si = pd.to_numeric(
+                                slate["si_p_home"],
+                                errors="coerce").to_numpy(float)
+                            _re_with = _f0_mod.apply(
+                                _bm_now, _re_pa, f0_coef, p_si=_re_si)
+                            _raw_now = np.where(np.isfinite(_re_si), _re_with,
+                                                _raw_now)
+                    slate["home_win_prob_model"] = _raw_now
                     slate["p_ensemble"] = slate.home_win_prob_model
                     slate["p_ensemble_calibrated"] = ml_mod.moneyline_apply(
                         slate.home_win_prob_model.to_numpy(float), platt)

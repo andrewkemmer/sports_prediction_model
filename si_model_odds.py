@@ -451,6 +451,71 @@ def refresh_from_base(sport: str, max_fetch: int = 20000,
     return summary
 
 
+def sync_from_sidecar(sport: str) -> dict:
+    """Materialise the sidecar's SI series onto the production history file.
+
+    The sidecar is the store a run maintains; the history file carries the
+    same series beside its prices so the price base-state and the model
+    series travel together. A price refresh appends rows with the SI columns
+    blank, so this refills them from the sidecar -- no network. A row whose
+    id is not in the sidecar keeps whatever it already had, and a closing
+    line that moved is followed (the sidecar is keep-newest).
+    """
+    base_p = history_path(sport)
+    side_p = si_history_path(sport)
+    out = {"sport": sport, "rows": 0, "updated": 0, "new": 0, "missing": 0}
+    if not base_p.exists() or not side_p.exists():
+        return out
+    d = pd.read_csv(base_p, dtype=str, keep_default_na=False)
+    s = pd.read_csv(side_p)
+    s["match_id"] = s["match_id"].astype(str)
+    s["_fu"] = pd.to_datetime(s.get("fetched_utc"), errors="coerce", utc=True)
+    s = s.sort_values("_fu").drop_duplicates("match_id", keep="last")
+    cols = [c for c in ("si_p_home", "si_pred_home", "si_pred_away",
+                        "si_last_updated", "si_fetched_utc") if c in s.columns]
+    if not cols:
+        return out
+    lut = {mid: rec for mid, rec in s.set_index("match_id")[cols].iterrows()}
+    sp = _SPORT_PARAM[sport]
+    for c in ["si_mid", *cols]:
+        if c not in d.columns:
+            d[c] = ""
+    changed = 0
+    for i, row in d.iterrows():
+        mid = str(row.get("si_mid") or "")
+        if not mid:
+            try:
+                mid = (f"{sp}_{int(float(row['season']))}_{int(float(row['round']))}"
+                       f"_{row['home']}_{row['away']}")
+            except (KeyError, TypeError, ValueError):
+                out["missing"] += 1
+                continue
+            d.at[i, "si_mid"] = mid
+        rec = lut.get(mid)
+        if rec is None:
+            out["missing"] += 1
+            continue
+        for c in cols:
+            v = rec.get(c, "")
+            if v is None or (isinstance(v, float) and v != v):
+                continue
+            if isinstance(v, float):
+                v = f"{v:.10g}"
+            v = str(v)
+            if v and str(row.get(c, "")) != v:
+                if str(row.get(c, "")) == "":
+                    out["new"] += 1
+                changed += 1
+                d.at[i, c] = v
+    out["rows"] = int(len(d))
+    out["updated"] = changed
+    if changed:
+        tmp = base_p.with_suffix(".csv.tmp")
+        d.to_csv(tmp, index=False)
+        os.replace(tmp, base_p)
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description=__doc__)

@@ -296,7 +296,7 @@ def write_moneyline_json(path, slate_df: pd.DataFrame, p_home: np.ndarray,
             # later re-run can tell an offset price from an arm-A one and
             # never inherit the wrong model across the same-date preservation
             # path (see the model_arm guard below).
-            "model_arm": "market_offset",
+            "model_arm": "market_offset_f0",
             "model_correct": None,
         }))
     # SAME-DATE PRESERVATION (the 2026-10-03 overwrite defect): a re-run on
@@ -344,7 +344,8 @@ def write_moneyline_json(path, slate_df: pd.DataFrame, p_home: np.ndarray,
                 except (TypeError, ValueError):
                     fresh_ok = False
                 locked = _kickoff_passed(g, pg, _now_ts)
-                if not locked and str(pg.get("model_arm") or "") != "market_offset":
+                if not locked and not str(pg.get("model_arm") or "").startswith(
+                        "market_offset"):
                     # PRE-GAME ONLY: a number from another arm — or from an
                     # untagged legacy board (every pre-2026-11-16 board) — may
                     # never stand in for a live offset price. Publish this
