@@ -121,7 +121,7 @@ API = "https://api.github.com"
 SPORT = "__SPORT__"
 OUT = "/kaggle/working/sport_si_abc/" + SPORT
 LIGHT = ["summary.json", "metrics.csv", "roi_bands.csv", "roi_threshold.csv",
-         "roi_prob_bands.csv"]
+         "roi_prob_bands.csv", "oof_selections.csv"]
 
 NOW = datetime.now(timezone.utc)
 BRANCH = "kaggle/daily-" + NOW.strftime("%Y-%m-%d")
