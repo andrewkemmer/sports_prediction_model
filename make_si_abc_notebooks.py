@@ -120,7 +120,8 @@ REPO = "andrewkemmer/sports_prediction_model"
 API = "https://api.github.com"
 SPORT = "__SPORT__"
 OUT = "/kaggle/working/sport_si_abc/" + SPORT
-LIGHT = ["summary.json", "metrics.csv", "roi_bands.csv", "roi_threshold.csv"]
+LIGHT = ["summary.json", "metrics.csv", "roi_bands.csv", "roi_threshold.csv",
+         "roi_prob_bands.csv"]
 
 NOW = datetime.now(timezone.utc)
 BRANCH = "kaggle/daily-" + NOW.strftime("%Y-%m-%d")
