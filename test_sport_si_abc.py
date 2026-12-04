@@ -139,3 +139,40 @@ def test_refresh_targets_follow_the_closing_market_stamp():
     assert "m_current" not in got
     # The cap is honoured so a first run cannot sweep an unbounded backlog.
     assert len(si._refresh_targets(base, side, 2)) == 2
+
+
+def test_attach_survives_a_frame_that_already_carries_the_price():
+    """2026-12-04 NHL run: the fit frame arrived WITH ``market_p_home`` on it.
+
+    The merge then suffixed both sides to _x/_y, the coverage read raised
+    KeyError, the pipeline logged "SI model: attach failed ('market_p_home')"
+    and clean F0 fitted b_SI=0 for the whole run — while the slate, which
+    carries no price yet, joined at 100%. The sidecar's closing quote must
+    win over any stale copy riding the input frame.
+    """
+    hist = pd.DataFrame({
+        "match_id": ["NHL_2023_1_BOS_NYR"],
+        "date": ["2023-10-11T00:00:00+00:00"],        # ET 2023-10-10
+        "home": ["NYR"], "away": ["BOS"],
+        "tab_homeodds": [1.80], "tab_awayodds": [2.05],
+        "tab_last_updated": ["2023-10-11T23:00:00Z"],
+        "si_p_home": [0.52],
+    })
+    game = pd.DataFrame({
+        "game_id": ["g1"], "gameday": ["2023-10-10"],
+        "home_team": ["NYR"], "away_team": ["BOS"],
+        "market_p_home": [0.99],      # stale copy: must not shadow the sidecar
+        "si_p_home": [0.01],
+    })
+    out, cov = si.attach_si_and_market(game, "nhl", history=hist)
+    assert {"market_p_home", "si_p_home"} <= set(out.columns)
+    assert cov["si"] == 1.0
+    assert out.si_p_home.iloc[0] == 0.52
+    assert out.market_p_home.iloc[0] != 0.99
+
+    # The same join when ``gameday`` arrives tz-aware (the history files do):
+    # the instant is expressed in ET, never shifted back a day.
+    tz = game.copy()
+    tz["gameday"] = pd.to_datetime("2023-10-11T00:00:00+00:00")
+    _, cov_tz = si.attach_si_and_market(tz, "nhl", history=hist)
+    assert cov_tz["si"] == 1.0

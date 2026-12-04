@@ -101,3 +101,15 @@ def test_fit_without_p_si_stays_d0():
     _, diag = mp._f0_mod.walk_forward(fold, y, p_a, p_market)
     assert diag["si_used"] is False
     assert mp._f0_mod.final_coefficients(y, p_a, p_market)["si_used"] is False
+
+def test_si_sidecar_is_protected_from_stale_eviction():
+    """2026-12-04: the sidecar is dateless and cumulative, and retention ate it.
+
+    Unregistered, it classified "stale" and Phase 14 deleted it from the
+    delivery tree, so main lost the SI series and the next run's
+    ``_refresh_targets`` would have asked for all 4,676 ids again.
+    """
+    import retention_policy as rp
+    assert rp.classify_artifact(
+        "nhl-backend/data_delivery/nhl_odds_si_model.csv",
+        set(), set(), set(), set()) == "protected"

@@ -152,3 +152,16 @@ def test_final_coefficients_reports_the_si_term():
     assert plain["si_used"] is False
     assert with_si["si_used"] is True
     assert "bSI" in with_si
+
+
+def test_si_sidecar_is_protected_from_stale_eviction():
+    """2026-12-04: the sidecar is dateless and cumulative, and retention ate it.
+
+    Unregistered, it classifies "stale" and Phase 14 deletes it from the
+    delivery tree, so main loses the SI series and the next run's
+    ``_refresh_targets`` asks for every id again.
+    """
+    import retention_policy as rp
+    assert rp.classify_artifact(
+        "nba-backend/data_delivery/nba_odds_si_model.csv",
+        set(), set(), set(), set()) == "protected"

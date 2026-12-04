@@ -333,7 +333,24 @@ def attach_si_and_market(game_df: pd.DataFrame, sport: str,
     si = si.sort_values(["_lu", "_fu"]).drop_duplicates("match_id", keep="last")
 
     g = game_df.copy()
-    g["_d"] = pd.to_datetime(g[date_col]).dt.normalize()
+    # The fit frame arrives with the production Phase-5 ``market_p_home``
+    # already on it (and a re-attach can carry ``si_p_home``). Leaving either
+    # in place suffixes the price block to _x/_y and the coverage read below
+    # raises KeyError -- the 2026-12-04 NHL run logged "attach failed" and
+    # fitted clean F0 at b_SI=0 for the whole run because of exactly that.
+    # The sidecar's closing quote is the one that must win here.
+    g = g.drop(columns=[c for c in ("market_p_home", "si_p_home")
+                        if c in g.columns])
+    # ``gameday`` is a naive date in production but a tz-aware stamp from the
+    # history files; the SI side is normalised to naive ET, so a tz-aware
+    # input must drop its offset or the merge refuses on the key dtype.
+    # The side normalises to naive ET, so a tz-aware input is expressed in ET
+    # first, then stripped -- dropping the offset instead would shift a UTC
+    # midnight stamp onto the previous day and silently miss every row.
+    _gd = pd.to_datetime(g[date_col], errors="coerce")
+    if getattr(_gd.dt, "tz", None) is not None:
+        _gd = _gd.dt.tz_convert(ZoneInfo("America/New_York")).dt.tz_localize(None)
+    g["_d"] = _gd.dt.normalize()
     key = ["away_team", "home_team", "_d"]
     right = si[["away", "home", "_et", "market_p_home", "si_p_home",
                 "tab_homeodds", "tab_awayodds"]].rename(
