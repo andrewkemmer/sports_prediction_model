@@ -395,6 +395,14 @@ def evaluate(sport: str, mods, frame: pd.DataFrame, out_dir: Path,
     merged["p_B"] = pd.to_numeric(merged["si_p_home"], errors="coerce")
     merged = run_stackers(merged, folds)
     merged.to_csv(out_dir / "oof_merged.csv", index=False)
+    # Slim per-game selections: enough to reconstruct which side every arm bets
+    # and at what edge (so overlap between arms can be measured off the branch),
+    # without dragging the full oof_merged frame along.
+    slim_cols = (["game_id", "gameday", "home_win", "market_p_home",
+                  "tab_homeodds", "tab_awayodds", "grades_pooled"]
+                 + [f"p_{arm}" for arm in ARMS])
+    merged[[c for c in slim_cols if c in merged.columns]].to_csv(
+        out_dir / "oof_selections.csv", index=False)
 
     rows, thresh_rows, band_rows = [], [], []
     masks = {"pooled": merged["grades_pooled"].to_numpy(bool)}
