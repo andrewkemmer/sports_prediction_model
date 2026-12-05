@@ -73,6 +73,19 @@ except Exception:  # noqa: BLE001
 logger = logging.getLogger("nba_master_pipeline")
 
 
+def _round_or_none(v, ndigits: int = 6):
+    """Round a diagnostic for JSON, or None when it is not finite.
+
+    NaN is not valid JSON and a strict reader would reject the whole monitor
+    file; the F0 diagnostics are absent on a price-only run.
+    """
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return round(f, ndigits) if np.isfinite(f) else None
+
+
 def _attach_si(frame: pd.DataFrame, sport: str = "nba"):
     """``frame`` with the SI model probability attached, or None.
 
@@ -2252,17 +2265,39 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
                 # disagreement anti-predicted (NHL 2026-12-04 review).
                 "si_scale": round(float(_f0_diag.get("si_scale_mean", 1.0)), 4),
                 "si_pinned_folds": int(_f0_diag.get("si_pinned_folds", 0)),
+                "a_scale": round(float(_f0_diag.get("a_level_mean", 1.0)), 4),
+                "a_pinned_folds": int(_f0_diag.get("a_pinned_folds", 0)),
+                "card_logloss": _round_or_none(_f0_diag.get("card_logloss")),
+                "price_logloss": _round_or_none(_f0_diag.get("price_logloss")),
+                "vs_price": _round_or_none(_f0_diag.get("vs_price")),
             }
+            # The card has to earn its place against its own null: the price.
+            # (2026-12-04 NBA run: card 0.58491 vs price 0.58233, both
+            # coefficients negative -- nothing in the log said so.)
+            if np.isfinite(_f0_diag.get("vs_price", np.nan)) and _f0_diag["vs_price"] > 0:
+                logger.warning(
+                    "clean F0: the served card is WORSE than the price on its "
+                    "own OOF (logloss %.5f vs %.5f, %+.5f) - the disagreement "
+                    "terms are not earning their weight this run",
+                    _f0_diag["card_logloss"], _f0_diag["price_logloss"],
+                    _f0_diag["vs_price"])
             logger.info(
-                "market offset form: clean F0 (b_A %+.4f, b_SI %+.4f, market "
-                "weight %.3f, %d folds scored, %d fell back to the price; SI "
-                "scale %.3f%s; raw stack kept as p_ensemble_raw_offset)",
-                f0_coef["bA"], f0_coef["bSI"],
-                1.0 - f0_coef["bA"] - f0_coef["bSI"],
+                "market offset form: clean F0 (b_A %+.4f%s, b_SI %+.4f%s, "
+                "%d folds scored, %d fell back to the price; SI scale %.3f; "
+                "OOF card %.5f vs price %.5f (%+.5f); raw stack kept as "
+                "p_ensemble_raw_offset)",
+                f0_coef["bA"],
+                " pinned at 0 (incumbent disagreement anti-predicts)"
+                if f0_coef["bA"] <= 0.0 else "",
+                f0_coef["bSI"],
+                " pinned at 0 (vendor disagreement anti-predicts)"
+                if f0_coef.get("si_used") and f0_coef["bSI"] <= 0.0
+                else ("" if f0_coef.get("si_used") else " (not identified)"),
                 _f0_diag["folds_scored"], len(_f0_diag["fallback_folds"]),
                 float(_f0_diag.get("si_scale_mean", 1.0)),
-                ", b_SI pinned at 0 (vendor disagreement anti-predicts)"
-                if f0_coef.get("si_used") and f0_coef["bSI"] <= 0.0 else "")
+                float(_f0_diag.get("card_logloss", float("nan"))),
+                float(_f0_diag.get("price_logloss", float("nan"))),
+                float(_f0_diag.get("vs_price", float("nan"))))
         # The SHIPPED Platt map is fitted on the GRADING population only:
         # regular-season rows from windows at or above MIN_VAL_FOLD_GAMES.
         # Fitting it on every OOF row would let 169 postseason rows and 16

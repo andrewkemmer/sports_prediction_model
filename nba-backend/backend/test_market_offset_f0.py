@@ -136,6 +136,53 @@ def test_vendor_signal_that_predicts_is_still_recovered():
     assert 0.4 < coef["bSI"] < 1.2, coef
 
 
+def test_shrunken_incumbent_is_pinned_and_the_card_stays_the_price():
+    """NBA 2026-12-04: logit(p_a) tracked the price at ~0.9 and b_A = -0.10.
+
+    A shrunken incumbent carries no disagreement of its own, so a free
+    coefficient buys market level through it (the delivered card ran at
+    1.049*logit(price)). With the level removed and the coefficient pinned at
+    zero the card is the price exactly -- the null the form exists to reach.
+    """
+    rng = np.random.default_rng(13)
+    n = 3000
+    m = rng.normal(0.0, 0.9, n)
+    eps = rng.normal(0.0, 0.05, n)
+    p_mkt = _sig(m)
+    p_a = _sig(0.9 * m + eps)                       # shrunken, no signal
+    y = (rng.random(n) < _sig(m - 2.0 * eps)).astype(float)  # anti-predicts
+    coef = f0.final_coefficients(y, p_a, p_mkt)
+    assert coef["si_used"] is False
+    assert 0.0 <= coef["bA"] <= 1e-12
+    got = f0.apply(_logit(p_mkt), p_a, coef)
+    np.testing.assert_allclose(got, p_mkt, atol=1e-9)
+
+
+def test_card_level_is_the_prices_even_when_the_features_are_shrunken():
+    rng = np.random.default_rng(21)
+    n = 6000
+    m = rng.normal(0.0, 1.0, n)
+    eps = rng.normal(0.0, 0.5, n)
+    p_mkt = _sig(m)
+    p_a = _sig(0.8 * m + eps)            # shrunken, but genuinely informative
+    y = (rng.random(n) < _sig(m + 0.8 * eps)).astype(float)
+    coef = f0.final_coefficients(y, p_a, p_mkt)
+    assert coef["bA"] > 0.3, coef
+    p = f0.apply(_logit(p_mkt), p_a, coef)
+    d = _logit(p) - m
+    assert abs(np.corrcoef(d, m)[0, 1]) < 1e-6   # no level smuggled through
+    assert abs(np.polyfit(m, _logit(p), 1)[0] - 1.0) < 1e-6
+
+
+def test_walk_forward_reports_the_card_against_the_price():
+    fold, y, p_a, p_mkt, p_si = _synth(n=900, seed=4, signal=0.8)
+    _, diag = f0.walk_forward(fold, y, p_a, p_mkt, p_si=p_si)
+    assert np.isfinite(diag["card_logloss"])
+    assert np.isfinite(diag["price_logloss"])
+    assert diag["vs_price"] == pytest.approx(
+        diag["card_logloss"] - diag["price_logloss"])
+
+
 def test_walk_forward_reports_the_vendor_scale_and_pin_count():
     m, y, p_a, p_mkt, p_si = _shrunken_vendor()
     fold = np.arange(len(y)) // 150
