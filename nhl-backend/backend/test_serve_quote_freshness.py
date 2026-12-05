@@ -169,3 +169,54 @@ def test_the_pipeline_refresh_path_reads_the_market_module(monkeypatch):
     assert out is slate
     assert p_out is p
     assert cal_out is p
+
+
+# ── the moved-price re-score keeps the shipped form (2026-12-04 review) ──
+def test_a_moved_price_re_scores_in_the_clean_f0_form(monkeypatch):
+    """Phase 11 serves ``market_offset_f0.apply(...)``; the Phase-12 re-score
+    on a refreshed price ran ``predict_slate`` + ``moneyline_apply`` alone, so a
+    moved quote silently republished the RAW logit stack - effective market
+    coefficient 1.10 on the 2026-12-04 card, the level-manufactured edge this
+    adoption exists to remove - and dropped the SI term with it.
+    """
+    import numpy as np
+
+    import master_pipeline
+
+    slate = _frame()
+    slate["home_team"] = ["BOS", "LAK"]
+    slate["away_team"] = ["TOR", "SEA"]
+    p = slate["market_p_home"].to_numpy()
+    fresh = _frame().assign(
+        market_p_home=[0.62, 0.48],
+        market_logit=[np.log(0.62 / 0.38), np.log(0.48 / 0.52)])
+    monkeypatch.setattr(master_pipeline._market, "attach_live",
+                        lambda base: fresh)
+    seen = {}
+
+    def _predict(models, frame, weights, base_margin=None):
+        seen["margin"] = np.asarray(base_margin, float)
+        seen["weights"] = weights
+        return 1.0 / (1.0 + np.exp(-seen["margin"]))
+
+    def _apply(m_logit, raw_p, coef, p_si=None):
+        seen["f0"] = (coef, p_si)
+        return np.clip(np.asarray(raw_p, float) + 0.01, 0.0, 1.0)
+
+    monkeypatch.setattr(master_pipeline.ml_mod, "predict_slate", _predict)
+    monkeypatch.setattr(master_pipeline._f0_mod, "apply", _apply)
+    monkeypatch.setattr(master_pipeline, "_si_prob_vector",
+                        lambda *a, **k: (np.array([0.61, 0.47]), 1.0))
+
+    coef = {"bA": 0.2, "bSI": 0.0}
+    _, p_out, cal_out = master_pipeline._refresh_serve_quotes(
+        slate, p, p, {"elasticnet": {}}, {"elasticnet": 0.65}, None, coef)
+
+    # The re-score ran on the REFRESHED price, in the clean F0 form, with SI.
+    np.testing.assert_allclose(seen["margin"], fresh["market_logit"].to_numpy())
+    assert seen["f0"][0] is coef
+    np.testing.assert_allclose(seen["f0"][1], [0.61, 0.47])
+    # ... and the served probability is the F0 output, not the raw member blend.
+    raw = 1.0 / (1.0 + np.exp(-seen["margin"]))
+    np.testing.assert_allclose(p_out, np.clip(raw + 0.01, 0.0, 1.0))
+    assert not np.allclose(p_out, raw)

@@ -1357,8 +1357,11 @@ def main(argv: list[str] | None = None) -> int:
         # without it - Today's Games showed no slate at all.
         # Serve-time quote freshness (2026-11-18): the board publishes the
         # price it can actually stand behind, with its age on the card.
+        # The offset arm's own weights: the re-score inside must not score the
+        # offset members with arm A's allocation (2026-12-04 review).
         slate, p_home, p_home_cal = _refresh_serve_quotes(
-            slate, p_home, p_home_cal, final_models_off, weights, platt)
+            slate, p_home, p_home_cal, final_models_off,
+            ml.get("offset_member_weights") or weights, platt, f0_coef)
         _board = serve_mod.board_date(slate, run_date)
         _board_c = _board.replace("-", "") if _board else date_c
         p = out_dir / config.MONEYLINE_JSON.format(date=_board_c)
@@ -1811,7 +1814,7 @@ def _team_names() -> dict[str, str]:
 
 
 def _refresh_serve_quotes(slate, p_home, p_home_cal, final_models_off,
-                          weights, platt):
+                          weights, platt, f0_coef=None):
     """Re-pull the live price when the attached quote is already old.
 
     Phase 11 attaches prices, then the scoring, distribution and artifact
@@ -1825,6 +1828,13 @@ def _refresh_serve_quotes(slate, p_home, p_home_cal, final_models_off,
     the offset arm so the published probability is priced against the price
     the card shows. A failed refresh keeps the attached quote: a feed
     outage must never blank a board.
+
+    The re-score keeps the SHIPPED form: ``f0_coef`` (clean F0, price at
+    coefficient 1) is applied to the refreshed price exactly as Phase 11
+    applied it, with the SI vector re-read for the same rows. Re-scoring with
+    the raw stack published a different model than the OOF describes - its
+    market coefficient is 1.10, so the level alone manufactured edges that
+    were not there (2026-12-04 review).
     """
     if slate is None or not len(slate):
         return slate, p_home, p_home_cal
@@ -1870,6 +1880,13 @@ def _refresh_serve_quotes(slate, p_home, p_home_cal, final_models_off,
             p_home = ml_mod.predict_slate(
                 final_models_off, slate.reset_index(drop=True), weights,
                 base_margin=after)
+            if f0_coef is not None:
+                # Same coefficients, same SI vector, new price: the card must
+                # stay in the form the OOF earned (see the docstring).
+                _psi_now, _ = (_si_prob_vector(slate, slate, after)
+                               if _env_on("NHL_SI_MODEL") else (None, 0.0))
+                p_home = _f0_mod.apply(after, p_home, f0_coef,
+                                       p_si=_psi_now)
             p_home_cal = (ml_mod.moneyline_apply(p_home, platt)
                           if np.isfinite(p_home).any() else p_home)
             slate["p_home_win"] = p_home_cal
@@ -1886,9 +1903,9 @@ def _refresh_serve_quotes(slate, p_home, p_home_cal, final_models_off,
     priced = int(pd.to_numeric(
         slate.get("market_p_home", pd.Series(dtype=float)),
         errors="coerce").notna().sum())
-    logger.info("serve quotes: %d/%d game(s) priced (refreshed), oldest "
+    logger.info("serve quotes: %d/%d game(s) priced (refreshed%s), oldest "
                 "quote %s min against a %g-min bar",
-                priced, len(slate),
+                priced, len(slate), ", price moved" if moved else "",
                 ("n/a" if not np.isfinite(oldest) else f"{oldest:.1f}"),
                 max_age)
     if np.isfinite(oldest) and oldest > max_age:
