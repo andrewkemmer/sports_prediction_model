@@ -261,8 +261,37 @@ def merge_keep_newest(base: pd.DataFrame, new: pd.DataFrame):
     new_kept = new[keep]
     added = int((~new_kept["match_id"].isin(base["match_id"])).sum())
     updated = int(len(new_kept) - added)
-    merged = pd.concat([base[~base["match_id"].isin(new_kept["match_id"])],
-                        new_kept], ignore_index=True)
+    left = base[~base["match_id"].isin(new_kept["match_id"])].copy()
+    right = new_kept.copy()
+    union = list(dict.fromkeys(list(base.columns) + list(new_kept.columns)))
+    # A column that is all-NA on one side used to be left out of the concat's
+    # dtype inference; pandas 2 warns that this stops (the 2026-12-04 NBA run
+    # logged it from here on every refresh) and pandas 3 keeps whichever
+    # dtype it lands on. Settle the dtype first, on the side that holds
+    # values, so an integer id column stays an integer instead of becoming a
+    # float the next reader writes back as "2026.0".
+    for col in union:
+        if col not in left.columns or col not in right.columns:
+            continue
+        left_na = bool(left[col].isna().all())
+        right_na = bool(right[col].isna().all())
+        if left_na == right_na:
+            continue
+        target = right[col].dtype if left_na else left[col].dtype
+        try:
+            if left_na:
+                left[col] = left[col].astype(target)
+            else:
+                right[col] = right[col].astype(target)
+        except (TypeError, ValueError):
+            # No shared dtype that can hold both: object, as pandas 2 chose.
+            left[col] = left[col].astype(object)
+            right[col] = right[col].astype(object)
+    if not len(right) or not len(left):
+        merged = (right if not len(left) else left).reindex(columns=union)
+    else:
+        merged = pd.concat([left, right], ignore_index=True).reindex(
+            columns=union)
     if "date" in merged:
         merged = merged.sort_values("date", kind="stable")
     return merged.reset_index(drop=True), added, updated
