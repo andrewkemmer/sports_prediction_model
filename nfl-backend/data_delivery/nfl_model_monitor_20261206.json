@@ -1,126 +1,141 @@
 {
- "date": "20261123",
- "version": "v2026.11.23",
- "last_retrained": "2026-11-23",
+ "date": "20261206",
+ "version": "v2026.12.06",
+ "last_retrained": "2026-12-06",
  "last_retrained_note": null,
- "next_retrain": "2026-11-23",
+ "next_retrain": "2026-12-06",
  "next_retrain_note": null,
  "upset_note": null,
  "feature_drift": [
   {
-   "feature": "elo_diff",
-   "current_mean": 3.5722917797996883,
-   "baseline_mean": 0.3218241109538203,
-   "psi": 0.15235198171557052,
-   "psi_adjusted": 0.0,
-   "noise_floor": 0.18070177068050142,
-   "mean_shift": 3.250467668845868,
-   "shift_se": 20.460026085060246,
+   "feature": "off_rating_diff",
+   "current_mean": 0.040661425254110636,
+   "baseline_mean": 0.0316572975328237,
+   "psi": 1.4886153892112808,
+   "psi_adjusted": 1.290398005648684,
+   "noise_floor": 0.1982173835625968,
+   "mean_shift": 0.009004127721286934,
+   "shift_se": 0.10448086268263167,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 14.32,
+   "weight_pct": 2.67,
    "n_baseline": 250,
    "n_current": 60
   },
   {
-   "feature": "win_pct_diff",
-   "current_mean": 0.003472222222222219,
-   "baseline_mean": 0.008000000000000004,
-   "psi": 1.0092060828739686,
-   "psi_adjusted": 0.8026639971629849,
-   "noise_floor": 0.20654208571098376,
-   "mean_shift": -0.004527777777777785,
-   "shift_se": 0.04020538736852794,
+   "feature": "def_rating_diff",
+   "current_mean": -0.051223118219240214,
+   "baseline_mean": -0.003026825859235199,
+   "psi": 0.09931017870394838,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.1776321611329692,
+   "mean_shift": -0.048196292360005014,
+   "shift_se": 0.10512746971144274,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 4.93,
+   "weight_pct": 0.98,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "net_rating_diff",
+   "current_mean": 0.012072744561479382,
+   "baseline_mean": 0.017166003749780022,
+   "psi": 0.18025920886026503,
+   "psi_adjusted": 0.00041521061745183885,
+   "noise_floor": 0.1798439982428132,
+   "mean_shift": -0.00509325918830064,
+   "shift_se": 0.1734630417918916,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 15.06,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "rest_days_diff",
-   "current_mean": 0.4166666666666667,
+   "current_mean": 0.16666666666666666,
    "baseline_mean": -0.208,
-   "psi": 0.054328180727615555,
-   "psi_adjusted": 0.0,
+   "psi": 0.10990087254897064,
+   "psi_adjusted": 0.023905867387612592,
    "noise_floor": 0.08599500516135805,
-   "mean_shift": 0.6246666666666667,
-   "shift_se": 0.4838118852676905,
+   "mean_shift": 0.37466666666666665,
+   "shift_se": 0.49184644288347185,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 2.23,
+   "weight_pct": 1.97,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "is_dome_home",
-   "current_mean": 0.3,
+   "current_mean": 0.35,
    "baseline_mean": 0.34,
    "psi": 0.0,
    "psi_adjusted": 0.0,
    "noise_floor": 0.0,
-   "mean_shift": -0.040000000000000036,
-   "shift_se": 0.06678717581373997,
+   "mean_shift": 0.009999999999999953,
+   "shift_se": 0.06897200173017265,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 1.72,
+   "weight_pct": 1.8,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ewm_net_pts_diff",
-   "current_mean": -0.28725052346134416,
+   "current_mean": -0.4896961376999543,
    "baseline_mean": -0.16911822908029434,
-   "psi": 0.2227649603061045,
-   "psi_adjusted": 0.035335614511274066,
+   "psi": 0.2003216123064473,
+   "psi_adjusted": 0.012892266511616873,
    "noise_floor": 0.18742934579483042,
-   "mean_shift": -0.11813229438104983,
-   "shift_se": 1.5264261408305944,
+   "mean_shift": -0.32057790861965996,
+   "shift_se": 1.6373905823235162,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 5.99,
+   "weight_pct": 7.35,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ewm_ypp_diff",
-   "current_mean": 0.04388443296420065,
+   "current_mean": -0.010206278544997982,
    "baseline_mean": 0.009530988305835486,
-   "psi": 0.15856597972877196,
+   "psi": 0.13553150292334676,
    "psi_adjusted": 0.0,
    "noise_floor": 0.17861560085331368,
-   "mean_shift": 0.034353444658365165,
-   "shift_se": 0.10292727328487336,
+   "mean_shift": -0.01973726685083347,
+   "shift_se": 0.10571721903931501,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 4.45,
+   "weight_pct": 3.9,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pace_plays_min_diff",
-   "current_mean": -0.002401037698243502,
+   "current_mean": 0.01001214244264053,
    "baseline_mean": -0.0053059404725919156,
-   "psi": 0.061265141531364156,
+   "psi": 0.1506342101150657,
    "psi_adjusted": 0.0,
    "noise_floor": 0.1928881373582655,
-   "mean_shift": 0.0029049027743484135,
-   "shift_se": 0.017429233951683686,
+   "mean_shift": 0.015318082915232446,
+   "shift_se": 0.01635366426425667,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.64,
+   "weight_pct": 0.59,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "rest_short_diff",
-   "current_mean": -0.016666666666666666,
+   "current_mean": 0.0,
    "baseline_mean": 0.024,
-   "psi": 0.020827895871673663,
+   "psi": 0.006501724959673358,
    "psi_adjusted": 0.0,
    "noise_floor": 0.03164268123003822,
-   "mean_shift": -0.04066666666666667,
-   "shift_se": 0.05492976644096369,
+   "mean_shift": -0.024,
+   "shift_se": 0.05234024707126479,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.0,
@@ -129,28 +144,28 @@
   },
   {
    "feature": "rest_short_home",
-   "current_mean": 0.13333333333333333,
+   "current_mean": 0.18333333333333332,
    "baseline_mean": 0.18,
    "psi": 0.0,
    "psi_adjusted": 0.0,
    "noise_floor": 0.0,
-   "mean_shift": -0.04666666666666666,
-   "shift_se": 0.05051078916991007,
+   "mean_shift": 0.003333333333333327,
+   "shift_se": 0.05595029819192071,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.0,
+   "weight_pct": 0.49,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "rest_short_away",
-   "current_mean": 0.15,
+   "current_mean": 0.18333333333333332,
    "baseline_mean": 0.156,
    "psi": 0.0,
    "psi_adjusted": 0.0,
    "noise_floor": 0.0,
-   "mean_shift": -0.006000000000000005,
-   "shift_se": 0.05186316644295729,
+   "mean_shift": 0.02733333333333332,
+   "shift_se": 0.05537540851104256,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.0,
@@ -159,13 +174,13 @@
   },
   {
    "feature": "div_game",
-   "current_mean": 0.35,
+   "current_mean": 0.3,
    "baseline_mean": 0.324,
    "psi": 0.0,
    "psi_adjusted": 0.0,
    "noise_floor": 0.0,
-   "mean_shift": 0.025999999999999968,
-   "shift_se": 0.06881530833485494,
+   "mean_shift": -0.02400000000000002,
+   "shift_se": 0.06662534421471779,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.0,
@@ -174,46 +189,46 @@
   },
   {
    "feature": "travel_miles_diff",
-   "current_mean": -788.0535592375704,
+   "current_mean": -913.2063562607203,
    "baseline_mean": -947.2092465989136,
-   "psi": 0.14269396799740744,
+   "psi": 0.10018239165570891,
    "psi_adjusted": 0.0,
    "noise_floor": 0.16602809218999778,
-   "mean_shift": 159.1556873613432,
-   "shift_se": 95.92723194969206,
+   "mean_shift": 34.00289033819331,
+   "shift_se": 92.38179224300688,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 1.19,
+   "weight_pct": 1.29,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "altitude_home",
-   "current_mean": 665.7,
+   "current_mean": 593.1666666666666,
    "baseline_mean": 636.7456,
-   "psi": 0.0475551275272816,
+   "psi": 0.0409763706716164,
    "psi_adjusted": 0.0,
    "noise_floor": 0.18739042827209207,
-   "mean_shift": 28.954400000000078,
-   "shift_se": 142.62162928684458,
+   "mean_shift": -43.57893333333334,
+   "shift_se": 119.79163276203319,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 1.73,
+   "weight_pct": 1.67,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "prime_time",
-   "current_mean": 0.2,
+   "current_mean": 0.25,
    "baseline_mean": 0.204,
    "psi": 0.0,
    "psi_adjusted": 0.0,
    "noise_floor": 0.0,
-   "mean_shift": -0.003999999999999976,
-   "shift_se": 0.058000077457645814,
+   "mean_shift": 0.04600000000000001,
+   "shift_se": 0.06188788799117456,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 1.72,
+   "weight_pct": 1.45,
    "n_baseline": 250,
    "n_current": 60
   },
@@ -228,54 +243,54 @@
    "shift_se": null,
    "location_shift": false,
    "status": "INSUFFICIENT",
-   "weight_pct": 1.37,
+   "weight_pct": 1.67,
    "n_baseline": 247,
    "n_current": 0
   },
   {
    "feature": "temp_f",
-   "current_mean": 58.44999999999999,
+   "current_mean": 56.47179487179488,
    "baseline_mean": 53.72424242424241,
-   "psi": 1.510370721813174,
-   "psi_adjusted": 1.1524816193553458,
-   "noise_floor": 0.3578891024578283,
-   "mean_shift": 4.7257575757575765,
-   "shift_se": 1.9112518682796178,
+   "psi": 0.26640076054691,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.4217115826734154,
+   "mean_shift": 2.747552447552465,
+   "shift_se": 2.129015151691871,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.61,
+   "weight_pct": 0.58,
    "n_baseline": 165,
-   "n_current": 42
+   "n_current": 39
   },
   {
    "feature": "wind_mph",
-   "current_mean": 6.604761904761907,
+   "current_mean": 7.107692307692307,
    "baseline_mean": 8.12848484848485,
-   "psi": 1.4120242859889345,
-   "psi_adjusted": 1.0763451631163867,
-   "noise_floor": 0.3356791228725477,
-   "mean_shift": -1.5237229437229436,
-   "shift_se": 0.6898902209636011,
+   "psi": 0.6189450027164779,
+   "psi_adjusted": 0.2078756202058128,
+   "noise_floor": 0.4110693825106651,
+   "mean_shift": -1.0207925407925433,
+   "shift_se": 0.7509608789737604,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.74,
+   "weight_pct": 0.72,
    "n_baseline": 165,
-   "n_current": 42
+   "n_current": 39
   },
   {
    "feature": "is_precip",
-   "current_mean": 0.023809523809523808,
+   "current_mean": 0.05128205128205128,
    "baseline_mean": 0.0,
    "psi": null,
    "psi_adjusted": null,
-   "noise_floor": 0.1344155844155844,
-   "mean_shift": 0.023809523809523808,
-   "shift_se": 0.023809523809523805,
+   "noise_floor": 0.14265734265734265,
+   "mean_shift": 0.05128205128205128,
+   "shift_se": 0.035781575124326184,
    "location_shift": false,
    "status": "INSUFFICIENT",
-   "weight_pct": 0.02,
+   "weight_pct": 0.0,
    "n_baseline": 165,
-   "n_current": 42
+   "n_current": 39
   },
   {
    "feature": "is_snow",
@@ -283,115 +298,115 @@
    "baseline_mean": 0.0,
    "psi": null,
    "psi_adjusted": null,
-   "noise_floor": 0.1344155844155844,
+   "noise_floor": 0.14265734265734265,
    "mean_shift": 0.0,
    "shift_se": 0.0,
    "location_shift": false,
    "status": "STRUCTURAL",
    "weight_pct": 0.0,
    "n_baseline": 165,
-   "n_current": 42,
+   "n_current": 39,
    "structural_reason": "constant 0 in both windows (cannot drift)"
   },
   {
    "feature": "pbp_air_yards_att_ewm_diff",
-   "current_mean": -0.025916477577066787,
+   "current_mean": -0.11934766283358965,
    "baseline_mean": -0.04660360890441845,
-   "psi": 0.19953419445804033,
-   "psi_adjusted": 0.018046377964999694,
+   "psi": 0.2870779351545934,
+   "psi_adjusted": 0.10559011866155277,
    "noise_floor": 0.18148781649304063,
-   "mean_shift": 0.02068713132735166,
-   "shift_se": 0.21712404901305568,
+   "mean_shift": -0.0727440539291712,
+   "shift_se": 0.23247170092220382,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 2.22,
+   "weight_pct": 2.09,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pbp_air_yards_att_ewm_home",
-   "current_mean": 7.629386107524419,
+   "current_mean": 7.631740728498758,
    "baseline_mean": 7.732474650870411,
-   "psi": 0.1154690994771645,
-   "psi_adjusted": 0.0,
+   "psi": 0.1922606278599912,
+   "psi_adjusted": 0.004362101681678665,
    "noise_floor": 0.18789852617831254,
-   "mean_shift": -0.10308854334599182,
-   "shift_se": 0.16837086280896926,
+   "mean_shift": -0.1007339223716528,
+   "shift_se": 0.16933744678346277,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.74,
+   "weight_pct": 0.69,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pbp_air_yards_att_ewm_away",
-   "current_mean": 7.6553025851014835,
+   "current_mean": 7.751088391332349,
    "baseline_mean": 7.779078259774829,
-   "psi": 0.11668135428286036,
+   "psi": 0.1067482970810887,
    "psi_adjusted": 0.0,
    "noise_floor": 0.2029321397224428,
-   "mean_shift": -0.12377567467334583,
-   "shift_se": 0.15060790561698473,
+   "mean_shift": -0.027989868442480415,
+   "shift_se": 0.15410309367830227,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.66,
+   "weight_pct": 0.82,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pbp_def_epa_play_ewm_diff",
-   "current_mean": 0.009779548238817172,
-   "baseline_mean": 0.001196141614229057,
-   "psi": 0.2859242440038942,
-   "psi_adjusted": 0.10269429256009577,
-   "noise_floor": 0.18322995144379844,
-   "mean_shift": 0.008583406624588116,
-   "shift_se": 0.012931236732808037,
+   "current_mean": -0.002319762703853805,
+   "baseline_mean": 0.00037632291084711866,
+   "psi": 0.3510617743515292,
+   "psi_adjusted": 0.17286705618138423,
+   "noise_floor": 0.17819471817014496,
+   "mean_shift": -0.002696085614700924,
+   "shift_se": 0.01405249889525187,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.86,
+   "weight_pct": 0.68,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pbp_def_epa_play_ewm_home",
-   "current_mean": -0.005746839185449442,
-   "baseline_mean": -0.009635875084743385,
-   "psi": 0.12739695622481406,
+   "current_mean": -0.01596377922524962,
+   "baseline_mean": -0.010491629921658188,
+   "psi": 0.11296229509429018,
    "psi_adjusted": 0.0,
-   "noise_floor": 0.1521704965015959,
-   "mean_shift": 0.003889035899293942,
-   "shift_se": 0.008232291829386406,
+   "noise_floor": 0.1812506274044263,
+   "mean_shift": -0.005472149303591431,
+   "shift_se": 0.00929138515782832,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.76,
+   "weight_pct": 0.69,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pbp_def_epa_play_ewm_away",
-   "current_mean": -0.015526387424266617,
-   "baseline_mean": -0.010832016698972442,
-   "psi": 0.33585311522979405,
-   "psi_adjusted": 0.15675015665966427,
-   "noise_floor": 0.17910295857012978,
-   "mean_shift": -0.004694370725294175,
-   "shift_se": 0.010430406414623459,
+   "current_mean": -0.013644016521395809,
+   "baseline_mean": -0.010867952832505306,
+   "psi": 0.31417557330385104,
+   "psi_adjusted": 0.1366255664276203,
+   "noise_floor": 0.17755000687623074,
+   "mean_shift": -0.0027760636888905024,
+   "shift_se": 0.010781942457408182,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.56,
+   "weight_pct": 0.59,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "travel_miles_home",
-   "current_mean": 249.25313135178337,
+   "current_mean": 168.9979237488704,
    "baseline_mean": 113.16041678640046,
    "psi": 0.0,
    "psi_adjusted": 0.0,
    "noise_floor": 0.0,
-   "mean_shift": 136.0927145653829,
-   "shift_se": 136.29262657582055,
+   "mean_shift": 55.83750696246993,
+   "shift_se": 112.22541238328228,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.0,
@@ -400,73 +415,178 @@
   },
   {
    "feature": "travel_miles_away",
-   "current_mean": 1037.3066905893538,
+   "current_mean": 1082.2042800095908,
    "baseline_mean": 1060.369663385314,
-   "psi": 0.14532290797371164,
+   "psi": 0.1257869524406855,
    "psi_adjusted": 0.0,
    "noise_floor": 0.1677864909481267,
-   "mean_shift": -23.06297279596015,
-   "shift_se": 127.12915119351764,
+   "mean_shift": 21.834616624276805,
+   "shift_se": 115.79227197411005,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.7,
+   "weight_pct": 0.72,
    "n_baseline": 250,
    "n_current": 60
   },
   {
-   "feature": "elo_home",
-   "current_mean": 1499.1199315657957,
-   "baseline_mean": 1502.240701701017,
-   "psi": 0.44848314163369424,
-   "psi_adjusted": 0.27612665566113465,
-   "noise_floor": 0.1723564859725596,
-   "mean_shift": -3.1207701352213917,
-   "shift_se": 13.044846065286096,
+   "feature": "off_rating_home",
+   "current_mean": 0.0349976034838184,
+   "baseline_mean": 0.02609745685202099,
+   "psi": 0.30345997136189734,
+   "psi_adjusted": 0.12094275724908024,
+   "noise_floor": 0.1825172141128171,
+   "mean_shift": 0.008900146631797407,
+   "shift_se": 0.0693088174205401,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 1.45,
+   "weight_pct": 1.01,
    "n_baseline": 250,
    "n_current": 60
   },
   {
-   "feature": "elo_away",
-   "current_mean": 1495.5476397859964,
-   "baseline_mean": 1501.918877590063,
-   "psi": 0.32467606595877874,
-   "psi_adjusted": 0.12905499907258594,
-   "noise_floor": 0.1956210668861928,
-   "mean_shift": -6.371237804066595,
-   "shift_se": 13.714882207424834,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 0.95,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
-   "feature": "win_pct_home",
-   "current_mean": 0.48055555555555557,
-   "baseline_mean": 0.4913333333333333,
-   "psi": 0.12620005992655228,
+   "feature": "off_rating_away",
+   "current_mean": -0.005663821770292218,
+   "baseline_mean": -0.005559840680802696,
+   "psi": 0.2084948509546718,
    "psi_adjusted": 0.0,
-   "noise_floor": 0.21091388224856153,
-   "mean_shift": -0.01077777777777772,
-   "shift_se": 0.02796354500848755,
+   "noise_floor": 0.20945232901460226,
+   "mean_shift": -0.00010398108948952208,
+   "shift_se": 0.06710518437977173,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 1.05,
+   "weight_pct": 1.15,
    "n_baseline": 250,
    "n_current": 60
   },
   {
-   "feature": "win_pct_away",
-   "current_mean": 0.47708333333333336,
-   "baseline_mean": 0.4833333333333334,
-   "psi": 0.21746373098108623,
-   "psi_adjusted": 0.06461921958990255,
-   "noise_floor": 0.15284451139118369,
-   "mean_shift": -0.006250000000000033,
-   "shift_se": 0.029755613215052303,
+   "feature": "def_rating_home",
+   "current_mean": -0.02711851235988487,
+   "baseline_mean": 0.004855750972810968,
+   "psi": 0.08113658667954952,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.18022430733801406,
+   "mean_shift": -0.03197426333269584,
+   "shift_se": 0.07066851839907125,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 1.09,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "def_rating_away",
+   "current_mean": 0.024104605859355366,
+   "baseline_mean": 0.007882576832046153,
+   "psi": 0.10735442448393662,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.17555984310373718,
+   "mean_shift": 0.016222029027309213,
+   "shift_se": 0.07327908802859631,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 0.61,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "ewm_net_pts_home",
+   "current_mean": -0.03575637647713045,
+   "baseline_mean": 0.056286917810297155,
+   "psi": 0.20854540846260666,
+   "psi_adjusted": 0.03385696045532996,
+   "noise_floor": 0.1746884480072767,
+   "mean_shift": -0.09204329428742761,
+   "shift_se": 1.2000688272612126,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 1.37,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "ewm_net_pts_away",
+   "current_mean": 0.4539397612228239,
+   "baseline_mean": 0.22540514689059157,
+   "psi": 0.3495557891280707,
+   "psi_adjusted": 0.15801127886832528,
+   "noise_floor": 0.19154451025974545,
+   "mean_shift": 0.22853461433223235,
+   "shift_se": 1.1734416426686023,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 0.69,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "ewm_ypp_home",
+   "current_mean": 4.094651768784467,
+   "baseline_mean": 4.17055480470095,
+   "psi": 0.13722089226365422,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.16978604237297026,
+   "mean_shift": -0.0759030359164834,
+   "shift_se": 0.0794577091673016,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 0.77,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "ewm_ypp_away",
+   "current_mean": 4.104858047329465,
+   "baseline_mean": 4.161023816395114,
+   "psi": 0.05297450683721936,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.16670684319615595,
+   "mean_shift": -0.05616576906564941,
+   "shift_se": 0.06705725842088918,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 1.32,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "rest_days_home",
+   "current_mean": 7.866666666666666,
+   "baseline_mean": 7.6,
+   "psi": 0.04204032488171791,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.08356674191713903,
+   "mean_shift": 0.2666666666666666,
+   "shift_se": 0.3880897624188576,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 0.6,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "rest_days_away",
+   "current_mean": 7.7,
+   "baseline_mean": 7.808,
+   "psi": 0.02202406784463367,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.07269953514826948,
+   "mean_shift": -0.10799999999999965,
+   "shift_se": 0.38531471639666176,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 0.67,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "pace_plays_min_home",
+   "current_mean": 1.3568686523365996,
+   "baseline_mean": 1.3374953937576848,
+   "psi": 0.1385031851988753,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.19625650872348685,
+   "mean_shift": 0.01937325857891481,
+   "shift_se": 0.012109209482537473,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.66,
@@ -474,269 +594,164 @@
    "n_current": 60
   },
   {
-   "feature": "ewm_net_pts_home",
-   "current_mean": -0.3549069689961735,
-   "baseline_mean": 0.056286917810297155,
-   "psi": 0.12210480140881791,
-   "psi_adjusted": 0.0,
-   "noise_floor": 0.1746884480072767,
-   "mean_shift": -0.4111938868064707,
-   "shift_se": 1.027276813619055,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 1.18,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
-   "feature": "ewm_net_pts_away",
-   "current_mean": -0.06765644553482923,
-   "baseline_mean": 0.22540514689059157,
-   "psi": 1.369576815820928,
-   "psi_adjusted": 1.1780323055611825,
-   "noise_floor": 0.19154451025974545,
-   "mean_shift": -0.2930615924254208,
-   "shift_se": 1.0826651703498753,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 0.99,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
-   "feature": "ewm_ypp_home",
-   "current_mean": 4.102688521147507,
-   "baseline_mean": 4.17055480470095,
-   "psi": 0.2328238773372755,
-   "psi_adjusted": 0.06303783496430523,
-   "noise_floor": 0.16978604237297026,
-   "mean_shift": -0.06786628355344337,
-   "shift_se": 0.07301960221065792,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 0.7,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
-   "feature": "ewm_ypp_away",
-   "current_mean": 4.058804088183306,
-   "baseline_mean": 4.161023816395114,
-   "psi": 0.1686050250546381,
-   "psi_adjusted": 0.0018981818584821453,
-   "noise_floor": 0.16670684319615595,
-   "mean_shift": -0.10221972821180803,
-   "shift_se": 0.06501913382235798,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 1.24,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
-   "feature": "rest_days_home",
-   "current_mean": 7.983333333333333,
-   "baseline_mean": 7.6,
-   "psi": 0.024842089403360967,
-   "psi_adjusted": 0.0,
-   "noise_floor": 0.08356674191713903,
-   "mean_shift": 0.38333333333333375,
-   "shift_se": 0.3902854125410632,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 0.73,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
-   "feature": "rest_days_away",
-   "current_mean": 7.566666666666666,
-   "baseline_mean": 7.808,
-   "psi": 0.044408867302817116,
-   "psi_adjusted": 0.0,
-   "noise_floor": 0.07269953514826948,
-   "mean_shift": -0.2413333333333334,
-   "shift_se": 0.3426830155224851,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 0.68,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
-   "feature": "pace_plays_min_home",
-   "current_mean": 1.3565562323130516,
-   "baseline_mean": 1.3374953937576848,
-   "psi": 0.09542526966401277,
-   "psi_adjusted": 0.0,
-   "noise_floor": 0.19625650872348685,
-   "mean_shift": 0.019060838555366777,
-   "shift_se": 0.012099238664669602,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 0.6,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
    "feature": "pace_plays_min_away",
-   "current_mean": 1.358957270011295,
+   "current_mean": 1.3468565098939593,
    "baseline_mean": 1.3428013342302767,
-   "psi": 0.17261996477734423,
-   "psi_adjusted": 0.0,
+   "psi": 0.3387273201530213,
+   "psi_adjusted": 0.16326545428625164,
    "noise_floor": 0.17546186586676968,
-   "mean_shift": 0.01615593578101837,
-   "shift_se": 0.012545317256912268,
+   "mean_shift": 0.004055175663682631,
+   "shift_se": 0.010856087758074642,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.58,
+   "weight_pct": 0.45,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pl_epa_qb_home",
-   "current_mean": 1.2270416599472662,
-   "baseline_mean": 0.6027985514725577,
-   "psi": 0.2940882035969078,
-   "psi_adjusted": 0.10766437271034363,
-   "noise_floor": 0.18642383088656417,
-   "mean_shift": 0.6242431084747085,
-   "shift_se": 0.5084811469025758,
+   "current_mean": 0.9067659035357757,
+   "baseline_mean": 0.3802313457124169,
+   "psi": 0.18058076646563845,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.19779194766039904,
+   "mean_shift": 0.5265345578233588,
+   "shift_se": 0.5415686483844754,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 1.05,
+   "weight_pct": 1.39,
    "n_baseline": 248,
-   "n_current": 58
+   "n_current": 57
   },
   {
    "feature": "pl_epa_qb_away",
-   "current_mean": 0.7669696214418078,
-   "baseline_mean": 0.47414440877208724,
-   "psi": 0.047926705534390726,
+   "current_mean": 0.8314522848551156,
+   "baseline_mean": 0.24232123514981882,
+   "psi": 0.18549687939146525,
    "psi_adjusted": 0.0,
-   "noise_floor": 0.19226026597755677,
-   "mean_shift": 0.29282521266972056,
-   "shift_se": 0.49551540659576365,
+   "noise_floor": 0.1927657191639868,
+   "mean_shift": 0.5891310497052967,
+   "shift_se": 0.49839212058461885,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.86,
+   "weight_pct": 0.85,
    "n_baseline": 247,
    "n_current": 59
   },
   {
    "feature": "pl_epa_qb_diff",
-   "current_mean": 0.60318976570309,
-   "baseline_mean": 0.1094060284436293,
-   "psi": 0.21385213885251125,
-   "psi_adjusted": 0.03467773539557767,
-   "noise_floor": 0.17917440345693358,
-   "mean_shift": 0.49378373725946073,
-   "shift_se": 0.7217418592306473,
+   "current_mean": 0.0835366469376253,
+   "baseline_mean": 0.12166534524370368,
+   "psi": 0.12322648828483454,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.1812628868218469,
+   "mean_shift": -0.038128698306078374,
+   "shift_se": 0.7327917454135776,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 8.24,
+   "weight_pct": 8.9,
    "n_baseline": 246,
-   "n_current": 57
+   "n_current": 56
   },
   {
    "feature": "pl_epa_wr_home",
-   "current_mean": 4.328181646375728,
-   "baseline_mean": 4.152610597396262,
-   "psi": 0.14923904992984827,
-   "psi_adjusted": 0.0,
-   "noise_floor": 0.15829782186283295,
-   "mean_shift": 0.17557104897946552,
-   "shift_se": 0.3620130409817528,
+   "current_mean": 4.252111967446688,
+   "baseline_mean": 3.909094330987362,
+   "psi": 0.20598317346357264,
+   "psi_adjusted": 0.04327414443446784,
+   "noise_floor": 0.1627090290291048,
+   "mean_shift": 0.34301763645932626,
+   "shift_se": 0.3978099891350088,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.71,
+   "weight_pct": 0.83,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pl_epa_wr_away",
-   "current_mean": 3.2077943552839345,
-   "baseline_mean": 3.9188428627932255,
-   "psi": 0.19770081365241665,
-   "psi_adjusted": 0.02111172079794804,
-   "noise_floor": 0.1765890928544686,
-   "mean_shift": -0.7110485075092909,
-   "shift_se": 0.33021331598689335,
+   "current_mean": 3.501343036125933,
+   "baseline_mean": 3.6753842102889114,
+   "psi": 0.18288000751429567,
+   "psi_adjusted": 0.0010978537965325996,
+   "noise_floor": 0.18178215371776307,
+   "mean_shift": -0.1740411741629786,
+   "shift_se": 0.36049338316857754,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.84,
+   "weight_pct": 0.83,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pl_epa_wr_diff",
-   "current_mean": 1.1203872910917938,
-   "baseline_mean": 0.23376773460303746,
-   "psi": 0.14923904992984824,
-   "psi_adjusted": 0.0,
-   "noise_floor": 0.17457621816776822,
-   "mean_shift": 0.8866195564887563,
-   "shift_se": 0.5333001381962976,
+   "current_mean": 0.7507689313207556,
+   "baseline_mean": 0.23371012069845046,
+   "psi": 0.22355551119334838,
+   "psi_adjusted": 0.038241112864925875,
+   "noise_floor": 0.1853143983284225,
+   "mean_shift": 0.5170588106223052,
+   "shift_se": 0.5550372842042774,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.82,
+   "weight_pct": 0.76,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pl_epa_te_home",
-   "current_mean": 1.4061916964935037,
-   "baseline_mean": 1.5918171456435197,
-   "psi": 0.06728002469387584,
-   "psi_adjusted": 0.0,
-   "noise_floor": 0.18505029925982577,
-   "mean_shift": -0.185625449150016,
-   "shift_se": 0.2035584969533742,
+   "current_mean": 1.200377849116112,
+   "baseline_mean": 1.5207974162141753,
+   "psi": 0.4052786701136539,
+   "psi_adjusted": 0.21756445997756585,
+   "noise_floor": 0.18771421013608808,
+   "mean_shift": -0.3204195670980634,
+   "shift_se": 0.1990052250450555,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.67,
+   "weight_pct": 0.66,
    "n_baseline": 248,
    "n_current": 60
   },
   {
    "feature": "pl_epa_te_away",
-   "current_mean": 1.5667809924180924,
-   "baseline_mean": 1.587460508406525,
-   "psi": 1.4244745068853266,
-   "psi_adjusted": 1.2565033154702034,
-   "noise_floor": 0.16797119141512326,
-   "mean_shift": -0.02067951598843254,
-   "shift_se": 0.2105660659935547,
+   "current_mean": 1.5693341681701098,
+   "baseline_mean": 1.5088689721743782,
+   "psi": 0.30407394222510653,
+   "psi_adjusted": 0.13833242741045063,
+   "noise_floor": 0.1657415148146559,
+   "mean_shift": 0.060465195995731635,
+   "shift_se": 0.22914495970421273,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.6,
+   "weight_pct": 0.63,
    "n_baseline": 248,
    "n_current": 60
   },
   {
    "feature": "pl_epa_te_diff",
-   "current_mean": -0.1605892959245883,
-   "baseline_mean": -0.004056976006608498,
-   "psi": 0.12915298623384186,
-   "psi_adjusted": 0.0,
-   "noise_floor": 0.1749246887271692,
-   "mean_shift": -0.15653231991797978,
-   "shift_se": 0.3182797299727568,
+   "current_mean": -0.3689563190539982,
+   "baseline_mean": 0.004030610816092771,
+   "psi": 0.38638867810184563,
+   "psi_adjusted": 0.2222592313286625,
+   "noise_floor": 0.16412944677318314,
+   "mean_shift": -0.372986929870091,
+   "shift_se": 0.3240135458901816,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.95,
+   "weight_pct": 0.65,
    "n_baseline": 246,
    "n_current": 60
   },
   {
    "feature": "pl_epa_rb_home",
-   "current_mean": -1.1014079431084076,
-   "baseline_mean": -1.2022978072624941,
-   "psi": 0.36260177811556454,
-   "psi_adjusted": 0.16846440676296473,
-   "noise_floor": 0.1941373713525998,
-   "mean_shift": 0.10088986415408652,
-   "shift_se": 0.29455562311487243,
+   "current_mean": -0.8020141020235828,
+   "baseline_mean": -0.6529175880391035,
+   "psi": 1.4465876379905354,
+   "psi_adjusted": 1.2719194574442765,
+   "noise_floor": 0.17466818054625896,
+   "mean_shift": -0.14909651398447932,
+   "shift_se": 0.297290305064042,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.89,
@@ -745,13 +760,13 @@
   },
   {
    "feature": "pl_epa_rb_away",
-   "current_mean": -0.9478924557799733,
-   "baseline_mean": -1.0272970034953397,
-   "psi": 0.19354017884008973,
-   "psi_adjusted": 0.0,
-   "noise_floor": 0.20445995348874,
-   "mean_shift": 0.07940454771536642,
-   "shift_se": 0.2891345624438499,
+   "current_mean": -0.6314728973622549,
+   "baseline_mean": -0.46497757214865815,
+   "psi": 0.2602689685444384,
+   "psi_adjusted": 0.07923157844654416,
+   "noise_floor": 0.1810373900978942,
+   "mean_shift": -0.16649532521359672,
+   "shift_se": 0.28266686852838857,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.7,
@@ -760,148 +775,148 @@
   },
   {
    "feature": "pl_epa_rb_diff",
-   "current_mean": -0.15351548732843415,
-   "baseline_mean": -0.17500080376715463,
-   "psi": 0.13291070426931612,
+   "current_mean": -0.17054120466132802,
+   "baseline_mean": -0.1879400158904454,
+   "psi": 0.1909392518913639,
    "psi_adjusted": 0.0,
-   "noise_floor": 0.18758767553777567,
-   "mean_shift": 0.02148531643872048,
-   "shift_se": 0.4508431345597145,
+   "noise_floor": 0.19920230793860022,
+   "mean_shift": 0.017398811229117378,
+   "shift_se": 0.4212629671321948,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.84,
+   "weight_pct": 1.22,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pl_exp_pass_yds_home",
-   "current_mean": 228.02127491866813,
-   "baseline_mean": 235.133678748985,
-   "psi": 0.09579474753094624,
+   "current_mean": 244.32593473125758,
+   "baseline_mean": 235.1336796630838,
+   "psi": 0.10616820962408015,
    "psi_adjusted": 0.0,
-   "noise_floor": 0.18786087886006506,
-   "mean_shift": -7.112403830316879,
-   "shift_se": 8.058025396223597,
+   "noise_floor": 0.16486036448331062,
+   "mean_shift": 9.192255068173779,
+   "shift_se": 15.50984656715558,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.75,
+   "weight_pct": 0.79,
    "n_baseline": 248,
-   "n_current": 58
+   "n_current": 57
   },
   {
    "feature": "pl_exp_pass_yds_away",
-   "current_mean": 229.66660708448347,
+   "current_mean": 231.06831763635554,
    "baseline_mean": 236.7654142860438,
-   "psi": 0.09548091247257952,
+   "psi": 0.12412443679765625,
    "psi_adjusted": 0.0,
    "noise_floor": 0.1865061149495289,
-   "mean_shift": -7.098807201560334,
-   "shift_se": 9.924144808917424,
+   "mean_shift": -5.6970966496882625,
+   "shift_se": 9.492828668201348,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.59,
+   "weight_pct": 0.62,
    "n_baseline": 247,
    "n_current": 59
   },
   {
    "feature": "pl_exp_pass_yds_diff",
-   "current_mean": 2.343511996332124,
-   "baseline_mean": -0.9262761465201007,
-   "psi": 1.210998157419811,
-   "psi_adjusted": 1.0216181109212856,
-   "noise_floor": 0.18938004649852525,
-   "mean_shift": 3.2697881428522244,
-   "shift_se": 12.47685615456727,
+   "current_mean": 16.71891270845276,
+   "baseline_mean": -0.9262752249895901,
+   "psi": 1.2250435303714917,
+   "psi_adjusted": 1.0170633667028852,
+   "noise_floor": 0.2079801636686065,
+   "mean_shift": 17.64518793344235,
+   "shift_se": 18.533956138359976,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.61,
+   "weight_pct": 0.64,
    "n_baseline": 246,
-   "n_current": 57
+   "n_current": 56
   },
   {
    "feature": "pl_exp_rush_yds_home",
-   "current_mean": 119.02971296225938,
-   "baseline_mean": 125.88795068452387,
-   "psi": 0.1628326026651934,
+   "current_mean": 121.40610238815864,
+   "baseline_mean": 125.97465014952661,
+   "psi": 0.1428991920872474,
    "psi_adjusted": 0.0,
    "noise_floor": 0.17942999262063594,
-   "mean_shift": -6.858237722264491,
-   "shift_se": 3.9889005103545347,
+   "mean_shift": -4.568547761367967,
+   "shift_se": 4.253656023514278,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.67,
+   "weight_pct": 0.65,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pl_exp_rush_yds_away",
-   "current_mean": 119.51405716102734,
-   "baseline_mean": 128.3115405734924,
-   "psi": 0.23823859194382693,
-   "psi_adjusted": 0.05393363221842812,
+   "current_mean": 118.12476453851102,
+   "baseline_mean": 128.33035461246936,
+   "psi": 0.23971443196656456,
+   "psi_adjusted": 0.05540947224116574,
    "noise_floor": 0.18430495972539881,
-   "mean_shift": -8.79748341246507,
-   "shift_se": 4.388932662226089,
+   "mean_shift": -10.205590073958348,
+   "shift_se": 4.295648132379803,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.72,
+   "weight_pct": 0.7,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pl_exp_rush_yds_diff",
-   "current_mean": -0.4843441987679344,
-   "baseline_mean": -2.4235898889685004,
-   "psi": 0.16215604604910583,
+   "current_mean": 3.2813378496476258,
+   "baseline_mean": -2.3557044629427453,
+   "psi": 0.09302575147750727,
    "psi_adjusted": 0.0,
-   "noise_floor": 0.19126516150406098,
-   "mean_shift": 1.939245690200566,
-   "shift_se": 5.571133429673164,
+   "noise_floor": 0.19790269149624046,
+   "mean_shift": 5.637042312590371,
+   "shift_se": 6.058274674875836,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 1.16,
+   "weight_pct": 0.94,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "inj_ol_out_home",
-   "current_mean": 1.6833333333333333,
-   "baseline_mean": 2.328,
-   "psi": 0.29591192040709136,
-   "psi_adjusted": 0.21129478946736444,
-   "noise_floor": 0.08461713093972692,
-   "mean_shift": -0.6446666666666665,
-   "shift_se": 0.18586739064670638,
+   "current_mean": 1.6166666666666667,
+   "baseline_mean": 2.34,
+   "psi": 0.34793631767260713,
+   "psi_adjusted": 0.2644200729933614,
+   "noise_floor": 0.08351624467924573,
+   "mean_shift": -0.7233333333333332,
+   "shift_se": 0.18403291008949085,
    "location_shift": true,
-   "status": "WARN",
-   "weight_pct": 0.0,
+   "status": "ALERT",
+   "weight_pct": 0.8,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "inj_ol_out_away",
-   "current_mean": 1.6,
-   "baseline_mean": 2.404,
-   "psi": 0.4366254522412512,
-   "psi_adjusted": 0.3521308573423723,
-   "noise_floor": 0.0844945948988789,
-   "mean_shift": -0.8039999999999998,
-   "shift_se": 0.17667973207036838,
+   "current_mean": 1.7166666666666666,
+   "baseline_mean": 2.412,
+   "psi": 0.27509152166073875,
+   "psi_adjusted": 0.19165107153783814,
+   "noise_floor": 0.0834404501229006,
+   "mean_shift": -0.6953333333333334,
+   "shift_se": 0.17978461033930265,
    "location_shift": true,
-   "status": "ALERT",
-   "weight_pct": 0.78,
+   "status": "WARN",
+   "weight_pct": 0.86,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "inj_ol_out_diff",
-   "current_mean": 0.08333333333333333,
-   "baseline_mean": -0.076,
-   "psi": 0.15248027793324273,
-   "psi_adjusted": 0.06299666942851996,
-   "noise_floor": 0.08948360850472277,
-   "mean_shift": 0.15933333333333333,
-   "shift_se": 0.2633401594339766,
+   "current_mean": -0.1,
+   "baseline_mean": -0.072,
+   "psi": 0.09960379852591525,
+   "psi_adjusted": 0.012148867674892885,
+   "noise_floor": 0.08745493085102236,
+   "mean_shift": -0.02800000000000001,
+   "shift_se": 0.2733387137107402,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.0,
@@ -910,58 +925,58 @@
   },
   {
    "feature": "ol_snaps_lost_share_home",
-   "current_mean": 1.0543529761904762,
-   "baseline_mean": 1.4162639523809524,
-   "psi": 1.5747878503133061,
-   "psi_adjusted": 1.3943503728910638,
-   "noise_floor": 0.18043747742224236,
-   "mean_shift": -0.3619109761904762,
-   "shift_se": 0.14608276644699636,
+   "current_mean": 1.0230444444444446,
+   "baseline_mean": 1.4185439523809522,
+   "psi": 0.5462496376637935,
+   "psi_adjusted": 0.3710074956954216,
+   "noise_floor": 0.17524214196837198,
+   "mean_shift": -0.39549950793650757,
+   "shift_se": 0.14336857126050567,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.76,
+   "weight_pct": 0.75,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ol_snaps_lost_share_away",
-   "current_mean": 0.9370101190476191,
-   "baseline_mean": 1.4852737619047618,
-   "psi": 0.5456300048620204,
-   "psi_adjusted": 0.3621326595389236,
-   "noise_floor": 0.18349734532309683,
-   "mean_shift": -0.5482636428571427,
-   "shift_se": 0.13901354876502378,
+   "current_mean": 0.9956599206349207,
+   "baseline_mean": 1.4867937619047618,
+   "psi": 0.5697549076857497,
+   "psi_adjusted": 0.38220038250973454,
+   "noise_floor": 0.1875545251760151,
+   "mean_shift": -0.49113384126984105,
+   "shift_se": 0.13216950629844051,
    "location_shift": true,
    "status": "ALERT",
-   "weight_pct": 0.91,
+   "weight_pct": 1.0,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ol_snaps_lost_share_diff",
-   "current_mean": 0.11734285714285715,
-   "baseline_mean": -0.06900980952380954,
-   "psi": 0.2420803779229596,
-   "psi_adjusted": 0.06394520323504338,
-   "noise_floor": 0.17813517468791623,
-   "mean_shift": 0.1863526666666667,
-   "shift_se": 0.19380769176611054,
+   "current_mean": 0.02738452380952383,
+   "baseline_mean": -0.06824980952380955,
+   "psi": 0.16222960830118238,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.17834893902066967,
+   "mean_shift": 0.09563433333333338,
+   "shift_se": 0.19689013138373646,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 2.32,
+   "weight_pct": 2.4,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ol_key_out_home",
-   "current_mean": 0.6,
+   "current_mean": 0.6333333333333333,
    "baseline_mean": 0.712,
    "psi": 0.0,
    "psi_adjusted": 0.0,
    "noise_floor": 0.0,
-   "mean_shift": -0.11199999999999999,
-   "shift_se": 0.06993793450237609,
+   "mean_shift": -0.07866666666666666,
+   "shift_se": 0.06898904217672844,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.0,
@@ -970,16 +985,16 @@
   },
   {
    "feature": "ol_key_out_away",
-   "current_mean": 0.5333333333333333,
+   "current_mean": 0.5666666666666667,
    "baseline_mean": 0.756,
    "psi": 0.0,
    "psi_adjusted": 0.0,
    "noise_floor": 0.0,
-   "mean_shift": -0.22266666666666668,
-   "shift_se": 0.0704221202534254,
-   "location_shift": true,
+   "mean_shift": -0.18933333333333335,
+   "shift_se": 0.07001983894473525,
+   "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.8,
+   "weight_pct": 0.0,
    "n_baseline": 250,
    "n_current": 60
   },
@@ -987,56 +1002,101 @@
    "feature": "ol_key_out_diff",
    "current_mean": 0.06666666666666667,
    "baseline_mean": -0.044,
-   "psi": 0.014447802973103514,
-   "psi_adjusted": 0.0003170107280681591,
+   "psi": 0.006055743988432911,
+   "psi_adjusted": 0.0,
    "noise_floor": 0.014130792245035355,
    "mean_shift": 0.11066666666666666,
-   "shift_se": 0.09459532276522341,
+   "shift_se": 0.09753587463323031,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.87,
+   "weight_pct": 0.45,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "inj_def_out_home",
-   "current_mean": 6.566666666666666,
+   "current_mean": 6.7,
    "baseline_mean": 6.68,
-   "psi": 0.17121710784737182,
-   "psi_adjusted": 0.06824227170597874,
+   "psi": 0.1685277552786045,
+   "psi_adjusted": 0.06555291913721142,
    "noise_floor": 0.10297483614139308,
-   "mean_shift": -0.11333333333333329,
-   "shift_se": 0.3693120333013035,
+   "mean_shift": 0.020000000000000462,
+   "shift_se": 0.36541600183989403,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.62,
+   "weight_pct": 0.7,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "inj_def_out_away",
-   "current_mean": 6.483333333333333,
+   "current_mean": 6.533333333333333,
    "baseline_mean": 6.544,
-   "psi": 0.17283099051491138,
-   "psi_adjusted": 0.05283741815294388,
+   "psi": 0.1711173169585818,
+   "psi_adjusted": 0.051123744596614284,
    "noise_floor": 0.1199935723619675,
-   "mean_shift": -0.0606666666666662,
-   "shift_se": 0.3104646620804761,
+   "mean_shift": -0.01066666666666638,
+   "shift_se": 0.3298538473900712,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.89,
+   "weight_pct": 1.12,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "inj_def_out_diff",
-   "current_mean": 0.08333333333333333,
+   "current_mean": 0.16666666666666666,
    "baseline_mean": 0.136,
-   "psi": 0.07913366913842988,
+   "psi": 0.07243577586358087,
    "psi_adjusted": 0.0,
    "noise_floor": 0.17733396528065304,
-   "mean_shift": -0.05266666666666668,
-   "shift_se": 0.5225991790420507,
+   "mean_shift": 0.030666666666666648,
+   "shift_se": 0.5203646735327534,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 2.03,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "def_snaps_lost_share_home",
+   "current_mean": 3.135167658730159,
+   "baseline_mean": 3.0421141904761906,
+   "psi": 0.14449457797864404,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.1726721123668139,
+   "mean_shift": 0.09305346825396832,
+   "shift_se": 0.20699019428286375,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 0.73,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "def_snaps_lost_share_away",
+   "current_mean": 3.0051875000000003,
+   "baseline_mean": 2.960045047619048,
+   "psi": 0.14786630393048014,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.15850797003955314,
+   "mean_shift": 0.04514245238095249,
+   "shift_se": 0.1904715454599804,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 0.81,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "def_snaps_lost_share_diff",
+   "current_mean": 0.1299801587301588,
+   "baseline_mean": 0.08206914285714287,
+   "psi": 0.09923974949070874,
+   "psi_adjusted": 0.0,
+   "noise_floor": 0.16694370753027954,
+   "mean_shift": 0.04791101587301594,
+   "shift_se": 0.2939688931844817,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 2.23,
@@ -1044,74 +1104,29 @@
    "n_current": 60
   },
   {
-   "feature": "def_snaps_lost_share_home",
-   "current_mean": 3.0472555555555547,
-   "baseline_mean": 3.0421141904761906,
-   "psi": 0.17880831225192267,
-   "psi_adjusted": 0.006136199885108773,
-   "noise_floor": 0.1726721123668139,
-   "mean_shift": 0.005141365079364135,
-   "shift_se": 0.20792912521966034,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 0.63,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
-   "feature": "def_snaps_lost_share_away",
-   "current_mean": 2.938535714285714,
-   "baseline_mean": 2.960045047619048,
-   "psi": 1.2921121460462541,
-   "psi_adjusted": 1.133604176006701,
-   "noise_floor": 0.15850797003955314,
-   "mean_shift": -0.021509333333333824,
-   "shift_se": 0.19108473807222376,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 0.91,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
-   "feature": "def_snaps_lost_share_diff",
-   "current_mean": 0.1087198412698414,
-   "baseline_mean": 0.08206914285714287,
-   "psi": 0.06554022825126467,
-   "psi_adjusted": 0.0,
-   "noise_floor": 0.16694370753027954,
-   "mean_shift": 0.02665069841269853,
-   "shift_se": 0.3060746692332254,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 2.25,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
    "feature": "def_key_out_home",
-   "current_mean": 0.9,
+   "current_mean": 0.9333333333333333,
    "baseline_mean": 0.908,
    "psi": 0.0,
    "psi_adjusted": 0.0,
    "noise_floor": 0.0,
-   "mean_shift": -0.008000000000000007,
-   "shift_se": 0.04313826228058635,
+   "mean_shift": 0.02533333333333332,
+   "shift_se": 0.03728404323225914,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.78,
+   "weight_pct": 0.59,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "def_key_out_away",
-   "current_mean": 0.8666666666666667,
+   "current_mean": 0.9,
    "baseline_mean": 0.884,
    "psi": 0.0,
    "psi_adjusted": 0.0,
    "noise_floor": 0.0,
-   "mean_shift": -0.01733333333333331,
-   "shift_se": 0.048686672009929426,
+   "mean_shift": 0.016000000000000014,
+   "shift_se": 0.04401416842320493,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.0,
@@ -1122,11 +1137,26 @@
    "feature": "def_key_out_diff",
    "current_mean": 0.03333333333333333,
    "baseline_mean": 0.024,
-   "psi": 0.010055949020149932,
+   "psi": 0.00044102248450727095,
    "psi_adjusted": 0.0,
    "noise_floor": 0.027280694531282405,
    "mean_shift": 0.009333333333333332,
-   "shift_se": 0.06788486878783764,
+   "shift_se": 0.058978062934595225,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 0.85,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "pbp_pbwr_edge_ewm_diff",
+   "current_mean": -0.000609380947802296,
+   "baseline_mean": 0.002037786657174249,
+   "psi": 0.2289203946643094,
+   "psi_adjusted": 0.055172365591518446,
+   "noise_floor": 0.17374802907279097,
+   "mean_shift": -0.0026471676049765447,
+   "shift_se": 0.008054490760716838,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 1.64,
@@ -1134,47 +1164,32 @@
    "n_current": 60
   },
   {
-   "feature": "pbp_pbwr_edge_ewm_diff",
-   "current_mean": 0.00569197594568324,
-   "baseline_mean": 0.002037786657174249,
-   "psi": 0.21847846566437826,
-   "psi_adjusted": 0.04473043659158729,
-   "noise_floor": 0.17374802907279097,
-   "mean_shift": 0.0036541892885089914,
-   "shift_se": 0.008082944233151852,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 1.52,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
    "feature": "pbp_pbwr_edge_ewm_home",
-   "current_mean": 0.6398100176811624,
+   "current_mean": 0.6372288728433053,
    "baseline_mean": 0.6529070600420294,
-   "psi": 0.2346928170537541,
-   "psi_adjusted": 0.055973687496902985,
+   "psi": 0.3115746463551252,
+   "psi_adjusted": 0.1328555167982741,
    "noise_floor": 0.17871912955685113,
-   "mean_shift": -0.01309704236086695,
-   "shift_se": 0.00546606973072465,
+   "mean_shift": -0.015678187198724047,
+   "shift_se": 0.005979444292070349,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.8,
+   "weight_pct": 0.89,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pbp_pbwr_edge_ewm_away",
-   "current_mean": 0.6341180417354794,
+   "current_mean": 0.6378382537911075,
    "baseline_mean": 0.6508692733848551,
-   "psi": 0.34816398394620374,
-   "psi_adjusted": 0.15632671294248043,
+   "psi": 0.2814146339280802,
+   "psi_adjusted": 0.08957736292435689,
    "noise_floor": 0.1918372710037233,
-   "mean_shift": -0.016751231649375753,
-   "shift_se": 0.005680561081849045,
+   "mean_shift": -0.01303101959374764,
+   "shift_se": 0.00559220996582282,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.63,
+   "weight_pct": 0.6,
    "n_baseline": 250,
    "n_current": 60
   },
@@ -1196,19 +1211,26 @@
   }
  ],
  "features_metadata": {
-  "elo_diff": {
-   "tooltip": "What: Home minus away pre-game Elo rating\nDefinition: elo_home_entering - elo_away_entering; Elo update r += K*(actual - expected), expected = 1/(1+10**((r_opp - r_self)/400)); actual = 1 win / 0 loss / 0.5 tie; ELO_SEASON_REVERT (1/3) toward ELO_PRIOR at each season boundary (MLB/NHL/NBA parity)\nSource: nflverse schedules (all decided CON/DIV/REG/SB/WC games; 2016 warmup season, 2017 onward)\nWindow: full history (iterative) \u00b7 Built as: iterative state update\nPoint-in-time rule: rating entering kickoff; updated only AFTER a game settles\nMissing values: ELO_PRIOR (1500) for a team\u2019s first-ever game; never NaN\nAvailable to: [\u2019linear\u2019, \u2019tree\u2019, \u2019mlp\u2019]",
-   "description": "Home minus away pre-game Elo rating",
-   "definition": "elo_home_entering - elo_away_entering; Elo update r += K*(actual - expected), expected = 1/(1+10**((r_opp - r_self)/400)); actual = 1 win / 0 loss / 0.5 tie; ELO_SEASON_REVERT (1/3) toward ELO_PRIOR at each season boundary (MLB/NHL/NBA parity)",
-   "source": "nflverse schedules (all decided CON/DIV/REG/SB/WC games; 2016 warmup season, 2017 onward)",
-   "lookback": "full history (iterative)"
+  "off_rating_diff": {
+   "tooltip": "What: Home minus away fitted team offence rating\nDefinition: off_rating_home - off_rating_away, where off_rating_T is team T\u2019s own-offence coefficient in a weighted ridge fit of points scored per side row with team offence and opponent defence one-hots, trailing own-offence components and opponent defensive EPA, plus shrunk prior-season points for/against (both clubs); higher = stronger offence.  Re-centred by half of the net\u2019s win-channel adjustment so off + def is the two-channel net plus zero; the Elo prior moves only the net\nSource: decided NFL game scores (nflverse schedules)\nWindow: expanding settled history with a 240-day recency half-life; refit at every observed game date \u00b7 Built as: weighted ridge (alpha 50), sample weight 0.5**(age_days/240); points-per-game coefficient\nPoint-in-time rule: each weekly fit uses only games strictly before its anchor; a game\u2019s rating enters kickoff and never sees its own result\nMissing values: NaN until 200 settled training games and for teams with no prior history; in-model median imputation\nAvailable to: [\u2019linear\u2019, \u2019tree\u2019, \u2019mlp\u2019]",
+   "description": "Home minus away fitted team offence rating",
+   "definition": "off_rating_home - off_rating_away, where off_rating_T is team T's own-offence coefficient in a weighted ridge fit of points scored per side row with team offence and opponent defence one-hots, trailing own-offence components and opponent defensive EPA, plus shrunk prior-season points for/against (both clubs); higher = stronger offence.  Re-centred by half of the net's win-channel adjustment so off + def is the two-channel net plus zero; the Elo prior moves only the net",
+   "source": "decided NFL game scores (nflverse schedules)",
+   "lookback": "expanding settled history with a 240-day recency half-life; refit at every observed game date"
   },
-  "win_pct_diff": {
-   "tooltip": "What: Home minus away trailing win percentage\nDefinition: mean(team_win) over the team\u2019s prior 12 games (ties = 0.5)\nSource: decided game outcomes\nWindow: 12 \u00b7 Built as: trailing windowed mean\nPoint-in-time rule: per-team rolling(12).mean().shift(1) \u2014 current and future games excluded\nMissing values: NaN when the team has no prior games; in-model handling\nAvailable to: [\u2019linear\u2019, \u2019tree\u2019, \u2019mlp\u2019]",
-   "description": "Home minus away trailing win percentage",
-   "definition": "mean(team_win) over the team's prior 12 games (ties = 0.5)",
-   "source": "decided game outcomes",
-   "lookback": 12
+  "def_rating_diff": {
+   "tooltip": "What: Home minus away fitted team defence rating\nDefinition: def_rating_home - def_rating_away, where def_rating_T is MINUS team T\u2019s opponent-dummy coefficient from the same weighted ridge points model; sign-flipped so higher = better defence (fewer points conceded), net of the offences faced, with the trailing own-offence and opponent-defensive-EPA component panel beside the one-hots.  Re-centred by half of the net\u2019s win-channel adjustment; the Elo prior moves only the net\nSource: decided NFL game scores (nflverse schedules)\nWindow: expanding settled history with a 240-day recency half-life; refit at every observed game date \u00b7 Built as: weighted ridge (alpha 50); points-per-game coefficient\nPoint-in-time rule: each weekly fit uses only games strictly before its anchor; never sees the current game\nMissing values: NaN until 200 settled training games and for teams with no prior history; in-model median imputation\nAvailable to: [\u2019linear\u2019, \u2019tree\u2019, \u2019mlp\u2019]",
+   "description": "Home minus away fitted team defence rating",
+   "definition": "def_rating_home - def_rating_away, where def_rating_T is MINUS team T's opponent-dummy coefficient from the same weighted ridge points model; sign-flipped so higher = better defence (fewer points conceded), net of the offences faced, with the trailing own-offence and opponent-defensive-EPA component panel beside the one-hots.  Re-centred by half of the net's win-channel adjustment; the Elo prior moves only the net",
+   "source": "decided NFL game scores (nflverse schedules)",
+   "lookback": "expanding settled history with a 240-day recency half-life; refit at every observed game date"
+  },
+  "net_rating_diff": {
+   "tooltip": "What: Home minus away fitted net team rating\nDefinition: net_rating_home - net_rating_away, where net_rating_T is the two-channel scoring+win net (equal to off_rating_T + def_rating_T) blended 55/45 with a calibrated pre-kickoff Elo prior.  The Elo prior is consumed at build time and is NOT served; the raw elo_* columns remain retired, and the net is not equal to off_rating_diff + def_rating_diff\nSource: decided NFL game scores (nflverse schedules)\nWindow: expanding settled history; 240-day scoring half-life, 180-day win-channel half-life, last pre-kickoff Elo; refit at every observed game date \u00b7 Built as: fixed-weight blend (0.41 scoring net, 0.14 win ridge, 0.45 Elo) of the per-anchor z-scores across the 32 team identities, rescaled to the scoring net\u2019s points centre and spread\nPoint-in-time rule: each weekly fit uses only games strictly before its anchor; the Elo entering the game is the frame\u2019s point-in-time value\nMissing values: complete: before 200 settled training games the net is ELO_BLEND * the calibrated Elo prior (a zero fitted net); no NaN warmup\nAvailable to: [\u2019linear\u2019, \u2019tree\u2019, \u2019mlp\u2019]",
+   "description": "Home minus away fitted net team rating",
+   "definition": "net_rating_home - net_rating_away, where net_rating_T is the two-channel scoring+win net (equal to off_rating_T + def_rating_T) blended 55/45 with a calibrated pre-kickoff Elo prior.  The Elo prior is consumed at build time and is NOT served; the raw elo_* columns remain retired, and the net is not equal to off_rating_diff + def_rating_diff",
+   "source": "decided NFL game scores (nflverse schedules)",
+   "lookback": "expanding settled history; 240-day scoring half-life, 180-day win-channel half-life, last pre-kickoff Elo; refit at every observed game date"
   },
   "rest_days_diff": {
    "tooltip": "What: Home minus away days since each team\u2019s previous game\nDefinition: (gameday_t - gameday_{t-1}).days within the same (team, season)\nSource: nflverse schedules\nWindow: 1 \u00b7 Built as: date difference\nPoint-in-time rule: days since the team\u2019s own strictly-prior game in the same season\nMissing values: NaN for a team\u2019s first game of the season; in-model handling\nAvailable to: [\u2019linear\u2019, \u2019tree\u2019, \u2019mlp\u2019]",
@@ -1385,33 +1407,33 @@
    "source": "committed nfl_stadiums.csv (real coordinates) + nflverse schedule stadium names + nfl_neutral_venues.csv (true venue for Neutral-site games)",
    "lookback": "prior home games"
   },
-  "elo_home": {
-   "tooltip": "What: Home team\u2019s pre-game Elo rating\nDefinition: team Elo entering kickoff (home side of elo_diff); ratings carry across the offseason with a 1/3 revert toward ELO_PRIOR at each season boundary\nSource: nflverse schedules (all decided CON/DIV/REG/SB/WC games; 2016 warmup season, 2017 onward)\nWindow: full history (iterative) \u00b7 Built as: iterative state update\nPoint-in-time rule: rating entering kickoff; updated only AFTER a game settles\nMissing values: ELO_PRIOR (1500) for a team\u2019s first-ever game; never NaN\nAvailable to: [\u2019tree\u2019]",
-   "description": "Home team's pre-game Elo rating",
-   "definition": "team Elo entering kickoff (home side of elo_diff); ratings carry across the offseason with a 1/3 revert toward ELO_PRIOR at each season boundary",
-   "source": "nflverse schedules (all decided CON/DIV/REG/SB/WC games; 2016 warmup season, 2017 onward)",
-   "lookback": "full history (iterative)"
+  "off_rating_home": {
+   "tooltip": "What: Home team fitted offence rating\nDefinition: off_rating_T for the home team from the causal two-sided scoring + win-channel fit; points per game above league average, higher = stronger offence\nSource: decided NFL game scores (nflverse schedules)\nWindow: expanding settled history with a 240-day recency half-life; refit at every observed game date \u00b7 Built as: weighted ridge (alpha 50); points-per-game coefficient\nPoint-in-time rule: each weekly fit uses only games strictly before its anchor; never sees the current game\nMissing values: NaN until 200 settled training games and for teams with no prior history; in-model median imputation\nAvailable to: [\u2019tree\u2019]",
+   "description": "Home team fitted offence rating",
+   "definition": "off_rating_T for the home team from the causal two-sided scoring + win-channel fit; points per game above league average, higher = stronger offence",
+   "source": "decided NFL game scores (nflverse schedules)",
+   "lookback": "expanding settled history with a 240-day recency half-life; refit at every observed game date"
   },
-  "elo_away": {
-   "tooltip": "What: Away team\u2019s pre-game Elo rating\nDefinition: team Elo entering kickoff (away side of elo_diff)\nSource: nflverse schedules (all decided CON/DIV/REG/SB/WC games; 2016 warmup season, 2017 onward)\nWindow: full history (iterative) \u00b7 Built as: iterative state update\nPoint-in-time rule: rating entering kickoff; updated only AFTER a game settles\nMissing values: ELO_PRIOR (1500) for a team\u2019s first-ever game; never NaN\nAvailable to: [\u2019tree\u2019]",
-   "description": "Away team's pre-game Elo rating",
-   "definition": "team Elo entering kickoff (away side of elo_diff)",
-   "source": "nflverse schedules (all decided CON/DIV/REG/SB/WC games; 2016 warmup season, 2017 onward)",
-   "lookback": "full history (iterative)"
+  "off_rating_away": {
+   "tooltip": "What: Away team fitted offence rating\nDefinition: off_rating_T for the away team from the causal two-sided scoring + win-channel fit; points per game above league average, higher = stronger offence\nSource: decided NFL game scores (nflverse schedules)\nWindow: expanding settled history with a 240-day recency half-life; refit at every observed game date \u00b7 Built as: weighted ridge (alpha 50); points-per-game coefficient\nPoint-in-time rule: each weekly fit uses only games strictly before its anchor; never sees the current game\nMissing values: NaN until 200 settled training games and for teams with no prior history; in-model median imputation\nAvailable to: [\u2019tree\u2019]",
+   "description": "Away team fitted offence rating",
+   "definition": "off_rating_T for the away team from the causal two-sided scoring + win-channel fit; points per game above league average, higher = stronger offence",
+   "source": "decided NFL game scores (nflverse schedules)",
+   "lookback": "expanding settled history with a 240-day recency half-life; refit at every observed game date"
   },
-  "win_pct_home": {
-   "tooltip": "What: Home team\u2019s trailing win percentage\nDefinition: mean(team_win) over the home team\u2019s prior 12 games (ties = 0.5)\nSource: decided game outcomes\nWindow: 12 \u00b7 Built as: trailing windowed mean\nPoint-in-time rule: per-team rolling(12).mean().shift(1) \u2014 current and future games excluded\nMissing values: NaN when the team has no prior games; in-model handling\nAvailable to: [\u2019tree\u2019]",
-   "description": "Home team's trailing win percentage",
-   "definition": "mean(team_win) over the home team's prior 12 games (ties = 0.5)",
-   "source": "decided game outcomes",
-   "lookback": 12
+  "def_rating_home": {
+   "tooltip": "What: Home team fitted defence rating\nDefinition: def_rating_T for the home team from the causal two-sided scoring + win-channel fit; points per game above league average prevented, higher = better\nSource: decided NFL game scores (nflverse schedules)\nWindow: expanding settled history with a 240-day recency half-life; refit at every observed game date \u00b7 Built as: weighted ridge (alpha 50); points-per-game coefficient\nPoint-in-time rule: each weekly fit uses only games strictly before its anchor; never sees the current game\nMissing values: NaN until 200 settled training games and for teams with no prior history; in-model median imputation\nAvailable to: [\u2019tree\u2019]",
+   "description": "Home team fitted defence rating",
+   "definition": "def_rating_T for the home team from the causal two-sided scoring + win-channel fit; points per game above league average prevented, higher = better",
+   "source": "decided NFL game scores (nflverse schedules)",
+   "lookback": "expanding settled history with a 240-day recency half-life; refit at every observed game date"
   },
-  "win_pct_away": {
-   "tooltip": "What: Away team\u2019s trailing win percentage\nDefinition: mean(team_win) over the away team\u2019s prior 12 games (ties = 0.5)\nSource: decided game outcomes\nWindow: 12 \u00b7 Built as: trailing windowed mean\nPoint-in-time rule: per-team rolling(12).mean().shift(1) \u2014 current and future games excluded\nMissing values: NaN when the team has no prior games; in-model handling\nAvailable to: [\u2019tree\u2019]",
-   "description": "Away team's trailing win percentage",
-   "definition": "mean(team_win) over the away team's prior 12 games (ties = 0.5)",
-   "source": "decided game outcomes",
-   "lookback": 12
+  "def_rating_away": {
+   "tooltip": "What: Away team fitted defence rating\nDefinition: def_rating_T for the away team from the causal two-sided scoring + win-channel fit; points per game above league average prevented, higher = better\nSource: decided NFL game scores (nflverse schedules)\nWindow: expanding settled history with a 240-day recency half-life; refit at every observed game date \u00b7 Built as: weighted ridge (alpha 50); points-per-game coefficient\nPoint-in-time rule: each weekly fit uses only games strictly before its anchor; never sees the current game\nMissing values: NaN until 200 settled training games and for teams with no prior history; in-model median imputation\nAvailable to: [\u2019tree\u2019]",
+   "description": "Away team fitted defence rating",
+   "definition": "def_rating_T for the away team from the causal two-sided scoring + win-channel fit; points per game above league average prevented, higher = better",
+   "source": "decided NFL game scores (nflverse schedules)",
+   "lookback": "expanding settled history with a 240-day recency half-life; refit at every observed game date"
   },
   "ewm_net_pts_home": {
    "tooltip": "What: Home team\u2019s exponentially-weighted net points per game\nDefinition: ewm(halflife=2).mean() of the team\u2019s net points (for - against) over strictly-prior games\nSource: decided game scores\nWindow: decaying (halflife=2 games) \u00b7 Built as: per-team EWM\nPoint-in-time rule: per-team ewm over prior games then shift(1)\nMissing values: NaN when the team has no prior games\nAvailable to: [\u2019tree\u2019]",
@@ -1752,7 +1774,7 @@
  },
  "feature_coverage": [
   {
-   "feature": "elo_diff",
+   "feature": "off_rating_diff",
    "window": "baseline",
    "n_games": 250,
    "n_nonnull": 250,
@@ -1763,7 +1785,7 @@
    "status": "OK"
   },
   {
-   "feature": "elo_diff",
+   "feature": "off_rating_diff",
    "window": "current",
    "n_games": 60,
    "n_nonnull": 60,
@@ -1774,7 +1796,7 @@
    "status": "OK"
   },
   {
-   "feature": "win_pct_diff",
+   "feature": "def_rating_diff",
    "window": "baseline",
    "n_games": 250,
    "n_nonnull": 250,
@@ -1785,7 +1807,29 @@
    "status": "OK"
   },
   {
-   "feature": "win_pct_diff",
+   "feature": "def_rating_diff",
+   "window": "current",
+   "n_games": 60,
+   "n_nonnull": 60,
+   "pct_nonnull": 100.0,
+   "n_measured": 60,
+   "pct_measured": 100.0,
+   "n_default_zero": 0,
+   "status": "OK"
+  },
+  {
+   "feature": "net_rating_diff",
+   "window": "baseline",
+   "n_games": 250,
+   "n_nonnull": 250,
+   "pct_nonnull": 100.0,
+   "n_measured": 250,
+   "pct_measured": 100.0,
+   "n_default_zero": 0,
+   "status": "OK"
+  },
+  {
+   "feature": "net_rating_diff",
    "window": "current",
    "n_games": 60,
    "n_nonnull": 60,
@@ -2097,10 +2141,10 @@
    "feature": "temp_f",
    "window": "current",
    "n_games": 60,
-   "n_nonnull": 42,
-   "pct_nonnull": 70.0,
-   "n_measured": 42,
-   "pct_measured": 70.0,
+   "n_nonnull": 39,
+   "pct_nonnull": 65.0,
+   "n_measured": 39,
+   "pct_measured": 65.0,
    "n_default_zero": 0,
    "status": "STRUCTURAL",
    "structural_reason": "indoor/closed"
@@ -2121,10 +2165,10 @@
    "feature": "wind_mph",
    "window": "current",
    "n_games": 60,
-   "n_nonnull": 42,
-   "pct_nonnull": 70.0,
-   "n_measured": 42,
-   "pct_measured": 70.0,
+   "n_nonnull": 39,
+   "pct_nonnull": 65.0,
+   "n_measured": 39,
+   "pct_measured": 65.0,
    "n_default_zero": 0,
    "status": "STRUCTURAL",
    "structural_reason": "indoor/closed"
@@ -2145,10 +2189,10 @@
    "feature": "is_precip",
    "window": "current",
    "n_games": 60,
-   "n_nonnull": 42,
-   "pct_nonnull": 70.0,
-   "n_measured": 42,
-   "pct_measured": 70.0,
+   "n_nonnull": 39,
+   "pct_nonnull": 65.0,
+   "n_measured": 39,
+   "pct_measured": 65.0,
    "n_default_zero": 0,
    "status": "STRUCTURAL",
    "structural_reason": "indoor/closed"
@@ -2169,10 +2213,10 @@
    "feature": "is_snow",
    "window": "current",
    "n_games": 60,
-   "n_nonnull": 42,
-   "pct_nonnull": 70.0,
-   "n_measured": 42,
-   "pct_measured": 70.0,
+   "n_nonnull": 39,
+   "pct_nonnull": 65.0,
+   "n_measured": 39,
+   "pct_measured": 65.0,
    "n_default_zero": 0,
    "status": "STRUCTURAL",
    "structural_reason": "indoor/closed"
@@ -2354,7 +2398,7 @@
    "status": "OK"
   },
   {
-   "feature": "elo_home",
+   "feature": "off_rating_home",
    "window": "baseline",
    "n_games": 250,
    "n_nonnull": 250,
@@ -2365,7 +2409,7 @@
    "status": "OK"
   },
   {
-   "feature": "elo_home",
+   "feature": "off_rating_home",
    "window": "current",
    "n_games": 60,
    "n_nonnull": 60,
@@ -2376,7 +2420,7 @@
    "status": "OK"
   },
   {
-   "feature": "elo_away",
+   "feature": "off_rating_away",
    "window": "baseline",
    "n_games": 250,
    "n_nonnull": 250,
@@ -2387,7 +2431,7 @@
    "status": "OK"
   },
   {
-   "feature": "elo_away",
+   "feature": "off_rating_away",
    "window": "current",
    "n_games": 60,
    "n_nonnull": 60,
@@ -2398,7 +2442,7 @@
    "status": "OK"
   },
   {
-   "feature": "win_pct_home",
+   "feature": "def_rating_home",
    "window": "baseline",
    "n_games": 250,
    "n_nonnull": 250,
@@ -2409,7 +2453,7 @@
    "status": "OK"
   },
   {
-   "feature": "win_pct_home",
+   "feature": "def_rating_home",
    "window": "current",
    "n_games": 60,
    "n_nonnull": 60,
@@ -2420,7 +2464,7 @@
    "status": "OK"
   },
   {
-   "feature": "win_pct_away",
+   "feature": "def_rating_away",
    "window": "baseline",
    "n_games": 250,
    "n_nonnull": 250,
@@ -2431,7 +2475,7 @@
    "status": "OK"
   },
   {
-   "feature": "win_pct_away",
+   "feature": "def_rating_away",
    "window": "current",
    "n_games": 60,
    "n_nonnull": 60,
@@ -2632,10 +2676,10 @@
    "feature": "pl_epa_qb_home",
    "window": "current",
    "n_games": 60,
-   "n_nonnull": 58,
-   "pct_nonnull": 96.67,
-   "n_measured": 58,
-   "pct_measured": 96.67,
+   "n_nonnull": 57,
+   "pct_nonnull": 95.0,
+   "n_measured": 57,
+   "pct_measured": 95.0,
    "n_default_zero": 0,
    "status": "OK"
   },
@@ -2676,10 +2720,10 @@
    "feature": "pl_epa_qb_diff",
    "window": "current",
    "n_games": 60,
-   "n_nonnull": 57,
-   "pct_nonnull": 95.0,
-   "n_measured": 57,
-   "pct_measured": 95.0,
+   "n_nonnull": 56,
+   "pct_nonnull": 93.33,
+   "n_measured": 56,
+   "pct_measured": 93.33,
    "n_default_zero": 0,
    "status": "OK"
   },
@@ -2896,10 +2940,10 @@
    "feature": "pl_exp_pass_yds_home",
    "window": "current",
    "n_games": 60,
-   "n_nonnull": 58,
-   "pct_nonnull": 96.67,
-   "n_measured": 58,
-   "pct_measured": 96.67,
+   "n_nonnull": 57,
+   "pct_nonnull": 95.0,
+   "n_measured": 57,
+   "pct_measured": 95.0,
    "n_default_zero": 0,
    "status": "OK"
   },
@@ -2940,10 +2984,10 @@
    "feature": "pl_exp_pass_yds_diff",
    "window": "current",
    "n_games": 60,
-   "n_nonnull": 57,
-   "pct_nonnull": 95.0,
-   "n_measured": 57,
-   "pct_measured": 95.0,
+   "n_nonnull": 56,
+   "pct_nonnull": 93.33,
+   "n_measured": 56,
+   "pct_measured": 93.33,
    "n_default_zero": 0,
    "status": "OK"
   },
@@ -3501,2897 +3545,2932 @@
  "ensemble": [
   {
    "name": "xgboost",
-   "weight": 0.629,
-   "auc": 0.7049300595359849,
-   "brier": 0.2174273397298921,
-   "logloss": 0.6247001569018171,
-   "n_eval": 1719
+   "weight": 0.6162,
+   "auc": 0.7043410686531968,
+   "brier": 0.21764455583495076,
+   "logloss": 0.6252989678878322,
+   "n_eval": 1734
   },
   {
    "name": "lightgbm",
-   "weight": 0.0,
-   "auc": 0.6976401059265986,
-   "brier": 0.21987881385790428,
-   "logloss": 0.6300245555861248,
-   "n_eval": 1719
+   "weight": 0.0411,
+   "auc": 0.6980652768101184,
+   "brier": 0.21984638705789245,
+   "logloss": 0.6301231537912717,
+   "n_eval": 1734
   },
   {
    "name": "elasticnet",
-   "weight": 0.371,
-   "auc": 0.7029132541883824,
-   "brier": 0.21880517943229114,
-   "logloss": 0.6272116636013411,
-   "n_eval": 1719
+   "weight": 0.3427,
+   "auc": 0.7029543383889811,
+   "brier": 0.21914959805994358,
+   "logloss": 0.628079349689515,
+   "n_eval": 1734
   }
  ],
  "rolling_brier": [
   {
    "date": "2017-09-07",
-   "brier": 0.358296,
+   "brier": 0.361539,
    "games": 1
   },
   {
    "date": "2017-09-10",
-   "brier": 0.254645,
+   "brier": 0.261609,
    "games": 13
   },
   {
    "date": "2017-09-11",
-   "brier": 0.236652,
+   "brier": 0.239973,
    "games": 15
   },
   {
    "date": "2017-09-14",
-   "brier": 0.246507,
+   "brier": 0.252263,
    "games": 16
   },
   {
    "date": "2017-09-17",
-   "brier": 0.211333,
+   "brier": 0.217639,
    "games": 30
   },
   {
    "date": "2017-09-18",
-   "brier": 0.214731,
+   "brier": 0.219075,
    "games": 31
   },
   {
    "date": "2017-09-21",
-   "brier": 0.213299,
+   "brier": 0.21724,
    "games": 32
   },
   {
    "date": "2017-09-24",
-   "brier": 0.223969,
+   "brier": 0.224602,
    "games": 46
   },
   {
    "date": "2017-09-25",
-   "brier": 0.227503,
+   "brier": 0.226984,
    "games": 47
   },
   {
    "date": "2017-09-28",
-   "brier": 0.223631,
+   "brier": 0.223162,
    "games": 48
   },
   {
    "date": "2017-10-01",
-   "brier": 0.236996,
+   "brier": 0.234936,
    "games": 62
   },
   {
    "date": "2017-10-02",
-   "brier": 0.234371,
+   "brier": 0.232418,
    "games": 63
   },
   {
    "date": "2017-10-05",
-   "brier": 0.233718,
+   "brier": 0.231691,
    "games": 64
   },
   {
    "date": "2017-10-08",
-   "brier": 0.240969,
+   "brier": 0.240531,
    "games": 75
   },
   {
    "date": "2017-10-09",
-   "brier": 0.239527,
+   "brier": 0.239029,
    "games": 76
   },
   {
    "date": "2017-10-12",
-   "brier": 0.242867,
+   "brier": 0.240817,
    "games": 63
   },
   {
    "date": "2017-10-15",
-   "brier": 0.249792,
+   "brier": 0.24764,
    "games": 74
   },
   {
    "date": "2017-10-16",
-   "brier": 0.248002,
+   "brier": 0.245998,
    "games": 75
   },
   {
    "date": "2017-10-19",
-   "brier": 0.266259,
+   "brier": 0.263487,
    "games": 61
   },
   {
    "date": "2017-10-22",
-   "brier": 0.254904,
+   "brier": 0.25272,
    "games": 73
   },
   {
    "date": "2017-10-23",
-   "brier": 0.253114,
+   "brier": 0.250697,
    "games": 74
   },
   {
    "date": "2017-10-26",
-   "brier": 0.253776,
+   "brier": 0.252672,
    "games": 60
   },
   {
    "date": "2017-10-29",
-   "brier": 0.240136,
+   "brier": 0.23926,
    "games": 70
   },
   {
    "date": "2017-10-30",
-   "brier": 0.237627,
+   "brier": 0.236831,
    "games": 71
   },
   {
    "date": "2017-11-02",
-   "brier": 0.230481,
+   "brier": 0.231453,
    "games": 57
   },
   {
    "date": "2017-11-05",
-   "brier": 0.231042,
+   "brier": 0.232088,
    "games": 67
   },
   {
    "date": "2017-11-06",
-   "brier": 0.233969,
+   "brier": 0.234058,
    "games": 68
   },
   {
    "date": "2017-11-09",
-   "brier": 0.223048,
+   "brier": 0.221201,
    "games": 56
   },
   {
    "date": "2017-11-12",
-   "brier": 0.213444,
+   "brier": 0.212126,
    "games": 67
   },
   {
    "date": "2017-11-13",
-   "brier": 0.211765,
+   "brier": 0.2104,
    "games": 68
   },
   {
    "date": "2017-11-16",
-   "brier": 0.192448,
+   "brier": 0.190667,
    "games": 56
   },
   {
    "date": "2017-11-19",
-   "brier": 0.19474,
+   "brier": 0.193114,
    "games": 67
   },
   {
    "date": "2017-11-20",
-   "brier": 0.196993,
+   "brier": 0.194274,
    "games": 68
   },
   {
    "date": "2017-11-23",
-   "brier": 0.199181,
+   "brier": 0.19617,
    "games": 57
   },
   {
    "date": "2017-11-26",
-   "brier": 0.192694,
+   "brier": 0.1901,
    "games": 68
   },
   {
    "date": "2017-11-27",
-   "brier": 0.191035,
+   "brier": 0.18858,
    "games": 69
   },
   {
    "date": "2017-11-30",
-   "brier": 0.201726,
+   "brier": 0.199063,
    "games": 58
   },
   {
    "date": "2017-12-03",
-   "brier": 0.194733,
+   "brier": 0.192839,
    "games": 71
   },
   {
    "date": "2017-12-04",
-   "brier": 0.194135,
+   "brier": 0.192056,
    "games": 72
   },
   {
    "date": "2017-12-07",
-   "brier": 0.182963,
+   "brier": 0.181995,
    "games": 61
   },
   {
    "date": "2017-12-10",
-   "brier": 0.194868,
+   "brier": 0.193642,
    "games": 74
   },
   {
    "date": "2017-12-11",
-   "brier": 0.199448,
+   "brier": 0.19841,
    "games": 75
   },
   {
    "date": "2017-12-14",
-   "brier": 0.205651,
+   "brier": 0.205003,
    "games": 63
   },
   {
    "date": "2017-12-16",
-   "brier": 0.205949,
+   "brier": 0.205603,
    "games": 64
   },
   {
    "date": "2017-12-17",
-   "brier": 0.201536,
+   "brier": 0.199246,
    "games": 76
   },
   {
    "date": "2017-12-18",
-   "brier": 0.199873,
+   "brier": 0.197802,
    "games": 77
   },
   {
    "date": "2017-12-23",
-   "brier": 0.18948,
+   "brier": 0.18803,
    "games": 63
   },
   {
    "date": "2017-12-24",
-   "brier": 0.189067,
+   "brier": 0.18789,
    "games": 75
   },
   {
    "date": "2017-12-25",
-   "brier": 0.185722,
+   "brier": 0.1845,
    "games": 77
   },
   {
    "date": "2017-12-31",
-   "brier": 0.206421,
+   "brier": 0.207144,
    "games": 79
   },
   {
    "date": "2018-01-06",
-   "brier": 0.220796,
+   "brier": 0.221281,
    "games": 65
   },
   {
    "date": "2018-01-07",
-   "brier": 0.21702,
+   "brier": 0.217605,
    "games": 67
   },
   {
    "date": "2018-01-13",
-   "brier": 0.201276,
+   "brier": 0.202449,
    "games": 53
   },
   {
    "date": "2018-01-14",
-   "brier": 0.20606,
+   "brier": 0.206835,
    "games": 55
   },
   {
    "date": "2018-01-21",
-   "brier": 0.216893,
+   "brier": 0.219932,
    "games": 42
   },
   {
    "date": "2018-02-04",
-   "brier": 0.240978,
+   "brier": 0.234931,
    "games": 11
   },
   {
    "date": "2018-09-06",
-   "brier": 0.210799,
+   "brier": 0.204677,
    "games": 1
   },
   {
    "date": "2018-09-09",
-   "brier": 0.195216,
+   "brier": 0.19554,
    "games": 14
   },
   {
    "date": "2018-09-10",
-   "brier": 0.219509,
+   "brier": 0.218538,
    "games": 16
   },
   {
    "date": "2018-09-13",
-   "brier": 0.221418,
+   "brier": 0.221505,
    "games": 17
   },
   {
    "date": "2018-09-16",
-   "brier": 0.219323,
+   "brier": 0.219324,
    "games": 31
   },
   {
    "date": "2018-09-17",
-   "brier": 0.216811,
+   "brier": 0.216477,
    "games": 32
   },
   {
    "date": "2018-09-20",
-   "brier": 0.216954,
+   "brier": 0.216475,
    "games": 33
   },
   {
    "date": "2018-09-23",
-   "brier": 0.230611,
+   "brier": 0.23042,
    "games": 47
   },
   {
    "date": "2018-09-24",
-   "brier": 0.229438,
+   "brier": 0.229693,
    "games": 48
   },
   {
    "date": "2018-09-27",
-   "brier": 0.226755,
+   "brier": 0.226869,
    "games": 49
   },
   {
    "date": "2018-09-30",
-   "brier": 0.225064,
+   "brier": 0.224747,
    "games": 62
   },
   {
    "date": "2018-10-01",
-   "brier": 0.224259,
+   "brier": 0.223967,
    "games": 63
   },
   {
    "date": "2018-10-04",
-   "brier": 0.22128,
+   "brier": 0.221093,
    "games": 64
   },
   {
    "date": "2018-10-07",
-   "brier": 0.223714,
+   "brier": 0.223811,
    "games": 76
   },
   {
    "date": "2018-10-08",
-   "brier": 0.221634,
+   "brier": 0.221797,
    "games": 77
   },
   {
    "date": "2018-10-11",
-   "brier": 0.22168,
+   "brier": 0.222309,
    "games": 63
   },
   {
    "date": "2018-10-14",
-   "brier": 0.214942,
+   "brier": 0.216768,
    "games": 75
   },
   {
    "date": "2018-10-15",
-   "brier": 0.213507,
+   "brier": 0.215344,
    "games": 76
   },
   {
    "date": "2018-10-18",
-   "brier": 0.21573,
+   "brier": 0.217761,
    "games": 62
   },
   {
    "date": "2018-10-21",
-   "brier": 0.214847,
+   "brier": 0.217812,
    "games": 73
   },
   {
    "date": "2018-10-22",
-   "brier": 0.212727,
+   "brier": 0.215843,
    "games": 74
   },
   {
    "date": "2018-10-25",
-   "brier": 0.201596,
+   "brier": 0.20471,
    "games": 60
   },
   {
    "date": "2018-10-28",
-   "brier": 0.197934,
+   "brier": 0.201453,
    "games": 71
   },
   {
    "date": "2018-10-29",
-   "brier": 0.195617,
+   "brier": 0.199168,
    "games": 72
   },
   {
    "date": "2018-11-01",
-   "brier": 0.192768,
+   "brier": 0.196929,
    "games": 59
   },
   {
    "date": "2018-11-04",
-   "brier": 0.188644,
+   "brier": 0.195017,
    "games": 69
   },
   {
    "date": "2018-11-05",
-   "brier": 0.192474,
+   "brier": 0.198717,
    "games": 70
   },
   {
    "date": "2018-11-08",
-   "brier": 0.183609,
+   "brier": 0.191648,
    "games": 57
   },
   {
    "date": "2018-11-11",
-   "brier": 0.19717,
+   "brier": 0.20208,
    "games": 68
   },
   {
    "date": "2018-11-12",
-   "brier": 0.199968,
+   "brier": 0.204841,
    "games": 69
   },
   {
    "date": "2018-11-15",
-   "brier": 0.203996,
+   "brier": 0.207835,
    "games": 56
   },
   {
    "date": "2018-11-18",
-   "brier": 0.212778,
+   "brier": 0.21381,
    "games": 66
   },
   {
    "date": "2018-11-19",
-   "brier": 0.213081,
+   "brier": 0.213939,
    "games": 67
   },
   {
    "date": "2018-11-22",
-   "brier": 0.212602,
+   "brier": 0.211826,
    "games": 57
   },
   {
    "date": "2018-11-25",
-   "brier": 0.213245,
+   "brier": 0.212543,
    "games": 67
   },
   {
    "date": "2018-11-26",
-   "brier": 0.212046,
+   "brier": 0.211191,
    "games": 68
   },
   {
    "date": "2018-11-29",
-   "brier": 0.227774,
+   "brier": 0.226244,
    "games": 56
   },
   {
    "date": "2018-12-02",
-   "brier": 0.22812,
+   "brier": 0.225842,
    "games": 69
   },
   {
    "date": "2018-12-03",
-   "brier": 0.226719,
+   "brier": 0.225051,
    "games": 70
   },
   {
    "date": "2018-12-06",
-   "brier": 0.235669,
+   "brier": 0.230087,
    "games": 59
   },
   {
    "date": "2018-12-09",
-   "brier": 0.249126,
+   "brier": 0.242828,
    "games": 72
   },
   {
    "date": "2018-12-10",
-   "brier": 0.247325,
+   "brier": 0.241038,
    "games": 73
   },
   {
    "date": "2018-12-13",
-   "brier": 0.245378,
+   "brier": 0.239495,
    "games": 61
   },
   {
    "date": "2018-12-15",
-   "brier": 0.248239,
+   "brier": 0.242477,
    "games": 62
   },
   {
    "date": "2018-12-16",
-   "brier": 0.242831,
+   "brier": 0.238375,
    "games": 74
   },
   {
    "date": "2018-12-17",
-   "brier": 0.241348,
+   "brier": 0.237065,
    "games": 75
   },
   {
    "date": "2018-12-22",
-   "brier": 0.243101,
+   "brier": 0.240649,
    "games": 62
   },
   {
    "date": "2018-12-23",
-   "brier": 0.229329,
+   "brier": 0.22795,
    "games": 75
   },
   {
    "date": "2018-12-24",
-   "brier": 0.229876,
+   "brier": 0.228846,
    "games": 76
   },
   {
    "date": "2018-12-30",
-   "brier": 0.222192,
+   "brier": 0.222823,
    "games": 79
   },
   {
    "date": "2019-01-05",
-   "brier": 0.222619,
+   "brier": 0.225123,
    "games": 65
   },
   {
    "date": "2019-01-06",
-   "brier": 0.226527,
+   "brier": 0.229628,
    "games": 67
   },
   {
    "date": "2019-01-12",
-   "brier": 0.201727,
+   "brier": 0.207651,
    "games": 53
   },
   {
    "date": "2019-01-13",
-   "brier": 0.198472,
+   "brier": 0.204329,
    "games": 55
   },
   {
    "date": "2019-01-20",
-   "brier": 0.200598,
+   "brier": 0.207247,
    "games": 42
   },
   {
    "date": "2019-02-03",
-   "brier": 0.239877,
+   "brier": 0.250011,
    "games": 11
   },
   {
    "date": "2019-09-05",
-   "brier": 0.523846,
+   "brier": 0.529333,
    "games": 1
   },
   {
    "date": "2019-09-08",
-   "brier": 0.21061,
+   "brier": 0.216466,
    "games": 14
   },
   {
    "date": "2019-09-09",
-   "brier": 0.206999,
+   "brier": 0.212373,
    "games": 16
   },
   {
    "date": "2019-09-12",
-   "brier": 0.220381,
+   "brier": 0.224693,
    "games": 17
   },
   {
    "date": "2019-09-15",
-   "brier": 0.213414,
+   "brier": 0.215932,
    "games": 31
   },
   {
    "date": "2019-09-16",
-   "brier": 0.214309,
+   "brier": 0.216798,
    "games": 32
   },
   {
    "date": "2019-09-19",
-   "brier": 0.216248,
+   "brier": 0.218833,
    "games": 33
   },
   {
    "date": "2019-09-22",
-   "brier": 0.207382,
+   "brier": 0.207289,
    "games": 47
   },
   {
    "date": "2019-09-23",
-   "brier": 0.206113,
+   "brier": 0.206267,
    "games": 48
   },
   {
    "date": "2019-09-26",
-   "brier": 0.209874,
+   "brier": 0.211067,
    "games": 49
   },
   {
    "date": "2019-09-29",
-   "brier": 0.224907,
+   "brier": 0.225614,
    "games": 62
   },
   {
    "date": "2019-09-30",
-   "brier": 0.222508,
+   "brier": 0.223609,
    "games": 63
   },
   {
    "date": "2019-10-03",
-   "brier": 0.222676,
+   "brier": 0.223982,
    "games": 64
   },
   {
    "date": "2019-10-06",
-   "brier": 0.234709,
+   "brier": 0.23527,
    "games": 76
   },
   {
    "date": "2019-10-07",
-   "brier": 0.233576,
+   "brier": 0.234385,
    "games": 77
   },
   {
    "date": "2019-10-10",
-   "brier": 0.241743,
+   "brier": 0.241506,
    "games": 63
   },
   {
    "date": "2019-10-13",
-   "brier": 0.244982,
+   "brier": 0.243731,
    "games": 74
   },
   {
    "date": "2019-10-14",
-   "brier": 0.244295,
+   "brier": 0.242715,
    "games": 75
   },
   {
    "date": "2019-10-17",
-   "brier": 0.251321,
+   "brier": 0.249536,
    "games": 61
   },
   {
    "date": "2019-10-20",
-   "brier": 0.245676,
+   "brier": 0.243227,
    "games": 72
   },
   {
    "date": "2019-10-21",
-   "brier": 0.242828,
+   "brier": 0.240522,
    "games": 73
   },
   {
    "date": "2019-10-24",
-   "brier": 0.254236,
+   "brier": 0.252705,
    "games": 59
   },
   {
    "date": "2019-10-27",
-   "brier": 0.232567,
+   "brier": 0.231268,
    "games": 71
   },
   {
    "date": "2019-10-28",
-   "brier": 0.229614,
+   "brier": 0.228351,
    "games": 72
   },
   {
    "date": "2019-10-31",
-   "brier": 0.218099,
+   "brier": 0.216403,
    "games": 59
   },
   {
    "date": "2019-11-03",
-   "brier": 0.219147,
+   "brier": 0.219562,
    "games": 70
   },
   {
    "date": "2019-11-04",
-   "brier": 0.217377,
+   "brier": 0.217878,
    "games": 71
   },
   {
    "date": "2019-11-07",
-   "brier": 0.199198,
+   "brier": 0.199335,
    "games": 58
   },
   {
    "date": "2019-11-10",
-   "brier": 0.21929,
+   "brier": 0.217818,
    "games": 68
   },
   {
    "date": "2019-11-11",
-   "brier": 0.221555,
+   "brier": 0.22069,
    "games": 69
   },
   {
    "date": "2019-11-14",
-   "brier": 0.21225,
+   "brier": 0.212609,
    "games": 57
   },
   {
    "date": "2019-11-17",
-   "brier": 0.201656,
+   "brier": 0.20218,
    "games": 68
   },
   {
    "date": "2019-11-18",
-   "brier": 0.202214,
+   "brier": 0.202712,
    "games": 69
   },
   {
    "date": "2019-11-21",
-   "brier": 0.201277,
+   "brier": 0.202933,
    "games": 57
   },
   {
    "date": "2019-11-24",
-   "brier": 0.202069,
+   "brier": 0.202704,
    "games": 68
   },
   {
    "date": "2019-11-25",
-   "brier": 0.201931,
+   "brier": 0.202501,
    "games": 69
   },
   {
    "date": "2019-11-28",
-   "brier": 0.22159,
+   "brier": 0.220992,
    "games": 58
   },
   {
    "date": "2019-12-01",
-   "brier": 0.23135,
+   "brier": 0.229957,
    "games": 69
   },
   {
    "date": "2019-12-02",
-   "brier": 0.231741,
+   "brier": 0.230932,
    "games": 70
   },
   {
    "date": "2019-12-05",
-   "brier": 0.235327,
+   "brier": 0.231791,
    "games": 58
   },
   {
    "date": "2019-12-08",
-   "brier": 0.224639,
+   "brier": 0.221473,
    "games": 71
   },
   {
    "date": "2019-12-09",
-   "brier": 0.222685,
+   "brier": 0.219666,
    "games": 72
   },
   {
    "date": "2019-12-12",
-   "brier": 0.201334,
+   "brier": 0.198827,
    "games": 61
   },
   {
    "date": "2019-12-15",
-   "brier": 0.209206,
+   "brier": 0.208295,
    "games": 74
   },
   {
    "date": "2019-12-16",
-   "brier": 0.20745,
+   "brier": 0.206557,
    "games": 75
   },
   {
    "date": "2019-12-21",
-   "brier": 0.21807,
+   "brier": 0.217151,
    "games": 64
   },
   {
    "date": "2019-12-22",
-   "brier": 0.222685,
+   "brier": 0.221236,
    "games": 76
   },
   {
    "date": "2019-12-23",
-   "brier": 0.225956,
+   "brier": 0.224473,
    "games": 77
   },
   {
    "date": "2019-12-29",
-   "brier": 0.233083,
+   "brier": 0.233155,
    "games": 77
   },
   {
    "date": "2020-01-04",
-   "brier": 0.227847,
+   "brier": 0.228453,
    "games": 65
   },
   {
    "date": "2020-01-05",
-   "brier": 0.234821,
+   "brier": 0.23533,
    "games": 67
   },
   {
    "date": "2020-01-11",
-   "brier": 0.25757,
+   "brier": 0.260067,
    "games": 53
   },
   {
    "date": "2020-01-12",
-   "brier": 0.251994,
+   "brier": 0.253928,
    "games": 55
   },
   {
    "date": "2020-01-19",
-   "brier": 0.248724,
+   "brier": 0.249795,
    "games": 42
   },
   {
    "date": "2020-02-02",
-   "brier": 0.244718,
+   "brier": 0.247495,
    "games": 11
   },
   {
    "date": "2020-09-10",
-   "brier": 0.10381,
+   "brier": 0.089665,
    "games": 1
   },
   {
    "date": "2020-09-13",
-   "brier": 0.217748,
+   "brier": 0.216551,
    "games": 14
   },
   {
    "date": "2020-09-14",
-   "brier": 0.21826,
+   "brier": 0.21809,
    "games": 16
   },
   {
    "date": "2020-09-17",
-   "brier": 0.212827,
+   "brier": 0.214508,
    "games": 17
   },
   {
    "date": "2020-09-20",
-   "brier": 0.176262,
+   "brier": 0.178304,
    "games": 31
   },
   {
    "date": "2020-09-21",
-   "brier": 0.182462,
+   "brier": 0.184426,
    "games": 32
   },
   {
    "date": "2020-09-24",
-   "brier": 0.189376,
+   "brier": 0.190756,
    "games": 33
   },
   {
    "date": "2020-09-27",
-   "brier": 0.210098,
+   "brier": 0.209915,
    "games": 47
   },
   {
    "date": "2020-09-28",
-   "brier": 0.212406,
+   "brier": 0.212937,
    "games": 48
   },
   {
    "date": "2020-10-01",
-   "brier": 0.213746,
+   "brier": 0.213903,
    "games": 49
   },
   {
    "date": "2020-10-04",
-   "brier": 0.217131,
+   "brier": 0.21763,
    "games": 61
   },
   {
    "date": "2020-10-05",
-   "brier": 0.212363,
+   "brier": 0.212696,
    "games": 63
   },
   {
    "date": "2020-10-08",
-   "brier": 0.212475,
+   "brier": 0.213198,
    "games": 64
   },
   {
    "date": "2020-10-11",
-   "brier": 0.214493,
+   "brier": 0.214436,
    "games": 74
   },
   {
    "date": "2020-10-12",
-   "brier": 0.212547,
+   "brier": 0.212541,
    "games": 75
   },
   {
    "date": "2020-10-13",
-   "brier": 0.209007,
+   "brier": 0.209377,
    "games": 63
   },
   {
    "date": "2020-10-18",
-   "brier": 0.213606,
+   "brier": 0.213826,
    "games": 72
   },
   {
    "date": "2020-10-19",
-   "brier": 0.214049,
+   "brier": 0.213415,
    "games": 74
   },
   {
    "date": "2020-10-22",
-   "brier": 0.22874,
+   "brier": 0.227137,
    "games": 60
   },
   {
    "date": "2020-10-25",
-   "brier": 0.227188,
+   "brier": 0.224213,
    "games": 71
   },
   {
    "date": "2020-10-26",
-   "brier": 0.225256,
+   "brier": 0.222521,
    "games": 72
   },
   {
    "date": "2020-10-29",
-   "brier": 0.215402,
+   "brier": 0.21304,
    "games": 58
   },
   {
    "date": "2020-11-01",
-   "brier": 0.225891,
+   "brier": 0.223831,
    "games": 69
   },
   {
    "date": "2020-11-02",
-   "brier": 0.223702,
+   "brier": 0.221611,
    "games": 70
   },
   {
    "date": "2020-11-05",
-   "brier": 0.227476,
+   "brier": 0.224678,
    "games": 57
   },
   {
    "date": "2020-11-08",
-   "brier": 0.225272,
+   "brier": 0.223401,
    "games": 68
   },
   {
    "date": "2020-11-09",
-   "brier": 0.223478,
+   "brier": 0.221549,
    "games": 69
   },
   {
    "date": "2020-11-12",
-   "brier": 0.232695,
+   "brier": 0.230674,
    "games": 57
   },
   {
    "date": "2020-11-15",
-   "brier": 0.222135,
+   "brier": 0.220961,
    "games": 69
   },
   {
    "date": "2020-11-16",
-   "brier": 0.222192,
+   "brier": 0.220741,
    "games": 70
   },
   {
    "date": "2020-11-19",
-   "brier": 0.218982,
+   "brier": 0.218124,
    "games": 57
   },
   {
    "date": "2020-11-22",
-   "brier": 0.224733,
+   "brier": 0.225095,
    "games": 68
   },
   {
    "date": "2020-11-23",
-   "brier": 0.226878,
+   "brier": 0.22736,
    "games": 69
   },
   {
    "date": "2020-11-26",
-   "brier": 0.228477,
+   "brier": 0.230405,
    "games": 58
   },
   {
    "date": "2020-11-29",
-   "brier": 0.218046,
+   "brier": 0.219592,
    "games": 69
   },
   {
    "date": "2020-11-30",
-   "brier": 0.216831,
+   "brier": 0.21863,
    "games": 70
   },
   {
    "date": "2020-12-02",
-   "brier": 0.204994,
+   "brier": 0.207195,
    "games": 58
   },
   {
    "date": "2020-12-06",
-   "brier": 0.210031,
+   "brier": 0.212388,
    "games": 69
   },
   {
    "date": "2020-12-07",
-   "brier": 0.21606,
+   "brier": 0.218565,
    "games": 71
   },
   {
    "date": "2020-12-08",
-   "brier": 0.213549,
+   "brier": 0.215606,
    "games": 60
   },
   {
    "date": "2020-12-10",
-   "brier": 0.214787,
+   "brier": 0.217179,
    "games": 60
   },
   {
    "date": "2020-12-13",
-   "brier": 0.21819,
+   "brier": 0.220728,
    "games": 73
   },
   {
    "date": "2020-12-14",
-   "brier": 0.218089,
+   "brier": 0.22024,
    "games": 74
   },
   {
    "date": "2020-12-17",
-   "brier": 0.228162,
+   "brier": 0.231247,
    "games": 62
   },
   {
    "date": "2020-12-19",
-   "brier": 0.223851,
+   "brier": 0.226652,
    "games": 63
   },
   {
    "date": "2020-12-20",
-   "brier": 0.220398,
+   "brier": 0.223249,
    "games": 75
   },
   {
    "date": "2020-12-21",
-   "brier": 0.225723,
+   "brier": 0.228677,
    "games": 76
   },
   {
    "date": "2020-12-25",
-   "brier": 0.21801,
+   "brier": 0.220281,
    "games": 64
   },
   {
    "date": "2020-12-26",
-   "brier": 0.216399,
+   "brier": 0.219314,
    "games": 65
   },
   {
    "date": "2020-12-27",
-   "brier": 0.216839,
+   "brier": 0.220929,
    "games": 76
   },
   {
    "date": "2020-12-28",
-   "brier": 0.215843,
+   "brier": 0.219769,
    "games": 77
   },
   {
    "date": "2021-01-03",
-   "brier": 0.216957,
+   "brier": 0.220274,
    "games": 79
   },
   {
    "date": "2021-01-09",
-   "brier": 0.209261,
+   "brier": 0.212613,
    "games": 66
   },
   {
    "date": "2021-01-10",
-   "brier": 0.208338,
+   "brier": 0.211428,
    "games": 69
   },
   {
    "date": "2021-01-16",
-   "brier": 0.193265,
+   "brier": 0.196169,
    "games": 55
   },
   {
    "date": "2021-01-17",
-   "brier": 0.193745,
+   "brier": 0.197259,
    "games": 57
   },
   {
    "date": "2021-01-24",
-   "brier": 0.195133,
+   "brier": 0.199618,
    "games": 43
   },
   {
    "date": "2021-02-07",
-   "brier": 0.201922,
+   "brier": 0.203391,
    "games": 13
   },
   {
    "date": "2021-09-09",
-   "brier": 0.122504,
+   "brier": 0.127531,
    "games": 1
   },
   {
    "date": "2021-09-12",
-   "brier": 0.304937,
+   "brier": 0.295189,
    "games": 15
   },
   {
    "date": "2021-09-13",
-   "brier": 0.312538,
+   "brier": 0.302709,
    "games": 16
   },
   {
    "date": "2021-09-16",
-   "brier": 0.301788,
+   "brier": 0.29117,
    "games": 17
   },
   {
    "date": "2021-09-19",
-   "brier": 0.269709,
+   "brier": 0.259559,
    "games": 31
   },
   {
    "date": "2021-09-20",
-   "brier": 0.262254,
+   "brier": 0.252915,
    "games": 32
   },
   {
    "date": "2021-09-23",
-   "brier": 0.261644,
+   "brier": 0.252236,
    "games": 33
   },
   {
    "date": "2021-09-26",
-   "brier": 0.246576,
+   "brier": 0.240826,
    "games": 47
   },
   {
    "date": "2021-09-27",
-   "brier": 0.245001,
+   "brier": 0.239874,
    "games": 48
   },
   {
    "date": "2021-09-30",
-   "brier": 0.241367,
+   "brier": 0.236087,
    "games": 49
   },
   {
    "date": "2021-10-03",
-   "brier": 0.24472,
+   "brier": 0.241714,
    "games": 63
   },
   {
    "date": "2021-10-04",
-   "brier": 0.243931,
+   "brier": 0.241246,
    "games": 64
   },
   {
    "date": "2021-10-07",
-   "brier": 0.24366,
+   "brier": 0.24106,
    "games": 65
   },
   {
    "date": "2021-10-10",
-   "brier": 0.233674,
+   "brier": 0.230824,
    "games": 78
   },
   {
    "date": "2021-10-11",
-   "brier": 0.231934,
+   "brier": 0.229361,
    "games": 79
   },
   {
    "date": "2021-10-14",
-   "brier": 0.208084,
+   "brier": 0.207595,
    "games": 65
   },
   {
    "date": "2021-10-17",
-   "brier": 0.20562,
+   "brier": 0.204934,
    "games": 76
   },
   {
    "date": "2021-10-18",
-   "brier": 0.208637,
+   "brier": 0.208552,
    "games": 77
   },
   {
    "date": "2021-10-21",
-   "brier": 0.206001,
+   "brier": 0.207665,
    "games": 63
   },
   {
    "date": "2021-10-24",
-   "brier": 0.201433,
+   "brier": 0.203583,
    "games": 73
   },
   {
    "date": "2021-10-25",
-   "brier": 0.201199,
+   "brier": 0.202822,
    "games": 74
   },
   {
    "date": "2021-10-28",
-   "brier": 0.20149,
+   "brier": 0.203564,
    "games": 60
   },
   {
    "date": "2021-10-31",
-   "brier": 0.213957,
+   "brier": 0.214147,
    "games": 72
   },
   {
    "date": "2021-11-01",
-   "brier": 0.211675,
+   "brier": 0.212033,
    "games": 73
   },
   {
    "date": "2021-11-04",
-   "brier": 0.198808,
+   "brier": 0.197627,
    "games": 59
   },
   {
    "date": "2021-11-07",
-   "brier": 0.219913,
+   "brier": 0.220013,
    "games": 70
   },
   {
    "date": "2021-11-08",
-   "brier": 0.217835,
+   "brier": 0.217705,
    "games": 71
   },
   {
    "date": "2021-11-11",
-   "brier": 0.232976,
+   "brier": 0.232495,
    "games": 57
   },
   {
    "date": "2021-11-14",
-   "brier": 0.245816,
+   "brier": 0.244421,
    "games": 68
   },
   {
    "date": "2021-11-15",
-   "brier": 0.248799,
+   "brier": 0.247807,
    "games": 69
   },
   {
    "date": "2021-11-18",
-   "brier": 0.255808,
+   "brier": 0.254504,
    "games": 57
   },
   {
    "date": "2021-11-21",
-   "brier": 0.259189,
+   "brier": 0.257575,
    "games": 69
   },
   {
    "date": "2021-11-22",
-   "brier": 0.256125,
+   "brier": 0.254481,
    "games": 70
   },
   {
    "date": "2021-11-25",
-   "brier": 0.271831,
+   "brier": 0.27014,
    "games": 61
   },
   {
    "date": "2021-11-28",
-   "brier": 0.266534,
+   "brier": 0.265673,
    "games": 71
   },
   {
    "date": "2021-11-29",
-   "brier": 0.266009,
+   "brier": 0.264867,
    "games": 72
   },
   {
    "date": "2021-12-02",
-   "brier": 0.269998,
+   "brier": 0.270263,
    "games": 59
   },
   {
    "date": "2021-12-05",
-   "brier": 0.259219,
+   "brier": 0.259587,
    "games": 70
   },
   {
    "date": "2021-12-06",
-   "brier": 0.260619,
+   "brier": 0.260355,
    "games": 71
   },
   {
    "date": "2021-12-09",
-   "brier": 0.248842,
+   "brier": 0.247746,
    "games": 59
   },
   {
    "date": "2021-12-12",
-   "brier": 0.225211,
+   "brier": 0.225413,
    "games": 70
   },
   {
    "date": "2021-12-13",
-   "brier": 0.226743,
+   "brier": 0.227848,
    "games": 71
   },
   {
    "date": "2021-12-16",
-   "brier": 0.208245,
+   "brier": 0.210148,
    "games": 59
   },
   {
    "date": "2021-12-18",
-   "brier": 0.211909,
+   "brier": 0.213474,
    "games": 59
   },
   {
    "date": "2021-12-19",
-   "brier": 0.215806,
+   "brier": 0.218001,
    "games": 69
   },
   {
    "date": "2021-12-20",
-   "brier": 0.216345,
+   "brier": 0.218027,
    "games": 71
   },
   {
    "date": "2021-12-21",
-   "brier": 0.201654,
+   "brier": 0.204027,
    "games": 60
   },
   {
    "date": "2021-12-23",
-   "brier": 0.205632,
+   "brier": 0.208447,
    "games": 60
   },
   {
    "date": "2021-12-25",
-   "brier": 0.199586,
+   "brier": 0.20229,
    "games": 59
   },
   {
    "date": "2021-12-26",
-   "brier": 0.201608,
+   "brier": 0.202594,
    "games": 71
   },
   {
    "date": "2021-12-27",
-   "brier": 0.20217,
+   "brier": 0.203127,
    "games": 72
   },
   {
    "date": "2022-01-02",
-   "brier": 0.18798,
+   "brier": 0.189443,
    "games": 74
   },
   {
    "date": "2022-01-03",
-   "brier": 0.188556,
+   "brier": 0.190111,
    "games": 75
   },
   {
    "date": "2022-01-08",
-   "brier": 0.184487,
+   "brier": 0.187049,
    "games": 63
   },
   {
    "date": "2022-01-09",
-   "brier": 0.204678,
+   "brier": 0.207973,
    "games": 77
   },
   {
    "date": "2022-01-15",
-   "brier": 0.214928,
+   "brier": 0.21749,
    "games": 65
   },
   {
    "date": "2022-01-16",
-   "brier": 0.211408,
+   "brier": 0.214857,
    "games": 68
   },
   {
    "date": "2022-01-17",
-   "brier": 0.208524,
+   "brier": 0.212912,
    "games": 68
   },
   {
    "date": "2022-01-22",
-   "brier": 0.210395,
+   "brier": 0.21377,
    "games": 55
   },
   {
    "date": "2022-01-23",
-   "brier": 0.214329,
+   "brier": 0.218086,
    "games": 57
   },
   {
    "date": "2022-01-30",
-   "brier": 0.226279,
+   "brier": 0.232208,
    "games": 44
   },
   {
    "date": "2022-02-13",
-   "brier": 0.235668,
+   "brier": 0.239704,
    "games": 13
   },
   {
    "date": "2022-09-08",
-   "brier": 0.175539,
+   "brier": 0.186855,
    "games": 1
   },
   {
    "date": "2022-09-11",
-   "brier": 0.253246,
+   "brier": 0.256498,
    "games": 15
   },
   {
    "date": "2022-09-12",
-   "brier": 0.246221,
+   "brier": 0.247866,
    "games": 16
   },
   {
    "date": "2022-09-15",
-   "brier": 0.236938,
+   "brier": 0.237923,
    "games": 17
   },
   {
    "date": "2022-09-18",
-   "brier": 0.241449,
+   "brier": 0.242053,
    "games": 30
   },
   {
    "date": "2022-09-19",
-   "brier": 0.234967,
+   "brier": 0.234468,
    "games": 32
   },
   {
    "date": "2022-09-22",
-   "brier": 0.231786,
+   "brier": 0.232521,
    "games": 33
   },
   {
    "date": "2022-09-25",
-   "brier": 0.251406,
+   "brier": 0.254853,
    "games": 47
   },
   {
    "date": "2022-09-26",
-   "brier": 0.248588,
+   "brier": 0.252173,
    "games": 48
   },
   {
    "date": "2022-09-29",
-   "brier": 0.248753,
+   "brier": 0.251806,
    "games": 49
   },
   {
    "date": "2022-10-02",
-   "brier": 0.244786,
+   "brier": 0.245102,
    "games": 63
   },
   {
    "date": "2022-10-03",
-   "brier": 0.246174,
+   "brier": 0.24619,
    "games": 64
   },
   {
    "date": "2022-10-06",
-   "brier": 0.246662,
+   "brier": 0.246886,
    "games": 65
   },
   {
    "date": "2022-10-09",
-   "brier": 0.245952,
+   "brier": 0.245899,
    "games": 78
   },
   {
    "date": "2022-10-10",
-   "brier": 0.243329,
+   "brier": 0.243261,
    "games": 79
   },
   {
    "date": "2022-10-13",
-   "brier": 0.243745,
+   "brier": 0.243564,
    "games": 65
   },
   {
    "date": "2022-10-16",
-   "brier": 0.250863,
+   "brier": 0.248388,
    "games": 76
   },
   {
    "date": "2022-10-17",
-   "brier": 0.248674,
+   "brier": 0.246332,
    "games": 77
   },
   {
    "date": "2022-10-20",
-   "brier": 0.252915,
+   "brier": 0.25027,
    "games": 63
   },
   {
    "date": "2022-10-23",
-   "brier": 0.252085,
+   "brier": 0.248217,
    "games": 74
   },
   {
    "date": "2022-10-24",
-   "brier": 0.25613,
+   "brier": 0.252678,
    "games": 75
   },
   {
    "date": "2022-10-27",
-   "brier": 0.250287,
+   "brier": 0.242896,
    "games": 61
   },
   {
    "date": "2022-10-30",
-   "brier": 0.236856,
+   "brier": 0.232989,
    "games": 73
   },
   {
    "date": "2022-10-31",
-   "brier": 0.239333,
+   "brier": 0.235689,
    "games": 74
   },
   {
    "date": "2022-11-03",
-   "brier": 0.236725,
+   "brier": 0.23485,
    "games": 60
   },
   {
    "date": "2022-11-06",
-   "brier": 0.232266,
+   "brier": 0.229898,
    "games": 70
   },
   {
    "date": "2022-11-07",
-   "brier": 0.232321,
+   "brier": 0.229774,
    "games": 71
   },
   {
    "date": "2022-11-10",
-   "brier": 0.23603,
+   "brier": 0.232745,
    "games": 57
   },
   {
    "date": "2022-11-13",
-   "brier": 0.235305,
+   "brier": 0.233197,
    "games": 68
   },
   {
    "date": "2022-11-14",
-   "brier": 0.241935,
+   "brier": 0.239798,
    "games": 69
   },
   {
    "date": "2022-11-17",
-   "brier": 0.238792,
+   "brier": 0.239555,
    "games": 57
   },
   {
    "date": "2022-11-20",
-   "brier": 0.226417,
+   "brier": 0.226839,
    "games": 68
   },
   {
    "date": "2022-11-21",
-   "brier": 0.22588,
+   "brier": 0.227216,
    "games": 69
   },
   {
    "date": "2022-11-24",
-   "brier": 0.213514,
+   "brier": 0.216304,
    "games": 59
   },
   {
    "date": "2022-11-27",
-   "brier": 0.211192,
+   "brier": 0.213913,
    "games": 70
   },
   {
    "date": "2022-11-28",
-   "brier": 0.213265,
+   "brier": 0.215045,
    "games": 71
   },
   {
    "date": "2022-12-01",
-   "brier": 0.217166,
+   "brier": 0.216638,
    "games": 58
   },
   {
    "date": "2022-12-04",
-   "brier": 0.214388,
+   "brier": 0.213308,
    "games": 70
   },
   {
    "date": "2022-12-05",
-   "brier": 0.212602,
+   "brier": 0.211927,
    "games": 71
   },
   {
    "date": "2022-12-08",
-   "brier": 0.214651,
+   "brier": 0.215291,
    "games": 60
   },
   {
    "date": "2022-12-11",
-   "brier": 0.211629,
+   "brier": 0.212698,
    "games": 70
   },
   {
    "date": "2022-12-12",
-   "brier": 0.211527,
+   "brier": 0.212725,
    "games": 71
   },
   {
    "date": "2022-12-15",
-   "brier": 0.19553,
+   "brier": 0.196803,
    "games": 59
   },
   {
    "date": "2022-12-17",
-   "brier": 0.191486,
+   "brier": 0.192618,
    "games": 61
   },
   {
    "date": "2022-12-18",
-   "brier": 0.197498,
+   "brier": 0.198373,
    "games": 72
   },
   {
    "date": "2022-12-19",
-   "brier": 0.195806,
+   "brier": 0.196929,
    "games": 73
   },
   {
    "date": "2022-12-22",
-   "brier": 0.200964,
+   "brier": 0.202141,
    "games": 61
   },
   {
    "date": "2022-12-24",
-   "brier": 0.201398,
+   "brier": 0.202297,
    "games": 69
   },
   {
    "date": "2022-12-25",
-   "brier": 0.201955,
+   "brier": 0.204727,
    "games": 72
   },
   {
    "date": "2022-12-26",
-   "brier": 0.200876,
+   "brier": 0.203837,
    "games": 73
   },
   {
    "date": "2022-12-29",
-   "brier": 0.193885,
+   "brier": 0.198627,
    "games": 61
   },
   {
    "date": "2023-01-01",
-   "brier": 0.19002,
+   "brier": 0.195439,
    "games": 74
   },
   {
    "date": "2023-01-07",
-   "brier": 0.184697,
+   "brier": 0.190679,
    "games": 61
   },
   {
    "date": "2023-01-08",
-   "brier": 0.194808,
+   "brier": 0.198403,
    "games": 75
   },
   {
    "date": "2023-01-14",
-   "brier": 0.191764,
+   "brier": 0.19482,
    "games": 64
   },
   {
    "date": "2023-01-15",
-   "brier": 0.189786,
+   "brier": 0.193115,
    "games": 67
   },
   {
    "date": "2023-01-16",
-   "brier": 0.192219,
+   "brier": 0.194575,
    "games": 65
   },
   {
    "date": "2023-01-21",
-   "brier": 0.182202,
+   "brier": 0.184303,
    "games": 54
   },
   {
    "date": "2023-01-22",
-   "brier": 0.182591,
+   "brier": 0.185065,
    "games": 56
   },
   {
    "date": "2023-01-29",
-   "brier": 0.185182,
+   "brier": 0.186046,
    "games": 42
   },
   {
    "date": "2023-02-12",
-   "brier": 0.163712,
+   "brier": 0.169395,
    "games": 13
   },
   {
    "date": "2023-09-07",
-   "brier": 0.331,
+   "brier": 0.279139,
    "games": 1
   },
   {
    "date": "2023-09-10",
-   "brier": 0.214282,
+   "brier": 0.209694,
    "games": 15
   },
   {
    "date": "2023-09-11",
-   "brier": 0.230975,
+   "brier": 0.22388,
    "games": 16
   },
   {
    "date": "2023-09-14",
-   "brier": 0.222884,
+   "brier": 0.216188,
    "games": 17
   },
   {
    "date": "2023-09-17",
-   "brier": 0.228216,
+   "brier": 0.22649,
    "games": 30
   },
   {
    "date": "2023-09-18",
-   "brier": 0.22459,
+   "brier": 0.222965,
    "games": 32
   },
   {
    "date": "2023-09-21",
-   "brier": 0.219256,
+   "brier": 0.217601,
    "games": 33
   },
   {
    "date": "2023-09-24",
-   "brier": 0.227344,
+   "brier": 0.225188,
    "games": 46
   },
   {
    "date": "2023-09-25",
-   "brier": 0.224462,
+   "brier": 0.221902,
    "games": 48
   },
   {
    "date": "2023-09-28",
-   "brier": 0.225901,
+   "brier": 0.222958,
    "games": 49
   },
   {
    "date": "2023-10-01",
-   "brier": 0.215601,
+   "brier": 0.214153,
    "games": 63
   },
   {
    "date": "2023-10-02",
-   "brier": 0.215033,
+   "brier": 0.213284,
    "games": 64
   },
   {
    "date": "2023-10-05",
-   "brier": 0.220048,
+   "brier": 0.2175,
    "games": 65
   },
   {
    "date": "2023-10-08",
-   "brier": 0.217932,
+   "brier": 0.217059,
    "games": 76
   },
   {
    "date": "2023-10-09",
-   "brier": 0.219105,
+   "brier": 0.218272,
    "games": 77
   },
   {
    "date": "2023-10-12",
-   "brier": 0.214686,
+   "brier": 0.214705,
    "games": 63
   },
   {
    "date": "2023-10-15",
-   "brier": 0.218531,
+   "brier": 0.218251,
    "games": 75
   },
   {
    "date": "2023-10-16",
-   "brier": 0.220161,
+   "brier": 0.218957,
    "games": 76
   },
   {
    "date": "2023-10-19",
-   "brier": 0.219771,
+   "brier": 0.217288,
    "games": 62
   },
   {
    "date": "2023-10-22",
-   "brier": 0.235758,
+   "brier": 0.234521,
    "games": 72
   },
   {
    "date": "2023-10-23",
-   "brier": 0.238914,
+   "brier": 0.237614,
    "games": 73
   },
   {
    "date": "2023-10-26",
-   "brier": 0.236852,
+   "brier": 0.236328,
    "games": 59
   },
   {
    "date": "2023-10-29",
-   "brier": 0.235923,
+   "brier": 0.235646,
    "games": 72
   },
   {
    "date": "2023-10-30",
-   "brier": 0.233877,
+   "brier": 0.2334,
    "games": 73
   },
   {
    "date": "2023-11-02",
-   "brier": 0.24666,
+   "brier": 0.246253,
    "games": 59
   },
   {
    "date": "2023-11-05",
-   "brier": 0.230282,
+   "brier": 0.232638,
    "games": 70
   },
   {
    "date": "2023-11-06",
-   "brier": 0.228593,
+   "brier": 0.231193,
    "games": 71
   },
   {
    "date": "2023-11-09",
-   "brier": 0.228595,
+   "brier": 0.230834,
    "games": 59
   },
   {
    "date": "2023-11-12",
-   "brier": 0.234178,
+   "brier": 0.235164,
    "games": 70
   },
   {
    "date": "2023-11-13",
-   "brier": 0.240508,
+   "brier": 0.241327,
    "games": 71
   },
   {
    "date": "2023-11-16",
-   "brier": 0.241411,
+   "brier": 0.244073,
    "games": 58
   },
   {
    "date": "2023-11-19",
-   "brier": 0.230667,
+   "brier": 0.23198,
    "games": 69
   },
   {
    "date": "2023-11-20",
-   "brier": 0.232032,
+   "brier": 0.233025,
    "games": 70
   },
   {
    "date": "2023-11-23",
-   "brier": 0.213406,
+   "brier": 0.214811,
    "games": 61
   },
   {
    "date": "2023-11-24",
-   "brier": 0.211257,
+   "brier": 0.212807,
    "games": 62
   },
   {
    "date": "2023-11-26",
-   "brier": 0.214166,
+   "brier": 0.215986,
    "games": 72
   },
   {
    "date": "2023-11-27",
-   "brier": 0.217617,
+   "brier": 0.219316,
    "games": 73
   },
   {
    "date": "2023-11-30",
-   "brier": 0.212443,
+   "brier": 0.214791,
    "games": 59
   },
   {
    "date": "2023-12-03",
-   "brier": 0.214396,
+   "brier": 0.216571,
    "games": 69
   },
   {
    "date": "2023-12-04",
-   "brier": 0.216795,
+   "brier": 0.218742,
    "games": 70
   },
   {
    "date": "2023-12-07",
-   "brier": 0.23325,
+   "brier": 0.232489,
    "games": 58
   },
   {
    "date": "2023-12-10",
-   "brier": 0.235537,
+   "brier": 0.232621,
    "games": 69
   },
   {
    "date": "2023-12-11",
-   "brier": 0.245288,
+   "brier": 0.242364,
    "games": 71
   },
   {
    "date": "2023-12-14",
-   "brier": 0.239092,
+   "brier": 0.23683,
    "games": 59
   },
   {
    "date": "2023-12-16",
-   "brier": 0.23508,
+   "brier": 0.231946,
    "games": 61
   },
   {
    "date": "2023-12-17",
-   "brier": 0.234059,
+   "brier": 0.230584,
    "games": 72
   },
   {
    "date": "2023-12-18",
-   "brier": 0.235969,
+   "brier": 0.232605,
    "games": 73
   },
   {
    "date": "2023-12-21",
-   "brier": 0.243262,
+   "brier": 0.24062,
    "games": 61
   },
   {
    "date": "2023-12-23",
-   "brier": 0.245435,
+   "brier": 0.241649,
    "games": 60
   },
   {
    "date": "2023-12-24",
-   "brier": 0.243658,
+   "brier": 0.242275,
    "games": 69
   },
   {
    "date": "2023-12-25",
-   "brier": 0.247925,
+   "brier": 0.246139,
    "games": 72
   },
   {
    "date": "2023-12-28",
-   "brier": 0.247178,
+   "brier": 0.244586,
    "games": 61
   },
   {
    "date": "2023-12-30",
-   "brier": 0.248681,
+   "brier": 0.245757,
    "games": 61
   },
   {
    "date": "2023-12-31",
-   "brier": 0.242056,
+   "brier": 0.238268,
    "games": 75
   },
   {
    "date": "2024-01-06",
-   "brier": 0.243325,
+   "brier": 0.238782,
    "games": 64
   },
   {
    "date": "2024-01-07",
-   "brier": 0.235436,
+   "brier": 0.230837,
    "games": 78
   },
   {
    "date": "2024-01-13",
-   "brier": 0.22174,
+   "brier": 0.219912,
    "games": 65
   },
   {
    "date": "2024-01-14",
-   "brier": 0.223644,
+   "brier": 0.22345,
    "games": 67
   },
   {
    "date": "2024-01-15",
-   "brier": 0.225246,
+   "brier": 0.224927,
    "games": 66
   },
   {
    "date": "2024-01-20",
-   "brier": 0.2201,
+   "brier": 0.22102,
    "games": 55
   },
   {
    "date": "2024-01-21",
-   "brier": 0.222425,
+   "brier": 0.223906,
    "games": 57
   },
   {
    "date": "2024-01-28",
-   "brier": 0.219582,
+   "brier": 0.220796,
    "games": 43
   },
   {
    "date": "2024-02-11",
-   "brier": 0.235568,
+   "brier": 0.254741,
    "games": 13
   },
   {
    "date": "2024-09-05",
-   "brier": 0.290284,
+   "brier": 0.329657,
    "games": 1
   },
   {
    "date": "2024-09-06",
-   "brier": 0.328949,
+   "brier": 0.351459,
    "games": 2
   },
   {
    "date": "2024-09-08",
-   "brier": 0.205721,
+   "brier": 0.212808,
    "games": 15
   },
   {
    "date": "2024-09-09",
-   "brier": 0.195466,
+   "brier": 0.202911,
    "games": 16
   },
   {
    "date": "2024-09-12",
-   "brier": 0.194531,
+   "brier": 0.201198,
    "games": 17
   },
   {
    "date": "2024-09-15",
-   "brier": 0.220266,
+   "brier": 0.225833,
    "games": 31
   },
   {
    "date": "2024-09-16",
-   "brier": 0.226937,
+   "brier": 0.232945,
    "games": 32
   },
   {
    "date": "2024-09-19",
-   "brier": 0.224993,
+   "brier": 0.231138,
    "games": 33
   },
   {
    "date": "2024-09-22",
-   "brier": 0.245875,
+   "brier": 0.254056,
    "games": 46
   },
   {
    "date": "2024-09-23",
-   "brier": 0.245569,
+   "brier": 0.252467,
    "games": 48
   },
   {
    "date": "2024-09-26",
-   "brier": 0.243232,
+   "brier": 0.249858,
    "games": 49
   },
   {
    "date": "2024-09-29",
-   "brier": 0.24292,
+   "brier": 0.246946,
    "games": 62
   },
   {
    "date": "2024-09-30",
-   "brier": 0.245619,
+   "brier": 0.249705,
    "games": 64
   },
   {
    "date": "2024-10-03",
-   "brier": 0.24781,
+   "brier": 0.25124,
    "games": 65
   },
   {
    "date": "2024-10-06",
-   "brier": 0.249809,
+   "brier": 0.252235,
    "games": 75
   },
   {
    "date": "2024-10-07",
-   "brier": 0.248782,
+   "brier": 0.251621,
    "games": 76
   },
   {
    "date": "2024-10-10",
-   "brier": 0.265036,
+   "brier": 0.267035,
    "games": 63
   },
   {
    "date": "2024-10-13",
-   "brier": 0.248156,
+   "brier": 0.251708,
    "games": 74
   },
   {
    "date": "2024-10-14",
-   "brier": 0.247042,
+   "brier": 0.250647,
    "games": 75
   },
   {
    "date": "2024-10-17",
-   "brier": 0.244075,
+   "brier": 0.24746,
    "games": 61
   },
   {
    "date": "2024-10-20",
-   "brier": 0.225955,
+   "brier": 0.229035,
    "games": 72
   },
   {
    "date": "2024-10-21",
-   "brier": 0.225935,
+   "brier": 0.229093,
    "games": 74
   },
   {
    "date": "2024-10-24",
-   "brier": 0.21176,
+   "brier": 0.214151,
    "games": 60
   },
   {
    "date": "2024-10-27",
-   "brier": 0.212764,
+   "brier": 0.215533,
    "games": 73
   },
   {
    "date": "2024-10-28",
-   "brier": 0.211061,
+   "brier": 0.213635,
    "games": 74
   },
   {
    "date": "2024-10-31",
-   "brier": 0.201536,
+   "brier": 0.205954,
    "games": 60
   },
   {
    "date": "2024-11-03",
-   "brier": 0.193746,
+   "brier": 0.199156,
    "games": 72
   },
   {
    "date": "2024-11-04",
-   "brier": 0.192806,
+   "brier": 0.198622,
    "games": 73
   },
   {
    "date": "2024-11-07",
-   "brier": 0.175178,
+   "brier": 0.181668,
    "games": 61
   },
   {
    "date": "2024-11-10",
-   "brier": 0.17808,
+   "brier": 0.184311,
    "games": 72
   },
   {
    "date": "2024-11-11",
-   "brier": 0.179654,
+   "brier": 0.185813,
    "games": 73
   },
   {
    "date": "2024-11-14",
-   "brier": 0.184625,
+   "brier": 0.190075,
    "games": 61
   },
   {
    "date": "2024-11-17",
-   "brier": 0.187018,
+   "brier": 0.191792,
    "games": 72
   },
   {
    "date": "2024-11-18",
-   "brier": 0.188857,
+   "brier": 0.19328,
    "games": 73
   },
   {
    "date": "2024-11-21",
-   "brier": 0.201586,
+   "brier": 0.206335,
    "games": 60
   },
   {
    "date": "2024-11-24",
-   "brier": 0.201668,
+   "brier": 0.205285,
    "games": 70
   },
   {
    "date": "2024-11-25",
-   "brier": 0.200584,
+   "brier": 0.204075,
    "games": 71
   },
   {
    "date": "2024-11-28",
-   "brier": 0.196289,
+   "brier": 0.199567,
    "games": 59
   },
   {
    "date": "2024-11-29",
-   "brier": 0.193414,
+   "brier": 0.196803,
    "games": 60
   },
   {
    "date": "2024-12-01",
-   "brier": 0.195114,
+   "brier": 0.197884,
    "games": 70
   },
   {
    "date": "2024-12-02",
-   "brier": 0.192917,
+   "brier": 0.195734,
    "games": 71
   },
   {
    "date": "2024-12-05",
-   "brier": 0.197759,
+   "brier": 0.198717,
    "games": 58
   },
   {
    "date": "2024-12-08",
-   "brier": 0.192063,
+   "brier": 0.194653,
    "games": 68
   },
   {
    "date": "2024-12-09",
-   "brier": 0.191623,
+   "brier": 0.194229,
    "games": 69
   },
   {
    "date": "2024-12-12",
-   "brier": 0.189981,
+   "brier": 0.191851,
    "games": 57
   },
   {
    "date": "2024-12-15",
-   "brier": 0.18377,
+   "brier": 0.184444,
    "games": 69
   },
   {
    "date": "2024-12-16",
-   "brier": 0.181249,
+   "brier": 0.182571,
    "games": 71
   },
   {
    "date": "2024-12-19",
-   "brier": 0.175909,
+   "brier": 0.177885,
    "games": 59
   },
   {
    "date": "2024-12-21",
-   "brier": 0.169726,
+   "brier": 0.172056,
    "games": 60
   },
   {
    "date": "2024-12-22",
-   "brier": 0.178016,
+   "brier": 0.179149,
    "games": 72
   },
   {
    "date": "2024-12-23",
-   "brier": 0.175932,
+   "brier": 0.177168,
    "games": 73
   },
   {
    "date": "2024-12-25",
-   "brier": 0.168431,
+   "brier": 0.169908,
    "games": 63
   },
   {
    "date": "2024-12-26",
-   "brier": 0.168806,
+   "brier": 0.170526,
    "games": 64
   },
   {
    "date": "2024-12-28",
-   "brier": 0.169655,
+   "brier": 0.172106,
    "games": 64
   },
   {
    "date": "2024-12-29",
-   "brier": 0.172202,
+   "brier": 0.173827,
    "games": 72
   },
   {
    "date": "2024-12-30",
-   "brier": 0.17121,
+   "brier": 0.172719,
    "games": 73
   },
   {
    "date": "2025-01-04",
-   "brier": 0.164262,
+   "brier": 0.166848,
    "games": 62
   },
   {
    "date": "2025-01-05",
-   "brier": 0.181155,
+   "brier": 0.180538,
    "games": 76
   },
   {
    "date": "2025-01-11",
-   "brier": 0.185837,
+   "brier": 0.183824,
    "games": 65
   },
   {
    "date": "2025-01-12",
-   "brier": 0.189013,
+   "brier": 0.188002,
    "games": 68
   },
   {
    "date": "2025-01-13",
-   "brier": 0.189476,
+   "brier": 0.189341,
    "games": 69
   },
   {
    "date": "2025-01-18",
-   "brier": 0.204085,
+   "brier": 0.203325,
    "games": 55
   },
   {
    "date": "2025-01-19",
-   "brier": 0.201458,
+   "brier": 0.200715,
    "games": 57
   },
   {
    "date": "2025-01-26",
-   "brier": 0.214236,
+   "brier": 0.213455,
    "games": 41
   },
   {
    "date": "2025-02-09",
-   "brier": 0.230162,
+   "brier": 0.240983,
    "games": 13
   },
   {
    "date": "2025-09-04",
-   "brier": 0.110155,
+   "brier": 0.124489,
    "games": 1
   },
   {
    "date": "2025-09-05",
-   "brier": 0.160858,
+   "brier": 0.186183,
    "games": 2
   },
   {
    "date": "2025-09-07",
-   "brier": 0.171167,
+   "brier": 0.176805,
    "games": 15
   },
   {
    "date": "2025-09-08",
-   "brier": 0.168385,
+   "brier": 0.174299,
    "games": 16
   },
   {
    "date": "2025-09-11",
-   "brier": 0.170569,
+   "brier": 0.175586,
    "games": 17
   },
   {
    "date": "2025-09-14",
-   "brier": 0.167815,
+   "brier": 0.17493,
    "games": 30
   },
   {
    "date": "2025-09-15",
-   "brier": 0.165589,
+   "brier": 0.173173,
    "games": 32
   },
   {
    "date": "2025-09-18",
-   "brier": 0.16157,
+   "brier": 0.168822,
    "games": 33
   },
   {
    "date": "2025-09-21",
-   "brier": 0.175538,
+   "brier": 0.182334,
    "games": 47
   },
   {
    "date": "2025-09-22",
-   "brier": 0.177806,
+   "brier": 0.183807,
    "games": 48
   },
   {
    "date": "2025-09-25",
-   "brier": 0.178472,
+   "brier": 0.184242,
    "games": 49
   },
   {
    "date": "2025-09-28",
-   "brier": 0.191997,
+   "brier": 0.195581,
    "games": 62
   },
   {
    "date": "2025-09-29",
-   "brier": 0.190498,
+   "brier": 0.194215,
    "games": 64
   },
   {
    "date": "2025-10-02",
-   "brier": 0.192864,
+   "brier": 0.196661,
    "games": 65
   },
   {
    "date": "2025-10-05",
-   "brier": 0.209534,
+   "brier": 0.212637,
    "games": 75
   },
   {
    "date": "2025-10-06",
-   "brier": 0.210456,
+   "brier": 0.213378,
    "games": 76
   },
   {
    "date": "2025-10-09",
-   "brier": 0.224481,
+   "brier": 0.22654,
    "games": 63
   },
   {
    "date": "2025-10-12",
-   "brier": 0.213974,
+   "brier": 0.214899,
    "games": 74
   },
   {
    "date": "2025-10-13",
-   "brier": 0.221634,
+   "brier": 0.222093,
    "games": 76
   },
   {
    "date": "2025-10-16",
-   "brier": 0.239257,
+   "brier": 0.23871,
    "games": 62
   },
   {
    "date": "2025-10-19",
-   "brier": 0.230118,
+   "brier": 0.228521,
    "games": 73
   },
   {
    "date": "2025-10-20",
-   "brier": 0.230957,
+   "brier": 0.228821,
    "games": 75
   },
   {
    "date": "2025-10-23",
-   "brier": 0.236266,
+   "brier": 0.233375,
    "games": 61
   },
   {
    "date": "2025-10-26",
-   "brier": 0.226473,
+   "brier": 0.224463,
    "games": 71
   },
   {
    "date": "2025-10-27",
-   "brier": 0.225383,
+   "brier": 0.223446,
    "games": 72
   },
   {
    "date": "2025-10-30",
-   "brier": 0.223498,
+   "brier": 0.221907,
    "games": 58
   },
   {
    "date": "2025-11-02",
-   "brier": 0.225856,
+   "brier": 0.223921,
    "games": 69
   },
   {
    "date": "2025-11-03",
-   "brier": 0.228876,
+   "brier": 0.227071,
    "games": 70
   },
   {
    "date": "2025-11-06",
-   "brier": 0.211588,
+   "brier": 0.208926,
    "games": 58
   },
   {
    "date": "2025-11-09",
-   "brier": 0.205148,
+   "brier": 0.202914,
    "games": 69
   },
   {
    "date": "2025-11-10",
-   "brier": 0.206389,
+   "brier": 0.20433,
    "games": 70
   },
   {
    "date": "2025-11-13",
-   "brier": 0.203296,
+   "brier": 0.202646,
    "games": 57
   },
   {
    "date": "2025-11-16",
-   "brier": 0.202199,
+   "brier": 0.200391,
    "games": 69
   },
   {
    "date": "2025-11-17",
-   "brier": 0.201081,
+   "brier": 0.199327,
    "games": 70
   },
   {
    "date": "2025-11-20",
-   "brier": 0.209974,
+   "brier": 0.209415,
    "games": 57
   },
   {
    "date": "2025-11-23",
-   "brier": 0.2027,
+   "brier": 0.201,
    "games": 68
   },
   {
    "date": "2025-11-24",
-   "brier": 0.200899,
+   "brier": 0.199079,
    "games": 69
   },
   {
    "date": "2025-11-27",
-   "brier": 0.217038,
+   "brier": 0.214787,
    "games": 60
   },
   {
    "date": "2025-11-28",
-   "brier": 0.221531,
+   "brier": 0.219124,
    "games": 61
   },
   {
    "date": "2025-11-30",
-   "brier": 0.217355,
+   "brier": 0.216052,
    "games": 71
   },
   {
    "date": "2025-12-01",
-   "brier": 0.214908,
+   "brier": 0.213868,
    "games": 72
   },
   {
    "date": "2025-12-04",
-   "brier": 0.203793,
+   "brier": 0.20319,
    "games": 60
   },
   {
    "date": "2025-12-07",
-   "brier": 0.215229,
+   "brier": 0.213823,
    "games": 71
   },
   {
    "date": "2025-12-08",
-   "brier": 0.21772,
+   "brier": 0.216994,
    "games": 72
   },
   {
    "date": "2025-12-11",
-   "brier": 0.224848,
+   "brier": 0.22435,
    "games": 60
   },
   {
    "date": "2025-12-14",
-   "brier": 0.222224,
+   "brier": 0.222301,
    "games": 73
   },
   {
    "date": "2025-12-15",
-   "brier": 0.221314,
+   "brier": 0.221577,
    "games": 74
   },
   {
    "date": "2025-12-18",
-   "brier": 0.22533,
+   "brier": 0.226021,
    "games": 61
   },
   {
    "date": "2025-12-20",
-   "brier": 0.221388,
+   "brier": 0.222567,
    "games": 62
   },
   {
    "date": "2025-12-21",
-   "brier": 0.226583,
+   "brier": 0.228356,
    "games": 74
   },
   {
    "date": "2025-12-22",
-   "brier": 0.225861,
+   "brier": 0.228201,
    "games": 75
   },
   {
    "date": "2025-12-25",
-   "brier": 0.236541,
+   "brier": 0.240465,
    "games": 65
   },
   {
    "date": "2025-12-27",
-   "brier": 0.233787,
+   "brier": 0.237226,
    "games": 64
   },
   {
    "date": "2025-12-28",
-   "brier": 0.226191,
+   "brier": 0.229965,
    "games": 73
   },
   {
    "date": "2025-12-29",
-   "brier": 0.230767,
+   "brier": 0.2345,
    "games": 74
   },
   {
    "date": "2026-01-03",
-   "brier": 0.240789,
+   "brier": 0.242599,
    "games": 63
   },
   {
    "date": "2026-01-04",
-   "brier": 0.240906,
+   "brier": 0.241286,
    "games": 77
   },
   {
    "date": "2026-01-10",
-   "brier": 0.228224,
+   "brier": 0.228837,
    "games": 65
   },
   {
    "date": "2026-01-11",
-   "brier": 0.227902,
+   "brier": 0.228525,
    "games": 68
   },
   {
    "date": "2026-01-12",
-   "brier": 0.228198,
+   "brier": 0.228625,
    "games": 69
   },
   {
    "date": "2026-01-17",
-   "brier": 0.234349,
+   "brier": 0.233621,
    "games": 55
   },
   {
    "date": "2026-01-18",
-   "brier": 0.232484,
+   "brier": 0.231464,
    "games": 57
   },
   {
    "date": "2026-01-25",
-   "brier": 0.229539,
+   "brier": 0.224782,
    "games": 41
   },
   {
    "date": "2026-02-08",
-   "brier": 0.190015,
+   "brier": 0.181958,
    "games": 13
   },
   {
    "date": "2026-09-09",
-   "brier": 0.174428,
+   "brier": 0.160168,
    "games": 1
   },
   {
    "date": "2026-09-10",
-   "brier": 0.326381,
+   "brier": 0.343611,
    "games": 2
   },
   {
    "date": "2026-09-13",
-   "brier": 0.222189,
+   "brier": 0.217912,
    "games": 15
   },
   {
    "date": "2026-09-14",
-   "brier": 0.225687,
+   "brier": 0.220256,
    "games": 16
   },
   {
    "date": "2026-09-17",
-   "brier": 0.218521,
+   "brier": 0.213386,
    "games": 17
   },
   {
    "date": "2026-09-20",
-   "brier": 0.224028,
+   "brier": 0.222249,
    "games": 31
   },
   {
    "date": "2026-09-21",
-   "brier": 0.219788,
+   "brier": 0.218204,
    "games": 32
   },
   {
    "date": "2026-09-24",
-   "brier": 0.226701,
+   "brier": 0.224737,
    "games": 33
   },
   {
    "date": "2026-09-27",
-   "brier": 0.225432,
+   "brier": 0.222355,
    "games": 47
   },
   {
    "date": "2026-09-28",
-   "brier": 0.227327,
+   "brier": 0.224276,
    "games": 48
   },
   {
    "date": "2026-10-01",
-   "brier": 0.230167,
+   "brier": 0.22683,
    "games": 49
   },
   {
    "date": "2026-10-04",
-   "brier": 0.224603,
+   "brier": 0.221608,
    "games": 63
   },
   {
    "date": "2026-10-05",
-   "brier": 0.225169,
+   "brier": 0.222614,
    "games": 64
   },
   {
    "date": "2026-10-08",
-   "brier": 0.229072,
+   "brier": 0.227217,
    "games": 65
   },
   {
    "date": "2026-10-11",
-   "brier": 0.221752,
+   "brier": 0.220326,
    "games": 76
   },
   {
    "date": "2026-10-12",
-   "brier": 0.221662,
+   "brier": 0.220829,
    "games": 77
   },
   {
    "date": "2026-10-15",
-   "brier": 0.224368,
+   "brier": 0.22561,
    "games": 64
   },
   {
    "date": "2026-10-18",
-   "brier": 0.238748,
+   "brier": 0.240232,
    "games": 75
   },
   {
    "date": "2026-10-19",
-   "brier": 0.236184,
+   "brier": 0.237737,
    "games": 76
   },
   {
    "date": "2026-10-22",
-   "brier": 0.240209,
+   "brier": 0.240613,
    "games": 62
   },
   {
    "date": "2026-10-25",
-   "brier": 0.236866,
+   "brier": 0.238822,
    "games": 73
   },
   {
    "date": "2026-10-26",
-   "brier": 0.236866,
+   "brier": 0.238563,
    "games": 74
   },
   {
    "date": "2026-10-29",
-   "brier": 0.23651,
+   "brier": 0.240099,
    "games": 60
   },
   {
    "date": "2026-11-01",
-   "brier": 0.222657,
+   "brier": 0.22708,
    "games": 71
   },
   {
    "date": "2026-11-02",
-   "brier": 0.224365,
+   "brier": 0.228461,
    "games": 72
   },
   {
    "date": "2026-11-05",
-   "brier": 0.22605,
+   "brier": 0.230984,
    "games": 58
   },
   {
    "date": "2026-11-08",
-   "brier": 0.206186,
+   "brier": 0.210354,
    "games": 70
   },
   {
    "date": "2026-11-09",
-   "brier": 0.205413,
+   "brier": 0.20973,
    "games": 71
   },
   {
    "date": "2026-11-12",
-   "brier": 0.2099,
+   "brier": 0.213022,
    "games": 58
   },
   {
    "date": "2026-11-15",
-   "brier": 0.204263,
+   "brier": 0.20668,
    "games": 69
   },
   {
    "date": "2026-11-16",
-   "brier": 0.20643,
+   "brier": 0.208125,
    "games": 70
   },
   {
    "date": "2026-11-19",
-   "brier": 0.186433,
+   "brier": 0.187819,
    "games": 58
   },
   {
    "date": "2026-11-22",
-   "brier": 0.178382,
+   "brier": 0.180998,
    "games": 68
+  },
+  {
+   "date": "2026-11-23",
+   "brier": 0.18586,
+   "games": 69
+  },
+  {
+   "date": "2026-11-25",
+   "brier": 0.170538,
+   "games": 57
+  },
+  {
+   "date": "2026-11-26",
+   "brier": 0.178705,
+   "games": 60
+  },
+  {
+   "date": "2026-11-27",
+   "brier": 0.180736,
+   "games": 61
+  },
+  {
+   "date": "2026-11-29",
+   "brier": 0.174631,
+   "games": 70
+  },
+  {
+   "date": "2026-11-30",
+   "brier": 0.176754,
+   "games": 71
+  },
+  {
+   "date": "2026-12-03",
+   "brier": 0.178527,
+   "games": 59
   }
  ],
- "brier_baseline": 0.4574548192771084,
+ "brier_baseline": 0.45774121166791326,
  "brier_baseline_label": "Constant home-edge",
  "rolling_brier_meta": {
   "window_days": 30,
@@ -6401,113 +6480,17 @@
   "map_scope_note": "Points use the deployed Platt map (fit on all OOF games) and are not directly comparable to prequential-calibrated metrics."
  },
  "metrics": {
-  "auc": 0.7052,
-  "brier": 0.2176,
-  "logloss": 0.6246,
-  "ece": 0.0345,
-  "ece_calibrated": 0.0345,
-  "auc_calibrated": 0.7052,
-  "brier_calibrated": 0.2176,
-  "logloss_calibrated": 0.6246,
+  "auc": 0.705,
+  "brier": 0.2179,
+  "logloss": 0.6254,
+  "ece": 0.0276,
+  "ece_calibrated": 0.0276,
+  "auc_calibrated": 0.705,
+  "brier_calibrated": 0.2179,
+  "logloss_calibrated": 0.6254,
   "calibrator_gated_out": true
  },
  "version_history": [
-  {
-   "version": "v2026.10.28",
-   "date": "2026-10-28",
-   "weights": {
-    "xgboost": 0.5504,
-    "lightgbm": 0.0,
-    "elasticnet": 0.4496
-   },
-   "auc": 0.7025,
-   "brier": 0.2184,
-   "logloss": 0.6263,
-   "ece": 0.0378,
-   "brier_calibrated": 0.2184,
-   "logloss_calibrated": 0.6263,
-   "ece_calibrated": 0.0378
-  },
-  {
-   "version": "v2026.10.29",
-   "date": "2026-10-29",
-   "weights": {
-    "xgboost": 0.5504,
-    "lightgbm": 0.0,
-    "elasticnet": 0.4496
-   },
-   "auc": 0.7025,
-   "brier": 0.2184,
-   "logloss": 0.6263,
-   "ece": 0.0378,
-   "brier_calibrated": 0.2184,
-   "logloss_calibrated": 0.6263,
-   "ece_calibrated": 0.0378
-  },
-  {
-   "version": "v2026.10.30",
-   "date": "2026-10-30",
-   "weights": {
-    "xgboost": 0.4812,
-    "lightgbm": 0.0168,
-    "elasticnet": 0.502
-   },
-   "auc": 0.7,
-   "brier": 0.2191,
-   "logloss": 0.6277,
-   "ece": 0.0324,
-   "brier_calibrated": 0.2191,
-   "logloss_calibrated": 0.6277,
-   "ece_calibrated": 0.0324
-  },
-  {
-   "version": "v2026.11.01",
-   "date": "2026-11-01",
-   "weights": {
-    "xgboost": 0.6805,
-    "lightgbm": 0.0059,
-    "elasticnet": 0.3136
-   },
-   "auc": 0.7032,
-   "brier": 0.218,
-   "logloss": 0.6252,
-   "ece": 0.0365,
-   "brier_calibrated": 0.218,
-   "logloss_calibrated": 0.6252,
-   "ece_calibrated": 0.0365
-  },
-  {
-   "version": "v2026.11.02",
-   "date": "2026-11-02",
-   "weights": {
-    "xgboost": 0.6805,
-    "lightgbm": 0.0059,
-    "elasticnet": 0.3136
-   },
-   "auc": 0.7032,
-   "brier": 0.218,
-   "logloss": 0.6252,
-   "ece": 0.0365,
-   "brier_calibrated": 0.218,
-   "logloss_calibrated": 0.6252,
-   "ece_calibrated": 0.0365
-  },
-  {
-   "version": "v2026.11.03",
-   "date": "2026-11-03",
-   "weights": {
-    "xgboost": 0.6805,
-    "lightgbm": 0.0059,
-    "elasticnet": 0.3136
-   },
-   "auc": 0.7032,
-   "brier": 0.218,
-   "logloss": 0.6252,
-   "ece": 0.0365,
-   "brier_calibrated": 0.218,
-   "logloss_calibrated": 0.6252,
-   "ece_calibrated": 0.0365
-  },
   {
    "version": "v2026.11.04",
    "date": "2026-11-04",
@@ -6731,57 +6714,153 @@
    "brier_calibrated": 0.2176,
    "logloss_calibrated": 0.6246,
    "ece_calibrated": 0.0345
+  },
+  {
+   "version": "v2026.11.24",
+   "date": "2026-11-24",
+   "weights": {
+    "xgboost": 0.6473,
+    "lightgbm": 0.0,
+    "elasticnet": 0.3527
+   },
+   "auc": 0.7039,
+   "brier": 0.2179,
+   "logloss": 0.6255,
+   "ece": 0.0343,
+   "brier_calibrated": 0.2179,
+   "logloss_calibrated": 0.6255,
+   "ece_calibrated": 0.0343
+  },
+  {
+   "version": "v2026.11.26",
+   "date": "2026-11-26",
+   "weights": {
+    "xgboost": 0.5978,
+    "lightgbm": 0.0464,
+    "elasticnet": 0.3558
+   },
+   "auc": 0.7041,
+   "brier": 0.2181,
+   "logloss": 0.6258,
+   "ece": 0.0272,
+   "brier_calibrated": 0.2181,
+   "logloss_calibrated": 0.6258,
+   "ece_calibrated": 0.0272
+  },
+  {
+   "version": "v2026.11.27",
+   "date": "2026-11-27",
+   "weights": {
+    "xgboost": 0.5978,
+    "lightgbm": 0.0464,
+    "elasticnet": 0.3558
+   },
+   "auc": 0.7041,
+   "brier": 0.2181,
+   "logloss": 0.6258,
+   "ece": 0.0272,
+   "brier_calibrated": 0.2181,
+   "logloss_calibrated": 0.6258,
+   "ece_calibrated": 0.0272
+  },
+  {
+   "version": "v2026.11.29",
+   "date": "2026-11-29",
+   "weights": {
+    "xgboost": 0.5931,
+    "lightgbm": 0.0492,
+    "elasticnet": 0.3577
+   },
+   "auc": 0.7041,
+   "brier": 0.2181,
+   "logloss": 0.6258,
+   "ece": 0.0265,
+   "brier_calibrated": 0.2181,
+   "logloss_calibrated": 0.6258,
+   "ece_calibrated": 0.0265
+  },
+  {
+   "version": "v2026.11.30",
+   "date": "2026-11-30",
+   "weights": {
+    "xgboost": 0.5931,
+    "lightgbm": 0.0492,
+    "elasticnet": 0.3577
+   },
+   "auc": 0.7041,
+   "brier": 0.2181,
+   "logloss": 0.6258,
+   "ece": 0.0265,
+   "brier_calibrated": 0.2181,
+   "logloss_calibrated": 0.6258,
+   "ece_calibrated": 0.0265
+  },
+  {
+   "version": "v2026.12.06",
+   "date": "2026-12-06",
+   "weights": {
+    "xgboost": 0.6162,
+    "lightgbm": 0.0411,
+    "elasticnet": 0.3427
+   },
+   "auc": 0.705,
+   "brier": 0.2179,
+   "logloss": 0.6254,
+   "ece": 0.0276,
+   "brier_calibrated": 0.2179,
+   "logloss_calibrated": 0.6254,
+   "ece_calibrated": 0.0276
   }
  ],
  "fold_geometry": {
-  "n_folds": 206,
+  "n_folds": 208,
   "first_val_start": "2017-09-07",
-  "last_val_end": "2026-11-25",
+  "last_val_end": "2026-12-09",
   "min_train": 267,
-  "max_train": 2911,
-  "total_val_games": 2656,
-  "n_candidates": 206,
+  "max_train": 2940,
+  "total_val_games": 2674,
+  "n_candidates": 208,
   "dropped_windows": 0,
   "dropped_games": 0,
-  "provisional_windows": 97,
-  "provisional_games": 937,
+  "provisional_windows": 98,
+  "provisional_games": 940,
   "postseason_windows": 36,
   "min_val_fold_games": 15,
   "oof_regular": {
-   "n": 1719,
-   "auc": 0.7051618762426057,
-   "logloss": 0.6245527446238502,
-   "brier": 0.21762519373595268,
-   "ece": 0.03447252531968086,
+   "n": 1734,
+   "auc": 0.7049506940350502,
+   "logloss": 0.6253834681353543,
+   "brier": 0.21789435491620357,
+   "ece": 0.0275624637016705,
    "sufficient": true
   },
   "oof_postseason": {
    "n": 111,
-   "auc": 0.6511387163561075,
-   "logloss": 0.6288442843118779,
-   "brier": 0.21912540060843894,
-   "ece": 0.0845734842845873,
+   "auc": 0.6128364389233955,
+   "logloss": 0.6385157760974896,
+   "brier": 0.22368492044376767,
+   "ece": 0.05970430797440927,
    "sufficient": true
   },
   "oof_provisional": {
-   "n": 937,
-   "auc": 0.6929776260484921,
-   "logloss": 0.6326545915735872,
-   "brier": 0.2210465097597738,
-   "ece": 0.02840095365677934,
+   "n": 940,
+   "auc": 0.6884587323301413,
+   "logloss": 0.634663430597192,
+   "brier": 0.22203527725217995,
+   "ece": 0.020295716219830885,
    "sufficient": true
   },
   "oof_all": {
-   "n": 2656,
-   "auc": 0.7011871614076872,
-   "logloss": 0.6274109639732115,
-   "brier": 0.21883218662538054,
-   "ece": 0.02921966390685907,
+   "n": 2674,
+   "auc": 0.6992782285327924,
+   "logloss": 0.6286456838100467,
+   "brier": 0.21935002694156544,
+   "ece": 0.022778043128576668,
    "sufficient": true
   }
  },
  "config": {
-  "feature_set_version": "nfl-prod-v10.2-pbwr",
+  "feature_set_version": "nfl-prod-v11.1-ratings-components",
   "warmup_seasons": [
    2016
   ],
@@ -6824,8 +6903,9 @@
    "mc_draws": 50000,
    "feature_contract": "binary_moneyline",
    "feature_columns": [
-    "elo_diff",
-    "win_pct_diff",
+    "off_rating_diff",
+    "def_rating_diff",
+    "net_rating_diff",
     "rest_days_diff",
     "is_dome_home",
     "ewm_net_pts_diff",
@@ -6851,10 +6931,10 @@
     "pbp_def_epa_play_ewm_away",
     "travel_miles_home",
     "travel_miles_away",
-    "elo_home",
-    "elo_away",
-    "win_pct_home",
-    "win_pct_away",
+    "off_rating_home",
+    "off_rating_away",
+    "def_rating_home",
+    "def_rating_away",
     "ewm_net_pts_home",
     "ewm_net_pts_away",
     "ewm_ypp_home",
@@ -7449,8 +7529,8 @@
      "n_prior": 503,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.638262,
-     "raw_logloss": 0.634602,
+     "nested_holdout_logloss": 0.640747,
+     "raw_logloss": 0.63757,
      "params": null,
      "fold_id": 57
     },
@@ -7458,8 +7538,8 @@
      "n_prior": 519,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.626499,
-     "raw_logloss": 0.626097,
+     "nested_holdout_logloss": 0.629177,
+     "raw_logloss": 0.628904,
      "params": null,
      "fold_id": 58
     },
@@ -7467,8 +7547,8 @@
      "n_prior": 535,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.631726,
-     "raw_logloss": 0.630629,
+     "nested_holdout_logloss": 0.634756,
+     "raw_logloss": 0.633745,
      "params": null,
      "fold_id": 59
     },
@@ -7476,8 +7556,8 @@
      "n_prior": 535,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.631726,
-     "raw_logloss": 0.630629,
+     "nested_holdout_logloss": 0.634756,
+     "raw_logloss": 0.633745,
      "params": null,
      "fold_id": 60
     },
@@ -7485,8 +7565,8 @@
      "n_prior": 535,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.631726,
-     "raw_logloss": 0.630629,
+     "nested_holdout_logloss": 0.634756,
+     "raw_logloss": 0.633745,
      "params": null,
      "fold_id": 61
     },
@@ -7494,8 +7574,8 @@
      "n_prior": 535,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.631726,
-     "raw_logloss": 0.630629,
+     "nested_holdout_logloss": 0.634756,
+     "raw_logloss": 0.633745,
      "params": null,
      "fold_id": 62
     },
@@ -7503,8 +7583,8 @@
      "n_prior": 535,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.631726,
-     "raw_logloss": 0.630629,
+     "nested_holdout_logloss": 0.634756,
+     "raw_logloss": 0.633745,
      "params": null,
      "fold_id": 63
     },
@@ -7512,8 +7592,8 @@
      "n_prior": 551,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.635976,
-     "raw_logloss": 0.634345,
+     "nested_holdout_logloss": 0.637688,
+     "raw_logloss": 0.636509,
      "params": null,
      "fold_id": 64
     },
@@ -7521,8 +7601,8 @@
      "n_prior": 567,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.630146,
-     "raw_logloss": 0.628905,
+     "nested_holdout_logloss": 0.630968,
+     "raw_logloss": 0.630444,
      "params": null,
      "fold_id": 65
     },
@@ -7530,8 +7610,8 @@
      "n_prior": 583,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.642036,
-     "raw_logloss": 0.639666,
+     "nested_holdout_logloss": 0.642217,
+     "raw_logloss": 0.639765,
      "params": null,
      "fold_id": 66
     },
@@ -7539,8 +7619,8 @@
      "n_prior": 598,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.643519,
-     "raw_logloss": 0.640264,
+     "nested_holdout_logloss": 0.643953,
+     "raw_logloss": 0.640448,
      "params": null,
      "fold_id": 67
     },
@@ -7548,8 +7628,8 @@
      "n_prior": 598,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.643519,
-     "raw_logloss": 0.640264,
+     "nested_holdout_logloss": 0.643953,
+     "raw_logloss": 0.640448,
      "params": null,
      "fold_id": 68
     },
@@ -7557,8 +7637,8 @@
      "n_prior": 598,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.643519,
-     "raw_logloss": 0.640264,
+     "nested_holdout_logloss": 0.643953,
+     "raw_logloss": 0.640448,
      "params": null,
      "fold_id": 69
     },
@@ -7566,8 +7646,8 @@
      "n_prior": 598,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.643519,
-     "raw_logloss": 0.640264,
+     "nested_holdout_logloss": 0.643953,
+     "raw_logloss": 0.640448,
      "params": null,
      "fold_id": 70
     },
@@ -7575,8 +7655,8 @@
      "n_prior": 598,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.643519,
-     "raw_logloss": 0.640264,
+     "nested_holdout_logloss": 0.643953,
+     "raw_logloss": 0.640448,
      "params": null,
      "fold_id": 71
     },
@@ -7584,8 +7664,8 @@
      "n_prior": 598,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.643519,
-     "raw_logloss": 0.640264,
+     "nested_holdout_logloss": 0.643953,
+     "raw_logloss": 0.640448,
      "params": null,
      "fold_id": 72
     },
@@ -7593,8 +7673,8 @@
      "n_prior": 598,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.643519,
-     "raw_logloss": 0.640264,
+     "nested_holdout_logloss": 0.643953,
+     "raw_logloss": 0.640448,
      "params": null,
      "fold_id": 73
     },
@@ -7602,8 +7682,8 @@
      "n_prior": 598,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.643519,
-     "raw_logloss": 0.640264,
+     "nested_holdout_logloss": 0.643953,
+     "raw_logloss": 0.640448,
      "params": null,
      "fold_id": 74
     },
@@ -7611,8 +7691,8 @@
      "n_prior": 614,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.632158,
-     "raw_logloss": 0.629957,
+     "nested_holdout_logloss": 0.631217,
+     "raw_logloss": 0.630647,
      "params": null,
      "fold_id": 75
     },
@@ -7620,8 +7700,8 @@
      "n_prior": 629,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.628795,
-     "raw_logloss": 0.628109,
+     "nested_holdout_logloss": 0.63108,
+     "raw_logloss": 0.629468,
      "params": null,
      "fold_id": 76
     },
@@ -7629,8 +7709,8 @@
      "n_prior": 645,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.633563,
-     "raw_logloss": 0.632628,
+     "nested_holdout_logloss": 0.634405,
+     "raw_logloss": 0.633803,
      "params": null,
      "fold_id": 77
     },
@@ -7638,8 +7718,8 @@
      "n_prior": 661,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.63961,
-     "raw_logloss": 0.636741,
+     "nested_holdout_logloss": 0.64038,
+     "raw_logloss": 0.639444,
      "params": null,
      "fold_id": 78
     },
@@ -7647,8 +7727,8 @@
      "n_prior": 677,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.632247,
-     "raw_logloss": 0.629782,
+     "nested_holdout_logloss": 0.6338,
+     "raw_logloss": 0.633445,
      "params": null,
      "fold_id": 79
     },
@@ -7656,8 +7736,8 @@
      "n_prior": 693,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.626641,
-     "raw_logloss": 0.624611,
+     "nested_holdout_logloss": 0.629239,
+     "raw_logloss": 0.628985,
      "params": null,
      "fold_id": 80
     },
@@ -7665,8 +7745,8 @@
      "n_prior": 693,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.626641,
-     "raw_logloss": 0.624611,
+     "nested_holdout_logloss": 0.629239,
+     "raw_logloss": 0.628985,
      "params": null,
      "fold_id": 81
     },
@@ -7674,8 +7754,8 @@
      "n_prior": 693,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.626641,
-     "raw_logloss": 0.624611,
+     "nested_holdout_logloss": 0.629239,
+     "raw_logloss": 0.628985,
      "params": null,
      "fold_id": 82
     },
@@ -7683,8 +7763,8 @@
      "n_prior": 693,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.626641,
-     "raw_logloss": 0.624611,
+     "nested_holdout_logloss": 0.629239,
+     "raw_logloss": 0.628985,
      "params": null,
      "fold_id": 83
     },
@@ -7692,8 +7772,8 @@
      "n_prior": 693,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.626641,
-     "raw_logloss": 0.624611,
+     "nested_holdout_logloss": 0.629239,
+     "raw_logloss": 0.628985,
      "params": null,
      "fold_id": 84
     },
@@ -7701,8 +7781,8 @@
      "n_prior": 709,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.642936,
-     "raw_logloss": 0.641341,
+     "nested_holdout_logloss": 0.644253,
+     "raw_logloss": 0.643114,
      "params": null,
      "fold_id": 85
     },
@@ -7710,8 +7790,8 @@
      "n_prior": 725,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.633141,
-     "raw_logloss": 0.631034,
+     "nested_holdout_logloss": 0.629963,
+     "raw_logloss": 0.629939,
      "params": null,
      "fold_id": 86
     },
@@ -7719,8 +7799,8 @@
      "n_prior": 741,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.62866,
-     "raw_logloss": 0.627807,
+     "nested_holdout_logloss": 0.628013,
+     "raw_logloss": 0.628178,
      "params": null,
      "fold_id": 87
     },
@@ -7728,8 +7808,8 @@
      "n_prior": 757,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.638633,
-     "raw_logloss": 0.638501,
+     "nested_holdout_logloss": 0.639507,
+     "raw_logloss": 0.639095,
      "params": null,
      "fold_id": 88
     },
@@ -7737,8 +7817,8 @@
      "n_prior": 773,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.626475,
-     "raw_logloss": 0.626628,
+     "nested_holdout_logloss": 0.627129,
+     "raw_logloss": 0.627849,
      "params": null,
      "fold_id": 89
     },
@@ -7746,8 +7826,8 @@
      "n_prior": 773,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.626475,
-     "raw_logloss": 0.626628,
+     "nested_holdout_logloss": 0.627129,
+     "raw_logloss": 0.627849,
      "params": null,
      "fold_id": 90
     },
@@ -7755,8 +7835,8 @@
      "n_prior": 773,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.626475,
-     "raw_logloss": 0.626628,
+     "nested_holdout_logloss": 0.627129,
+     "raw_logloss": 0.627849,
      "params": null,
      "fold_id": 91
     },
@@ -7764,8 +7844,8 @@
      "n_prior": 788,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.633059,
-     "raw_logloss": 0.632395,
+     "nested_holdout_logloss": 0.632779,
+     "raw_logloss": 0.632595,
      "params": null,
      "fold_id": 92
     },
@@ -7773,8 +7853,8 @@
      "n_prior": 788,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.633059,
-     "raw_logloss": 0.632395,
+     "nested_holdout_logloss": 0.632779,
+     "raw_logloss": 0.632595,
      "params": null,
      "fold_id": 93
     },
@@ -7782,8 +7862,8 @@
      "n_prior": 788,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.633059,
-     "raw_logloss": 0.632395,
+     "nested_holdout_logloss": 0.632779,
+     "raw_logloss": 0.632595,
      "params": null,
      "fold_id": 94
     },
@@ -7791,8 +7871,8 @@
      "n_prior": 803,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.640678,
-     "raw_logloss": 0.639708,
+     "nested_holdout_logloss": 0.640164,
+     "raw_logloss": 0.63957,
      "params": null,
      "fold_id": 95
     },
@@ -7800,8 +7880,8 @@
      "n_prior": 818,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.652323,
-     "raw_logloss": 0.650687,
+     "nested_holdout_logloss": 0.653006,
+     "raw_logloss": 0.651595,
      "params": null,
      "fold_id": 96
     },
@@ -7809,8 +7889,8 @@
      "n_prior": 818,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.652323,
-     "raw_logloss": 0.650687,
+     "nested_holdout_logloss": 0.653006,
+     "raw_logloss": 0.651595,
      "params": null,
      "fold_id": 97
     },
@@ -7818,8 +7898,8 @@
      "n_prior": 818,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.652323,
-     "raw_logloss": 0.650687,
+     "nested_holdout_logloss": 0.653006,
+     "raw_logloss": 0.651595,
      "params": null,
      "fold_id": 98
     },
@@ -7827,8 +7907,8 @@
      "n_prior": 834,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.65102,
-     "raw_logloss": 0.64918,
+     "nested_holdout_logloss": 0.651059,
+     "raw_logloss": 0.649688,
      "params": null,
      "fold_id": 99
     },
@@ -7836,8 +7916,8 @@
      "n_prior": 850,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.642438,
-     "raw_logloss": 0.642094,
+     "nested_holdout_logloss": 0.641673,
+     "raw_logloss": 0.641664,
      "params": null,
      "fold_id": 100
     },
@@ -7845,8 +7925,8 @@
      "n_prior": 866,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.633363,
-     "raw_logloss": 0.633371,
+     "nested_holdout_logloss": 0.634346,
+     "raw_logloss": 0.634333,
      "params": null,
      "fold_id": 101
     },
@@ -7854,8 +7934,8 @@
      "n_prior": 882,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.639892,
-     "raw_logloss": 0.640391,
+     "nested_holdout_logloss": 0.640991,
+     "raw_logloss": 0.641595,
      "params": null,
      "fold_id": 102
     },
@@ -7863,8 +7943,8 @@
      "n_prior": 882,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.639892,
-     "raw_logloss": 0.640391,
+     "nested_holdout_logloss": 0.640991,
+     "raw_logloss": 0.641595,
      "params": null,
      "fold_id": 103
     },
@@ -7872,8 +7952,8 @@
      "n_prior": 882,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.639892,
-     "raw_logloss": 0.640391,
+     "nested_holdout_logloss": 0.640991,
+     "raw_logloss": 0.641595,
      "params": null,
      "fold_id": 104
     },
@@ -7881,8 +7961,8 @@
      "n_prior": 882,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.639892,
-     "raw_logloss": 0.640391,
+     "nested_holdout_logloss": 0.640991,
+     "raw_logloss": 0.641595,
      "params": null,
      "fold_id": 105
     },
@@ -7890,8 +7970,8 @@
      "n_prior": 882,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.639892,
-     "raw_logloss": 0.640391,
+     "nested_holdout_logloss": 0.640991,
+     "raw_logloss": 0.641595,
      "params": null,
      "fold_id": 106
     },
@@ -7899,8 +7979,8 @@
      "n_prior": 898,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.643362,
-     "raw_logloss": 0.644062,
+     "nested_holdout_logloss": 0.643554,
+     "raw_logloss": 0.644531,
      "params": null,
      "fold_id": 107
     },
@@ -7908,8 +7988,8 @@
      "n_prior": 914,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.648531,
-     "raw_logloss": 0.648713,
+     "nested_holdout_logloss": 0.648247,
+     "raw_logloss": 0.648824,
      "params": null,
      "fold_id": 108
     },
@@ -7917,8 +7997,8 @@
      "n_prior": 930,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.658978,
-     "raw_logloss": 0.65881,
+     "nested_holdout_logloss": 0.660254,
+     "raw_logloss": 0.660419,
      "params": null,
      "fold_id": 109
     },
@@ -7926,8 +8006,8 @@
      "n_prior": 946,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.649453,
-     "raw_logloss": 0.649795,
+     "nested_holdout_logloss": 0.65083,
+     "raw_logloss": 0.651752,
      "params": null,
      "fold_id": 110
     },
@@ -7935,8 +8015,8 @@
      "n_prior": 962,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.650816,
-     "raw_logloss": 0.651138,
+     "nested_holdout_logloss": 0.652969,
+     "raw_logloss": 0.654066,
      "params": null,
      "fold_id": 111
     },
@@ -7944,8 +8024,8 @@
      "n_prior": 962,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.650816,
-     "raw_logloss": 0.651138,
+     "nested_holdout_logloss": 0.652969,
+     "raw_logloss": 0.654066,
      "params": null,
      "fold_id": 112
     },
@@ -7953,8 +8033,8 @@
      "n_prior": 962,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.650816,
-     "raw_logloss": 0.651138,
+     "nested_holdout_logloss": 0.652969,
+     "raw_logloss": 0.654066,
      "params": null,
      "fold_id": 113
     },
@@ -7962,8 +8042,8 @@
      "n_prior": 977,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.64955,
-     "raw_logloss": 0.649586,
+     "nested_holdout_logloss": 0.652271,
+     "raw_logloss": 0.652983,
      "params": null,
      "fold_id": 114
     },
@@ -7971,8 +8051,8 @@
      "n_prior": 977,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.64955,
-     "raw_logloss": 0.649586,
+     "nested_holdout_logloss": 0.652271,
+     "raw_logloss": 0.652983,
      "params": null,
      "fold_id": 115
     },
@@ -7980,8 +8060,8 @@
      "n_prior": 977,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.64955,
-     "raw_logloss": 0.649586,
+     "nested_holdout_logloss": 0.652271,
+     "raw_logloss": 0.652983,
      "params": null,
      "fold_id": 116
     },
@@ -7989,8 +8069,8 @@
      "n_prior": 977,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.64955,
-     "raw_logloss": 0.649586,
+     "nested_holdout_logloss": 0.652271,
+     "raw_logloss": 0.652983,
      "params": null,
      "fold_id": 117
     },
@@ -7998,8 +8078,8 @@
      "n_prior": 993,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.64722,
-     "raw_logloss": 0.646941,
+     "nested_holdout_logloss": 0.649134,
+     "raw_logloss": 0.649867,
      "params": null,
      "fold_id": 118
     },
@@ -8007,8 +8087,8 @@
      "n_prior": 1008,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.639034,
-     "raw_logloss": 0.638703,
+     "nested_holdout_logloss": 0.639699,
+     "raw_logloss": 0.641055,
      "params": null,
      "fold_id": 119
     },
@@ -8016,8 +8096,8 @@
      "n_prior": 1008,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.639034,
-     "raw_logloss": 0.638703,
+     "nested_holdout_logloss": 0.639699,
+     "raw_logloss": 0.641055,
      "params": null,
      "fold_id": 120
     },
@@ -8025,8 +8105,8 @@
      "n_prior": 1024,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.640469,
-     "raw_logloss": 0.63936,
+     "nested_holdout_logloss": 0.6415,
+     "raw_logloss": 0.642197,
      "params": null,
      "fold_id": 121
     },
@@ -8034,8 +8114,8 @@
      "n_prior": 1040,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.636004,
-     "raw_logloss": 0.634986,
+     "nested_holdout_logloss": 0.63738,
+     "raw_logloss": 0.638836,
      "params": null,
      "fold_id": 122
     },
@@ -8043,8 +8123,8 @@
      "n_prior": 1055,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.629074,
-     "raw_logloss": 0.628183,
+     "nested_holdout_logloss": 0.632112,
+     "raw_logloss": 0.633776,
      "params": null,
      "fold_id": 123
     },
@@ -8052,8 +8132,8 @@
      "n_prior": 1071,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.62433,
-     "raw_logloss": 0.623334,
+     "nested_holdout_logloss": 0.626753,
+     "raw_logloss": 0.62807,
      "params": null,
      "fold_id": 124
     },
@@ -8061,8 +8141,8 @@
      "n_prior": 1071,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.62433,
-     "raw_logloss": 0.623334,
+     "nested_holdout_logloss": 0.626753,
+     "raw_logloss": 0.62807,
      "params": null,
      "fold_id": 125
     },
@@ -8070,8 +8150,8 @@
      "n_prior": 1071,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.62433,
-     "raw_logloss": 0.623334,
+     "nested_holdout_logloss": 0.626753,
+     "raw_logloss": 0.62807,
      "params": null,
      "fold_id": 126
     },
@@ -8079,8 +8159,8 @@
      "n_prior": 1071,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.62433,
-     "raw_logloss": 0.623334,
+     "nested_holdout_logloss": 0.626753,
+     "raw_logloss": 0.62807,
      "params": null,
      "fold_id": 127
     },
@@ -8088,8 +8168,8 @@
      "n_prior": 1071,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.62433,
-     "raw_logloss": 0.623334,
+     "nested_holdout_logloss": 0.626753,
+     "raw_logloss": 0.62807,
      "params": null,
      "fold_id": 128
     },
@@ -8097,8 +8177,8 @@
      "n_prior": 1087,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.622303,
-     "raw_logloss": 0.621017,
+     "nested_holdout_logloss": 0.622824,
+     "raw_logloss": 0.623777,
      "params": null,
      "fold_id": 129
     },
@@ -8106,8 +8186,8 @@
      "n_prior": 1103,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.621887,
-     "raw_logloss": 0.621033,
+     "nested_holdout_logloss": 0.623358,
+     "raw_logloss": 0.624554,
      "params": null,
      "fold_id": 130
     },
@@ -8115,8 +8195,8 @@
      "n_prior": 1119,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.622758,
-     "raw_logloss": 0.622618,
+     "nested_holdout_logloss": 0.6236,
+     "raw_logloss": 0.625434,
      "params": null,
      "fold_id": 131
     },
@@ -8124,8 +8204,8 @@
      "n_prior": 1135,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.618729,
-     "raw_logloss": 0.618502,
+     "nested_holdout_logloss": 0.619369,
+     "raw_logloss": 0.621214,
      "params": null,
      "fold_id": 132
     },
@@ -8133,8 +8213,8 @@
      "n_prior": 1135,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.618729,
-     "raw_logloss": 0.618502,
+     "nested_holdout_logloss": 0.619369,
+     "raw_logloss": 0.621214,
      "params": null,
      "fold_id": 133
     },
@@ -8142,8 +8222,8 @@
      "n_prior": 1150,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.623744,
-     "raw_logloss": 0.623485,
+     "nested_holdout_logloss": 0.622826,
+     "raw_logloss": 0.624854,
      "params": null,
      "fold_id": 134
     },
@@ -8151,8 +8231,8 @@
      "n_prior": 1150,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.623744,
-     "raw_logloss": 0.623485,
+     "nested_holdout_logloss": 0.622826,
+     "raw_logloss": 0.624854,
      "params": null,
      "fold_id": 135
     },
@@ -8160,8 +8240,8 @@
      "n_prior": 1166,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.622039,
-     "raw_logloss": 0.620484,
+     "nested_holdout_logloss": 0.620011,
+     "raw_logloss": 0.620909,
      "params": null,
      "fold_id": 136
     },
@@ -8169,8 +8249,8 @@
      "n_prior": 1166,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.622039,
-     "raw_logloss": 0.620484,
+     "nested_holdout_logloss": 0.620011,
+     "raw_logloss": 0.620909,
      "params": null,
      "fold_id": 137
     },
@@ -8178,8 +8258,8 @@
      "n_prior": 1166,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.622039,
-     "raw_logloss": 0.620484,
+     "nested_holdout_logloss": 0.620011,
+     "raw_logloss": 0.620909,
      "params": null,
      "fold_id": 138
     },
@@ -8187,8 +8267,8 @@
      "n_prior": 1166,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.622039,
-     "raw_logloss": 0.620484,
+     "nested_holdout_logloss": 0.620011,
+     "raw_logloss": 0.620909,
      "params": null,
      "fold_id": 139
     },
@@ -8196,8 +8276,8 @@
      "n_prior": 1182,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.620963,
-     "raw_logloss": 0.619803,
+     "nested_holdout_logloss": 0.619474,
+     "raw_logloss": 0.62068,
      "params": null,
      "fold_id": 140
     },
@@ -8205,8 +8285,8 @@
      "n_prior": 1182,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.620963,
-     "raw_logloss": 0.619803,
+     "nested_holdout_logloss": 0.619474,
+     "raw_logloss": 0.62068,
      "params": null,
      "fold_id": 141
     },
@@ -8214,8 +8294,8 @@
      "n_prior": 1197,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.628027,
-     "raw_logloss": 0.626565,
+     "nested_holdout_logloss": 0.625478,
+     "raw_logloss": 0.626436,
      "params": null,
      "fold_id": 142
     },
@@ -8223,8 +8303,8 @@
      "n_prior": 1213,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.627061,
-     "raw_logloss": 0.62608,
+     "nested_holdout_logloss": 0.624618,
+     "raw_logloss": 0.625331,
      "params": null,
      "fold_id": 143
     },
@@ -8232,8 +8312,8 @@
      "n_prior": 1229,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.628104,
-     "raw_logloss": 0.627221,
+     "nested_holdout_logloss": 0.625783,
+     "raw_logloss": 0.626381,
      "params": null,
      "fold_id": 144
     },
@@ -8241,8 +8321,8 @@
      "n_prior": 1245,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.622132,
-     "raw_logloss": 0.621307,
+     "nested_holdout_logloss": 0.618883,
+     "raw_logloss": 0.619465,
      "params": null,
      "fold_id": 145
     },
@@ -8250,8 +8330,8 @@
      "n_prior": 1261,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.620559,
-     "raw_logloss": 0.619927,
+     "nested_holdout_logloss": 0.618001,
+     "raw_logloss": 0.618473,
      "params": null,
      "fold_id": 146
     },
@@ -8259,8 +8339,8 @@
      "n_prior": 1261,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.620559,
-     "raw_logloss": 0.619927,
+     "nested_holdout_logloss": 0.618001,
+     "raw_logloss": 0.618473,
      "params": null,
      "fold_id": 147
     },
@@ -8268,8 +8348,8 @@
      "n_prior": 1261,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.620559,
-     "raw_logloss": 0.619927,
+     "nested_holdout_logloss": 0.618001,
+     "raw_logloss": 0.618473,
      "params": null,
      "fold_id": 148
     },
@@ -8277,8 +8357,8 @@
      "n_prior": 1261,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.620559,
-     "raw_logloss": 0.619927,
+     "nested_holdout_logloss": 0.618001,
+     "raw_logloss": 0.618473,
      "params": null,
      "fold_id": 149
     },
@@ -8286,8 +8366,8 @@
      "n_prior": 1261,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.620559,
-     "raw_logloss": 0.619927,
+     "nested_holdout_logloss": 0.618001,
+     "raw_logloss": 0.618473,
      "params": null,
      "fold_id": 150
     },
@@ -8295,8 +8375,8 @@
      "n_prior": 1277,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.615184,
-     "raw_logloss": 0.613877,
+     "nested_holdout_logloss": 0.614255,
+     "raw_logloss": 0.613915,
      "params": null,
      "fold_id": 151
     },
@@ -8304,8 +8384,8 @@
      "n_prior": 1293,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.623318,
-     "raw_logloss": 0.622739,
+     "nested_holdout_logloss": 0.621507,
+     "raw_logloss": 0.62207,
      "params": null,
      "fold_id": 152
     },
@@ -8313,8 +8393,8 @@
      "n_prior": 1309,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.630621,
-     "raw_logloss": 0.630877,
+     "nested_holdout_logloss": 0.628851,
+     "raw_logloss": 0.630739,
      "params": null,
      "fold_id": 153
     },
@@ -8322,8 +8402,8 @@
      "n_prior": 1325,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.634235,
-     "raw_logloss": 0.634429,
+     "nested_holdout_logloss": 0.633051,
+     "raw_logloss": 0.634428,
      "params": null,
      "fold_id": 154
     },
@@ -8331,8 +8411,8 @@
      "n_prior": 1325,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.634235,
-     "raw_logloss": 0.634429,
+     "nested_holdout_logloss": 0.633051,
+     "raw_logloss": 0.634428,
      "params": null,
      "fold_id": 155
     },
@@ -8340,8 +8420,8 @@
      "n_prior": 1325,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.634235,
-     "raw_logloss": 0.634429,
+     "nested_holdout_logloss": 0.633051,
+     "raw_logloss": 0.634428,
      "params": null,
      "fold_id": 156
     },
@@ -8349,8 +8429,8 @@
      "n_prior": 1340,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.630417,
-     "raw_logloss": 0.630506,
+     "nested_holdout_logloss": 0.630182,
+     "raw_logloss": 0.630936,
      "params": null,
      "fold_id": 157
     },
@@ -8358,8 +8438,8 @@
      "n_prior": 1356,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.63117,
-     "raw_logloss": 0.631385,
+     "nested_holdout_logloss": 0.63082,
+     "raw_logloss": 0.631832,
      "params": null,
      "fold_id": 158
     },
@@ -8367,8 +8447,8 @@
      "n_prior": 1371,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.630919,
-     "raw_logloss": 0.630843,
+     "nested_holdout_logloss": 0.630944,
+     "raw_logloss": 0.631709,
      "params": null,
      "fold_id": 159
     },
@@ -8376,8 +8456,8 @@
      "n_prior": 1371,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.630919,
-     "raw_logloss": 0.630843,
+     "nested_holdout_logloss": 0.630944,
+     "raw_logloss": 0.631709,
      "params": null,
      "fold_id": 160
     },
@@ -8385,8 +8465,8 @@
      "n_prior": 1371,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.630919,
-     "raw_logloss": 0.630843,
+     "nested_holdout_logloss": 0.630944,
+     "raw_logloss": 0.631709,
      "params": null,
      "fold_id": 161
     },
@@ -8394,8 +8474,8 @@
      "n_prior": 1371,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.630919,
-     "raw_logloss": 0.630843,
+     "nested_holdout_logloss": 0.630944,
+     "raw_logloss": 0.631709,
      "params": null,
      "fold_id": 162
     },
@@ -8403,8 +8483,8 @@
      "n_prior": 1387,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.626729,
-     "raw_logloss": 0.626589,
+     "nested_holdout_logloss": 0.626672,
+     "raw_logloss": 0.626828,
      "params": null,
      "fold_id": 163
     },
@@ -8412,8 +8492,8 @@
      "n_prior": 1387,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.626729,
-     "raw_logloss": 0.626589,
+     "nested_holdout_logloss": 0.626672,
+     "raw_logloss": 0.626828,
      "params": null,
      "fold_id": 164
     },
@@ -8421,8 +8501,8 @@
      "n_prior": 1403,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.625043,
-     "raw_logloss": 0.624875,
+     "nested_holdout_logloss": 0.623904,
+     "raw_logloss": 0.624244,
      "params": null,
      "fold_id": 165
     },
@@ -8430,8 +8510,8 @@
      "n_prior": 1421,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.620535,
-     "raw_logloss": 0.620518,
+     "nested_holdout_logloss": 0.619836,
+     "raw_logloss": 0.620513,
      "params": null,
      "fold_id": 166
     },
@@ -8439,8 +8519,8 @@
      "n_prior": 1421,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.620535,
-     "raw_logloss": 0.620518,
+     "nested_holdout_logloss": 0.619836,
+     "raw_logloss": 0.620513,
      "params": null,
      "fold_id": 167
     },
@@ -8448,8 +8528,8 @@
      "n_prior": 1437,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.625279,
-     "raw_logloss": 0.625203,
+     "nested_holdout_logloss": 0.622855,
+     "raw_logloss": 0.624322,
      "params": null,
      "fold_id": 168
     },
@@ -8457,8 +8537,8 @@
      "n_prior": 1437,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.625279,
-     "raw_logloss": 0.625203,
+     "nested_holdout_logloss": 0.622855,
+     "raw_logloss": 0.624322,
      "params": null,
      "fold_id": 169
     },
@@ -8466,8 +8546,8 @@
      "n_prior": 1437,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.625279,
-     "raw_logloss": 0.625203,
+     "nested_holdout_logloss": 0.622855,
+     "raw_logloss": 0.624322,
      "params": null,
      "fold_id": 170
     },
@@ -8475,8 +8555,8 @@
      "n_prior": 1437,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.625279,
-     "raw_logloss": 0.625203,
+     "nested_holdout_logloss": 0.622855,
+     "raw_logloss": 0.624322,
      "params": null,
      "fold_id": 171
     },
@@ -8484,8 +8564,8 @@
      "n_prior": 1437,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.625279,
-     "raw_logloss": 0.625203,
+     "nested_holdout_logloss": 0.622855,
+     "raw_logloss": 0.624322,
      "params": null,
      "fold_id": 172
     },
@@ -8493,8 +8573,8 @@
      "n_prior": 1453,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.619428,
-     "raw_logloss": 0.619359,
+     "nested_holdout_logloss": 0.61809,
+     "raw_logloss": 0.6198,
      "params": null,
      "fold_id": 173
     },
@@ -8502,8 +8582,8 @@
      "n_prior": 1469,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.613507,
-     "raw_logloss": 0.61296,
+     "nested_holdout_logloss": 0.612724,
+     "raw_logloss": 0.614124,
      "params": null,
      "fold_id": 174
     },
@@ -8511,8 +8591,8 @@
      "n_prior": 1485,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.6111,
-     "raw_logloss": 0.610022,
+     "nested_holdout_logloss": 0.610985,
+     "raw_logloss": 0.6118,
      "params": null,
      "fold_id": 175
     },
@@ -8520,8 +8600,8 @@
      "n_prior": 1501,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.613955,
-     "raw_logloss": 0.612789,
+     "nested_holdout_logloss": 0.613958,
+     "raw_logloss": 0.614203,
      "params": null,
      "fold_id": 176
     },
@@ -8529,8 +8609,8 @@
      "n_prior": 1501,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.613955,
-     "raw_logloss": 0.612789,
+     "nested_holdout_logloss": 0.613958,
+     "raw_logloss": 0.614203,
      "params": null,
      "fold_id": 177
     },
@@ -8538,8 +8618,8 @@
      "n_prior": 1516,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.619001,
-     "raw_logloss": 0.617943,
+     "nested_holdout_logloss": 0.618076,
+     "raw_logloss": 0.618355,
      "params": null,
      "fold_id": 178
     },
@@ -8547,8 +8627,8 @@
      "n_prior": 1531,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.616324,
-     "raw_logloss": 0.614616,
+     "nested_holdout_logloss": 0.615571,
+     "raw_logloss": 0.614905,
      "params": null,
      "fold_id": 179
     },
@@ -8556,8 +8636,8 @@
      "n_prior": 1531,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.616324,
-     "raw_logloss": 0.614616,
+     "nested_holdout_logloss": 0.615571,
+     "raw_logloss": 0.614905,
      "params": null,
      "fold_id": 180
     },
@@ -8565,8 +8645,8 @@
      "n_prior": 1531,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.616324,
-     "raw_logloss": 0.614616,
+     "nested_holdout_logloss": 0.615571,
+     "raw_logloss": 0.614905,
      "params": null,
      "fold_id": 181
     },
@@ -8574,8 +8654,8 @@
      "n_prior": 1531,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.616324,
-     "raw_logloss": 0.614616,
+     "nested_holdout_logloss": 0.615571,
+     "raw_logloss": 0.614905,
      "params": null,
      "fold_id": 182
     },
@@ -8583,8 +8663,8 @@
      "n_prior": 1546,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.610395,
-     "raw_logloss": 0.609561,
+     "nested_holdout_logloss": 0.609761,
+     "raw_logloss": 0.610489,
      "params": null,
      "fold_id": 183
     },
@@ -8592,8 +8672,8 @@
      "n_prior": 1546,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.610395,
-     "raw_logloss": 0.609561,
+     "nested_holdout_logloss": 0.609761,
+     "raw_logloss": 0.610489,
      "params": null,
      "fold_id": 184
     },
@@ -8601,8 +8681,8 @@
      "n_prior": 1562,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.61576,
-     "raw_logloss": 0.615238,
+     "nested_holdout_logloss": 0.615332,
+     "raw_logloss": 0.61636,
      "params": null,
      "fold_id": 185
     },
@@ -8610,8 +8690,8 @@
      "n_prior": 1562,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.61576,
-     "raw_logloss": 0.615238,
+     "nested_holdout_logloss": 0.615332,
+     "raw_logloss": 0.61636,
      "params": null,
      "fold_id": 186
     },
@@ -8619,8 +8699,8 @@
      "n_prior": 1578,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.610912,
-     "raw_logloss": 0.610132,
+     "nested_holdout_logloss": 0.611277,
+     "raw_logloss": 0.61162,
      "params": null,
      "fold_id": 187
     },
@@ -8628,8 +8708,8 @@
      "n_prior": 1594,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.611012,
-     "raw_logloss": 0.610121,
+     "nested_holdout_logloss": 0.613183,
+     "raw_logloss": 0.612881,
      "params": null,
      "fold_id": 188
     },
@@ -8637,8 +8717,8 @@
      "n_prior": 1610,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.609979,
-     "raw_logloss": 0.609213,
+     "nested_holdout_logloss": 0.613156,
+     "raw_logloss": 0.612427,
      "params": null,
      "fold_id": 189
     },
@@ -8646,8 +8726,8 @@
      "n_prior": 1626,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.611763,
-     "raw_logloss": 0.611269,
+     "nested_holdout_logloss": 0.613561,
+     "raw_logloss": 0.61362,
      "params": null,
      "fold_id": 190
     },
@@ -8655,8 +8735,8 @@
      "n_prior": 1626,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.611763,
-     "raw_logloss": 0.611269,
+     "nested_holdout_logloss": 0.613561,
+     "raw_logloss": 0.61362,
      "params": null,
      "fold_id": 191
     },
@@ -8664,8 +8744,8 @@
      "n_prior": 1626,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.611763,
-     "raw_logloss": 0.611269,
+     "nested_holdout_logloss": 0.613561,
+     "raw_logloss": 0.61362,
      "params": null,
      "fold_id": 192
     },
@@ -8673,8 +8753,8 @@
      "n_prior": 1626,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.611763,
-     "raw_logloss": 0.611269,
+     "nested_holdout_logloss": 0.613561,
+     "raw_logloss": 0.61362,
      "params": null,
      "fold_id": 193
     },
@@ -8682,8 +8762,8 @@
      "n_prior": 1626,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.611763,
-     "raw_logloss": 0.611269,
+     "nested_holdout_logloss": 0.613561,
+     "raw_logloss": 0.61362,
      "params": null,
      "fold_id": 194
     },
@@ -8691,8 +8771,8 @@
      "n_prior": 1626,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.611763,
-     "raw_logloss": 0.611269,
+     "nested_holdout_logloss": 0.613561,
+     "raw_logloss": 0.61362,
      "params": null,
      "fold_id": 195
     },
@@ -8700,8 +8780,8 @@
      "n_prior": 1641,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.611786,
-     "raw_logloss": 0.611103,
+     "nested_holdout_logloss": 0.613257,
+     "raw_logloss": 0.613071,
      "params": null,
      "fold_id": 196
     },
@@ -8709,8 +8789,8 @@
      "n_prior": 1657,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.610993,
-     "raw_logloss": 0.609888,
+     "nested_holdout_logloss": 0.613484,
+     "raw_logloss": 0.612499,
      "params": null,
      "fold_id": 197
     },
@@ -8718,8 +8798,8 @@
      "n_prior": 1673,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.614559,
-     "raw_logloss": 0.613523,
+     "nested_holdout_logloss": 0.616831,
+     "raw_logloss": 0.61553,
      "params": null,
      "fold_id": 198
     },
@@ -8727,8 +8807,8 @@
      "n_prior": 1689,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.615272,
-     "raw_logloss": 0.614773,
+     "nested_holdout_logloss": 0.617221,
+     "raw_logloss": 0.616828,
      "params": null,
      "fold_id": 199
     },
@@ -8736,8 +8816,8 @@
      "n_prior": 1704,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.615834,
-     "raw_logloss": 0.615241,
+     "nested_holdout_logloss": 0.618584,
+     "raw_logloss": 0.617757,
      "params": null,
      "fold_id": 200
     },
@@ -8745,8 +8825,8 @@
      "n_prior": 1704,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.615834,
-     "raw_logloss": 0.615241,
+     "nested_holdout_logloss": 0.618584,
+     "raw_logloss": 0.617757,
      "params": null,
      "fold_id": 201
     },
@@ -8754,8 +8834,8 @@
      "n_prior": 1704,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.615834,
-     "raw_logloss": 0.615241,
+     "nested_holdout_logloss": 0.618584,
+     "raw_logloss": 0.617757,
      "params": null,
      "fold_id": 202
     },
@@ -8763,8 +8843,8 @@
      "n_prior": 1704,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.615834,
-     "raw_logloss": 0.615241,
+     "nested_holdout_logloss": 0.618584,
+     "raw_logloss": 0.617757,
      "params": null,
      "fold_id": 203
     },
@@ -8772,8 +8852,8 @@
      "n_prior": 1719,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.608485,
-     "raw_logloss": 0.607727,
+     "nested_holdout_logloss": 0.611318,
+     "raw_logloss": 0.610619,
      "params": null,
      "fold_id": 204
     },
@@ -8781,18 +8861,36 @@
      "n_prior": 1719,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "nested_holdout_logloss": 0.608485,
-     "raw_logloss": 0.607727,
+     "nested_holdout_logloss": 0.611318,
+     "raw_logloss": 0.610619,
      "params": null,
      "fold_id": 205
+    },
+    {
+     "n_prior": 1719,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "nested_holdout_logloss": 0.611318,
+     "raw_logloss": 0.610619,
+     "params": null,
+     "fold_id": 206
+    },
+    {
+     "n_prior": 1734,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "nested_holdout_logloss": 0.605015,
+     "raw_logloss": 0.602561,
+     "params": null,
+     "fold_id": 207
     }
    ],
    "final_serving": {
-    "n_prior": 1719,
+    "n_prior": 1734,
     "decision": "identity",
     "reason": "gated_no_gain",
-    "nested_holdout_logloss": 0.608485,
-    "raw_logloss": 0.607727,
+    "nested_holdout_logloss": 0.605015,
+    "raw_logloss": 0.602561,
     "params": null
    }
   }
