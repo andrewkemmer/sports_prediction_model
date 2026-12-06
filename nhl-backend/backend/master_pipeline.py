@@ -327,6 +327,7 @@ def main(argv: list[str] | None = None) -> int:
     # console-only on failure. Installed before argparse so EVERYTHING
     # the run prints lands in the file.
     from run_log_tee import (
+        append_log_note,
         install_crash_log_pusher,
         install_run_log_tee,
     )
@@ -1621,6 +1622,21 @@ def main(argv: list[str] | None = None) -> int:
     (out_dir / "nhl_pipeline_summary.json").write_text(
         json.dumps(summary, indent=1, default=str))
 
+    # ── Delivery in progress (2026-12-05 remote log review) ──
+    # The 2026-12-04 22:00 run's delivered log ends on the DONE banner and
+    # nothing else: no sync confirmation, no delivery record, no crash
+    # traceback — while its artifact commit landed five seconds after that
+    # banner. The process died between the push and the record, and the file
+    # still read as complete because DONE is the last line a healthy run
+    # prints before delivery starts. The record can only be written after
+    # the push is confirmed, so announce the delivery BEFORE it — straight
+    # to the file, since the sync's checkout can orphan the tee's handle
+    # (append_log_note). A log that ends on this marker died mid-delivery.
+    append_log_note(
+        _log_path,
+        "  📦 Delivery: staging artifacts — the record below is written "
+        "only after the push is confirmed. A log that ends here means the "
+        "process died during delivery.")
     sync_result = _sync_data_delivery(repo_root=BACKEND_DIR.parent.parent)
     if sync_result["staged_files"]:
         print(
@@ -1651,19 +1667,24 @@ def main(argv: list[str] | None = None) -> int:
                 capture_output=True, text=True).stdout.strip() or "main"
         except Exception:  # noqa: BLE001 - the sha is informative only
             pass
-        print("\n" + "-" * 70 + "\n  run delivery\n" + "-" * 70 + "\n")
-        print(f"  status {summary['status']}, "
-              f"{time.time() - t0:.0f}s")
+        # One block, written straight to the file: these lines are the
+        # record the sync snapshot cannot contain, so they must not depend
+        # on the tee's handle still pointing at the path.
+        _record = ["", "-" * 70, "  run delivery", "-" * 70, "",
+                   f"  status {summary['status']}, "
+                   f"{time.time() - t0:.0f}s"]
         if _n_files:
-            print(f"  artifacts — {_n_files} file(s) committed to "
-                  f"{_git_branch}"
-                  + (f" at {_git_head}" if _git_head else "")
-                  + ", remotely verified")
+            _record.append(
+                f"  artifacts — {_n_files} file(s) committed to "
+                f"{_git_branch}"
+                + (f" at {_git_head}" if _git_head else "")
+                + ", remotely verified")
         else:
-            print("  artifacts — not pushed: "
-                  f"{sync_result.get('skipped') or 'sync did not run'}")
-        print("  run log — this file, re-delivered after the sync so the "
-              "run's final state ships with it")
+            _record.append("  artifacts — not pushed: "
+                           f"{sync_result.get('skipped') or 'sync did not run'}")
+        _record.append("  run log — this file, re-delivered after the sync "
+                       "so the run's final state ships with it")
+        append_log_note(_log_path, "\n".join(_record))
     except Exception:  # noqa: BLE001 - a log record must never fail a run
         pass
 
@@ -1690,8 +1711,10 @@ def main(argv: list[str] | None = None) -> int:
     if _log_path and os.environ.get("GITHUB_TOKEN", "").strip() \
             and not _env_flag("NHL_NO_PUSH"):
         try:
-            print("  📝 Final run-log delivery — pushing the complete log "
-                  "(the sync staged a snapshot before sync finished)")
+            append_log_note(
+                _log_path,
+                "  📝 Final run-log delivery — pushing the complete log "
+                "(the sync staged a snapshot before sync finished)")
             _rel = _log_path.relative_to(BACKEND_DIR.parent.parent).as_posix()
 
             def _git_log(*args: str):
@@ -1726,15 +1749,29 @@ def main(argv: list[str] | None = None) -> int:
                 except subprocess.CalledProcessError:
                     if _attempt == 2:
                         raise
-            print("  ✅ Run log pushed and remotely verified — sync output "
-                  "included")
+            append_log_note(_log_path,
+                            "  ✅ Run log pushed and remotely verified — "
+                            "sync output included")
         except Exception as _log_exc:  # noqa: BLE001
             # CalledProcessError carries captured stderr (the plain str()
             # shows only the argv + status, which is why the 2026-10-19
             # warning named the commit but hid git's reason). Surface it.
             _detail = (getattr(_log_exc, "stderr", "") or "").strip()
-            print(f"  ⚠️  Final run-log delivery did not complete: {_log_exc}"
-                  + (f" — {_detail}" if _detail else ""))
+            append_log_note(
+                _log_path,
+                f"  ⚠️  Final run-log delivery did not complete: {_log_exc}"
+                + (f" — {_detail}" if _detail else ""))
+    else:
+        # 2026-12-05 review: a skipped delivery used to leave the file
+        # ending on the DONE banner, indistinguishable from a run that died
+        # mid-delivery. Name the reason instead.
+        _why = ("NHL_NO_PUSH=1" if _env_flag("NHL_NO_PUSH")
+                else "GITHUB_TOKEN absent" if not os.environ.get(
+                    "GITHUB_TOKEN", "").strip()
+                else "no run-log path")
+        append_log_note(_log_path,
+                        f"  📝 Final run-log delivery skipped — {_why}; "
+                        "the file ends at the sync snapshot")
     return 0
 
 

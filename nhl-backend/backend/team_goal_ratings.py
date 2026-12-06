@@ -441,7 +441,13 @@ def build_causal_panel(games: pd.DataFrame, alpha: float = ALPHA,
         net = {t: off[t] + dfn[t] for t in teams}
         home = g.loc[in_window, "home_team"]
         away = g.loc[in_window, "away_team"]
-        block = panel.loc[in_window]
+        # ``.loc[mask]`` hands back a copy, and assigning into it warns on
+        # every column: the 2026-12-04 run logged this block 200 times
+        # (8 columns x 200 refit windows = 1,600 lines, 16% of the delivered
+        # run log) while the write-back below still put the values where they
+        # belonged, so the warning never stopped. Copy once, explicitly, and
+        # the panel write-back stays the single intended mutation.
+        block = panel.loc[in_window].copy()
         block["off_rating_home"] = home.map(off)
         block["off_rating_away"] = away.map(off)
         block["def_rating_home"] = home.map(dfn)

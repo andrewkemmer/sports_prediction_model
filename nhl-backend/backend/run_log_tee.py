@@ -214,6 +214,43 @@ def install_run_log_tee(data_delivery_dir: Path) -> Path | None:
     return log_path
 
 
+def append_log_note(log_path: Path | None, text: str) -> bool:
+    """Write a note straight to the run-log file, then echo it to the console.
+
+    The same reason ``_record_failure`` opens the file instead of printing:
+    a stream can stop being the file.  The end-of-run git sync runs between
+    the DONE banner and the delivery record, and a checkout that re-creates
+    the path leaves an open tee handle writing to an orphaned inode — the
+    delivered log then ends on the banner and looks complete.  Opening the
+    PATH in append mode cannot be re-routed, so every line that states how a
+    run ended reaches the copy that ships.
+
+    The file gets the line exactly once: the console copy goes to the
+    ``_Tee``'s underlying stream, never back through the tee.  Degrades
+    silently — a log note must never fail a delivered run, and no path simply
+    returns False.
+    """
+    if not log_path:
+        return False
+    line = text if text.endswith("\n") else text + "\n"
+    wrote = False
+    try:
+        with open(log_path, "a", encoding="utf-8", errors="replace") as f:
+            f.write(line)
+            f.flush()
+        wrote = True
+    except OSError:
+        pass
+    try:
+        stream = (sys.stdout._stream if isinstance(sys.stdout, _Tee)
+                  else sys.stdout)
+        stream.write(line)
+        stream.flush()
+    except Exception:  # noqa: BLE001 - the console copy is a courtesy
+        pass
+    return wrote
+
+
 def _git(*args: str, cwd: Path) -> subprocess.CompletedProcess:
     """One raw git call — the same subprocess machinery
     _sync_data_delivery uses (this backend has no GitPython)."""
