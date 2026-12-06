@@ -327,7 +327,6 @@ def main(argv: list[str] | None = None) -> int:
     # console-only on failure. Installed before argparse so EVERYTHING
     # the run prints lands in the file.
     from run_log_tee import (
-        append_log_note,
         install_crash_log_pusher,
         install_run_log_tee,
     )
@@ -1622,21 +1621,6 @@ def main(argv: list[str] | None = None) -> int:
     (out_dir / "nhl_pipeline_summary.json").write_text(
         json.dumps(summary, indent=1, default=str))
 
-    # ── Delivery in progress (2026-12-05 remote log review) ──
-    # The 2026-12-04 22:00 run's delivered log ends on the DONE banner and
-    # nothing else: no sync confirmation, no delivery record, no crash
-    # traceback — while its artifact commit landed five seconds after that
-    # banner. The process died between the push and the record, and the file
-    # still read as complete because DONE is the last line a healthy run
-    # prints before delivery starts. The record can only be written after
-    # the push is confirmed, so announce the delivery BEFORE it — straight
-    # to the file, since the sync's checkout can orphan the tee's handle
-    # (append_log_note). A log that ends on this marker died mid-delivery.
-    append_log_note(
-        _log_path,
-        "  📦 Delivery: staging artifacts — the record below is written "
-        "only after the push is confirmed. A log that ends here means the "
-        "process died during delivery.")
     sync_result = _sync_data_delivery(repo_root=BACKEND_DIR.parent.parent)
     if sync_result["staged_files"]:
         print(
@@ -1667,24 +1651,19 @@ def main(argv: list[str] | None = None) -> int:
                 capture_output=True, text=True).stdout.strip() or "main"
         except Exception:  # noqa: BLE001 - the sha is informative only
             pass
-        # One block, written straight to the file: these lines are the
-        # record the sync snapshot cannot contain, so they must not depend
-        # on the tee's handle still pointing at the path.
-        _record = ["", "-" * 70, "  run delivery", "-" * 70, "",
-                   f"  status {summary['status']}, "
-                   f"{time.time() - t0:.0f}s"]
+        print("\n" + "-" * 70 + "\n  run delivery\n" + "-" * 70 + "\n")
+        print(f"  status {summary['status']}, "
+              f"{time.time() - t0:.0f}s")
         if _n_files:
-            _record.append(
-                f"  artifacts — {_n_files} file(s) committed to "
-                f"{_git_branch}"
-                + (f" at {_git_head}" if _git_head else "")
-                + ", remotely verified")
+            print(f"  artifacts — {_n_files} file(s) committed to "
+                  f"{_git_branch}"
+                  + (f" at {_git_head}" if _git_head else "")
+                  + ", remotely verified")
         else:
-            _record.append("  artifacts — not pushed: "
-                           f"{sync_result.get('skipped') or 'sync did not run'}")
-        _record.append("  run log — this file, re-delivered after the sync "
-                       "so the run's final state ships with it")
-        append_log_note(_log_path, "\n".join(_record))
+            print("  artifacts — not pushed: "
+                  f"{sync_result.get('skipped') or 'sync did not run'}")
+        print("  run log — this file, re-delivered after the sync so the "
+              "run's final state ships with it")
     except Exception:  # noqa: BLE001 - a log record must never fail a run
         pass
 
@@ -1711,10 +1690,8 @@ def main(argv: list[str] | None = None) -> int:
     if _log_path and os.environ.get("GITHUB_TOKEN", "").strip() \
             and not _env_flag("NHL_NO_PUSH"):
         try:
-            append_log_note(
-                _log_path,
-                "  📝 Final run-log delivery — pushing the complete log "
-                "(the sync staged a snapshot before sync finished)")
+            print("  📝 Final run-log delivery — pushing the complete log "
+                  "(the sync staged a snapshot before sync finished)")
             _rel = _log_path.relative_to(BACKEND_DIR.parent.parent).as_posix()
 
             def _git_log(*args: str):
@@ -1749,29 +1726,15 @@ def main(argv: list[str] | None = None) -> int:
                 except subprocess.CalledProcessError:
                     if _attempt == 2:
                         raise
-            append_log_note(_log_path,
-                            "  ✅ Run log pushed and remotely verified — "
-                            "sync output included")
+            print("  ✅ Run log pushed and remotely verified — sync output "
+                  "included")
         except Exception as _log_exc:  # noqa: BLE001
             # CalledProcessError carries captured stderr (the plain str()
             # shows only the argv + status, which is why the 2026-10-19
             # warning named the commit but hid git's reason). Surface it.
             _detail = (getattr(_log_exc, "stderr", "") or "").strip()
-            append_log_note(
-                _log_path,
-                f"  ⚠️  Final run-log delivery did not complete: {_log_exc}"
-                + (f" — {_detail}" if _detail else ""))
-    else:
-        # 2026-12-05 review: a skipped delivery used to leave the file
-        # ending on the DONE banner, indistinguishable from a run that died
-        # mid-delivery. Name the reason instead.
-        _why = ("NHL_NO_PUSH=1" if _env_flag("NHL_NO_PUSH")
-                else "GITHUB_TOKEN absent" if not os.environ.get(
-                    "GITHUB_TOKEN", "").strip()
-                else "no run-log path")
-        append_log_note(_log_path,
-                        f"  📝 Final run-log delivery skipped — {_why}; "
-                        "the file ends at the sync snapshot")
+            print(f"  ⚠️  Final run-log delivery did not complete: {_log_exc}"
+                  + (f" — {_detail}" if _detail else ""))
     return 0
 
 
@@ -1848,6 +1811,77 @@ def _team_names() -> dict[str, str]:
         return ingestion.load_team_names()
     except Exception:
         return {}
+
+
+def _stale_quote_detail(slate: pd.DataFrame, age: pd.Series,
+                        max_age: float) -> tuple[int, str]:
+    """Name the games past the freshness bar and the clock each book is on.
+
+    The 2026-12-06 run's only warning read "oldest quote is 20.1 min old
+    after the refresh - the feed is lagging, so the card carries the last
+    number it published, not a fresh one". Six cards were served; it named
+    none of them, could not tell one stale card from six, and never said
+    whether the twenty-minute TAB anchor still agreed with the no-vig price
+    the card publishes - which is the whole difference between an old stamp
+    and a board priced against a market that has moved.
+
+    ``market_p_home`` is the TAB de-vig that anchors the offset (the
+    training series), while ``market_home_odds``/``market_away_odds`` are
+    the no-vig DISPLAY pair the card is published against (``market_book``
+    says which book filled them). Their gap on the stale rows is the only
+    number that says whether a stale anchor matters. When the display pair
+    came from TAB itself the gap is zero by construction and is not quoted.
+    """
+    if slate is None or not len(slate) or age is None or not len(age):
+        return 0, ""
+    frame = slate.reset_index(drop=True)
+    ages = pd.to_numeric(pd.Series(age).reset_index(drop=True),
+                         errors="coerce").to_numpy(float)
+    if len(ages) != len(frame):
+        return 0, ""
+    stale = np.isfinite(ages) & (ages > float(max_age))
+    n_stale = int(stale.sum())
+    if not n_stale:
+        return 0, ""
+    worst = int(np.nanargmax(np.where(stale, ages, np.nan)))
+
+    def _label(i: int) -> str:
+        for cols in (("home_team", "away_team"), ("game_id",)):
+            if all(c in frame.columns for c in cols) \
+                    and pd.notna(frame[cols[0]].iloc[i]):
+                if len(cols) == 2 and pd.notna(frame[cols[1]].iloc[i]):
+                    return f"{frame[cols[0]].iloc[i]} vs {frame[cols[1]].iloc[i]}"
+                return str(frame[cols[0]].iloc[i])
+        return f"row {i}"
+
+    parts = [f"oldest {_label(worst)} {ages[worst]:.1f} min"]
+
+    if "market_price_utc" in frame.columns:
+        stamp = pd.to_datetime(frame["market_price_utc"], errors="coerce",
+                               utc=True)
+        disp = (pd.Timestamp.now(tz="UTC") - stamp).dt.total_seconds() / 60.0
+        if disp.notna().any():
+            parts.append(f"no-vig display book {float(disp.max()):.1f} min old")
+
+    if {"market_p_home", "market_home_odds", "market_away_odds"} <= set(frame.columns):
+        anchor = pd.to_numeric(frame["market_p_home"], errors="coerce").to_numpy(float)
+        try:
+            shown = np.asarray(_market.de_vig(
+                pd.to_numeric(frame["market_home_odds"], errors="coerce"),
+                pd.to_numeric(frame["market_away_odds"], errors="coerce"))[0],
+                dtype=float)
+        except Exception:  # noqa: BLE001 - the detail must never fail a run
+            shown = np.full(len(frame), np.nan)
+        same_book = (frame["market_book"].astype(str).str.lower()
+                     .to_numpy() == "tab" if "market_book" in frame.columns
+                     else np.zeros(len(frame), bool))
+        both = stale & np.isfinite(anchor) & np.isfinite(shown) & ~same_book
+        if both.any():
+            gap_pts = float(np.max(np.abs(anchor[both] - shown[both]))) * 100.0
+            parts.append(f"stale TAB anchor ≤{gap_pts:.1f} pt from "
+                         "the display price")
+
+    return n_stale, "; ".join(parts)
 
 
 def _refresh_serve_quotes(slate, p_home, p_home_cal, final_models_off,
@@ -1946,9 +1980,12 @@ def _refresh_serve_quotes(slate, p_home, p_home_cal, final_models_off,
                 ("n/a" if not np.isfinite(oldest) else f"{oldest:.1f}"),
                 max_age)
     if np.isfinite(oldest) and oldest > max_age:
-        logger.warning("serve quotes: oldest quote is %.1f min old after the "
-                       "refresh - the feed is lagging, so the card carries "
-                       "the last number it published, not a fresh one", oldest)
+        n_stale, detail = _stale_quote_detail(slate, age, max_age)
+        logger.warning("serve quotes: %d/%d game(s) sit past the %g-min bar "
+                       "after the refresh - the card is anchored on the last "
+                       "TAB number, not a fresh one (%s)",
+                       n_stale or 1, len(slate), max_age,
+                       detail or f"oldest {oldest:.1f} min")
     return slate, p_home, p_home_cal
 
 

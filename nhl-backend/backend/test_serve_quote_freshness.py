@@ -19,6 +19,8 @@ These pin the three pieces that make that impossible to hide:
 """
 from __future__ import annotations
 
+import logging
+
 import pandas as pd
 import pytest
 
@@ -220,3 +222,92 @@ def test_a_moved_price_re_scores_in_the_clean_f0_form(monkeypatch):
     raw = 1.0 / (1.0 + np.exp(-seen["margin"]))
     np.testing.assert_allclose(p_out, np.clip(raw + 0.01, 0.0, 1.0))
     assert not np.allclose(p_out, raw)
+
+
+# ── the stale warning names the card and both clocks (2026-12-06 review) ──
+def _stale_slate():
+    """Three cards, one past the bar; TAB anchor and no-vig display disagree.
+
+    Mirrors the 2026-12-06 board: six cards served, TAB's offset input 20.1
+    minutes old against a 10-minute bar while the no-vig display book was
+    2.5 minutes old, and a warning that named neither the game nor the gap.
+    """
+    now = pd.Timestamp.now(tz="UTC")
+    return pd.DataFrame({
+        "game_id": ["g1", "g2", "g3"],
+        "home_team": ["BOS", "LAK", "TOR"],
+        "away_team": ["NYR", "SEA", "MTL"],
+        "market_p_home": [0.60, 0.45, 0.52],
+        "market_logit": [0.405, -0.2, 0.08],
+        "price_utc": [(now - pd.Timedelta(minutes=24)).isoformat(),
+                      (now - pd.Timedelta(minutes=3)).isoformat(),
+                      (now - pd.Timedelta(minutes=1)).isoformat()],
+        "market_price_utc": [(now - pd.Timedelta(minutes=2)).isoformat()] * 3,
+        "market_home_odds": [1.62, 2.2, 1.9],
+        "market_away_odds": [2.5, 1.72, 2.0],
+        "market_book": ["novig", "novig", "novig"],
+    })
+
+
+def test_the_stale_detail_counts_the_games_and_names_the_oldest():
+    import master_pipeline
+    from market_offset import quote_age_minutes
+
+    slate = _stale_slate()
+    n, detail = master_pipeline._stale_quote_detail(
+        slate, quote_age_minutes(slate), 10.0)
+
+    # One of three games is past the bar, and the reader learns WHICH one.
+    assert n == 1
+    assert "BOS vs NYR" in detail
+    assert "24.0 min" in detail
+    assert "LAK" not in detail
+
+
+def test_the_stale_detail_reports_the_display_clock_and_the_anchor_gap():
+    import master_pipeline
+    from market_offset import quote_age_minutes
+
+    slate = _stale_slate()
+    _, detail = master_pipeline._stale_quote_detail(
+        slate, quote_age_minutes(slate), 10.0)
+
+    # The no-vig book was minutes old, not hours: the TAB anchor is the old
+    # number, and its distance from the price the card publishes is quoted.
+    assert "no-vig display book 2.0 min old" in detail
+    assert "0.7 pt from the display price" in detail
+
+
+def test_a_display_pair_stamped_by_tab_quotes_no_gap():
+    # When novig did not price the game the card is published on TAB's own
+    # pair, so anchor == display by construction and the gap must not be
+    # reported as evidence of anything.
+    import master_pipeline
+    from market_offset import quote_age_minutes
+
+    slate = _stale_slate()
+    slate["market_book"] = "tab"
+    _, detail = master_pipeline._stale_quote_detail(
+        slate, quote_age_minutes(slate), 10.0)
+
+    assert "display price" not in detail
+    assert "BOS vs NYR" in detail
+
+
+def test_the_refresh_logs_the_named_stale_warning(monkeypatch, caplog):
+    import master_pipeline
+
+    slate = _stale_slate()
+    monkeypatch.setattr(master_pipeline._market, "attach_live",
+                        lambda base: _stale_slate())
+    p = slate["market_p_home"].to_numpy()
+
+    with caplog.at_level(logging.WARNING):
+        master_pipeline._refresh_serve_quotes(slate, p, p, None, None, None)
+
+    warning = [r.getMessage() for r in caplog.records
+               if r.levelno == logging.WARNING]
+    assert len(warning) == 1
+    assert "1/3 game(s) sit past the 10-min bar" in warning[0]
+    assert "BOS vs NYR" in warning[0]
+    assert "no-vig display book" in warning[0]
