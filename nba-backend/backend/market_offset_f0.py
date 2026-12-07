@@ -51,6 +51,21 @@ reachable, which is the whole point of the form.
 Rows without a usable price are NaN, never a substituted model number: the
 offset arm already publishes NaN for an unpriced game and this layer keeps
 that contract.
+
+The fold mean is not the served coefficient
+------------------------------------------
+``bA_mean``/``bSI_mean`` average every scored fold with equal weight, and the
+folds are NESTED: a row appears in the training set of every fold after it.
+On the 2026-12-06 NBA run that made the two numbers tell opposite stories.
+The served ``b_SI`` was 0.0000 -- the pooled fit over 4,006 games puts the
+unconstrained optimum at -0.051, so the non-negativity bound is not a solver
+edge case there -- while the fold mean read +0.1409 (85 of 87 folds positive,
+row-weighted +0.0999). The coefficient is simply decaying: +0.37 in early
+2024, ~+0.14 through 2025, +0.05 in spring 2026, and 0.0000 in the last two
+windows of November 2026. Fit on a season at a time, the vendor adds +0.058
+(2023) and +0.083 (2024) on top of the price and then turns negative:
+-0.062 (2025) and -0.225 (2026). The row-weighted and last-fold companions
+below travel with the mean so it cannot be read as weight the slate uses.
 """
 from __future__ import annotations
 
@@ -161,6 +176,22 @@ def fit(X, y, m, lam_scale: float = LAM_SCALE,
     return np.asarray(res.x, dtype=float)
 
 
+def _fold_trend(by_fold: dict, key: str, prefix: str) -> dict:
+    """Row-weighted and last-fold companions to the unweighted fold mean.
+
+    ``by_fold`` is built in ascending fold order, so its last entry is the
+    most recent window -- the fit closest to what ``final_coefficients``
+    serves from. Neither value is a substitute for the served coefficient;
+    they are there to show when the mean is being carried by small folds.
+    """
+    pairs = [(int(c.get("n", 0)), float(c.get(key, 0.0)))
+             for c in by_fold.values()]
+    total = sum(n for n, _ in pairs)
+    weighted = (sum(n * v for n, v in pairs) / total) if total else 0.0
+    return {f"{prefix}_row_weighted": float(weighted),
+            f"{prefix}_last_fold": float(pairs[-1][1]) if pairs else 0.0}
+
+
 def _coef(v, names, lam_scale: float, n: int,
           levels: "dict | None" = None) -> dict:
     by = {name: float(x) for name, x in zip(names, np.asarray(v, float))}
@@ -247,6 +278,16 @@ def walk_forward(fold_id, y, p_a, p_market, *, p_si=None,
         "fallback_folds": fallback,
         "bA_mean": float(np.mean([c["bA"] for c in by_fold.values()])) if by_fold else 0.0,
         "bSI_mean": float(np.mean([c["bSI"] for c in by_fold.values()])) if by_fold else 0.0,
+        # The unweighted means above count a 250-row fold like a 4,000-row
+        # one, and every fold sees rows an earlier one already trained on.
+        # NBA 2026-12-06: mean +0.1409, row-weighted +0.0999, last fold
+        # +0.0000, while the fit that serves the slate was -0.051 and pinned
+        # at 0. The companions travel with the mean so the run log can say
+        # which is which.
+        **_fold_trend(by_fold, "bA", "bA"),
+        **_fold_trend(by_fold, "bSI", "bSI"),
+        "si_folds_earning": int(sum(1 for c in by_fold.values()
+                                    if c["si_used"] and c["bSI"] > 0.0)),
         "si_used": bool(any(c["si_used"] for c in by_fold.values())),
         "si_scale_mean": (float(np.mean([1.0 + c["si_level_b"]
                                          for c in by_fold.values()]))

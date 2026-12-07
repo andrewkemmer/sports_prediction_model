@@ -191,6 +191,46 @@ def test_walk_forward_reports_the_vendor_scale_and_pin_count():
     assert 0.75 < diag["si_scale_mean"] < 0.90
 
 
+def test_the_fold_mean_is_not_the_served_fit():
+    """NBA 2026-12-06: served b_SI 0.0000, unweighted fold mean +0.1409.
+
+    The mean is carried by the earliest windows, which train on a few hundred
+    rows; the fits closest to serving earn nothing. The row-weighted and
+    last-fold companions have to show that, or the mean reads as earned
+    weight the slate never uses.
+    """
+    by_fold = {
+        4: {"n": 250, "bA": 0.0, "bSI": 0.60, "si_used": True},
+        5: {"n": 1000, "bA": 0.0, "bSI": 0.10, "si_used": True},
+        6: {"n": 3000, "bA": 0.10, "bSI": 0.0, "si_used": True},
+    }
+    got = f0._fold_trend(by_fold, "bSI", "bSI")
+    assert got["bSI_row_weighted"] == pytest.approx(
+        (250 * 0.60 + 1000 * 0.10 + 3000 * 0.0) / 4250)
+    assert got["bSI_last_fold"] == 0.0
+    assert got["bSI_row_weighted"] < 0.10  # a quarter of the 0.233 mean
+    a = f0._fold_trend(by_fold, "bA", "bA")
+    assert a["bA_row_weighted"] == pytest.approx(300.0 / 4250)
+    assert a["bA_last_fold"] == 0.10
+
+
+def test_walk_forward_publishes_the_served_fit_companions():
+    fold, y, p_a, p_mkt, p_si = _synth(n=900, seed=4, signal=0.8)
+    _, diag = f0.walk_forward(fold, y, p_a, p_mkt, p_si=p_si)
+    for key in ("bA_row_weighted", "bA_last_fold", "bSI_row_weighted",
+                "bSI_last_fold"):
+        assert np.isfinite(diag[key])
+    assert 0 <= diag["si_folds_earning"] <= diag["folds_scored"]
+
+
+def test_every_scored_fold_earns_or_pins_the_vendor():
+    m, y, p_a, p_mkt, p_si = _shrunken_vendor()
+    fold = np.arange(len(y)) // 150
+    _, diag = f0.walk_forward(fold, y, p_a, p_mkt, p_si=p_si)
+    assert diag["si_folds_earning"] + diag["si_pinned_folds"] \
+        == diag["folds_scored"]
+
+
 def test_deterministic():
     fold, y, p_a, p_mkt, _ = _synth()
     a, _ = f0.walk_forward(fold, y, p_a, p_mkt)

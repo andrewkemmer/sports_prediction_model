@@ -86,6 +86,60 @@ def _round_or_none(v, ndigits: int = 6):
     return round(f, ndigits) if np.isfinite(f) else None
 
 
+def _f0_fold_evidence(coef: dict, diag: dict) -> str:
+    """The fold evidence behind the clean-F0 coefficients that serve.
+
+    The served coefficients are ONE pooled fit over the whole decided
+    history; ``bA_mean``/``bSI_mean`` come from expanding windows that start
+    at ``MIN_TRAIN`` rows and are averaged with equal weight. The two can
+    disagree hard, and the mean is the one that flatters: the 2026-12-06 NBA
+    run served ``b_SI`` = 0.0000 while 85 of 87 folds put positive weight on
+    the vendor, because the coefficient decays with history -- +0.37 in early
+    2024, ~+0.14 through 2025, +0.05 in spring 2026, 0.0000 in the last two
+    windows -- and the unconstrained pooled fit lands at -0.051. Printing the
+    row-weighted and last-fold numbers beside the mean is what stops "the
+    folds earned weight" from being read as "the slate uses it".
+    """
+    scored = int(diag.get("folds_scored", 0))
+    if coef.get("si_used"):
+        si_bits = ("b_SI %+.4f served, %+.4f mean / %+.4f row-weighted / "
+                   "%+.4f last fold, pinned in %d/%d fold(s)"
+                   % (float(coef.get("bSI", 0.0)),
+                      float(diag.get("bSI_mean", 0.0)),
+                      float(diag.get("bSI_row_weighted", 0.0)),
+                      float(diag.get("bSI_last_fold", 0.0)),
+                      int(diag.get("si_pinned_folds", 0)), scored))
+    else:
+        si_bits = "no vendor term identified"
+    return ("market offset folds: b_A %+.4f served, %+.4f mean / %+.4f "
+            "row-weighted / %+.4f last fold, pinned in %d/%d fold(s); %s"
+            % (float(coef.get("bA", 0.0)),
+               float(diag.get("bA_mean", 0.0)),
+               float(diag.get("bA_row_weighted", 0.0)),
+               float(diag.get("bA_last_fold", 0.0)),
+               int(diag.get("a_pinned_folds", 0)), scored, si_bits))
+
+
+def _f0_serving_note(coef: dict) -> str | None:
+    """Say it plainly when the served card IS the de-vigged price.
+
+    Every coefficient on the non-negativity bound means ``apply`` returns
+    ``sigmoid(m)`` -- the price -- on every priced game. That is a legitimate
+    outcome of the form, but it cannot be read off "b_A +0.0000, b_SI
+    +0.0000": the model and the vendor still ran and contributed nothing to
+    the board. Returns None when any term carries weight.
+    """
+    b_a = float(coef.get("bA", 0.0) or 0.0)
+    b_si = float(coef.get("bSI", 0.0) or 0.0)
+    if b_a > 0.0 or (coef.get("si_used") and b_si > 0.0):
+        return None
+    terms = ("b_A and b_SI are both 0.0000" if coef.get("si_used")
+             else "b_A is 0.0000 and no vendor term was identified")
+    return ("market offset serving: %s, so the offset arm returns the "
+            "de-vigged price unchanged on every priced game - this slate's "
+            "moneyline carries no model or vendor weight" % terms)
+
+
 def _attach_si(frame: pd.DataFrame, sport: str = "nba"):
     """``frame`` with the SI model probability attached, or None.
 
@@ -2260,6 +2314,23 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
                 "fallback_folds": _f0_diag["fallback_folds"],
                 "bA_mean": _f0_diag["bA_mean"],
                 "bSI_mean": _f0_diag["bSI_mean"],
+                # The served coefficient is a pooled fit; these say how far
+                # the fold population that produced the mean actually sits
+                # from it (NBA 2026-12-06: +0.1409 mean, +0.0999 weighted,
+                # +0.0000 last fold, -0.051 unconstrained pooled).
+                "bA_row_weighted": round(float(
+                    _f0_diag.get("bA_row_weighted", 0.0)), 6),
+                "bA_last_fold": round(float(
+                    _f0_diag.get("bA_last_fold", 0.0)), 6),
+                "bSI_row_weighted": round(float(
+                    _f0_diag.get("bSI_row_weighted", 0.0)), 6),
+                "bSI_last_fold": round(float(
+                    _f0_diag.get("bSI_last_fold", 0.0)), 6),
+                "si_folds_earning": int(_f0_diag.get("si_folds_earning", 0)),
+                "served_card_is_price": bool(
+                    f0_coef["bA"] <= 0.0
+                    and (not f0_coef.get("si_used")
+                         or f0_coef["bSI"] <= 0.0)),
                 # Vendor scale against the price (1.0 = same spread) and the
                 # folds where b_SI was pinned at 0 because the vendor
                 # disagreement anti-predicted (NHL 2026-12-04 review).
@@ -2276,11 +2347,13 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
             # coefficients negative -- nothing in the log said so.)
             if np.isfinite(_f0_diag.get("vs_price", np.nan)) and _f0_diag["vs_price"] > 0:
                 logger.warning(
-                    "clean F0: the served card is WORSE than the price on its "
-                    "own OOF (logloss %.5f vs %.5f, %+.5f) - the disagreement "
-                    "terms are not earning their weight this run",
+                    "clean F0: the walk-forward card is WORSE than the price "
+                    "on its own OOF (logloss %.5f vs %.5f, %+.5f) - the "
+                    "folds' disagreement weight does not pay for itself; the "
+                    "slate is served by the pooled fit (b_A %+.4f, b_SI %+.4f), "
+                    "not by the fold mean",
                     _f0_diag["card_logloss"], _f0_diag["price_logloss"],
-                    _f0_diag["vs_price"])
+                    _f0_diag["vs_price"], f0_coef["bA"], f0_coef["bSI"])
             logger.info(
                 "market offset form: clean F0 (b_A %+.4f%s, b_SI %+.4f%s, "
                 "%d folds scored, %d fell back to the price; SI scale %.3f; "
@@ -2298,6 +2371,13 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
                 float(_f0_diag.get("card_logloss", float("nan"))),
                 float(_f0_diag.get("price_logloss", float("nan"))),
                 float(_f0_diag.get("vs_price", float("nan"))))
+            # The line above reports the SERVED coefficients but the fold
+            # counts that explain them; this one puts the two side by side,
+            # and the next says the consequence when every term is pinned.
+            logger.info("%s", _f0_fold_evidence(f0_coef, _f0_diag))
+            _f0_note = _f0_serving_note(f0_coef)
+            if _f0_note:
+                logger.info("%s", _f0_note)
         # The SHIPPED Platt map is fitted on the GRADING population only:
         # regular-season rows from windows at or above MIN_VAL_FOLD_GAMES.
         # Fitting it on every OOF row would let 169 postseason rows and 16
