@@ -2360,10 +2360,15 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
                 "OOF card %.5f vs price %.5f (%+.5f); raw stack kept as "
                 "p_ensemble_raw_offset)",
                 f0_coef["bA"],
-                " pinned at 0 (incumbent disagreement anti-predicts)"
+                # Why the bound was hit is the FOLDS line's job, below. This
+                # line used to say "anti-predicts" for both terms, which the
+                # 2026-12-06 NBA run contradicted on the vendor side: 85 of
+                # 87 folds put positive weight on SI while the pooled fit
+                # served zero. State the mechanism, not the inference.
+                " pinned at 0 (the non-negativity bound)"
                 if f0_coef["bA"] <= 0.0 else "",
                 f0_coef["bSI"],
-                " pinned at 0 (vendor disagreement anti-predicts)"
+                " pinned at 0 (the non-negativity bound)"
                 if f0_coef.get("si_used") and f0_coef["bSI"] <= 0.0
                 else ("" if f0_coef.get("si_used") else " (not identified)"),
                 _f0_diag["folds_scored"], len(_f0_diag["fallback_folds"]),
