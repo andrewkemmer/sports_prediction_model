@@ -230,6 +230,60 @@ def _round_or_none(v, ndigits: int = 6):
     return round(f, ndigits) if np.isfinite(f) else None
 
 
+def _f0_fold_evidence(coef: dict, diag: dict) -> str:
+    """The fold evidence behind the clean-F0 coefficients that serve.
+
+    The served coefficients are ONE pooled fit over the whole decided
+    history; ``bA_mean``/``bSI_mean`` come from expanding windows that start
+    at ``MIN_TRAIN`` rows and are averaged with equal weight. The two can
+    disagree hard, and the mean is the one that flatters: the 2026-12-06 NHL
+    run served ``b_SI`` = 0.0000 while 40 of 97 folds put positive weight on
+    the vendor, because the coefficient decays with history -- +0.103 in
+    2023, +0.044 in 2024, 0.0000 in every 2025 and 2026 window -- and the
+    unconstrained pooled fit lands at -0.564. Printing the row-weighted and
+    last-fold numbers beside the mean is what stops "the folds earned weight"
+    from being read as "the slate uses it".
+    """
+    scored = int(diag.get("folds_scored", 0))
+    if coef.get("si_used"):
+        si_bits = ("b_SI %+.4f served, %+.4f mean / %+.4f row-weighted / "
+                   "%+.4f last fold, pinned in %d/%d fold(s)"
+                   % (float(coef.get("bSI", 0.0)),
+                      float(diag.get("bSI_mean", 0.0)),
+                      float(diag.get("bSI_row_weighted", 0.0)),
+                      float(diag.get("bSI_last_fold", 0.0)),
+                      int(diag.get("si_pinned_folds", 0)), scored))
+    else:
+        si_bits = "no vendor term identified"
+    return ("market offset folds: b_A %+.4f served, %+.4f mean / %+.4f "
+            "row-weighted / %+.4f last fold, pinned in %d/%d fold(s); %s"
+            % (float(coef.get("bA", 0.0)),
+               float(diag.get("bA_mean", 0.0)),
+               float(diag.get("bA_row_weighted", 0.0)),
+               float(diag.get("bA_last_fold", 0.0)),
+               int(diag.get("a_pinned_folds", 0)), scored, si_bits))
+
+
+def _f0_serving_note(coef: dict) -> str | None:
+    """Say it plainly when the served card IS the de-vigged price.
+
+    Every coefficient on the non-negativity bound means ``apply`` returns
+    ``sigmoid(m)`` -- the price -- on every priced game. That is a legitimate
+    outcome of the form, but it cannot be read off "b_A +0.0000, b_SI
+    +0.0000": the model and the vendor still ran and contributed nothing to
+    the board. Returns None when any term carries weight.
+    """
+    b_a = float(coef.get("bA", 0.0) or 0.0)
+    b_si = float(coef.get("bSI", 0.0) or 0.0)
+    if b_a > 0.0 or (coef.get("si_used") and b_si > 0.0):
+        return None
+    terms = ("b_A and b_SI are both 0.0000" if coef.get("si_used")
+             else "b_A is 0.0000 and no vendor term was identified")
+    return ("market offset serving: %s, so the offset arm returns the "
+            "de-vigged price unchanged on every priced game - this slate's "
+            "moneyline carries no model or vendor weight" % terms)
+
+
 def _si_prob_vector(game_df: pd.DataFrame, target: pd.DataFrame,
                     m_logit: np.ndarray) -> tuple[np.ndarray | None, float]:
     """SI model probability aligned to ``target``'s rows, plus its coverage.
@@ -327,7 +381,6 @@ def main(argv: list[str] | None = None) -> int:
     # console-only on failure. Installed before argparse so EVERYTHING
     # the run prints lands in the file.
     from run_log_tee import (
-        append_log_note,
         install_crash_log_pusher,
         install_run_log_tee,
     )
@@ -882,9 +935,28 @@ def main(argv: list[str] | None = None) -> int:
                     "bA_mean": _f0_diag["bA_mean"],
                     "bSI_mean": _f0_diag["bSI_mean"],
                     "si_coverage": round(float(_si_cov), 4),
-                    # Vendor scale against the price (1.0 = same spread) and
-                    # the folds where b_SI was pinned at 0 because the vendor
-                    # disagreement anti-predicted (2026-12-04 review).
+                    # The served coefficient is a pooled fit; these say how
+                    # far the fold population that produced the mean
+                    # actually sits from it (NHL 2026-12-06: +0.0411 mean,
+                    # +0.0401 weighted, +0.0000 last fold, -0.564
+                    # unconstrained pooled).
+                    "bA_row_weighted": round(float(
+                        _f0_diag.get("bA_row_weighted", 0.0)), 6),
+                    "bA_last_fold": round(float(
+                        _f0_diag.get("bA_last_fold", 0.0)), 6),
+                    "bSI_row_weighted": round(float(
+                        _f0_diag.get("bSI_row_weighted", 0.0)), 6),
+                    "bSI_last_fold": round(float(
+                        _f0_diag.get("bSI_last_fold", 0.0)), 6),
+                    "si_folds_earning": int(
+                        _f0_diag.get("si_folds_earning", 0)),
+                    "served_card_is_price": bool(
+                        f0_coef["bA"] <= 0.0
+                        and (not f0_coef.get("si_used")
+                             or f0_coef["bSI"] <= 0.0)),
+                    # Vendor scale against the price (1.0 = same spread)
+                    # and the folds where b_SI sat on the non-negativity
+                    # bound (2026-12-04 review).
                     "si_scale": round(float(_f0_diag.get("si_scale_mean", 1.0)), 4),
                     "si_pinned_folds": int(_f0_diag.get("si_pinned_folds", 0)),
                     "a_scale": round(float(_f0_diag.get("a_level_mean", 1.0)), 4),
@@ -898,21 +970,28 @@ def main(argv: list[str] | None = None) -> int:
             # coefficients negative -- nothing in the log said so.)
             if np.isfinite(_f0_diag.get("vs_price", np.nan)) and _f0_diag["vs_price"] > 0:
                 logger.warning(
-                    "clean F0: the served card is WORSE than the price on its "
-                    "own OOF (logloss %.5f vs %.5f, %+.5f) - the disagreement "
-                    "terms are not earning their weight this run",
+                    "clean F0: the walk-forward card is WORSE than the price "
+                    "on its own OOF (logloss %.5f vs %.5f, %+.5f) - the "
+                    "folds' disagreement weight does not pay for itself; the "
+                    "slate is served by the pooled fit (b_A %+.4f, b_SI %+.4f), "
+                    "not by the fold mean",
                     _f0_diag["card_logloss"], _f0_diag["price_logloss"],
-                    _f0_diag["vs_price"])
+                    _f0_diag["vs_price"], f0_coef["bA"], f0_coef["bSI"])
             logger.info(
                 "market offset form: clean F0 (b_A %+.4f%s, b_SI %+.4f%s, "
                 "%d folds scored, %d fell back to the price; SI joined "
                 "%.1f%%, SI scale %.3f; OOF card %.5f vs price %.5f (%+.5f); "
                 "raw stack kept as p_ensemble_raw_offset)",
                 f0_coef["bA"],
-                " pinned at 0 (incumbent disagreement anti-predicts)"
+                # Why the bound was hit is the FOLDS line's job, below. This
+                # line used to say "anti-predicts" for both terms, which the
+                # 2026-12-06 runs contradicted on the vendor side: 40 of 97
+                # NHL folds put positive weight on SI while the pooled fit
+                # served zero. State the mechanism, not the inference.
+                " pinned at 0 (the non-negativity bound)"
                 if f0_coef["bA"] <= 0.0 else "",
                 f0_coef["bSI"],
-                " pinned at 0 (vendor disagreement anti-predicts)"
+                " pinned at 0 (the non-negativity bound)"
                 if f0_coef.get("si_used") and f0_coef["bSI"] <= 0.0
                 else ("" if f0_coef.get("si_used") else " (not identified)"),
                 _f0_diag["folds_scored"], len(_f0_diag["fallback_folds"]),
@@ -921,6 +1000,13 @@ def main(argv: list[str] | None = None) -> int:
                 float(_f0_diag.get("card_logloss", float("nan"))),
                 float(_f0_diag.get("price_logloss", float("nan"))),
                 float(_f0_diag.get("vs_price", float("nan"))))
+            # The line above reports the SERVED coefficients but the fold
+            # counts that explain them; this one puts the two side by side,
+            # and the next says the consequence when every term is pinned.
+            logger.info("%s", _f0_fold_evidence(f0_coef, _f0_diag))
+            _f0_note = _f0_serving_note(f0_coef)
+            if _f0_note:
+                logger.info("%s", _f0_note)
         else:
             f0_coef = None
             logger.info("market offset form: raw logit stack (NHL_OFFSET_FORM=raw)")
@@ -1622,21 +1708,6 @@ def main(argv: list[str] | None = None) -> int:
     (out_dir / "nhl_pipeline_summary.json").write_text(
         json.dumps(summary, indent=1, default=str))
 
-    # ── Delivery in progress (2026-12-05 remote log review) ──
-    # The 2026-12-04 22:00 run's delivered log ends on the DONE banner and
-    # nothing else: no sync confirmation, no delivery record, no crash
-    # traceback — while its artifact commit landed five seconds after that
-    # banner. The process died between the push and the record, and the file
-    # still read as complete because DONE is the last line a healthy run
-    # prints before delivery starts. The record can only be written after
-    # the push is confirmed, so announce the delivery BEFORE it — straight
-    # to the file, since the sync's checkout can orphan the tee's handle
-    # (append_log_note). A log that ends on this marker died mid-delivery.
-    append_log_note(
-        _log_path,
-        "  📦 Delivery: staging artifacts — the record below is written "
-        "only after the push is confirmed. A log that ends here means the "
-        "process died during delivery.")
     sync_result = _sync_data_delivery(repo_root=BACKEND_DIR.parent.parent)
     if sync_result["staged_files"]:
         print(
@@ -1667,24 +1738,19 @@ def main(argv: list[str] | None = None) -> int:
                 capture_output=True, text=True).stdout.strip() or "main"
         except Exception:  # noqa: BLE001 - the sha is informative only
             pass
-        # One block, written straight to the file: these lines are the
-        # record the sync snapshot cannot contain, so they must not depend
-        # on the tee's handle still pointing at the path.
-        _record = ["", "-" * 70, "  run delivery", "-" * 70, "",
-                   f"  status {summary['status']}, "
-                   f"{time.time() - t0:.0f}s"]
+        print("\n" + "-" * 70 + "\n  run delivery\n" + "-" * 70 + "\n")
+        print(f"  status {summary['status']}, "
+              f"{time.time() - t0:.0f}s")
         if _n_files:
-            _record.append(
-                f"  artifacts — {_n_files} file(s) committed to "
-                f"{_git_branch}"
-                + (f" at {_git_head}" if _git_head else "")
-                + ", remotely verified")
+            print(f"  artifacts — {_n_files} file(s) committed to "
+                  f"{_git_branch}"
+                  + (f" at {_git_head}" if _git_head else "")
+                  + ", remotely verified")
         else:
-            _record.append("  artifacts — not pushed: "
-                           f"{sync_result.get('skipped') or 'sync did not run'}")
-        _record.append("  run log — this file, re-delivered after the sync "
-                       "so the run's final state ships with it")
-        append_log_note(_log_path, "\n".join(_record))
+            print("  artifacts — not pushed: "
+                  f"{sync_result.get('skipped') or 'sync did not run'}")
+        print("  run log — this file, re-delivered after the sync so the "
+              "run's final state ships with it")
     except Exception:  # noqa: BLE001 - a log record must never fail a run
         pass
 
@@ -1711,10 +1777,8 @@ def main(argv: list[str] | None = None) -> int:
     if _log_path and os.environ.get("GITHUB_TOKEN", "").strip() \
             and not _env_flag("NHL_NO_PUSH"):
         try:
-            append_log_note(
-                _log_path,
-                "  📝 Final run-log delivery — pushing the complete log "
-                "(the sync staged a snapshot before sync finished)")
+            print("  📝 Final run-log delivery — pushing the complete log "
+                  "(the sync staged a snapshot before sync finished)")
             _rel = _log_path.relative_to(BACKEND_DIR.parent.parent).as_posix()
 
             def _git_log(*args: str):
@@ -1749,29 +1813,15 @@ def main(argv: list[str] | None = None) -> int:
                 except subprocess.CalledProcessError:
                     if _attempt == 2:
                         raise
-            append_log_note(_log_path,
-                            "  ✅ Run log pushed and remotely verified — "
-                            "sync output included")
+            print("  ✅ Run log pushed and remotely verified — sync output "
+                  "included")
         except Exception as _log_exc:  # noqa: BLE001
             # CalledProcessError carries captured stderr (the plain str()
             # shows only the argv + status, which is why the 2026-10-19
             # warning named the commit but hid git's reason). Surface it.
             _detail = (getattr(_log_exc, "stderr", "") or "").strip()
-            append_log_note(
-                _log_path,
-                f"  ⚠️  Final run-log delivery did not complete: {_log_exc}"
-                + (f" — {_detail}" if _detail else ""))
-    else:
-        # 2026-12-05 review: a skipped delivery used to leave the file
-        # ending on the DONE banner, indistinguishable from a run that died
-        # mid-delivery. Name the reason instead.
-        _why = ("NHL_NO_PUSH=1" if _env_flag("NHL_NO_PUSH")
-                else "GITHUB_TOKEN absent" if not os.environ.get(
-                    "GITHUB_TOKEN", "").strip()
-                else "no run-log path")
-        append_log_note(_log_path,
-                        f"  📝 Final run-log delivery skipped — {_why}; "
-                        "the file ends at the sync snapshot")
+            print(f"  ⚠️  Final run-log delivery did not complete: {_log_exc}"
+                  + (f" — {_detail}" if _detail else ""))
     return 0
 
 
