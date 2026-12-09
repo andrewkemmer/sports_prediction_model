@@ -46,13 +46,6 @@ EXACT_MASTER_NAMES = frozenset({
     # its name carries no date token so the stale-dateless branch would
     # otherwise prune it (2026-11-16 adoption).
     "nhl_odds_history.csv",
-    # SI model series sidecar — the second clean-F0 TRAINING INPUT, same
-    # contract as the price history above: dateless, cumulative, rewritten by
-    # the Phase 2c refresh. Unregistered it classified "stale" and the
-    # 2026-12-04 run pruned it, which sends the next run's `_refresh_targets`
-    # back to a full 4,676-id repull of the vendor and zeroes b_SI until the
-    # sidecar is level again.
-    "nhl_odds_si_model.csv",
     # Round cursor for the incremental refresh — same reasoning: dateless,
     # cumulative, and losing it would send the next run back to round 1.
     "nhl_odds_rounds.json",

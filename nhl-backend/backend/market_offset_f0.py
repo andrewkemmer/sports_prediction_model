@@ -1,78 +1,24 @@
-"""Clean F0 market offset: ``logit p = m + b_A*(z_A - m) + b_SI*(z_SI - m)``.
+"""Clean D0 market offset: ``logit p = m + b_A*(z_A - m)``.
 
 The de-vigged market logit ``m`` is a fixed offset with coefficient 1 and
-there is NO intercept, so the implied market weight is exactly
-``1 - b_A - b_SI`` and an all-zero coefficient vector reproduces the price
-``p = market`` identically. That is the whole point of the form: the fitted
-coefficients can only respond to model-market DISAGREEMENT.
-
-Why this replaces the raw-logit stack (adopted 2026-12-04)
-----------------------------------------------------------
-The shipped shape ``logit p = m + b0 + b1*z_A + b2*z_SI`` is algebraically
-
-    (1 + b1 + b2)*m + b0 + b1*d_A + b2*d_SI
-
-so b1/b2 double as a rescaling of the market level. The pooled fit put that
-effective coefficient at 1.10 (NHL) and 1.08 (NBA) - far larger than the real
-disagreement signal - which handed a >=1% "edge" to 60% of the NHL slate and
-52% of the NBA slate out of nothing but model-market agreement. Centring the
-features on m leaves the level at exactly 1.
+there is NO intercept, so an all-zero coefficient reproduces the price
+``p = market`` identically. The fitted coefficient can only respond to
+model-market DISAGREEMENT.
 
 Fit
 ---
 Expanding-window folds: fold k is scored with coefficients fitted on folds
-< k only, ridge ``lam_scale / n`` on every coefficient, L-BFGS-B from zero.
-Fold 0 (and any fold with less than ``MIN_TRAIN`` usable rows) publishes the
-market unchanged, so the null is reachable by construction rather than by a
-solver accident.
-
-Both disagreement features are level-neutralised
------------------------------------------------
-``d_A = logit(p_a) - m`` and ``d_SI = logit(p_si) - m`` are each projected off
-the market level on the fold's TRAINING rows (``d ~ a + b*m``; no outcome is
-used) before they enter the design matrix, and the same ``(a, b)`` is stored
-with the coefficients so serving reproduces the fit exactly.
-
-Both columns are shrunken copies of the price on real data: logit(p_si) ~
-0.82*logit(p_market) on the NHL history (corr(m, d_SI) = -0.78), and the
-incumbent blend is shrunk too. Raw, a free coefficient on either column buys
-a market-LEVEL correction -- the same 1+b1+b2 rescaling this form exists to
-remove. Measured on the 2026-12-04 deliveries, the raw form shipped cards at
-logit(p) = 1.049*logit(price) - 0.032 (NBA) and 1.039*logit(price) + 0.006
-(NHL), and the NBA run published b_A = -0.10 with b_SI = -0.085 on a card that
-lost to the price on its own OOF. After this change the card's level is the
-price's, by construction.
-
-Both coefficients are also constrained to be non-negative: a feature that
-anti-predicts publishes as exactly zero instead of being inverted and used to
-fade the model or the vendor. The null (b_A = b_SI = 0, i.e. the price) is
-reachable, which is the whole point of the form.
-
-Rows without a usable price are NaN, never a substituted model number: the
-offset arm already publishes NaN for an unpriced game and this layer keeps
-that contract.
-
-The fold mean is not the served coefficient
-------------------------------------------
-``bA_mean``/``bSI_mean`` average every scored fold with equal weight, and the
-folds are NESTED: a row appears in the training set of every fold after it.
-On the 2026-12-06 NHL run that made the two numbers tell opposite stories.
-The served ``b_SI`` was 0.0000 -- the pooled fit over 4,471 games puts the
-unconstrained optimum at -0.564, so the non-negativity bound is not a solver
-edge case there -- while the fold mean read +0.0411 (40 of 97 folds positive,
-row-weighted +0.0401). The coefficient is simply decaying: +0.103 in 2023
-(24 of 25 folds positive), +0.044 through 2024, then 0.0000 in every fold of
-the 2025 and 2026 seasons. The row-weighted and last-fold companions below
-travel with the mean so it cannot be read as weight the slate uses.
+< k only, ridge ``lam_scale / n``, L-BFGS-B from zero. Fold 0 (and any fold
+with less than ``MIN_TRAIN`` usable rows) publishes the market unchanged.
+The disagreement feature is level-neutralised (``d_A`` projected off the
+market level on the fold's TRAINING rows) and the coefficient is
+constrained to be non-negative.
 """
 from __future__ import annotations
 
 import numpy as np
 from scipy.optimize import minimize
 
-#: Lambda is expressed per game (lam = LAM_SCALE / n_train). 2.0 is the
-#: pre-registered value: all of {0.5, 2, 5}/n tie within 0.0002 log-loss, and
-#: the larger penalty was chosen for coefficient stability, not backtest ROI.
 LAM_SCALE = 2.0
 MIN_TRAIN = 200
 CLIP = 1e-6
@@ -87,28 +33,15 @@ def _sigmoid(z) -> np.ndarray:
     return 1.0 / (1.0 + np.exp(-np.asarray(z, dtype=float)))
 
 
-def _usable_columns(d_a, d_si, mask):
-    """Which disagreement features carry any information in ``mask``.
-
-    A feature with no variation cannot be identified and is dropped rather
-    than shrunk; this is how an absent SI column degrades to clean D0 without
-    a separate code path.
-    """
-    def _spread(x):
-        v = np.asarray(x, float)[mask]
-        v = v[np.isfinite(v)]
-        return float(np.std(v)) if v.size else 0.0
-
-    cols: list[tuple[str, np.ndarray]] = []
-    if _spread(d_a) > 1e-9:
-        cols.append(("A", np.asarray(d_a, float)))
-    if d_si is not None and _spread(d_si) > 1e-9:
-        cols.append(("SI", np.asarray(d_si, float)))
-    return cols
+def _usable_columns(d_a, mask):
+    """Single disagreement feature; dropped when it carries no variation."""
+    v = np.asarray(d_a, float)[np.asarray(mask, bool)]
+    v = v[np.isfinite(v)]
+    if v.size and float(np.std(v)) > 1e-9:
+        return [("A", np.asarray(d_a, float))]
+    return []
 
 
-#: Minimum training rows before a level is projected out. Below this the
-#: two-parameter projection is not identified and the raw feature is used.
 LEVEL_MIN_ROWS = 30
 
 
@@ -160,10 +93,6 @@ def fit(X, y, m, lam_scale: float = LAM_SCALE,
     opts = {"maxiter": 5000, "ftol": 1e-12, "gtol": 1e-8}
     res = minimize(obj, np.zeros(p), method="L-BFGS-B", options=opts,
                    bounds=bounds)
-    # L-BFGS-B can report success=False after a line search that still ended
-    # lower than its start; retrying from the returned point is cheaper than
-    # treating the fold as unpriced (the zero-fallback bug found in
-    # resid_models.fit on NBA fold 43).
     if not res.success:
         res2 = minimize(obj, np.asarray(res.x, float), method="L-BFGS-B",
                         options=opts, bounds=bounds)
@@ -175,13 +104,6 @@ def fit(X, y, m, lam_scale: float = LAM_SCALE,
 
 
 def _fold_trend(by_fold: dict, key: str, prefix: str) -> dict:
-    """Row-weighted and last-fold companions to the unweighted fold mean.
-
-    ``by_fold`` is built in ascending fold order, so its last entry is the
-    most recent window -- the fit closest to what ``final_coefficients``
-    serves from. Neither value is a substitute for the served coefficient;
-    they are there to show when the mean is being carried by small folds.
-    """
     pairs = [(int(c.get("n", 0)), float(c.get(key, 0.0)))
              for c in by_fold.values()]
     total = sum(n for n, _ in pairs)
@@ -195,37 +117,21 @@ def _coef(v, names, lam_scale: float, n: int,
     by = {name: float(x) for name, x in zip(names, np.asarray(v, float))}
     levels = levels or {}
     a_a, a_b = levels.get("A", (0.0, 0.0))
-    s_a, s_b = levels.get("SI", (0.0, 0.0))
     return {"bA": by.get("A", 0.0),
-            "bSI": by.get("SI", 0.0),
-            "si_used": "SI" in by,
             "lam_scale": float(lam_scale),
             "n": int(n),
-            # logit(p_x) = a + (1 + b)*m + residual: the residual is the
-            # feature and (1 + b) is that column's scale against the price
-            # (0.82 for SI on the 2026-12-04 NHL history). Stored so serving
-            # applies exactly the transform the fold was fitted with.
             "a_level_a": float(a_a),
-            "a_level_b": float(a_b),
-            "si_level_a": float(s_a),
-            "si_level_b": float(s_b)}
+            "a_level_b": float(a_b)}
 
 
-def walk_forward(fold_id, y, p_a, p_market, *, p_si=None,
+def walk_forward(fold_id, y, p_a, p_market,
                  lam_scale: float = LAM_SCALE,
                  min_train: int = MIN_TRAIN) -> tuple[np.ndarray, dict]:
-    """Causal OOF probabilities for the clean-F0 stack.
-
-    ``p_a`` is the incumbent (the arm currently served), ``p_market`` the
-    de-vigged price and ``p_si`` the optional vendor model. Returns
-    ``(p_f0, diagnostics)`` with ``p_f0`` aligned to the input rows.
-    """
+    """Causal OOF probabilities for the clean-D0 stack."""
     fold_id = np.asarray(fold_id)
     y = np.asarray(y, dtype=float)
     p_market = np.asarray(p_market, dtype=float)
     p_a = np.asarray(p_a, dtype=float)
-    if p_si is not None:
-        p_si = np.asarray(p_si, dtype=float)
     n = len(y)
     for name, arr in (("fold_id", fold_id), ("p_market", p_market),
                       ("p_a", p_a)):
@@ -234,12 +140,8 @@ def walk_forward(fold_id, y, p_a, p_market, *, p_si=None,
 
     m = _logit(p_market)
     d_a = _logit(p_a) - m
-    d_si = None if p_si is None else (_logit(p_si) - m)
     ok = (np.isfinite(m) & np.isfinite(d_a)
           & np.isfinite(p_market) & np.isfinite(p_a))
-
-    # Default everywhere: the market, exactly. Rows that are never scored
-    # keep this value, which is the published null rather than a guess.
     p_out = np.where(ok, p_market, np.nan)
 
     by_fold: dict[int, dict] = {}
@@ -253,10 +155,8 @@ def walk_forward(fold_id, y, p_a, p_market, *, p_si=None,
             fallback.append(int(k))
             continue
         _la = _level_fit(m, d_a, tr)
-        _ls = _level_fit(m, d_si, tr)
         d_a_f = _level_resid(m, d_a, *_la)
-        d_si_f = None if d_si is None else _level_resid(m, d_si, *_ls)
-        cols = _usable_columns(d_a_f, d_si_f, tr)
+        cols = _usable_columns(d_a_f, tr)
         if not cols:
             fallback.append(int(k))
             continue
@@ -266,7 +166,7 @@ def walk_forward(fold_id, y, p_a, p_market, *, p_si=None,
         v = fit(Xtr, y[tr], m[tr], lam_scale, bounds=_bounds(names))
         p_out[te] = _sigmoid(m[te] + Xte @ v)
         by_fold[int(k)] = _coef(v, names, lam_scale, int(tr.sum()),
-                                {"A": _la, "SI": _ls})
+                                {"A": _la})
 
     diag = {
         "form": "clean_f0",
@@ -275,32 +175,12 @@ def walk_forward(fold_id, y, p_a, p_market, *, p_si=None,
         "folds_scored": len(by_fold),
         "fallback_folds": fallback,
         "bA_mean": float(np.mean([c["bA"] for c in by_fold.values()])) if by_fold else 0.0,
-        "bSI_mean": float(np.mean([c["bSI"] for c in by_fold.values()])) if by_fold else 0.0,
-        # The unweighted means above count a 250-row fold like a 4,000-row
-        # one, and every fold sees rows an earlier one already trained on.
-        # NHL 2026-12-06: mean +0.0411, row-weighted +0.0401, last fold
-        # +0.0000, while the fit that serves the slate was -0.564 and pinned
-        # at 0. The companions travel with the mean so the run log can say
-        # which is which.
         **_fold_trend(by_fold, "bA", "bA"),
-        **_fold_trend(by_fold, "bSI", "bSI"),
-        "si_folds_earning": int(sum(1 for c in by_fold.values()
-                                    if c["si_used"] and c["bSI"] > 0.0)),
-        "si_used": bool(any(c["si_used"] for c in by_fold.values())),
-        "si_scale_mean": (float(np.mean([1.0 + c["si_level_b"]
-                                         for c in by_fold.values()]))
-                          if by_fold else 1.0),
-        "si_pinned_folds": int(sum(1 for c in by_fold.values()
-                                   if c["si_used"] and c["bSI"] <= 0.0)),
         "a_level_mean": (float(np.mean([1.0 + c["a_level_b"]
                                         for c in by_fold.values()]))
                          if by_fold else 1.0),
         "a_pinned_folds": int(sum(1 for c in by_fold.values() if c["bA"] <= 0.0)),
     }
-    # Is the served card earning its place? Compared on the population the
-    # walk actually scores, against its own null (the price). A card that
-    # loses to the price is reported, not hidden -- the 2026-12-04 NBA run
-    # shipped one (0.58491 vs 0.58233) with both coefficients negative.
     _eval = np.isfinite(y) & np.isfinite(p_out)
     if int(_eval.sum()) >= 2 and np.unique(y[_eval]).size > 1:
         _ye = y[_eval]
@@ -317,7 +197,7 @@ def walk_forward(fold_id, y, p_a, p_market, *, p_si=None,
     return p_out, diag
 
 
-def final_coefficients(y, p_a, p_market, *, p_si=None,
+def final_coefficients(y, p_a, p_market,
                        lam_scale: float = LAM_SCALE) -> dict:
     """Coefficients for an unpriced future slate: every usable row is history."""
     y = np.asarray(y, dtype=float)
@@ -325,17 +205,14 @@ def final_coefficients(y, p_a, p_market, *, p_si=None,
     p_a = np.asarray(p_a, dtype=float)
     m = _logit(p_market)
     d_a = _logit(p_a) - m
-    d_si = None if p_si is None else (_logit(p_si) - m)
     ok = (np.isfinite(m) & np.isfinite(d_a) & np.isfinite(y)
           & np.isfinite(p_market) & np.isfinite(p_a))
     _la = _level_fit(m, d_a, ok)
-    _ls = _level_fit(m, d_si, ok)
-    _levels = {"A": _la, "SI": _ls}
+    _levels = {"A": _la}
     if int(ok.sum()) < 10:
         return _coef(np.zeros(0), [], lam_scale, int(ok.sum()), _levels)
     d_a_f = _level_resid(m, d_a, *_la)
-    d_si_f = None if d_si is None else _level_resid(m, d_si, *_ls)
-    cols = _usable_columns(d_a_f, d_si_f, ok)
+    cols = _usable_columns(d_a_f, ok)
     if not cols:
         return _coef(np.zeros(0), [], lam_scale, int(ok.sum()), _levels)
     names = [name for name, _ in cols]
@@ -344,23 +221,14 @@ def final_coefficients(y, p_a, p_market, *, p_si=None,
     return _coef(v, names, lam_scale, int(ok.sum()), _levels)
 
 
-def apply(m_logit, p_a, coef: dict, p_si=None) -> np.ndarray:
+def apply(m_logit, p_a, coef: dict) -> np.ndarray:
     """Score the stack on new rows. ``m_logit`` is the de-vigged logit."""
     m = np.asarray(m_logit, dtype=float)
     p_a = np.asarray(p_a, dtype=float)
-    # Same level removal the fold applied, with the coefficients it stored.
     d_a = _level_resid(m, _logit(p_a) - m,
                        float(coef.get("a_level_a", 0.0) or 0.0),
                        float(coef.get("a_level_b", 0.0) or 0.0))
     z = m + float(coef.get("bA", 0.0)) * d_a
-    if coef.get("si_used") and p_si is not None:
-        # A row without a vendor number carries no disagreement at all (a NaN
-        # here would blank an otherwise priced game).
-        d_si = _level_resid(m, _logit(p_si) - m,
-                            float(coef.get("si_level_a", 0.0) or 0.0),
-                            float(coef.get("si_level_b", 0.0) or 0.0))
-        d_si = np.where(np.isfinite(d_si), d_si, 0.0)
-        z = z + float(coef.get("bSI", 0.0)) * d_si
     p = _sigmoid(z)
     bad = ~(np.isfinite(m) & np.isfinite(p_a))
     p = np.asarray(p, dtype=float)

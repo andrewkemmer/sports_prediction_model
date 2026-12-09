@@ -19,11 +19,6 @@ EXACT_MASTER_NAMES = frozenset({
     # Maintained in place by Phase 2 (odds_history.refresh); the pruner must
     # treat it as a master file, never as dated residue.
     "nba_odds_history.csv", "nba_odds_rounds.json",
-    # SI model series sidecar — the clean-F0 training input beside the price
-    # history, refreshed every run by Phase 2c. Dateless and cumulative, so
-    # unregistered it classifies "stale" and the pruner eats it (the
-    # 2026-12-04 NHL run did exactly that), forcing a full re-fetch next run.
-    "nba_odds_si_model.csv",
     # Rolling master run log (run_log_tee.py): overwritten in place by every
     # pipeline run, so the publish phase always stages it — but the dateless
     # name would otherwise read as stale to _prune on any run that did not

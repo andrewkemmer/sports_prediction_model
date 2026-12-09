@@ -58,17 +58,6 @@ except ImportError:
     import retention_policy
     import serving
 
-# Stats Insider model series (repo-root module, shared with the harness).
-# The SI probability is an ADDITIONAL offset input -- the price stays at
-# coefficient 1 inside F0. An absent module means the pipeline behaves
-# exactly as it did before this adoption.
-try:
-    _ROOT_DIR = Path(__file__).resolve().parents[2]
-    if str(_ROOT_DIR) not in sys.path:
-        sys.path.insert(0, str(_ROOT_DIR))
-    import si_model_odds as _si_odds
-except Exception:  # noqa: BLE001
-    _si_odds = None
 
 logger = logging.getLogger("nba_master_pipeline")
 
@@ -87,273 +76,40 @@ def _round_or_none(v, ndigits: int = 6):
 
 
 def _f0_fold_evidence(coef: dict, diag: dict) -> str:
-    """The fold evidence behind the clean-F0 coefficients that serve.
+    """The fold evidence behind the clean-F0 coefficient that serves.
 
-    The served coefficients are ONE pooled fit over the whole decided
-    history; ``bA_mean``/``bSI_mean`` come from expanding windows that start
+    The served coefficient is ONE pooled fit over the whole decided
+    history; ``bA_mean`` comes from expanding windows that start
     at ``MIN_TRAIN`` rows and are averaged with equal weight. The two can
-    disagree hard, and the mean is the one that flatters: the 2026-12-06 NBA
-    run served ``b_SI`` = 0.0000 while 85 of 87 folds put positive weight on
-    the vendor, because the coefficient decays with history -- +0.37 in early
-    2024, ~+0.14 through 2025, +0.05 in spring 2026, 0.0000 in the last two
-    windows -- and the unconstrained pooled fit lands at -0.051. Printing the
-    row-weighted and last-fold numbers beside the mean is what stops "the
-    folds earned weight" from being read as "the slate uses it".
+    disagree, and the mean is the one that flatters. Printing the
+    row-weighted and last-fold numbers beside the mean is what stops the
+    fold mean from being read as the weight the slate uses.
     """
     scored = int(diag.get("folds_scored", 0))
-    if coef.get("si_used"):
-        si_bits = ("b_SI %+.4f served, %+.4f mean / %+.4f row-weighted / "
-                   "%+.4f last fold, pinned in %d/%d fold(s)"
-                   % (float(coef.get("bSI", 0.0)),
-                      float(diag.get("bSI_mean", 0.0)),
-                      float(diag.get("bSI_row_weighted", 0.0)),
-                      float(diag.get("bSI_last_fold", 0.0)),
-                      int(diag.get("si_pinned_folds", 0)), scored))
-    else:
-        si_bits = "no vendor term identified"
     return ("market offset folds: b_A %+.4f served, %+.4f mean / %+.4f "
-            "row-weighted / %+.4f last fold, pinned in %d/%d fold(s); %s"
+            "row-weighted / %+.4f last fold, pinned in %d/%d fold(s)"
             % (float(coef.get("bA", 0.0)),
                float(diag.get("bA_mean", 0.0)),
                float(diag.get("bA_row_weighted", 0.0)),
                float(diag.get("bA_last_fold", 0.0)),
-               int(diag.get("a_pinned_folds", 0)), scored, si_bits))
+               int(diag.get("a_pinned_folds", 0)), scored))
 
 
 def _f0_serving_note(coef: dict) -> str | None:
     """Say it plainly when the served card IS the de-vigged price.
 
-    Every coefficient on the non-negativity bound means ``apply`` returns
+    A zero coefficient means ``apply`` returns
     ``sigmoid(m)`` -- the price -- on every priced game. That is a legitimate
-    outcome of the form, but it cannot be read off "b_A +0.0000, b_SI
-    +0.0000": the model and the vendor still ran and contributed nothing to
-    the board. Returns None when any term carries weight.
+    outcome of the form. Returns None when the term carries weight.
     """
     b_a = float(coef.get("bA", 0.0) or 0.0)
-    b_si = float(coef.get("bSI", 0.0) or 0.0)
-    if b_a > 0.0 or (coef.get("si_used") and b_si > 0.0):
+    if b_a > 0.0:
         return None
-    terms = ("b_A and b_SI are both 0.0000" if coef.get("si_used")
-             else "b_A is 0.0000 and no vendor term was identified")
-    return ("market offset serving: %s, so the offset arm returns the "
-            "de-vigged price unchanged on every priced game - this slate's "
-            "moneyline carries no model or vendor weight" % terms)
+    return ("market offset serving: b_A is 0.0000, so the offset arm returns "
+            "the de-vigged price unchanged on every priced game - this slate's "
+            "moneyline carries no model weight")
 
 
-def _distill_metrics(frame: pd.DataFrame, p_col: str) -> dict:
-    """Hard-outcome metrics for one arm, pooled grading rows + last season."""
-    out = {"pooled": {}, "last_season": {}}
-    if frame is None or not len(frame) or p_col not in frame.columns:
-        return out
-    grades = (frame["grades_pooled"].astype(bool)
-              if "grades_pooled" in frame.columns
-              else pd.Series(True, index=frame.index))
-    graded = frame[grades]
-    out["pooled"] = evaluation.binary_metrics(
-        pd.to_numeric(graded[p_col], errors="coerce").to_numpy(float),
-        pd.to_numeric(graded["home_win"], errors="coerce").to_numpy(float))
-    if "season" in graded.columns and graded["season"].notna().any():
-        last = graded[graded["season"] == graded["season"].max()]
-        out["last_season"] = evaluation.binary_metrics(
-            pd.to_numeric(last[p_col], errors="coerce").to_numpy(float),
-            pd.to_numeric(last["home_win"], errors="coerce").to_numpy(float))
-    return out
-
-
-def _run_distillation_backtest(ml_oof: pd.DataFrame, game_df: pd.DataFrame,
-                               fold_list) -> dict:
-    """Teacher-student backtest, graded on HARD outcomes only.
-
-    Arms: incumbent standalone (re-walked here so the baseline shares the
-    teacher's folds), teacher raw vs teacher Platt (adjustment 3), student
-    at each alpha on the env grid, market price, and the served stack
-    (offset + clean F0, i.e. ``p_ensemble`` as left by the F0 layer). The
-    incumbent re-walk is skipped when a cached column is present - it is
-    not, so the walk runs; alpha=0 in the grid doubles as its check.
-
-    Gate (approved plan section 7): the best student must beat the
-    incumbent on pooled grading logloss AND on the last season, with ECE
-    no worse than incumbent + 0.005. Returns the info dict persisted to
-    ``fold_info["distillation"]`` plus the chosen alpha and teacher map.
-    """
-    teacher_by_game = {}
-    for gid, p in zip(ml_oof["game_id"].astype(str),
-                      pd.to_numeric(ml_oof["p_teacher_oof"],
-                                    errors="coerce")):
-        if np.isfinite(p):
-            teacher_by_game[gid] = float(p)
-    arms: dict[str, dict] = {}
-    arms["teacher_platt"] = _distill_metrics(ml_oof, "p_teacher_oof")
-    arms["teacher_raw"] = _distill_metrics(ml_oof, "p_teacher_oof_raw")
-    arms["served_stack_f0"] = _distill_metrics(ml_oof, "p_ensemble")
-    if "market_p_home" in ml_oof.columns:
-        arms["market"] = _distill_metrics(ml_oof, "market_p_home")
-    # Incumbent baseline: standalone walk on the same folds.
-    inc_frame = None
-    try:
-        inc = ml_mod.walk_forward_oof(game_df, fold_list=fold_list,
-                                      arm="incumbent", progress_every=0)
-        inc_frame = _merge_oof_metadata(inc["oof"], game_df)
-        arms["incumbent"] = _distill_metrics(inc_frame,
-                                             "p_ensemble_calibrated")
-        arms["incumbent_raw"] = _distill_metrics(inc_frame, "p_ensemble")
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("distillation: incumbent re-walk failed: %s", exc)
-    alphas_env = os.environ.get("NBA_DISTILL_ALPHAS", "").strip()
-    if alphas_env:
-        try:
-            alphas = [float(v) for v in alphas_env.split(",") if v.strip()]
-        except ValueError:
-            logger.warning("NBA_DISTILL_ALPHAS %r unparseable; using the "
-                           "config grid", alphas_env)
-            alphas = list(config.DISTILL_ALPHAS)
-    else:
-        alphas = list(config.DISTILL_ALPHAS)
-    student_frames: dict[float, pd.DataFrame] = {}
-    for alpha in alphas:
-        try:
-            stu = ml_mod.walk_forward_student(
-                game_df, teacher_by_game, alpha,
-                fold_list=fold_list, progress_every=0)
-            stu_oof = _merge_oof_metadata(stu["oof"], game_df)
-            student_frames[alpha] = stu_oof
-            arms[f"student_alpha_{alpha:.2f}"] = _distill_metrics(
-                stu_oof, "p_ensemble_calibrated")
-            arms[f"student_alpha_{alpha:.2f}_raw"] = _distill_metrics(
-                stu_oof, "p_ensemble")
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("distillation: student alpha=%s failed: %s",
-                           alpha, exc)
-    # Plumbing check (adjustment 4): alpha=0 must reproduce the incumbent.
-    plumbing_max_dev = None
-    if inc_frame is not None and 0.0 in student_frames:
-        merged = inc_frame[["game_id", "p_ensemble"]].merge(
-            student_frames[0.0][["game_id", "p_ensemble"]],
-            on="game_id", suffixes=("_incumbent", "_student0"))
-        dev = (merged["p_ensemble_incumbent"]
-               - merged["p_ensemble_student0"]).abs()
-        plumbing_max_dev = _round_or_none(dev.max())
-    inc_pool = arms.get("incumbent", {}).get("pooled", {})
-    inc_ll = inc_pool.get("logloss", np.nan)
-    inc_ece = inc_pool.get("ece", np.nan)
-    inc_last_ll = arms.get("incumbent", {}).get("last_season", {}).get(
-        "logloss", np.nan)
-    best_alpha = None
-    best_ll = np.inf
-    for alpha in alphas:
-        ll = arms.get(f"student_alpha_{alpha:.2f}", {}).get("pooled", {}).get(
-            "logloss", np.nan)
-        if np.isfinite(ll) and ll < best_ll:
-            best_ll = ll
-            best_alpha = alpha
-    gate_pass = False
-    gate_reasons = []
-    if best_alpha is None:
-        gate_reasons.append("no student alpha produced a walk")
-    elif not np.isfinite(inc_ll):
-        gate_reasons.append("incumbent baseline unavailable")
-    else:
-        best = arms[f"student_alpha_{best_alpha:.2f}"]
-        pooled_ok = best["pooled"].get("logloss", np.nan) < inc_ll
-        last_ok = best.get("last_season", {}).get("logloss", np.nan) < inc_last_ll
-        ece_ok = best["pooled"].get("ece", np.nan) <= inc_ece + 0.005
-        gate_reasons.append(f"pooled logloss {best['pooled'].get('logloss')} "
-                            f"vs incumbent {inc_ll}: {'pass' if pooled_ok else 'fail'}")
-        gate_reasons.append(f"last-season logloss "
-                            f"{best.get('last_season', {}).get('logloss')} "
-                            f"vs incumbent {inc_last_ll}: "
-                            f"{'pass' if last_ok else 'fail'}")
-        gate_reasons.append(f"pooled ECE {best['pooled'].get('ece')} "
-                            f"vs incumbent {inc_ece} (+0.005 tol): "
-                            f"{'pass' if ece_ok else 'fail'}")
-        gate_pass = bool(pooled_ok and last_ok and ece_ok)
-    info = {
-        "enabled": True,
-        "teacher": "offset_arm_ensemble_oof",
-        "alphas": alphas,
-        "arms": arms,
-        "plumbing_alpha0_max_dev": plumbing_max_dev,
-        "best_alpha": best_alpha,
-        "gate_pass": gate_pass,
-        "gate_reasons": gate_reasons,
-        "teacher_rows": int(len(teacher_by_game)),
-    }
-    student_weights = None
-    if gate_pass and best_alpha in student_frames:
-        # Re-earn the serving blend on the chosen alpha's student OOF.
-        stu_oof = student_frames[best_alpha]
-        grades = (stu_oof["grades_pooled"].astype(bool)
-                  if "grades_pooled" in stu_oof.columns
-                  else pd.Series(True, index=stu_oof.index))
-        members = {n: pd.to_numeric(stu_oof[f"p_{n}"], errors="coerce")
-                   .to_numpy(float)[grades.to_numpy(bool)].tolist()
-                   for n in config.ENSEMBLE_MEMBERS
-                   if f"p_{n}" in stu_oof.columns}
-        student_weights = ml_mod.compute_adaptive_weights(
-            members,
-            pd.to_numeric(stu_oof["home_win"], errors="coerce")
-            .to_numpy(float)[grades.to_numpy(bool)])
-    return {"info": info, "gate_pass": gate_pass,
-            "alpha": best_alpha if gate_pass else None,
-            "student_weights": student_weights,
-            "teacher_by_game": teacher_by_game}
-
-
-def _fit_serving_student(game_df: pd.DataFrame, teacher_by_game: dict,
-                         alpha: float):
-    """Fit the serving student on soft targets; refit its own Platt map.
-
-    The final student trains on every labeled row: rows with a teacher
-    score take the soft blend, the rest (no price / warm-up) take the
-    hard outcome. Its Platt map is fitted on the student WALK's OOF
-    scores vs hard outcomes - never carried over from the teacher.
-    """
-    frame = folds_mod.canonical_sort(game_df)
-    y_hard = ml_mod._binary_labels(frame).to_numpy(float)
-    p_teach = pd.to_numeric(frame["game_id"].astype(str).map(teacher_by_game),
-                            errors="coerce").to_numpy(float)
-    frame = frame.assign(
-        y_student=ml_mod.blend_soft_targets(y_hard, p_teach, alpha))
-    models, _ = ml_mod.fit_final_models(frame, student_target_col="y_student")
-    oof = ml_mod.walk_forward_student(game_df, teacher_by_game, alpha,
-                                      progress_every=0)["oof"]
-    grades = (oof["grades_pooled"].astype(bool).to_numpy()
-              if "grades_pooled" in oof.columns
-              else np.ones(len(oof), bool))
-    platt, _gate = ml_mod.gated_calibrator(
-        oof["p_ensemble"].to_numpy(float),
-        oof["home_win"].to_numpy(float), grades)
-    return models, platt
-
-
-def _attach_si(frame: pd.DataFrame, sport: str = "nba"):
-    """``frame`` with the SI model probability attached, or None.
-
-    ``attach_si_and_market`` joins on (away, home, ET-normalised date) and
-    refuses ambiguous pairs, so the row count and order survive; a caller
-    may therefore read ``si_p_home`` positionally. It also recomputes
-    ``market_p_home``, which this pipeline already has -- only the SI column
-    is consumed here.
-    """
-    if _si_odds is None or frame is None or not len(frame):
-        return None
-    date_col = next((c for c in ("gameday", "date", "target_date")
-                     if c in frame.columns), None)
-    if date_col is None or "game_id" not in frame.columns:
-        return None
-    try:
-        out, _cov = _si_odds.attach_si_and_market(frame, sport,
-                                                  date_col=date_col)
-    except Exception as _exc:  # noqa: BLE001
-        logger.warning("SI model: attach failed, continuing without it: %s",
-                       _exc)
-        return None
-    if out is None or len(out) != len(frame) or "si_p_home" not in out.columns:
-        return None
-    logger.info("SI model: %d/%d game(s) carry an SI probability (%.1f%%)",
-                int(pd.to_numeric(out["si_p_home"], errors="coerce").notna().sum()),
-                len(out), 100 * float(_cov.get("si", 0.0)))
-    return out
 # ``stream=sys.stdout``, matching MLB's ``master_pipeline``. Not a style
 # choice: a log stream a host may drop is how a run ends up silent while it
 # works, and the run this was written for produced no visible output for ten
@@ -2375,40 +2131,6 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
             logger.info("market offset: TAB priced %d/%d (%.1f%%)",
                         int(game_df["market_p_home"].notna().sum()),
                         len(game_df), 100 * _mkt_cov)
-            # ── SI model refresh (2026-12-04) ───────────────────────────
-            # Same clock as the price refresh above: one ``/pre`` per id
-            # that is missing, model-less, or behind the production line,
-            # merged keep-newest into the SI sidecar. Incremental by
-            # construction, so a run with nothing to heal costs nothing. A
-            # failure leaves the stored sidecar in place and never fails
-            # the run.
-            if (_si_odds is not None and not skip_pull
-                    and os.environ.get("NBA_SI_REFRESH", "1").strip().lower()
-                    not in ("0", "false", "no", "off")):
-                try:
-                    _si_sum = _si_odds.refresh_from_base("nba")
-                    logger.info(
-                        "SI model refresh: %d target(s), fetched %d, added "
-                        "%d, updated %d (sidecar %d row(s))",
-                        _si_sum["targets"], _si_sum["fetched"],
-                        _si_sum["added"], _si_sum["updated"],
-                        _si_sum["side_rows"])
-                except Exception as _si_exc:  # noqa: BLE001
-                    logger.warning("SI model refresh failed, keeping the "
-                                   "stored sidecar: %s", _si_exc)
-        # Materialise the series onto the history file's own columns (no
-        # network): the price refresh appends rows with those columns blank,
-        # and the file is what the analysis/parquet view reads.
-        if (_si_odds is not None
-                and os.environ.get("NBA_SI_MODEL", "1").strip().lower()
-                not in ("0", "false", "no", "off")):
-            try:
-                _sy = _si_odds.sync_from_sidecar("nba")
-                logger.info("SI model: history file carries the series on "
-                            "%d row(s) (%d updated, %d newly filled)",
-                            _sy["rows"], _sy["updated"], _sy["new"])
-            except Exception as _sy_exc:  # noqa: BLE001
-                logger.warning("SI model: history sync failed: %s", _sy_exc)
         ml = ml_mod.walk_forward_oof(
             game_df, fold_list=fold_list,
             arm="offset" if _market_col else "incumbent",
@@ -2419,40 +2141,11 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
         ml_oof = _merge_oof_metadata(ml["oof"], game_df)
         if not len(ml_oof):
             raise RuntimeError("NBA moneyline walk-forward produced no OOF rows")
-        # ── Distillation teacher capture (approved 2026-12-09) ──────────
-        # Candidate A: the offset-arm ensemble OOF (m + f(x), Platt applied
-        # prequentially inside the walk), copied BEFORE the clean-F0 layer
-        # overwrites p_ensemble below. p_teacher_oof_raw keeps the
-        # pre-Platt blend so the backtest can score teacher-with-Platt vs
-        # teacher-without (adjustment 3) and the student targets can be
-        # built from either.
-        ml_oof["p_teacher_oof"] = ml_oof["p_ensemble_calibrated"] \
-            if "p_ensemble_calibrated" in ml_oof else ml_oof["p_ensemble"]
-        ml_oof["p_teacher_oof_raw"] = ml_oof["p_ensemble"]
-        _distill_on = os.environ.get("NBA_DISTILL", "0").strip().lower() \
-            not in ("0", "false", "no", "off")
-        _distill_result = None
-        _student_models = None
-        _student_platt = None
-        if _distill_on and _market_col:
-            _distill_result = _run_distillation_backtest(
-                ml_oof, game_df, fold_list)
-            fold_info["distillation"] = _distill_result["info"]
-            logger.info("distillation backtest: %s", _distill_result["info"])
-            if _distill_result["gate_pass"]:
-                _student_models, _student_platt = _fit_serving_student(
-                    game_df, _distill_result["teacher_by_game"],
-                    _distill_result["alpha"])
-                logger.info(
-                    "distillation gate PASSED (alpha %.2f): the slate will "
-                    "be served by the standalone student - no live price, "
-                    "no F0, no SI at inference",
-                    _distill_result["alpha"])
         # ── Clean F0 (adopted 2026-12-04) ────────────────────────────────
         # Runs BEFORE the Platt map so the calibrator is fitted on the model
         # that actually serves. The market enters at exactly 1 with no
         # intercept; the raw-logit stack this replaces ran an effective
-        # market coefficient of (1+b1+b2) = 1.08 here and handed a >=1% edge
+        # market coefficient of (1+b1) = 1.08 here and handed a >=1% edge
         # to 52% of the slate out of agreement alone.
         if _market_col and _offset_form != "raw" and \
                 {"fold_id", "p_ensemble", "home_win"} <= set(ml_oof.columns):
@@ -2467,90 +2160,28 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
                 raise RuntimeError(
                     f"clean F0: market join coverage {_cov:.1%} is below 50% "
                     "- refusing to fit the offset on unjoined prices")
-            # ── SI model probability (Stats Insider) ────────────────────
-            # Additional F0 input: b_SI is earned on top of a price held at
-            # exactly 1. Below the coverage floor the term is dropped rather
-            # than fitted on a partly-joined column -- F0 masks rows on the
-            # SI series, so a thin join would fit and score on two
-            # different populations. NBA_SI_MODEL=0 reproduces the
-            # price-only fit.
-            _psi = None
-            _si_cov = 0.0
-            if (_si_odds is not None
-                    and os.environ.get("NBA_SI_MODEL", "1").strip().lower()
-                    not in ("0", "false", "no", "off")):
-                _sg = _attach_si(game_df)
-                if _sg is not None:
-                    _psi = pd.to_numeric(
-                        ml_oof[["game_id"]].merge(
-                            _sg[["game_id", "si_p_home"]].drop_duplicates(
-                                "game_id"),
-                            on="game_id", how="left")["si_p_home"],
-                        errors="coerce").to_numpy(float)
-                    _si_cov = (float(np.isfinite(_psi).mean())
-                               if len(_psi) else 0.0)
-                    _si_floor = float(os.environ.get(
-                        "NBA_SI_MIN_COVERAGE", "0.90"))
-                    if _si_cov < _si_floor:
-                        logger.warning(
-                            "SI model: %.1f%% of OOF rows joined an SI "
-                            "probability (floor %.0f%%) - fitting b_A only",
-                            100 * _si_cov, 100 * _si_floor)
-                        _psi = None
-                    else:
-                        # F0's usable-row mask tests the price and the model,
-                        # not the SI series, so a NaN would enter the design
-                        # matrix and poison the fold fit. A game with no
-                        # vendor number contributes EXACTLY zero disagreement
-                        # (d_SI = 0) instead: the fit population stays the
-                        # one the price-only run used, and the row cannot
-                        # blank its own probability.
-                        _miss_si = ~np.isfinite(_psi)
-                        if _miss_si.any():
-                            _psi[_miss_si] = _pm[_miss_si]
-                        logger.info(
-                            "SI model: %.1f%% of OOF rows joined an SI "
-                            "probability (%d row(s) treated as zero "
-                            "disagreement)", 100 * _si_cov, int(_miss_si.sum()))
             _p_f0, _f0_diag = _f0_mod.walk_forward(
                 ml_oof["fold_id"].to_numpy(),
                 ml_oof["home_win"].to_numpy(float),
-                ml_oof["p_ensemble"].to_numpy(float), _pm, p_si=_psi)
+                ml_oof["p_ensemble"].to_numpy(float), _pm)
             ml_oof["p_ensemble_raw_offset"] = ml_oof["p_ensemble"]
             ml_oof["p_ensemble"] = _p_f0
             f0_coef = _f0_mod.final_coefficients(
                 ml_oof["home_win"].to_numpy(float),
-                ml_oof["p_ensemble_raw_offset"].to_numpy(float), _pm,
-                p_si=_psi)
+                ml_oof["p_ensemble_raw_offset"].to_numpy(float), _pm)
             fold_info["market_offset_f0"] = {
                 "form": "clean_f0", **f0_coef,
-                "si_coverage": round(float(_si_cov), 4),
                 "folds_scored": _f0_diag["folds_scored"],
                 "fallback_folds": _f0_diag["fallback_folds"],
                 "bA_mean": _f0_diag["bA_mean"],
-                "bSI_mean": _f0_diag["bSI_mean"],
                 # The served coefficient is a pooled fit; these say how far
                 # the fold population that produced the mean actually sits
-                # from it (NBA 2026-12-06: +0.1409 mean, +0.0999 weighted,
-                # +0.0000 last fold, -0.051 unconstrained pooled).
+                # from it.
                 "bA_row_weighted": round(float(
                     _f0_diag.get("bA_row_weighted", 0.0)), 6),
                 "bA_last_fold": round(float(
                     _f0_diag.get("bA_last_fold", 0.0)), 6),
-                "bSI_row_weighted": round(float(
-                    _f0_diag.get("bSI_row_weighted", 0.0)), 6),
-                "bSI_last_fold": round(float(
-                    _f0_diag.get("bSI_last_fold", 0.0)), 6),
-                "si_folds_earning": int(_f0_diag.get("si_folds_earning", 0)),
-                "served_card_is_price": bool(
-                    f0_coef["bA"] <= 0.0
-                    and (not f0_coef.get("si_used")
-                         or f0_coef["bSI"] <= 0.0)),
-                # Vendor scale against the price (1.0 = same spread) and the
-                # folds where b_SI was pinned at 0 because the vendor
-                # disagreement anti-predicted (NHL 2026-12-04 review).
-                "si_scale": round(float(_f0_diag.get("si_scale_mean", 1.0)), 4),
-                "si_pinned_folds": int(_f0_diag.get("si_pinned_folds", 0)),
+                "served_card_is_price": bool(f0_coef["bA"] <= 0.0),
                 "a_scale": round(float(_f0_diag.get("a_level_mean", 1.0)), 4),
                 "a_pinned_folds": int(_f0_diag.get("a_pinned_folds", 0)),
                 "card_logloss": _round_or_none(_f0_diag.get("card_logloss")),
@@ -2564,30 +2195,22 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
                 logger.warning(
                     "clean F0: the walk-forward card is WORSE than the price "
                     "on its own OOF (logloss %.5f vs %.5f, %+.5f) - the "
-                    "folds' disagreement weight does not pay for itself; the "
-                    "slate is served by the pooled fit (b_A %+.4f, b_SI %+.4f), "
+                    "fold's disagreement weight does not pay for itself; the "
+                    "slate is served by the pooled fit (b_A %+.4f), "
                     "not by the fold mean",
                     _f0_diag["card_logloss"], _f0_diag["price_logloss"],
-                    _f0_diag["vs_price"], f0_coef["bA"], f0_coef["bSI"])
+                    _f0_diag["vs_price"], f0_coef["bA"])
             logger.info(
-                "market offset form: clean F0 (b_A %+.4f%s, b_SI %+.4f%s, "
-                "%d folds scored, %d fell back to the price; SI scale %.3f; "
+                "market offset form: clean F0 (b_A %+.4f%s, "
+                "%d folds scored, %d fell back to the price; "
                 "OOF card %.5f vs price %.5f (%+.5f); raw stack kept as "
                 "p_ensemble_raw_offset)",
                 f0_coef["bA"],
-                # Why the bound was hit is the FOLDS line's job, below. This
-                # line used to say "anti-predicts" for both terms, which the
-                # 2026-12-06 NBA run contradicted on the vendor side: 85 of
-                # 87 folds put positive weight on SI while the pooled fit
-                # served zero. State the mechanism, not the inference.
+                # Why the bound was hit is the FOLDS line's job, below.
+                # State the mechanism, not the inference.
                 " pinned at 0 (the non-negativity bound)"
                 if f0_coef["bA"] <= 0.0 else "",
-                f0_coef["bSI"],
-                " pinned at 0 (the non-negativity bound)"
-                if f0_coef.get("si_used") and f0_coef["bSI"] <= 0.0
-                else ("" if f0_coef.get("si_used") else " (not identified)"),
                 _f0_diag["folds_scored"], len(_f0_diag["fallback_folds"]),
-                float(_f0_diag.get("si_scale_mean", 1.0)),
                 float(_f0_diag.get("card_logloss", float("nan"))),
                 float(_f0_diag.get("price_logloss", float("nan"))),
                 float(_f0_diag.get("vs_price", float("nan"))))
@@ -2692,15 +2315,8 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
         _step("walk-forward", f"{len(ml_oof)} out-of-fold rows over "
                               f"{len(fold_list)} folds")
 
-        if _student_models is not None:
-            # Distillation serving (gate passed): the standalone student
-            # scores the slate from features alone. ``final_models`` below
-            # is only the fallback the quote-refresh path would re-score
-            # with; student mode never takes that path (guarded there).
-            final_models, _ = ml_mod.fit_final_models(game_df)
-        else:
-            final_models, _ = ml_mod.fit_final_models(
-                game_df, offset_col="market_logit" if _market_col else None)
+        final_models, _ = ml_mod.fit_final_models(
+            game_df, offset_col="market_logit" if _market_col else None)
         # The serving score means come from the promoted ensemble, fitted
         # on the full frame and blended with the walk's OOF-earned weights
         # — never equal priors, never an in-sample optimum (the
@@ -2740,41 +2356,15 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
                         "slate market offset: %d game(s) have no price and "
                         "will publish no model probability: %s",
                         len(_unpriced), ", ".join(_unpriced))
-            if _student_models is not None:
-                # STUDENT serving: no base_margin exists on this call.
-                # The weights are the student walk's own (earned causally
-                # on student OOF), not the offset arm's.
-                _stu_weights = _distill_result["student_weights"]
-                slate["home_win_prob_model"] = ml_mod.predict_student_slate(
-                    _student_models, slate, _stu_weights)
-                slate["home_win_prob_model"] = ml_mod.moneyline_apply(
-                    slate["home_win_prob_model"].to_numpy(float),
-                    _student_platt)
-            else:
-                slate["home_win_prob_model"] = ml_mod.predict_slate(
-                    final_models, slate, ml["member_weights"],
-                    base_margin=_slate_bm)
-            if f0_coef is not None and _student_models is None:
+            slate["home_win_prob_model"] = ml_mod.predict_slate(
+                final_models, slate, ml["member_weights"],
+                base_margin=_slate_bm)
+            if f0_coef is not None:
                 # Clean F0 (adopted 2026-12-04): the price is held at
                 # coefficient 1 and only model-market disagreement moves it.
                 slate["home_win_raw_offset"] = slate["home_win_prob_model"]
                 _slate_pa = slate["home_win_prob_model"].to_numpy(float)
                 _slate_p = _f0_mod.apply(_slate_bm, _slate_pa, f0_coef)
-                if f0_coef.get("si_used"):
-                    # The card needs the vendor's CURRENT number, so the SI
-                    # series is attached to the slate rather than reused from
-                    # training. A game without one keeps the price-only
-                    # result: a NaN probability would blank the card.
-                    _sg_slate = _attach_si(slate)
-                    if _sg_slate is not None:
-                        slate["si_p_home"] = pd.to_numeric(
-                            _sg_slate["si_p_home"],
-                            errors="coerce").to_numpy(float)
-                        _slate_si = slate["si_p_home"].to_numpy(float)
-                        _with_si = _f0_mod.apply(_slate_bm, _slate_pa, f0_coef,
-                                                 p_si=_slate_si)
-                        _slate_p = np.where(np.isfinite(_slate_si), _with_si,
-                                            _slate_p)
                 slate["home_win_prob_model"] = _slate_p
             slate["p_ensemble"] = slate.home_win_prob_model
             slate["p_ensemble_calibrated"] = ml_mod.moneyline_apply(
@@ -2790,7 +2380,7 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
             slate, _quote_moved = _refresh_serve_quotes(
                 slate, float(os.environ.get(
                     "NBA_SERVE_QUOTE_MAX_AGE_MIN", "10")))
-            if _market_col and _student_models is None:
+            if _market_col:
                 if _quote_moved:
                     _bm_now = pd.to_numeric(
                         slate["market_logit"], errors="coerce").to_numpy(float)
@@ -2801,18 +2391,6 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
                         slate["home_win_raw_offset"] = _raw_now
                         _re_pa = _raw_now
                         _raw_now = _f0_mod.apply(_bm_now, _re_pa, f0_coef)
-                        if (f0_coef.get("si_used")
-                                and "si_p_home" in slate.columns):
-                            # Same vendor number as the first score: only the
-                            # price moved. Missing SI keeps the price-only
-                            # result instead of blanking the row.
-                            _re_si = pd.to_numeric(
-                                slate["si_p_home"],
-                                errors="coerce").to_numpy(float)
-                            _re_with = _f0_mod.apply(
-                                _bm_now, _re_pa, f0_coef, p_si=_re_si)
-                            _raw_now = np.where(np.isfinite(_re_si), _re_with,
-                                                _raw_now)
                     slate["home_win_prob_model"] = _raw_now
                     slate["p_ensemble"] = slate.home_win_prob_model
                     slate["p_ensemble_calibrated"] = ml_mod.moneyline_apply(

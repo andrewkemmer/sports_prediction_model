@@ -201,23 +201,20 @@ def test_a_moved_price_re_scores_in_the_clean_f0_form(monkeypatch):
         seen["weights"] = weights
         return 1.0 / (1.0 + np.exp(-seen["margin"]))
 
-    def _apply(m_logit, raw_p, coef, p_si=None):
-        seen["f0"] = (coef, p_si)
+    def _apply(m_logit, raw_p, coef):
+        seen["f0"] = coef
         return np.clip(np.asarray(raw_p, float) + 0.01, 0.0, 1.0)
 
     monkeypatch.setattr(master_pipeline.ml_mod, "predict_slate", _predict)
     monkeypatch.setattr(master_pipeline._f0_mod, "apply", _apply)
-    monkeypatch.setattr(master_pipeline, "_si_prob_vector",
-                        lambda *a, **k: (np.array([0.61, 0.47]), 1.0))
 
-    coef = {"bA": 0.2, "bSI": 0.0}
+    coef = {"bA": 0.2}
     _, p_out, cal_out = master_pipeline._refresh_serve_quotes(
         slate, p, p, {"elasticnet": {}}, {"elasticnet": 0.65}, None, coef)
 
-    # The re-score ran on the REFRESHED price, in the clean F0 form, with SI.
+    # The re-score ran on the REFRESHED price, in the clean F0 form.
     np.testing.assert_allclose(seen["margin"], fresh["market_logit"].to_numpy())
-    assert seen["f0"][0] is coef
-    np.testing.assert_allclose(seen["f0"][1], [0.61, 0.47])
+    assert seen["f0"] is coef
     # ... and the served probability is the F0 output, not the raw member blend.
     raw = 1.0 / (1.0 + np.exp(-seen["margin"]))
     np.testing.assert_allclose(p_out, np.clip(raw + 0.01, 0.0, 1.0))

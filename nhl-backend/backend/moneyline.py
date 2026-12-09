@@ -98,7 +98,7 @@ def causal_xgb_rounds(prior_bests: list[int]) -> int:
 
 def _make_member(name: str, fold: bool = False,
                  n_estimators: int | None = None,
-                 causal: bool = False, soft: bool = False):
+                 causal: bool = False):
     """Construct one configured member, optionally with MLB fold settings.
 
     Fold XGBoost receives the same generous round ceiling and early-stopping
@@ -112,24 +112,6 @@ def _make_member(name: str, fold: bool = False,
     fit with no eval_set dependency, so it cannot be steered by its own
     validation window.
     """
-    if soft and name == "xgboost":
-        # Distillation student: same tuned geometry as the classifier, on a
-        # regressor with a binary-logistic objective so continuous targets
-        # in [0, 1] are proper soft BCE. eval_metric is dropped (no eval set
-        # is ever passed) and early stopping is removed (causal protocol:
-        # the round budget is fixed from prior folds, as for arm A).
-        from xgboost import XGBRegressor
-        params = dict(config.XGBOOST_PARAMS)
-        params.pop("eval_metric", None)
-        params.pop("early_stopping_rounds", None)
-        params["objective"] = "binary:logistic"
-        if fold:
-            params["n_estimators"] = (config.XGBOOST_FOLD_ROUNDS
-                                      if n_estimators is None
-                                      else int(n_estimators))
-        elif n_estimators is not None:
-            params["n_estimators"] = int(n_estimators)
-        return XGBRegressor(**params)
     if name == "xgboost":
         from xgboost import XGBClassifier
         params = dict(config.XGBOOST_PARAMS)
@@ -144,11 +126,6 @@ def _make_member(name: str, fold: bool = False,
         elif n_estimators is not None:
             params["n_estimators"] = int(n_estimators)
         return XGBClassifier(**params)
-    if soft and name == "lightgbm":
-        from lightgbm import LGBMRegressor
-        params = dict(config.LIGHTGBM_PARAMS)
-        params["objective"] = "binary"
-        return LGBMRegressor(**params)
     if name == "lightgbm":
         from lightgbm import LGBMClassifier
         return LGBMClassifier(**config.LIGHTGBM_PARAMS)
@@ -281,79 +258,9 @@ def _fit_offset_linear(X, y, base_margin, *,
     return _OffsetLinear(beta, b0)
 
 
-def _student_predict(model, name: str, X_raw: pd.DataFrame,
-                     pre: "TrainFoldPreprocessor | None") -> np.ndarray:
-    """Distillation-student member probabilities.
-
-    Tree students are regressors trained on soft targets in [0, 1], so
-    ``predict`` returns the probability directly; the elastic-net student
-    is the fixed-offset FISTA solver at offset 0 (identical maths to the
-    offset arm, with the market term zeroed). Values clip to the same band
-    every other member uses.
-    """
-    X = member_fit_input(name, X_raw, pre)
-    if isinstance(model, _OffsetLinear):
-        p = model.predict_proba(X, np.zeros(len(X)))[:, 1]
-    elif hasattr(model, "predict_proba"):
-        # Hard-target student linear member (sklearn): same fit contract
-        # as arm A, so predict_proba is the probability.
-        p = model.predict_proba(X)[:, 1]
-    else:
-        p = np.asarray(model.predict(X), dtype=float)
-    return np.clip(p, CLIP, 1.0 - CLIP)
-
-
-def _fit_student_member(name: str, X_raw: pd.DataFrame, y: np.ndarray, *,
-                        fold: bool,
-                        xgb_rounds: int | None = None) -> dict:
-    """Fit one distillation-student member on soft targets in [0, 1].
-
-    Trees are binary-logistic regressors on the production member matrix
-    and parameter blocks. The elastic-net student uses the fixed-offset
-    FISTA solver at offset 0 (_fit_offset_linear already consumes float
-    targets: its gradient is ``p - y``). The returned entry carries
-    ``soft=True`` so predict paths route through ``_student_predict``
-    instead of ``predict_proba``.
-    """
-    yv = np.asarray(y, dtype=float)
-    if yv.ndim != 1 or len(yv) != len(X_raw) or not np.isfinite(yv).all() \
-            or yv.min() < 0.0 or yv.max() > 1.0:
-        raise ValueError("student targets must be finite values in [0, 1]")
-    pre = TrainFoldPreprocessor().fit(X_raw) if name in LINEAR_MEMBERS else None
-    X = member_fit_input(name, X_raw, pre)
-    if name in LINEAR_MEMBERS:
-        # Soft targets (any value strictly inside (0, 1)) must go through
-        # the FISTA solver: sklearn LogisticRegression rejects them. Hard
-        # 0/1 targets route to the production sklearn fit so alpha=0
-        # reproduces arm A bit-for-bit (the plumbing assertion). The two
-        # solvers agree to ~2e-4 logloss (see _fit_offset_linear), so the
-        # switch introduces no drift beyond solver tolerance.
-        if np.all((yv == 0.0) | (yv == 1.0)):
-            model = _make_member(name, fold=fold, soft=True)
-            model.fit(X, yv.astype(int))
-            return {"model": model, "pre": pre, "soft": True}
-        return {"model": _fit_offset_linear(X, yv, np.zeros(len(X))),
-                "pre": pre, "soft": True}
-    model = _make_member(name, fold=fold,
-                         n_estimators=xgb_rounds if name == "xgboost" else None,
-                         causal=name == "xgboost", soft=True)
-    kwargs = ({"verbose": False} if name == "xgboost" else
-              {"categorical_feature": list(config.TREE_CATEGORICAL_COLS)}
-              if name == "lightgbm" else {})
-    model.fit(X, yv, **kwargs)
-    if name == "xgboost" and hasattr(model, "get_booster"):
-        booster = model.get_booster()
-        types = dict(zip(booster.feature_names, booster.feature_types))
-        for col in config.TREE_CATEGORICAL_COLS:
-            if types.get(col) != "c":
-                raise ValueError(f"XGBoost must fit {col} as categorical")
-    return {"model": model, "pre": pre, "soft": True}
-
-
 def _fit_member(name: str, X_raw: pd.DataFrame, y: np.ndarray, *,
                 fold: bool, xgb_rounds: int | None = None,
-                base_margin: np.ndarray | None = None,
-                soft: bool = False) -> dict:
+                base_margin: np.ndarray | None = None) -> dict:
     """Shared scored-fold/final fit; neither may depend on its scored window.
 
     ``base_margin`` (market offset, 2026-11-15) starts the model from the
@@ -366,9 +273,6 @@ def _fit_member(name: str, X_raw: pd.DataFrame, y: np.ndarray, *,
     """
     pre = TrainFoldPreprocessor().fit(X_raw) if name in LINEAR_MEMBERS else None
     X = member_fit_input(name, X_raw, pre)
-    if soft:
-        return _fit_student_member(name, X_raw, y, fold=fold,
-                                   xgb_rounds=xgb_rounds)
     if base_margin is not None and name in LINEAR_MEMBERS:
         # Arm 3 (2026-11-15): a TRUE offset. The market logit is held at a
         # coefficient of 1.0 and only the residual is learned, matching the
@@ -401,16 +305,8 @@ def _fit_member(name: str, X_raw: pd.DataFrame, y: np.ndarray, *,
 
 def _member_predict_proba(model, name: str, X_raw: pd.DataFrame,
                           pre: TrainFoldPreprocessor | None,
-                          base_margin: np.ndarray | None = None,
-                          soft: bool = False) -> np.ndarray:
-    """Member probabilities; ``base_margin`` must match the fit convention.
-
-    ``soft=True`` (distillation student) routes regressor members through
-    ``_student_predict``: ``predict`` is the probability, there is no
-    ``predict_proba`` and never an offset.
-    """
-    if soft:
-        return _student_predict(model, name, X_raw, pre)
+                          base_margin: np.ndarray | None = None) -> np.ndarray:
+    """Member probabilities; ``base_margin`` must match the fit convention."""
     X = member_fit_input(name, X_raw, pre)
     if isinstance(model, _OffsetLinear):
         if base_margin is None:
@@ -438,9 +334,7 @@ def walk_forward_oof(game_df: pd.DataFrame,
                      date_col: str = "gameday",
                      progress_every: int = 25,
                      fold_list: list | None = None,
-                     offset_col: str | None = None,
-                     student_targets=None,
-                     student_alpha: float | None = None) -> dict:
+                     offset_col: str | None = None) -> dict:
     """Expanding walk-forward OOF for every ensemble member + the ensemble.
 
     Rolling per-fold blend weighting (MLB structural parity): fold 0 blends
@@ -786,18 +680,6 @@ def walk_forward_oof(game_df: pd.DataFrame,
             "weights %s replay only in p_ensemble_retrospective (not OOF)",
             len(oof), {k: f"{v:.1%}" for k, v in sorted(weights.items())})
     best_rounds = list(_LAST_XGB_BEST_ROUNDS)
-    # Distillation (Stage 2): a SECOND causal walk trains the standalone
-    # student on teacher-softened targets. Its OOF rides along under
-    # ``student`` so the pipeline can grade it against hard outcomes on the
-    # same folds. The main walk above is untouched, so arm A/E bit-identity
-    # holds with or without it.
-    student = None
-    if student_alpha is not None:
-        student = walk_forward_student(
-            df, fold_list=fold_list,
-            teacher_oof_by_game=student_targets,
-            alpha=float(student_alpha), date_col=date_col,
-            progress_every=progress_every)
     if _off_all is not None and len(oof):
         logger.info(
             "Arm 3 offset blend: weights re-earned causally on p_*_off over "
@@ -806,7 +688,6 @@ def walk_forward_oof(game_df: pd.DataFrame,
             {k: f"{v:.1%}" for k, v in sorted(offset_weights.items())},
             {k: f"{v:.1%}" for k, v in sorted(weights.items())})
     return {"oof": oof, "member_weights": weights,
-            "student": student,
             "offset_member_weights": offset_weights,
             "season_split": season_split,
             "xgb_best_rounds": best_rounds,
@@ -935,195 +816,12 @@ def _blend(oof: pd.DataFrame, weights: dict[str, float]) -> np.ndarray:
     return _logit_blend_matrix(P, w)
 
 
-def walk_forward_student(game_df: pd.DataFrame,
-                         fold_list: list | None = None,
-                         teacher_oof_by_game=None,
-                         alpha: float = 0.9,
-                         date_col: str = "gameday",
-                         progress_every: int = 25) -> dict:
-    """Causal student walk for two-stage distillation (standalone arm).
-
-    Trains the production ensemble on soft targets
-    ``alpha * p_teacher_oof + (1 - alpha) * y`` where the teacher score is
-    finite, and on the hard outcome alone (effective alpha = 0) where it
-    is not (unpriced game, or a warm-up row before the first teacher fold
-    was scored). The teacher score for a training row was itself produced
-    out-of-fold by a strictly-prior teacher, so no row's target reads its
-    own outcome through the teacher either.
-
-    The walk mirrors ``walk_forward_oof``'s arm-A mechanics exactly — same
-    folds, same member matrices, causal prior-fold blend weights, the same
-    causal XGB round ledger (probe = measurement only), grading mask —
-    with no market offset anywhere. At ``alpha = 0`` every target is the
-    hard outcome and the walk reproduces arm A; the test suite pins that.
-
-    Returns the walk_forward_oof shape minus calibration: ``oof`` carries
-    per-member ``p_<member>`` and the causal ``p_ensemble``. The caller
-    applies the prequential Platt layer, exactly as the main walk does.
-    """
-    alpha = float(alpha)
-    if not (0.0 <= alpha <= 1.0):
-        raise ValueError(f"student alpha must be in [0, 1], got {alpha}")
-    df = folds_mod.canonical_sort(game_df, date_col)
-    folds_to_walk = (fold_list if fold_list is not None
-                     else folds_mod.make_folds(df, date_col=date_col))
-    teacher_map: dict = {}
-    if teacher_oof_by_game is not None:
-        if hasattr(teacher_oof_by_game, "items"):
-            teacher_map = {k: float(v) for k, v in teacher_oof_by_game.items()}
-        else:  # Series indexed by game_id
-            teacher_map = {k: float(v) for k, v in teacher_oof_by_game.items()}
-
-    def _soft_targets(frame: pd.DataFrame) -> np.ndarray:
-        y = pd.to_numeric(frame["home_win"], errors="coerce").to_numpy(float)
-        if alpha == 0.0 or not teacher_map:
-            return y
-        p_t = np.array([teacher_map.get(g, np.nan)
-                        for g in frame["game_id"].astype(str)], dtype=float)
-        ok = np.isfinite(p_t) & np.isfinite(y)
-        out = y.copy()
-        out[ok] = alpha * np.clip(p_t[ok], 0.0, 1.0) + (1.0 - alpha) * y[ok]
-        return np.clip(out, 0.0, 1.0)
-
-    oof_parts: list[pd.DataFrame] = []
-    fold_rows: list[dict] = []
-    prior_weights = dict(config.ENSEMBLE_WEIGHTS)
-    oof_members: dict[str, list[float]] = {n: [] for n in config.ENSEMBLE_MEMBERS}
-    oof_y: list[float] = []
-    best_rounds: list[int] = []
-    n_folds = len(folds_to_walk)
-    announce = set(folds_mod.progress_checkpoints(n_folds, progress_every))
-
-    for fold in folds_to_walk:
-        train = df.loc[fold.train_idx]
-        val = df.loc[fold.val_idx]
-        y_train_soft = _soft_targets(train)
-        y_val = val["home_win"].astype(int).to_numpy()
-        fold_xgb_rounds = causal_xgb_rounds(best_rounds)
-        member_p: dict[str, np.ndarray | None] = {}
-        for name in config.ENSEMBLE_MEMBERS:
-            X_tr_raw = member_matrix(name, train)
-            X_va_raw = member_matrix(name, val)
-            try:
-                entry = _fit_member(
-                    name, X_tr_raw, y_train_soft, fold=True,
-                    xgb_rounds=(fold_xgb_rounds if name == "xgboost" else None),
-                    soft=True)
-                model, pre = entry["model"], entry["pre"]
-                if name == "xgboost":
-                    # Measurement-only probe, identical geometry to arm A:
-                    # fitted on the train fold, evaluated on the val window,
-                    # best_iteration enters the causal ledger for strictly
-                    # LATER folds. Never scored.
-                    X_tr = member_fit_input(name, X_tr_raw, pre)
-                    X_va = member_fit_input(name, X_va_raw, pre)
-                    probe = _make_member(name, fold=True, soft=True)
-                    try:
-                        probe.set_params(
-                            early_stopping_rounds=config.XGBOOST_EARLY_STOP)
-                    except Exception:  # noqa: BLE001 - stub doubles
-                        pass
-                    probe.fit(X_tr, y_train_soft, eval_set=[(X_va, y_val)],
-                              verbose=False)
-                    _best = getattr(probe, "best_iteration", None)
-                    if _best is not None and int(_best) >= 0:
-                        best_rounds.append(int(_best) + 1)
-                    del probe
-                member_p[name] = _student_predict(model, name, X_va_raw, pre)
-            except Exception as exc:  # noqa: BLE001
-                logger.warning("student fold %s member %s failed: %s",
-                               fold.fold_id, name, exc)
-                member_p[name] = None
-
-        if "game_type" in val:
-            is_post = folds_mod.postseason_flag(val["game_type"]).to_numpy()
-        elif "is_playoffs" in val:
-            is_post = (pd.to_numeric(val["is_playoffs"], errors="coerce")
-                       .fillna(0).gt(0.5).to_numpy())
-        else:
-            is_post = np.zeros(len(val), dtype=bool)
-        fold_provisional = bool(getattr(fold, "provisional", False))
-        grades = (np.zeros(len(val), dtype=bool) if fold_provisional
-                  else ~is_post)
-
-        rows = pd.DataFrame({
-            "game_id": val["game_id"].to_numpy(),
-            "gameday": pd.to_datetime(val[date_col]).to_numpy(),
-            "season": val["season"].to_numpy(),
-            "fold_id": fold.fold_id,
-            "home_win": val["home_win"].astype(float).to_numpy(),
-        })
-        rows["is_playoffs"] = is_post.astype(float)
-        rows["season_type"] = getattr(fold, "season_type", "regular")
-        rows["provisional"] = fold_provisional
-        rows["grades_pooled"] = grades
-        for name in config.ENSEMBLE_MEMBERS:
-            p = member_p.get(name)
-            rows[f"p_{name}"] = (np.asarray(p, dtype=float) if p is not None
-                                 else np.full(len(val), np.nan))
-        fold_weights = dict(prior_weights)
-        rows["p_ensemble"] = _blend(rows, fold_weights)
-        for name in config.ENSEMBLE_MEMBERS:
-            rows[f"weight_{name}"] = fold_weights.get(name, 0.0)
-        for name in config.ENSEMBLE_MEMBERS:
-            p_member = member_p.get(name)
-            if p_member is not None and len(p_member):
-                oof_members[name].extend(
-                    np.asarray(p_member, dtype=float)[grades].tolist())
-        oof_y.extend(rows["home_win"].astype(float).to_numpy()[grades].tolist())
-        rolling = compute_adaptive_weights(oof_members, np.asarray(oof_y, dtype=float))
-        if rolling:
-            prior_weights = rolling
-        fold_rows.append({
-            "fold_id": fold.fold_id,
-            "val_start": str(fold.val_start.date()),
-            "val_end": str(fold.val_end.date()),
-            "n_train": int(len(train)),
-            "n_val": int(len(val)),
-            "season_type": getattr(fold, "season_type", "regular"),
-            "provisional": fold_provisional,
-            "n_grading": int(grades.sum()),
-            "xgb_rounds": fold_xgb_rounds,
-            **{f"weight_{name}": fold_weights.get(name, 0.0)
-               for name in config.ENSEMBLE_MEMBERS},
-        })
-        oof_parts.append(rows)
-        if (fold.fold_id + 1) in announce:
-            logger.info("moneyline student OOF fold %d/%d", fold.fold_id + 1, n_folds)
-
-    oof = pd.concat(oof_parts, ignore_index=True) if oof_parts else pd.DataFrame()
-    if len(oof) and "is_playoffs" in oof:
-        season_split = {
-            "regular_rows": int((~oof["is_playoffs"].astype(bool)).sum()),
-            "postseason_rows": int(oof["is_playoffs"].astype(bool).sum()),
-            "provisional_rows": int(oof["provisional"].astype(bool).sum()),
-            "grading_rows": int(oof["grades_pooled"].astype(bool).sum()),
-        }
-    else:
-        season_split = {"regular_rows": len(oof), "postseason_rows": 0,
-                        "provisional_rows": 0, "grading_rows": len(oof)}
-    weights = dict(prior_weights)
-    if len(oof):
-        oof["p_ensemble_causal"] = oof["p_ensemble"].to_numpy(float).copy()
-        oof["p_ensemble_retrospective"] = _blend(oof, weights)
-    logger.info("distillation student walk complete (alpha=%.3f): %d fold(s), "
-                "%d scored row(s), final weights %s", alpha, n_folds, len(oof),
-                ", ".join(f"{k}={v:.3f}" for k, v in sorted(weights.items())))
-    return {"oof": oof, "member_weights": weights,
-            "season_split": season_split,
-            "xgb_best_rounds": best_rounds,
-            "final_xgb_rounds": causal_xgb_rounds(best_rounds),
-            "fold_table": pd.DataFrame(fold_rows),
-            "arm": "student", "alpha": alpha}
-
-
 # ---------------------------------------------------------------------------
 # Final full-history refit (production serving models)
 # ---------------------------------------------------------------------------
 def fit_final_models(game_df: pd.DataFrame,
                      xgb_best_rounds: list[int] | None = None,
-                     offset_col: str | None = None,
-                     student_target_col: str | None = None
+                     offset_col: str | None = None
                      ) -> tuple[dict, TrainFoldPreprocessor]:
     """Refit the next-origin policy on all settled history.
 
@@ -1145,27 +843,6 @@ def fit_final_models(game_df: pd.DataFrame,
     rounds = causal_xgb_rounds(xgb_best_rounds or [])
     models: dict = {}
     y = labels.loc[labels.notna()].astype(int).to_numpy()
-    # Distillation student final fit: soft targets from a prepared column
-    # (alpha already applied by the caller). No offset, ever: the student
-    # serves from features alone. Hard labels still gate which rows enter.
-    if student_target_col is not None:
-        if student_target_col not in df.columns:
-            raise ValueError(
-                f"fit_final_models: student target column "
-                f"{student_target_col!r} missing")
-        y_soft = pd.to_numeric(df[student_target_col],
-                               errors="coerce").to_numpy(float)
-        if not np.isfinite(y_soft).all():
-            raise ValueError(
-                "fit_final_models: student target missing on a settled row")
-        for name in config.ENSEMBLE_MEMBERS:
-            models[name] = _fit_member(name, member_matrix(name, df), y_soft,
-                                       fold=False, xgb_rounds=rounds,
-                                       soft=True)
-        logger.info("final fit (distillation student): %d member(s) on soft "
-                    "targets, no market offset", len(models))
-        pre = models.get("elasticnet", {}).get("pre") or TrainFoldPreprocessor()
-        return models, pre
     # Arm E serving (2026-11-15): the shipped models may also be fitted from
     # the de-vigged price as their baseline. Rows without a usable price are
     # excluded from THIS fit only (the offset cannot be imputed); arm A's fit
@@ -1207,13 +884,6 @@ def predict_slate(models: dict, slate_df: pd.DataFrame,
             member_p[name] = None
             continue
         X_raw = member_matrix(name, slate_df)
-        if entry.get("soft"):
-            # Student member: regressor predict, no offset, no price needed.
-            # This is the production-independence path: a slate with every
-            # price column blank still scores.
-            member_p[name] = _student_predict(entry["model"], name,
-                                              X_raw, entry["pre"])
-            continue
         if base_margin is None:
             member_p[name] = _member_predict_proba(entry["model"], name,
                                                    X_raw, entry["pre"])
