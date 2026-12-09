@@ -1469,8 +1469,12 @@ def add_player_pool_features(
     # just above it). Work with no line at all is indistinguishable from a
     # hung kernel, so the side-dates about to be expanded are stated BEFORE
     # the work starts.
-    logger.info("player pool build: %d side-date(s), %d injury interval(s) "
-                "-> healthy-pool rates", len(grid),
+    # Name the metric being built: each feature build runs this twice (the
+    # shipped XPM pool, then the xG pool), and identical counts otherwise
+    # make the two blocks indistinguishable in the log.
+    _pool_label = (pool_metric or "XPM")
+    logger.info("player pool build (%s): %d side-date(s), %d injury "
+                "interval(s) -> healthy-pool rates", _pool_label, len(grid),
                 0 if stints is None else len(stints))
     # The pool consumes the rate arm the rating builder selected
     # (final_rate_per60 = raw under the shipped scenario F). Split fixtures
@@ -1635,11 +1639,11 @@ def add_player_pool_features(
             covered, measured.fillna(0.0).to_numpy(dtype=float), np.nan)
     else:
         df["pl_il_out_fraction"] = np.nan
-    logger.info("player pool: %d rows, %d stints, %d player-removals across "
+    logger.info("player pool (%s): %d rows, %d stints, %d player-removals across "
                 "%d sides, il_bound=%s, roster: %d covered game(s) "
                 "(-%d leavers +%d joiners), wrong-team guard dropped %d, "
                 "%d/%d side(s) served >=1 position prior (no pool row)",
-                len(pool),
+                _pool_label, len(pool),
                 0 if stints is None else len(stints), int(removed),
                 len(pool[["_pd", "team"]].drop_duplicates()) if len(pool) else 0,
                 il_bound, audit.get("roster_covered_games", 0),
@@ -2268,18 +2272,48 @@ def tree_view(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+_POOL_ROLLED_COLS = frozenset(PLAYER_POOL_COLS + PLAYER_POOL_XG_COLS)
+
+
+def _pool_default_fraction(df: pd.DataFrame, f: str) -> pd.Series | None:
+    """Receipt series for a rolled ``pl_*`` column: the fraction of position
+    pools that fell back to the prior (> 0 means not measured). None when
+    the frame carries no receipt for ``f``."""
+    receipt = f"{f}_default"
+    if receipt in df.columns:
+        return pd.to_numeric(df[receipt], errors="coerce")
+    return None
+
+
 def feature_coverage_report(df: pd.DataFrame) -> pd.DataFrame:
-    """Coverage + missingness diagnostics per served feature."""
+    """Coverage + missingness diagnostics per served feature.
+
+    ``coverage_pct`` is the share of non-null values. For the rolled pool
+    columns the builder never emits null — a side with no pool row is filled
+    with the position prior — so ``coverage_pct`` reads 100 there by
+    construction and says nothing about measurement. ``measured_pct`` uses
+    the builder's own receipts: a value counts as measured only when its
+    receipt is 0. The Phase-14 monitor reports the same distinction; this
+    table must not contradict it.
+    """
     rows = []
     for f in config.active_moneyline_feature_cols():
         if f not in df.columns:
             rows.append({"feature": f, "n_games": len(df),
-                         "coverage_pct": 0.0, "mean": np.nan, "std": np.nan})
+                         "coverage_pct": 0.0, "measured_pct": 0.0,
+                         "mean": np.nan, "std": np.nan})
             continue
         v = pd.to_numeric(df[f], errors="coerce")
+        receipt = _pool_default_fraction(df, f) if f in _POOL_ROLLED_COLS else None
+        if receipt is not None:
+            measured = v.notna() & (receipt.fillna(1.0) <= 0)
+            measured_pct = round(100.0 * float(measured.mean()), 2)
+        else:
+            measured_pct = round(100.0 * float(v.notna().mean()), 2)
         rows.append({
             "feature": f, "n_games": int(len(df)),
             "coverage_pct": round(100.0 * float(v.notna().mean()), 2),
+            "measured_pct": measured_pct,
             "mean": float(v.mean()) if v.notna().any() else np.nan,
             "std": float(v.std()) if v.notna().sum() > 1 else np.nan,
         })

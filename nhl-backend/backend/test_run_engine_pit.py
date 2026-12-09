@@ -626,13 +626,14 @@ def test_the_pool_build_announces_itself_before_its_receipt():
     finally:
         feat_mod.logger.removeHandler(cap)
 
-    build = [m for m in cap.messages if m.startswith("player pool build:")]
-    receipt = [m for m in cap.messages if m.startswith("player pool:")]
+    build = [m for m in cap.messages if m.startswith("player pool build")]
+    receipt = [m for m in cap.messages if m.startswith("player pool (")]
     assert build and receipt, f"no build/receipt pair in {cap.messages}"
     assert cap.messages.index(build[0]) < cap.messages.index(receipt[0]), (
         "the receipt must follow the line announcing the work")
-    assert build[0] == ("player pool build: 2 side-date(s), 0 injury "
+    assert build[0] == ("player pool build (XPM): 2 side-date(s), 0 injury "
                         "interval(s) -> healthy-pool rates"), build[0]
+    assert receipt[0].startswith("player pool (XPM):"), receipt[0]
 
 
 def test_score_dates_chunking_covers_every_date_once():
@@ -3643,6 +3644,10 @@ def test_coverage_verdict_names_default_filled_pool_values():
     # The cold-only default (the slate's prior-seeded warm-up) is disclosed
     # as by-design, never as a defect...
     assert "serving slate" in infos and "by design" in infos, infos[:300]
+    # ...and the warm-default window must NOT then claim every warm game was
+    # measured: a default-filled value is non-null, not measured.
+    assert "baseline]" in infos and "no warm nulls" in infos, infos[:300]
+    assert "default-filled on warm games" in infos, infos[:400]
     # ...and the cold-null wording names the season-opener half too (the
     # goalie family's designed opening-night NaN is not a team debut).
     assert "(team debut or season opener)" in infos, infos[:300]
@@ -3992,6 +3997,23 @@ def test_no_rfe_candidate_is_a_permanently_empty_column():
     assert not dead, f"all-NaN RFE candidates: {dead}"
     assert (feat_mod.feature_coverage_report(df)["coverage_pct"] > 0).all(), \
         "a served contract feature is still completely uncovered"
+    # The pool columns never emit null, so coverage_pct reads 100 by
+    # construction; measured_pct (receipt-based) is the honest number.
+    _rep = feat_mod.feature_coverage_report(pd.DataFrame({
+        "pl_xpm_home": [1.0, 2.0, 3.0, 4.0],
+        "pl_xpm_home_default": [0.0, 0.0, 0.5, 1.0],
+        "pl_xpm_away": [1.0, 2.0, 3.0, 4.0],
+        "pl_xpm_away_default": [0.0, 0.0, 0.0, 0.0],
+        "pl_xpm_diff": [0.0, 0.0, 0.0, 0.0],
+        "pl_xpm_diff_default": [0.0, 0.0, 0.25, 0.5],
+    }))
+    _by = _rep.set_index("feature")
+    for _f in ("pl_xpm_home", "pl_xpm_away", "pl_xpm_diff"):
+        if _f in _by.index:
+            assert _by.loc[_f, "coverage_pct"] == 100.0, _f
+    assert float(_by.loc["pl_xpm_home", "measured_pct"]) == 50.0
+    assert float(_by.loc["pl_xpm_away", "measured_pct"]) == 100.0
+    assert float(_by.loc["pl_xpm_diff", "measured_pct"]) == 50.0
 
 
 # ---------------------------------------------------------------------------

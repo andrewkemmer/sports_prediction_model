@@ -1539,7 +1539,8 @@ def _run_engine_market_metrics(oof_market_rows: pd.DataFrame) -> dict:
 def write_markets_monitor_json(path, run_date: str,
                                oof_market_rows: pd.DataFrame,
                                config_meta: dict | None = None,
-                               ml_reference: dict | None = None) -> dict:
+                               ml_reference: dict | None = None,
+                               distillation: dict | None = None) -> dict:
     """``Run-Line & Totals Monitor`` artifact (MLB run-engine-monitor/v2
     shape, NHL data)."""
     # Lazy import: distributions pulls the model stack, and this function is
@@ -1588,6 +1589,10 @@ def write_markets_monitor_json(path, run_date: str,
         "market_metrics": _run_engine_market_metrics(oof_market_rows),
         "config": config_meta or {},
     }
+    if distillation is not None:
+        # The distillation backtest record rides the monitor users actually
+        # open; fold_info also carries it in the feature/model monitors.
+        record["distillation"] = distillation
     # Sealed-holdout per-line metrics (MLB v3 parity): the last HOLDOUT_DAYS
     # of OOF rows — stamped frame_view='sealed' — scored at the canonical
     # lines against the same prequentially calibrated grids. The sealed

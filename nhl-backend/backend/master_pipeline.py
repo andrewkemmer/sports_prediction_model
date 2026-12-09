@@ -156,8 +156,20 @@ def _log_coverage_verdict(cov_rows: list[dict]) -> None:
             logger.warning("coverage [%s]: %d feature(s) with WARM nulls — a "
                            "defect, not a cold start: %s", window, len(warm), detail)
         else:
-            logger.info("coverage [%s]: no warm nulls — every warm game measured",
-                        window)
+            # A default-filled value is non-null but NOT measured (the same
+            # function counts it as unmeasured above), so the clean line must
+            # not claim full measurement when warm defaults exist.
+            warm_gaps = [r for r in rows if int(r.get("n_warm_default") or 0) > 0]
+            if warm_gaps:
+                detail = ", ".join(
+                    f"{r['feature']}({int(r['n_warm_default'])} warm default-filled)"
+                    for r in warm_gaps[:8])
+                logger.info("coverage [%s]: no warm nulls — every warm game "
+                            "non-null; %d feature(s) default-filled on warm "
+                            "games (see above): %s", window, len(warm_gaps), detail)
+            else:
+                logger.info("coverage [%s]: no warm nulls — every warm game measured",
+                            window)
 
 
 def _banner(phase: str, msg: str = "") -> None:
@@ -1090,6 +1102,17 @@ def main(argv: list[str] | None = None) -> int:
             "teacher_raw": _arm_metrics(_p_teacher_raw, _grading_mask),
             "teacher_platt": _arm_metrics(_p_teacher_platt, _grading_mask),
         }
+        # The teacher arms must be visible in the log, not only in the JSON:
+        # teacher_platt degenerates to teacher_raw when the prequential
+        # calibrator is gated out on every fold, and that must be stated.
+        logger.info("distillation teacher arms (pooled): incumbent %s | "
+                    "teacher_raw %s | teacher_platt %s",
+                    _arms["incumbent"], _arms["teacher_raw"],
+                    _arms["teacher_platt"])
+        if _arms["teacher_platt"] == _arms["teacher_raw"]:
+            logger.info("distillation teacher_platt equals teacher_raw — the "
+                        "prequential Platt calibrator was gated out on every "
+                        "fold, so no fold carried a fitted map")
         _inc_ll = _arms["incumbent"]["logloss"]
         _inc_ece = _arms["incumbent"]["ece"]
         _inc_last_ll = None
@@ -1100,6 +1123,10 @@ def main(argv: list[str] | None = None) -> int:
             _inc_last_ll = _arm_metrics(_p_inc, _last_mask)["logloss"]
         _student_rows: dict = {}
         _best = None  # (logloss, alpha, result, pooled, last)
+        _plumbing_alpha0_max_dev = None
+        _p_inc_full = (oof_ml["p_ensemble_nomarket"].to_numpy(float)
+                       if "p_ensemble_nomarket" in oof_ml
+                       else oof_ml["p_ensemble"].to_numpy(float))
         for _alpha in _distill_alphas:
             _stu = ml_mod.walk_forward_student(
                 game_df, fold_list=fold_list,
@@ -1122,6 +1149,11 @@ def main(argv: list[str] | None = None) -> int:
                         "member_weights": {k: round(float(v), 4)
                                            for k, v in _stu["member_weights"].items()}}
             _student_rows[str(_alpha)] = _row_rec
+            if float(_alpha) == 0.0:
+                _both = _grading_mask & np.isfinite(_p_stu) & np.isfinite(_p_inc_full)
+                if _both.any():
+                    _plumbing_alpha0_max_dev = float(
+                        np.max(np.abs(_p_stu[_both] - _p_inc_full[_both])))
             logger.info("distillation student alpha=%g: pooled %s | last "
                         "season %s (incumbent pooled logloss %s)",
                         _alpha, _pooled, _last, _inc_ll)
@@ -1142,6 +1174,7 @@ def main(argv: list[str] | None = None) -> int:
             "enabled": True,
             "alphas": _distill_alphas,
             "alpha_selected": _distill_alpha_best,
+            "plumbing_alpha0_max_dev": _plumbing_alpha0_max_dev,
             "arms": {**_arms, "student": _student_rows},
             "teacher_variants": {"teacher_raw": "p_teacher_oof",
                                  "teacher_platt": "prequential Platt on teacher"},
@@ -1149,10 +1182,17 @@ def main(argv: list[str] | None = None) -> int:
                      "rule": "best student logloss < incumbent pooled AND "
                              "last-season, ECE <= incumbent + 0.005"},
         }
+        _best_ece = _best[3]["ece"] if _best else None
+        _best_last_ll = (_best[4]["logloss"] if _best else None)
         logger.info("distillation gate: %s (alpha=%s, incumbent logloss %s, "
-                    "best student %s)",
+                    "best student %s; plumbing alpha=0 max dev %s; "
+                    "incumbent last-season logloss %s, best student "
+                    "last-season %s; incumbent ECE %s, best student ECE %s)",
                     "PASS" if _gate_pass else "FAIL", _distill_alpha_best,
-                    _inc_ll, _best[0] if _best else None)
+                    _inc_ll, _best[0] if _best else None,
+                    (f"{_plumbing_alpha0_max_dev:.2e}"
+                     if _plumbing_alpha0_max_dev is not None else "n/a"),
+                    _inc_last_ll, _best_last_ll, _inc_ece, _best_ece)
         if _gate_pass and _best is not None:
             # Student final fit: soft targets with the selected alpha,
             # hard outcome where the teacher never scored. No offset.
@@ -1498,7 +1538,8 @@ def main(argv: list[str] | None = None) -> int:
             # and the card's age field both key on them (2026-11-18); the
             # novig pair is display only and moves on its own clock.
             for _mc in ("market_home_odds", "market_away_odds", "market_book",
-                        "market_price_utc", "price_utc", "stale_minutes"):
+                        "market_price_utc", "price_utc", "stale_minutes",
+                        "market_logit", "market_p_home"):
                 if _mc in _sl.columns:
                     slate[_mc] = _sl[_mc].to_numpy()
             logger.info("arm E slate: %d/%d game(s) priced live; mean p_home %s",
@@ -1707,7 +1748,8 @@ def main(argv: list[str] | None = None) -> int:
                       "predicted_mean": round(float(prob.mean()), 4)}
     p = out_dir / config.MARKETS_MONITOR_JSON.format(date=date_c)
     monitoring.write_markets_monitor_json(p, date_c, oof_market_rows,
-                                          config_meta, ml_reference=ml_ref)
+                                          config_meta, ml_reference=ml_ref,
+                                          distillation=fold_info.get("distillation"))
     artifacts.append(p.name)
     logger.info("phase-12 writers: monitor json %.1fs",
                 time.monotonic() - _t12)
