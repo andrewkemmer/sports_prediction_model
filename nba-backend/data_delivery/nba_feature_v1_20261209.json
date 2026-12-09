@@ -1,0 +1,2426 @@
+{
+ "created_utc": "2026-12-09T06:26:03.883805+00:00",
+ "feature_set_version": "nba-prod-v3.7-ondaydarko",
+ "manifest": {
+  "elo_diff": {
+   "description": "Home minus away entering Elo",
+   "definition": "Elo rating before the target game",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "iterative team state",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "difference",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "win_pct_diff": {
+   "description": "Home minus away trailing win percentage",
+   "definition": "prior-game win rate",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "rolling(12)",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "difference",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "rest_days_diff": {
+   "description": "Home minus away rest days",
+   "definition": "days since each team's prior game",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "schedule",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "difference",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "back_to_back_diff": {
+   "description": "Home minus away back-to-back indicator",
+   "definition": "rest <= 1 day",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "schedule",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "difference",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_net_points_diff": {
+   "description": "Home minus away EWM point differential",
+   "definition": "exponentially weighted points for minus against",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "EWM(3 games)",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "difference",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_off_rating_diff": {
+   "description": "Home minus away EWM offensive rating",
+   "definition": "EWM of 100 * points scored / paired estimated possessions",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "EWM(3 games)",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "difference",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_def_rating_diff": {
+   "description": "Home minus away EWM defensive rating",
+   "definition": "EWM of 100 * points allowed / paired estimated possessions",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "EWM(3 games)",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "difference",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_pace_diff": {
+   "description": "Home minus away EWM pace",
+   "definition": "EWM of paired estimated possessions * 48 / (team player minutes / 5)",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "EWM(3 games)",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "difference",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_efg_pct_diff": {
+   "description": "Home minus away EWM effective shooting",
+   "definition": "exponentially weighted eFG%",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "EWM(3 games)",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "difference",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_turnover_margin_diff": {
+   "description": "Home minus away turnover margin",
+   "definition": "exponentially weighted TOV margin",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "EWM(3 games)",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "difference",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_rebound_margin_diff": {
+   "description": "Home minus away rebound margin",
+   "definition": "exponentially weighted rebound margin",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "EWM(3 games)",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "difference",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_ast_per_game_diff": {
+   "description": "Home minus away assists per game",
+   "definition": "exponentially weighted assists",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "EWM(3 games)",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "difference",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "is_playoffs": {
+   "description": "Playoff indicator",
+   "definition": "1 for postseason game type",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "schedule",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "all game outcomes are strictly prior; no target-game box score or future aggregate is admitted",
+   "missing_value_policy": "NaN when unavailable; train-fold median imputation for linear members and native NaN for tree members",
+   "representation": "shared",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "elo_home": {
+   "description": "Home entering Elo",
+   "definition": "The home team's entering Elo entering the target game.",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "team chronology",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "strictly prior games only",
+   "missing_value_policy": "NaN when unavailable",
+   "representation": "raw side level",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "win_pct_home": {
+   "description": "Home trailing win percentage",
+   "definition": "The home team's trailing win percentage entering the target game.",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "team chronology",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "strictly prior games only",
+   "missing_value_policy": "NaN when unavailable",
+   "representation": "raw side level",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_off_rating_home": {
+   "description": "Home EWM offensive rating",
+   "definition": "The home team's EWM offensive rating entering the target game.",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "team chronology",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "strictly prior games only",
+   "missing_value_policy": "NaN when unavailable",
+   "representation": "raw side level",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_def_rating_home": {
+   "description": "Home EWM defensive rating",
+   "definition": "The home team's EWM defensive rating entering the target game.",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "team chronology",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "strictly prior games only",
+   "missing_value_policy": "NaN when unavailable",
+   "representation": "raw side level",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "rest_days_home": {
+   "description": "Home rest days",
+   "definition": "The home team's rest days entering the target game.",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "team chronology",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "strictly prior games only",
+   "missing_value_policy": "NaN when unavailable",
+   "representation": "raw side level",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "elo_away": {
+   "description": "Away entering Elo",
+   "definition": "The away team's entering Elo entering the target game.",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "team chronology",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "strictly prior games only",
+   "missing_value_policy": "NaN when unavailable",
+   "representation": "raw side level",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "win_pct_away": {
+   "description": "Away trailing win percentage",
+   "definition": "The away team's trailing win percentage entering the target game.",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "team chronology",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "strictly prior games only",
+   "missing_value_policy": "NaN when unavailable",
+   "representation": "raw side level",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_off_rating_away": {
+   "description": "Away EWM offensive rating",
+   "definition": "The away team's EWM offensive rating entering the target game.",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "team chronology",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "strictly prior games only",
+   "missing_value_policy": "NaN when unavailable",
+   "representation": "raw side level",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "ewm_def_rating_away": {
+   "description": "Away EWM defensive rating",
+   "definition": "The away team's EWM defensive rating entering the target game.",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "team chronology",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "strictly prior games only",
+   "missing_value_policy": "NaN when unavailable",
+   "representation": "raw side level",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "rest_days_away": {
+   "description": "Away rest days",
+   "definition": "The away team's rest days entering the target game.",
+   "source": "normalized NBA game/team box-score facts",
+   "lookback": "team chronology",
+   "aggregation": "point-in-time team aggregate",
+   "point_in_time_rule": "strictly prior games only",
+   "missing_value_policy": "NaN when unavailable",
+   "representation": "raw side level",
+   "model_family_availability": [
+    "tree"
+   ],
+   "feature_version": 1
+  },
+  "is_home": {
+   "description": "Home-team anchor",
+   "definition": "Constant 1.0 for the home side.",
+   "source": "schedule",
+   "lookback": 0,
+   "aggregation": "constant",
+   "point_in_time_rule": "pre-game schedule fact",
+   "missing_value_policy": "never missing",
+   "representation": "shared",
+   "model_family_availability": [
+    "linear",
+    "tree"
+   ],
+   "feature_version": 1
+  }
+ },
+ "served_columns": [
+  "rest_days_diff",
+  "back_to_back_diff",
+  "ewm_net_points_diff",
+  "ewm_off_rating_diff",
+  "ewm_def_rating_diff",
+  "ewm_pace_diff",
+  "ewm_efg_pct_diff",
+  "ewm_turnover_margin_diff",
+  "ewm_rebound_margin_diff",
+  "ewm_ast_per_game_diff",
+  "is_playoffs",
+  "ewm_off_rating_home",
+  "ewm_off_rating_away",
+  "ewm_def_rating_home",
+  "ewm_def_rating_away",
+  "rest_days_home",
+  "rest_days_away",
+  "back_to_back_home",
+  "back_to_back_away",
+  "ewm_net_points_home",
+  "ewm_net_points_away",
+  "ewm_pace_home",
+  "ewm_pace_away",
+  "ewm_efg_pct_home",
+  "ewm_efg_pct_away",
+  "ewm_turnover_margin_home",
+  "ewm_turnover_margin_away",
+  "ewm_rebound_margin_home",
+  "ewm_rebound_margin_away",
+  "ewm_ast_per_game_home",
+  "ewm_ast_per_game_away",
+  "event_three_rate_home",
+  "event_three_rate_away",
+  "event_rim_rate_home",
+  "event_rim_rate_away",
+  "event_live_tov_rate_home",
+  "event_live_tov_rate_away",
+  "event_and_in_rate_home",
+  "event_and_in_rate_away",
+  "event_shot_distance_home",
+  "event_shot_distance_away",
+  "event_possessions_home",
+  "event_possessions_away",
+  "event_shooting_fouls_home",
+  "event_shooting_fouls_away",
+  "event_q4_points_home",
+  "event_q4_points_away",
+  "is_home",
+  "event_three_rate_diff",
+  "event_rim_rate_diff",
+  "event_live_tov_rate_diff",
+  "event_and_in_rate_diff",
+  "event_shot_distance_diff",
+  "event_possessions_diff",
+  "event_shooting_fouls_diff",
+  "event_q4_points_diff",
+  "pl_o_dpm_home",
+  "pl_o_dpm_away",
+  "pl_o_dpm_diff",
+  "pl_d_dpm_home",
+  "pl_d_dpm_away",
+  "pl_d_dpm_diff",
+  "projected_game_pace_total",
+  "projected_game_pace_home",
+  "projected_game_pace_away",
+  "pl_net_o_home",
+  "pl_net_o_away",
+  "star_out_impact_away",
+  "star_out_impact_home",
+  "star_out_impact_diff",
+  "star_out_weight_share_away",
+  "star_out_weight_share_home",
+  "star_out_weight_share_diff",
+  "pl_o_pts_away",
+  "pl_o_pts_home",
+  "pl_o_pts_diff",
+  "star_out_pts_away",
+  "star_out_pts_home",
+  "star_out_pts_diff",
+  "three_point_pct_ewm_diff",
+  "free_throw_pct_ewm_diff",
+  "ewm_efg_against_diff",
+  "ewm_three_against_diff",
+  "ewm_ft_against_diff",
+  "turnovers_per_game_ewm_diff",
+  "rebounds_per_game_ewm_diff",
+  "ewm_tov_forced_diff",
+  "ewm_reb_against_diff",
+  "three_point_pct_ewm_home",
+  "three_point_pct_ewm_away",
+  "rebounds_per_game_ewm_home",
+  "rebounds_per_game_ewm_away"
+ ],
+ "coverage": [
+  {
+   "feature": "rest_days_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.023670025779235996,
+   "std": 6.643041989532068
+  },
+  {
+   "feature": "back_to_back_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.008671197562690415,
+   "std": 0.48141239247572915
+  },
+  {
+   "feature": "ewm_net_points_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.14120162738248154,
+   "std": 11.079388481870222
+  },
+  {
+   "feature": "ewm_off_rating_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.07811144181817051,
+   "std": 7.199529955424891
+  },
+  {
+   "feature": "ewm_def_rating_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.07087939146673505,
+   "std": 7.086815437223269
+  },
+  {
+   "feature": "ewm_pace_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.04776818310094872,
+   "std": 3.6154219215871444
+  },
+  {
+   "feature": "ewm_efg_pct_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.00045737809884112407,
+   "std": 0.03953820556864807
+  },
+  {
+   "feature": "ewm_turnover_margin_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.06262301244444408,
+   "std": 3.4935332769699716
+  },
+  {
+   "feature": "ewm_rebound_margin_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.10979258248583135,
+   "std": 6.386706476753166
+  },
+  {
+   "feature": "ewm_ast_per_game_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.042752474475080786,
+   "std": 3.6632815313703992
+  },
+  {
+   "feature": "is_playoffs",
+   "n_games": 4282,
+   "coverage_pct": 100.0,
+   "n_measured": 4282,
+   "n_carried": 0,
+   "mean": 0.05861746847267632,
+   "std": 0.23493477970612817
+  },
+  {
+   "feature": "ewm_off_rating_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 112.85767878680434,
+   "std": 5.224075290991952
+  },
+  {
+   "feature": "ewm_off_rating_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 112.93579022862254,
+   "std": 5.307278199420945
+  },
+  {
+   "feature": "ewm_def_rating_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 112.92703095354543,
+   "std": 5.151087714344996
+  },
+  {
+   "feature": "ewm_def_rating_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 112.85615156207871,
+   "std": 5.135280050150298
+  },
+  {
+   "feature": "rest_days_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 4.012889617998594,
+   "std": 17.762710899983816
+  },
+  {
+   "feature": "rest_days_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 3.989219592219358,
+   "std": 17.95366688828225
+  },
+  {
+   "feature": "back_to_back_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.16264354347316615,
+   "std": 0.36908338611312713
+  },
+  {
+   "feature": "back_to_back_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.17131474103585656,
+   "std": 0.37682791698706314
+  },
+  {
+   "feature": "ewm_net_points_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.06553806948050211,
+   "std": 7.74246802246318
+  },
+  {
+   "feature": "ewm_net_points_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.07566355790197944,
+   "std": 7.8149720716757445
+  },
+  {
+   "feature": "ewm_pace_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 100.43031853883076,
+   "std": 2.786689239590862
+  },
+  {
+   "feature": "ewm_pace_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 100.47808672193172,
+   "std": 2.8112850608974562
+  },
+  {
+   "feature": "ewm_efg_pct_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.5441505339818988,
+   "std": 0.02800543441762423
+  },
+  {
+   "feature": "ewm_efg_pct_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.54460791208074,
+   "std": 0.02863152181891023
+  },
+  {
+   "feature": "ewm_turnover_margin_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.030455052845770294,
+   "std": 2.375131138471128
+  },
+  {
+   "feature": "ewm_turnover_margin_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.032167959598673794,
+   "std": 2.40865718147593
+  },
+  {
+   "feature": "ewm_rebound_margin_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.054406322036936294,
+   "std": 4.398059688988158
+  },
+  {
+   "feature": "ewm_rebound_margin_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.055386260448895074,
+   "std": 4.522058312073872
+  },
+  {
+   "feature": "ewm_ast_per_game_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 26.384504206313785,
+   "std": 2.612609831726778
+  },
+  {
+   "feature": "ewm_ast_per_game_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 26.42725668078886,
+   "std": 2.613667179067327
+  },
+  {
+   "feature": "event_three_rate_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.41079809388874405,
+   "std": 0.045809721295035404
+  },
+  {
+   "feature": "event_three_rate_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.4118264759436479,
+   "std": 0.045516396909605655
+  },
+  {
+   "feature": "event_rim_rate_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.4023918871560553,
+   "std": 0.044437376136977694
+  },
+  {
+   "feature": "event_rim_rate_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.4018924939137331,
+   "std": 0.04423784007681761
+  },
+  {
+   "feature": "event_live_tov_rate_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.08736963595426633,
+   "std": 0.013171806616254085
+  },
+  {
+   "feature": "event_live_tov_rate_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.08738155417975163,
+   "std": 0.013142448122869918
+  },
+  {
+   "feature": "event_and_in_rate_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.013705049840302328,
+   "std": 0.0042263806816747644
+  },
+  {
+   "feature": "event_and_in_rate_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.013910580444458082,
+   "std": 0.004231514068390177
+  },
+  {
+   "feature": "event_shot_distance_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 14.239174599931752,
+   "std": 1.0041069564302858
+  },
+  {
+   "feature": "event_shot_distance_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 14.260687617139459,
+   "std": 0.9865151675599276
+  },
+  {
+   "feature": "event_possessions_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 101.01535932923477,
+   "std": 2.9356705619224726
+  },
+  {
+   "feature": "event_possessions_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 101.08954751213183,
+   "std": 2.9381169753518295
+  },
+  {
+   "feature": "event_shooting_fouls_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 9.987168489603546,
+   "std": 1.3018971138984827
+  },
+  {
+   "feature": "event_shooting_fouls_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 9.977192908005073,
+   "std": 1.2975393987000332
+  },
+  {
+   "feature": "event_q4_points_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 27.49519763760284,
+   "std": 2.3757093700721006
+  },
+  {
+   "feature": "event_q4_points_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 27.523745973205326,
+   "std": 2.3312313170700856
+  },
+  {
+   "feature": "is_home",
+   "n_games": 4282,
+   "coverage_pct": 100.0,
+   "n_measured": 4282,
+   "n_carried": 0,
+   "mean": 1.0,
+   "std": 0.0
+  },
+  {
+   "feature": "event_three_rate_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.0010283820549038011,
+   "std": 0.06319079055596119
+  },
+  {
+   "feature": "event_rim_rate_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.0004993932423222494,
+   "std": 0.060974382399770856
+  },
+  {
+   "feature": "event_live_tov_rate_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -1.191822548530167e-05,
+   "std": 0.017815650284468094
+  },
+  {
+   "feature": "event_and_in_rate_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.00020553060415575517,
+   "std": 0.0059399129641980975
+  },
+  {
+   "feature": "event_shot_distance_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.0215130172077058,
+   "std": 1.3798979244825924
+  },
+  {
+   "feature": "event_possessions_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.07418818289706264,
+   "std": 3.8058953500752732
+  },
+  {
+   "feature": "event_shooting_fouls_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.00997558159847261,
+   "std": 1.7433013998508338
+  },
+  {
+   "feature": "event_q4_points_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.02854833560248544,
+   "std": 3.23134472494684
+  },
+  {
+   "feature": "pl_o_dpm_home",
+   "n_games": 4282,
+   "coverage_pct": 99.46,
+   "n_measured": 4259,
+   "n_carried": 0,
+   "mean": 0.14554867960212953,
+   "std": 0.6637334115464772
+  },
+  {
+   "feature": "pl_o_dpm_away",
+   "n_games": 4282,
+   "coverage_pct": 99.46,
+   "n_measured": 4259,
+   "n_carried": 0,
+   "mean": 0.14199537005703056,
+   "std": 0.6657844322710319
+  },
+  {
+   "feature": "pl_o_dpm_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.46,
+   "n_measured": 4259,
+   "n_carried": 0,
+   "mean": 0.003553309545098938,
+   "std": 0.9003410951591778
+  },
+  {
+   "feature": "pl_d_dpm_home",
+   "n_games": 4282,
+   "coverage_pct": 99.46,
+   "n_measured": 4259,
+   "n_carried": 0,
+   "mean": 0.05838367413946861,
+   "std": 0.4458095855241095
+  },
+  {
+   "feature": "pl_d_dpm_away",
+   "n_games": 4282,
+   "coverage_pct": 99.46,
+   "n_measured": 4259,
+   "n_carried": 0,
+   "mean": 0.06062259382387555,
+   "std": 0.44346225347776375
+  },
+  {
+   "feature": "pl_d_dpm_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.46,
+   "n_measured": 4259,
+   "n_carried": 0,
+   "mean": -0.002238919684406939,
+   "std": 0.631664264623515
+  },
+  {
+   "feature": "projected_game_pace_total",
+   "n_games": 4282,
+   "coverage_pct": 99.46,
+   "n_measured": 4259,
+   "n_carried": 0,
+   "mean": 98.24872164544469,
+   "std": 2.3097935505937426
+  },
+  {
+   "feature": "projected_game_pace_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 98.32368456256873,
+   "std": 1.6365401015289667
+  },
+  {
+   "feature": "projected_game_pace_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 98.34126180166118,
+   "std": 1.649253174086636
+  },
+  {
+   "feature": "pl_net_o_home",
+   "n_games": 4282,
+   "coverage_pct": 99.46,
+   "n_measured": 4259,
+   "n_carried": 0,
+   "mean": 0.08492608577825397,
+   "std": 0.7866991134448236
+  },
+  {
+   "feature": "pl_net_o_away",
+   "n_games": 4282,
+   "coverage_pct": 99.46,
+   "n_measured": 4259,
+   "n_carried": 0,
+   "mean": 0.08361169591756196,
+   "std": 0.792549525902037
+  },
+  {
+   "feature": "star_out_impact_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.041857567761436246,
+   "std": 0.3475998802468079
+  },
+  {
+   "feature": "star_out_impact_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.0412348096992086,
+   "std": 0.3362727190805044
+  },
+  {
+   "feature": "star_out_impact_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.0006227580622276467,
+   "std": 0.49338938451822767
+  },
+  {
+   "feature": "star_out_weight_share_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.08449956663689448,
+   "std": 0.16782987718853576
+  },
+  {
+   "feature": "star_out_weight_share_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.08793012315866318,
+   "std": 0.16649483426090636
+  },
+  {
+   "feature": "star_out_weight_share_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.0034305565217687115,
+   "std": 0.228280088628889
+  },
+  {
+   "feature": "pl_o_pts_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 139.6273248328886,
+   "std": 17.06780016571026
+  },
+  {
+   "feature": "pl_o_pts_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 137.87807033039115,
+   "std": 16.715292804207394
+  },
+  {
+   "feature": "pl_o_pts_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -1.7492545024974713,
+   "std": 19.48198748444496
+  },
+  {
+   "feature": "star_out_pts_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 4.824028202226619,
+   "std": 9.771265882384698
+  },
+  {
+   "feature": "star_out_pts_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 4.929618644468009,
+   "std": 9.575147202163482
+  },
+  {
+   "feature": "star_out_pts_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.10559044224139086,
+   "std": 13.204593276561036
+  },
+  {
+   "feature": "three_point_pct_ewm_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.0006879080637163639,
+   "std": 0.04300841085799133
+  },
+  {
+   "feature": "free_throw_pct_ewm_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.0006124939287754377,
+   "std": 0.05772388184664281
+  },
+  {
+   "feature": "ewm_efg_against_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 2.039347367239344e-05,
+   "std": 0.03730260952021378
+  },
+  {
+   "feature": "ewm_three_against_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 6.08587432711978e-05,
+   "std": 0.0411699857565803
+  },
+  {
+   "feature": "ewm_ft_against_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.001876711762936665,
+   "std": 0.04973889314230895
+  },
+  {
+   "feature": "turnovers_per_game_ewm_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.0023076631357782486,
+   "std": 2.3688640622806996
+  },
+  {
+   "feature": "rebounds_per_game_ewm_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.02769089586763916,
+   "std": 4.167009961064263
+  },
+  {
+   "feature": "ewm_tov_forced_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.06031534930866573,
+   "std": 2.519310460547497
+  },
+  {
+   "feature": "ewm_reb_against_diff",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": -0.08210168661819225,
+   "std": 4.086878090762652
+  },
+  {
+   "feature": "three_point_pct_ewm_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.35960223169093564,
+   "std": 0.03013822816846575
+  },
+  {
+   "feature": "three_point_pct_ewm_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 0.360290139754652,
+   "std": 0.030285365344977788
+  },
+  {
+   "feature": "rebounds_per_game_ewm_home",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 43.74872055237078,
+   "std": 2.9308829546098387
+  },
+  {
+   "feature": "rebounds_per_game_ewm_away",
+   "n_games": 4282,
+   "coverage_pct": 99.65,
+   "n_measured": 4267,
+   "n_carried": 0,
+   "mean": 43.721029656503134,
+   "std": 2.9665664361101
+  }
+ ],
+ "fold_geometry": {
+  "n_folds": 92,
+  "partial_tail_folds": 1,
+  "first_val_start": "2023-11-25",
+  "last_val_end": "2026-12-08",
+  "min_train": 230,
+  "max_train": 4270,
+  "total_val_games": 4052,
+  "n_candidates": 92,
+  "dropped_windows": 0,
+  "dropped_games": 0,
+  "provisional_windows": 22,
+  "provisional_games": 343,
+  "postseason_windows": 21,
+  "min_val_fold_games": 40,
+  "oof_regular": {
+   "n": 3649,
+   "auc": 0.757538487996856,
+   "logloss": 0.5798491842542649,
+   "brier": 0.1985377153948176,
+   "ece": 0.0130808730632516,
+   "sufficient": true
+  },
+  "oof_postseason": {
+   "n": 251,
+   "auc": 0.6452991452991453,
+   "logloss": 0.6600002503962183,
+   "brier": 0.23242165902571216,
+   "ece": 0.0896357654142711,
+   "sufficient": true
+  },
+  "oof_provisional": {
+   "n": 342,
+   "auc": 0.6930631868131867,
+   "logloss": 0.6343215139537425,
+   "brier": 0.22130767316948594,
+   "ece": 0.06135302498823476,
+   "sufficient": true
+  },
+  "oof_all": {
+   "n": 4018,
+   "auc": 0.7514980066544767,
+   "logloss": 0.5848562835629121,
+   "brier": 0.20062525614259072,
+   "ece": 0.013033528780938018,
+   "sufficient": true
+  },
+  "distillation": {
+   "enabled": true,
+   "teacher": "offset_arm_ensemble_oof",
+   "alphas": [
+    0.0,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+   ],
+   "arms": {
+    "teacher_platt": {
+     "pooled": {
+      "n": 3649,
+      "auc": 0.757538487996856,
+      "logloss": 0.5798491842542649,
+      "brier": 0.1985377153948176,
+      "ece": 0.0130808730632516
+     },
+     "last_season": {
+      "n": 306,
+      "auc": 0.7394146549882503,
+      "logloss": 0.5988682589694453,
+      "brier": 0.20726931049133068,
+      "ece": 0.0552010222001179
+     }
+    },
+    "teacher_raw": {
+     "pooled": {
+      "n": 3649,
+      "auc": 0.757538487996856,
+      "logloss": 0.5798491842542649,
+      "brier": 0.1985377153948176,
+      "ece": 0.0130808730632516
+     },
+     "last_season": {
+      "n": 306,
+      "auc": 0.7394146549882503,
+      "logloss": 0.5988682589694453,
+      "brier": 0.20726931049133068,
+      "ece": 0.0552010222001179
+     }
+    },
+    "served_stack_f0": {
+     "pooled": {
+      "n": 3649,
+      "auc": 0.757538487996856,
+      "logloss": 0.5798491842542649,
+      "brier": 0.1985377153948176,
+      "ece": 0.0130808730632516
+     },
+     "last_season": {
+      "n": 306,
+      "auc": 0.7394146549882503,
+      "logloss": 0.5988682589694453,
+      "brier": 0.20726931049133068,
+      "ece": 0.0552010222001179
+     }
+    },
+    "market": {
+     "pooled": {
+      "n": 3649,
+      "auc": 0.7593018840845631,
+      "logloss": 0.5785529766776901,
+      "brier": 0.1978664000038626,
+      "ece": 0.014474836655388413
+     },
+     "last_season": {
+      "n": 306,
+      "auc": 0.7433027130954923,
+      "logloss": 0.5975452523608398,
+      "brier": 0.20662012900447013,
+      "ece": 0.057871761174771226
+     }
+    },
+    "incumbent": {
+     "pooled": {
+      "n": 3682,
+      "auc": 0.743968869049177,
+      "logloss": 0.5941635962855197,
+      "brier": 0.2040083953712294,
+      "ece": 0.01955641893945676
+     },
+     "last_season": {
+      "n": 313,
+      "auc": 0.7309482969860328,
+      "logloss": 0.6079197490095463,
+      "brier": 0.21035793798343236,
+      "ece": 0.03759295303739979
+     }
+    },
+    "incumbent_raw": {
+     "pooled": {
+      "n": 3682,
+      "auc": 0.743968869049177,
+      "logloss": 0.5941635962855197,
+      "brier": 0.2040083953712294,
+      "ece": 0.01955641893945676
+     },
+     "last_season": {
+      "n": 313,
+      "auc": 0.7309482969860328,
+      "logloss": 0.6079197490095463,
+      "brier": 0.21035793798343236,
+      "ece": 0.03759295303739979
+     }
+    },
+    "student_alpha_0.00": {
+     "pooled": {
+      "n": 3682,
+      "auc": 0.743968869049177,
+      "logloss": 0.5941635962855197,
+      "brier": 0.2040083953712294,
+      "ece": 0.01955641893945676
+     },
+     "last_season": {
+      "n": 313,
+      "auc": 0.7309482969860328,
+      "logloss": 0.6079197490095463,
+      "brier": 0.21035793798343236,
+      "ece": 0.03759295303739979
+     }
+    },
+    "student_alpha_0.00_raw": {
+     "pooled": {
+      "n": 3682,
+      "auc": 0.743968869049177,
+      "logloss": 0.5941635962855197,
+      "brier": 0.2040083953712294,
+      "ece": 0.01955641893945676
+     },
+     "last_season": {
+      "n": 313,
+      "auc": 0.7309482969860328,
+      "logloss": 0.6079197490095463,
+      "brier": 0.21035793798343236,
+      "ece": 0.03759295303739979
+     }
+    },
+    "student_alpha_0.85": {
+     "pooled": {
+      "n": 3682,
+      "auc": 0.745076822039847,
+      "logloss": 0.5936379537635358,
+      "brier": 0.20379200876408138,
+      "ece": 0.020148892127333423
+     },
+     "last_season": {
+      "n": 313,
+      "auc": 0.7347055460263008,
+      "logloss": 0.60467614555666,
+      "brier": 0.20902438123713318,
+      "ece": 0.04748622350176355
+     }
+    },
+    "student_alpha_0.85_raw": {
+     "pooled": {
+      "n": 3682,
+      "auc": 0.745076822039847,
+      "logloss": 0.5936379537635358,
+      "brier": 0.20379200876408138,
+      "ece": 0.020148892127333423
+     },
+     "last_season": {
+      "n": 313,
+      "auc": 0.7347055460263008,
+      "logloss": 0.60467614555666,
+      "brier": 0.20902438123713318,
+      "ece": 0.04748622350176355
+     }
+    },
+    "student_alpha_0.90": {
+     "pooled": {
+      "n": 3682,
+      "auc": 0.7450946682625155,
+      "logloss": 0.5936942864350361,
+      "brier": 0.2038190247162675,
+      "ece": 0.02017251421926059
+     },
+     "last_season": {
+      "n": 313,
+      "auc": 0.7349914236706689,
+      "logloss": 0.6045517554353428,
+      "brier": 0.20896899824708445,
+      "ece": 0.045625125025476936
+     }
+    },
+    "student_alpha_0.90_raw": {
+     "pooled": {
+      "n": 3682,
+      "auc": 0.7450946682625155,
+      "logloss": 0.5936942864350361,
+      "brier": 0.2038190247162675,
+      "ece": 0.02017251421926059
+     },
+     "last_season": {
+      "n": 313,
+      "auc": 0.7349914236706689,
+      "logloss": 0.6045517554353428,
+      "brier": 0.20896899824708445,
+      "ece": 0.045625125025476936
+     }
+    },
+    "student_alpha_0.95": {
+     "pooled": {
+      "n": 3682,
+      "auc": 0.7450670066173793,
+      "logloss": 0.5937289074190057,
+      "brier": 0.20383579256100892,
+      "ece": 0.022293521443364727
+     },
+     "last_season": {
+      "n": 313,
+      "auc": 0.7353998203054807,
+      "logloss": 0.6043496080151604,
+      "brier": 0.20888416476210336,
+      "ece": 0.050700783984373936
+     }
+    },
+    "student_alpha_0.95_raw": {
+     "pooled": {
+      "n": 3682,
+      "auc": 0.7450670066173793,
+      "logloss": 0.5937289074190057,
+      "brier": 0.20383579256100892,
+      "ece": 0.022293521443364727
+     },
+     "last_season": {
+      "n": 313,
+      "auc": 0.7353998203054807,
+      "logloss": 0.6043496080151604,
+      "brier": 0.20888416476210336,
+      "ece": 0.050700783984373936
+     }
+    },
+    "student_alpha_1.00": {
+     "pooled": {
+      "n": 3682,
+      "auc": 0.7450119807641515,
+      "logloss": 0.5937584659320688,
+      "brier": 0.20385911328036882,
+      "ece": 0.021354208891420316
+     },
+     "last_season": {
+      "n": 313,
+      "auc": 0.7351956219880748,
+      "logloss": 0.6041991390424399,
+      "brier": 0.20881933458365945,
+      "ece": 0.04949687270114339
+     }
+    },
+    "student_alpha_1.00_raw": {
+     "pooled": {
+      "n": 3682,
+      "auc": 0.7450119807641515,
+      "logloss": 0.5937584659320688,
+      "brier": 0.20385911328036882,
+      "ece": 0.021354208891420316
+     },
+     "last_season": {
+      "n": 313,
+      "auc": 0.7351956219880748,
+      "logloss": 0.6041991390424399,
+      "brier": 0.20881933458365945,
+      "ece": 0.04949687270114339
+     }
+    }
+   },
+   "plumbing_alpha0_max_dev": 0.0,
+   "best_alpha": 0.85,
+   "gate_pass": true,
+   "gate_reasons": [
+    "pooled logloss 0.5936379537635358 vs incumbent 0.5941635962855197: pass",
+    "last-season logloss 0.60467614555666 vs incumbent 0.6079197490095463: pass",
+    "pooled ECE 0.020148892127333423 vs incumbent 0.01955641893945676 (+0.005 tol): pass"
+   ],
+   "teacher_rows": 4018
+  },
+  "market_offset_f0": {
+   "form": "clean_f0",
+   "bA": 0.0,
+   "bSI": 0.0,
+   "si_used": true,
+   "lam_scale": 2.0,
+   "n": 4018,
+   "a_level_a": -0.03186845501827129,
+   "a_level_b": 0.04905553398809312,
+   "si_level_a": 0.004115834916855793,
+   "si_level_b": -0.022601092049428177,
+   "si_coverage": 1.0,
+   "folds_scored": 88,
+   "fallback_folds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bA_mean": 0.0020656470681203135,
+   "bSI_mean": 0.13925952854571297,
+   "bA_row_weighted": 0.00042,
+   "bA_last_fold": 0.0,
+   "bSI_row_weighted": 0.097844,
+   "bSI_last_fold": 0.0,
+   "si_folds_earning": 85,
+   "served_card_is_price": true,
+   "si_scale": 0.9717,
+   "si_pinned_folds": 3,
+   "a_scale": 1.0611,
+   "a_pinned_folds": 81,
+   "card_logloss": 0.582543,
+   "price_logloss": 0.582353,
+   "vs_price": 0.000191
+  },
+  "calibration_gate": {
+   "folds": [
+    {
+     "n_prior": 0,
+     "decision": "identity",
+     "reason": "insufficient_prior_evidence",
+     "raw_logloss": null,
+     "nested_holdout_logloss": null,
+     "fold_id": 0
+    },
+    {
+     "n_prior": 49,
+     "decision": "identity",
+     "reason": "insufficient_prior_evidence",
+     "raw_logloss": null,
+     "nested_holdout_logloss": null,
+     "fold_id": 1
+    },
+    {
+     "n_prior": 103,
+     "decision": "identity",
+     "reason": "insufficient_prior_evidence",
+     "raw_logloss": null,
+     "nested_holdout_logloss": null,
+     "fold_id": 2
+    },
+    {
+     "n_prior": 158,
+     "decision": "identity",
+     "reason": "insufficient_prior_evidence",
+     "raw_logloss": null,
+     "nested_holdout_logloss": null,
+     "fold_id": 3
+    },
+    {
+     "n_prior": 213,
+     "decision": "identity",
+     "reason": "insufficient_prior_evidence",
+     "raw_logloss": null,
+     "nested_holdout_logloss": null,
+     "fold_id": 4
+    },
+    {
+     "n_prior": 263,
+     "decision": "identity",
+     "reason": "insufficient_prior_evidence",
+     "raw_logloss": null,
+     "nested_holdout_logloss": null,
+     "fold_id": 5
+    },
+    {
+     "n_prior": 315,
+     "decision": "identity",
+     "reason": "insufficient_prior_evidence",
+     "raw_logloss": null,
+     "nested_holdout_logloss": null,
+     "fold_id": 6
+    },
+    {
+     "n_prior": 367,
+     "decision": "identity",
+     "reason": "insufficient_prior_evidence",
+     "raw_logloss": null,
+     "nested_holdout_logloss": null,
+     "fold_id": 7
+    },
+    {
+     "n_prior": 415,
+     "decision": "identity",
+     "reason": "insufficient_prior_evidence",
+     "raw_logloss": null,
+     "nested_holdout_logloss": null,
+     "fold_id": 8
+    },
+    {
+     "n_prior": 470,
+     "decision": "identity",
+     "reason": "insufficient_prior_evidence",
+     "raw_logloss": null,
+     "nested_holdout_logloss": null,
+     "fold_id": 9
+    },
+    {
+     "n_prior": 522,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.579806278134408,
+     "nested_holdout_logloss": 0.5774629541546411,
+     "fold_id": 10
+    },
+    {
+     "n_prior": 573,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5948253980361576,
+     "nested_holdout_logloss": 0.5906706488739368,
+     "fold_id": 11
+    },
+    {
+     "n_prior": 629,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5959668598705683,
+     "nested_holdout_logloss": 0.5961137289028402,
+     "fold_id": 12
+    },
+    {
+     "n_prior": 682,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.571171423420356,
+     "nested_holdout_logloss": 0.574810125530681,
+     "fold_id": 13
+    },
+    {
+     "n_prior": 736,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6131819389915325,
+     "nested_holdout_logloss": 0.6168300513874572,
+     "fold_id": 14
+    },
+    {
+     "n_prior": 788,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5854402860434778,
+     "nested_holdout_logloss": 0.5909495825847132,
+     "fold_id": 15
+    },
+    {
+     "n_prior": 841,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5659339483422158,
+     "nested_holdout_logloss": 0.5682162455152682,
+     "fold_id": 16
+    },
+    {
+     "n_prior": 890,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5823800997497265,
+     "nested_holdout_logloss": 0.5889929883580243,
+     "fold_id": 17
+    },
+    {
+     "n_prior": 956,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.564439130052386,
+     "nested_holdout_logloss": 0.566114756207036,
+     "fold_id": 18
+    },
+    {
+     "n_prior": 999,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.547101553463024,
+     "nested_holdout_logloss": 0.5497866220248624,
+     "fold_id": 19
+    },
+    {
+     "n_prior": 999,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.547101553463024,
+     "nested_holdout_logloss": 0.5497866220248624,
+     "fold_id": 20
+    },
+    {
+     "n_prior": 999,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.547101553463024,
+     "nested_holdout_logloss": 0.5497866220248624,
+     "fold_id": 21
+    },
+    {
+     "n_prior": 999,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.547101553463024,
+     "nested_holdout_logloss": 0.5497866220248624,
+     "fold_id": 22
+    },
+    {
+     "n_prior": 999,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.547101553463024,
+     "nested_holdout_logloss": 0.5497866220248624,
+     "fold_id": 23
+    },
+    {
+     "n_prior": 999,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.547101553463024,
+     "nested_holdout_logloss": 0.5497866220248624,
+     "fold_id": 24
+    },
+    {
+     "n_prior": 999,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.547101553463024,
+     "nested_holdout_logloss": 0.5497866220248624,
+     "fold_id": 25
+    },
+    {
+     "n_prior": 1053,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5699627030899914,
+     "nested_holdout_logloss": 0.5706201021589457,
+     "fold_id": 26
+    },
+    {
+     "n_prior": 1117,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5987550654278405,
+     "nested_holdout_logloss": 0.5997968101267085,
+     "fold_id": 27
+    },
+    {
+     "n_prior": 1172,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5895448912260683,
+     "nested_holdout_logloss": 0.5892915115512615,
+     "fold_id": 28
+    },
+    {
+     "n_prior": 1222,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5804287965615846,
+     "nested_holdout_logloss": 0.5802381244626988,
+     "fold_id": 29
+    },
+    {
+     "n_prior": 1274,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6051389955794536,
+     "nested_holdout_logloss": 0.6049086088855576,
+     "fold_id": 30
+    },
+    {
+     "n_prior": 1328,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5935726166364106,
+     "nested_holdout_logloss": 0.5946003460994764,
+     "fold_id": 31
+    },
+    {
+     "n_prior": 1328,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5935726166364106,
+     "nested_holdout_logloss": 0.5946003460994764,
+     "fold_id": 32
+    },
+    {
+     "n_prior": 1379,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6014038277132878,
+     "nested_holdout_logloss": 0.6018263392081803,
+     "fold_id": 33
+    },
+    {
+     "n_prior": 1433,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5920983607452223,
+     "nested_holdout_logloss": 0.5929741047125706,
+     "fold_id": 34
+    },
+    {
+     "n_prior": 1478,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5930187024419357,
+     "nested_holdout_logloss": 0.5928902806289723,
+     "fold_id": 35
+    },
+    {
+     "n_prior": 1529,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.591302467600235,
+     "nested_holdout_logloss": 0.5908361533917345,
+     "fold_id": 36
+    },
+    {
+     "n_prior": 1580,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.587992953597658,
+     "nested_holdout_logloss": 0.5880416110982962,
+     "fold_id": 37
+    },
+    {
+     "n_prior": 1627,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5927424640966182,
+     "nested_holdout_logloss": 0.5930382955005244,
+     "fold_id": 38
+    },
+    {
+     "n_prior": 1680,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5905012255552883,
+     "nested_holdout_logloss": 0.5907774556016974,
+     "fold_id": 39
+    },
+    {
+     "n_prior": 1735,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5990378324744219,
+     "nested_holdout_logloss": 0.598797360706844,
+     "fold_id": 40
+    },
+    {
+     "n_prior": 1788,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6086644656835151,
+     "nested_holdout_logloss": 0.6079051070599678,
+     "fold_id": 41
+    },
+    {
+     "n_prior": 1842,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5999501305926238,
+     "nested_holdout_logloss": 0.5991002017219565,
+     "fold_id": 42
+    },
+    {
+     "n_prior": 1895,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5890758092965096,
+     "nested_holdout_logloss": 0.5885046171969004,
+     "fold_id": 43
+    },
+    {
+     "n_prior": 1951,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5910137462417103,
+     "nested_holdout_logloss": 0.5903354012860034,
+     "fold_id": 44
+    },
+    {
+     "n_prior": 2007,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5912272033135816,
+     "nested_holdout_logloss": 0.5903571217503362,
+     "fold_id": 45
+    },
+    {
+     "n_prior": 2056,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5845483813939087,
+     "nested_holdout_logloss": 0.5840780608839758,
+     "fold_id": 46
+    },
+    {
+     "n_prior": 2110,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5740687746718037,
+     "nested_holdout_logloss": 0.5737637337211193,
+     "fold_id": 47
+    },
+    {
+     "n_prior": 2167,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5645079528268461,
+     "nested_holdout_logloss": 0.5642987031562235,
+     "fold_id": 48
+    },
+    {
+     "n_prior": 2167,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5645079528268461,
+     "nested_holdout_logloss": 0.5642987031562235,
+     "fold_id": 49
+    },
+    {
+     "n_prior": 2167,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5645079528268461,
+     "nested_holdout_logloss": 0.5642987031562235,
+     "fold_id": 50
+    },
+    {
+     "n_prior": 2167,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5645079528268461,
+     "nested_holdout_logloss": 0.5642987031562235,
+     "fold_id": 51
+    },
+    {
+     "n_prior": 2167,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5645079528268461,
+     "nested_holdout_logloss": 0.5642987031562235,
+     "fold_id": 52
+    },
+    {
+     "n_prior": 2167,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5645079528268461,
+     "nested_holdout_logloss": 0.5642987031562235,
+     "fold_id": 53
+    },
+    {
+     "n_prior": 2167,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5645079528268461,
+     "nested_holdout_logloss": 0.5642987031562235,
+     "fold_id": 54
+    },
+    {
+     "n_prior": 2167,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5645079528268461,
+     "nested_holdout_logloss": 0.5642987031562235,
+     "fold_id": 55
+    },
+    {
+     "n_prior": 2209,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5658541992403561,
+     "nested_holdout_logloss": 0.5657872494665795,
+     "fold_id": 56
+    },
+    {
+     "n_prior": 2260,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5615019753990808,
+     "nested_holdout_logloss": 0.5617401045069516,
+     "fold_id": 57
+    },
+    {
+     "n_prior": 2313,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5519042441915567,
+     "nested_holdout_logloss": 0.5530048168048122,
+     "fold_id": 58
+    },
+    {
+     "n_prior": 2364,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5456244904874358,
+     "nested_holdout_logloss": 0.5475988918123436,
+     "fold_id": 59
+    },
+    {
+     "n_prior": 2414,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5451558070055226,
+     "nested_holdout_logloss": 0.5468826793523526,
+     "fold_id": 60
+    },
+    {
+     "n_prior": 2474,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.558852733603977,
+     "nested_holdout_logloss": 0.5596381085726501,
+     "fold_id": 61
+    },
+    {
+     "n_prior": 2474,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.558852733603977,
+     "nested_holdout_logloss": 0.5596381085726501,
+     "fold_id": 62
+    },
+    {
+     "n_prior": 2514,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.575397469988659,
+     "nested_holdout_logloss": 0.5758759728250883,
+     "fold_id": 63
+    },
+    {
+     "n_prior": 2570,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5847724432457477,
+     "nested_holdout_logloss": 0.5849083404833857,
+     "fold_id": 64
+    },
+    {
+     "n_prior": 2624,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.586652516206171,
+     "nested_holdout_logloss": 0.5870515363743296,
+     "fold_id": 65
+    },
+    {
+     "n_prior": 2679,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5910676654669911,
+     "nested_holdout_logloss": 0.591365169294545,
+     "fold_id": 66
+    },
+    {
+     "n_prior": 2730,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6007885022139283,
+     "nested_holdout_logloss": 0.600293224508934,
+     "fold_id": 67
+    },
+    {
+     "n_prior": 2784,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6086471598013582,
+     "nested_holdout_logloss": 0.607975742971844,
+     "fold_id": 68
+    },
+    {
+     "n_prior": 2836,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6145433145284528,
+     "nested_holdout_logloss": 0.6142330480951221,
+     "fold_id": 69
+    },
+    {
+     "n_prior": 2887,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6227594596754055,
+     "nested_holdout_logloss": 0.6225853824646964,
+     "fold_id": 70
+    },
+    {
+     "n_prior": 2942,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6216126923697685,
+     "nested_holdout_logloss": 0.6217072731008265,
+     "fold_id": 71
+    },
+    {
+     "n_prior": 2998,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6153966353387098,
+     "nested_holdout_logloss": 0.6155148026510154,
+     "fold_id": 72
+    },
+    {
+     "n_prior": 3048,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6094888508457582,
+     "nested_holdout_logloss": 0.6097343401876415,
+     "fold_id": 73
+    },
+    {
+     "n_prior": 3102,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.608582089450381,
+     "nested_holdout_logloss": 0.6085565715607364,
+     "fold_id": 74
+    },
+    {
+     "n_prior": 3157,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6050276103563295,
+     "nested_holdout_logloss": 0.6050965900427779,
+     "fold_id": 75
+    },
+    {
+     "n_prior": 3207,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.6005692511190199,
+     "nested_holdout_logloss": 0.6006757239980737,
+     "fold_id": 76
+    },
+    {
+     "n_prior": 3262,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5877444163739037,
+     "nested_holdout_logloss": 0.5878323081242798,
+     "fold_id": 77
+    },
+    {
+     "n_prior": 3313,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5685368838426044,
+     "nested_holdout_logloss": 0.5687527186522038,
+     "fold_id": 78
+    },
+    {
+     "n_prior": 3343,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5602515838229768,
+     "nested_holdout_logloss": 0.5605048996870884,
+     "fold_id": 79
+    },
+    {
+     "n_prior": 3343,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5602515838229768,
+     "nested_holdout_logloss": 0.5605048996870884,
+     "fold_id": 80
+    },
+    {
+     "n_prior": 3343,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5602515838229768,
+     "nested_holdout_logloss": 0.5605048996870884,
+     "fold_id": 81
+    },
+    {
+     "n_prior": 3343,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5602515838229768,
+     "nested_holdout_logloss": 0.5605048996870884,
+     "fold_id": 82
+    },
+    {
+     "n_prior": 3343,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5602515838229768,
+     "nested_holdout_logloss": 0.5605048996870884,
+     "fold_id": 83
+    },
+    {
+     "n_prior": 3343,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5602515838229768,
+     "nested_holdout_logloss": 0.5605048996870884,
+     "fold_id": 84
+    },
+    {
+     "n_prior": 3343,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5602515838229768,
+     "nested_holdout_logloss": 0.5605048996870884,
+     "fold_id": 85
+    },
+    {
+     "n_prior": 3398,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5570220295778111,
+     "nested_holdout_logloss": 0.5575679074514579,
+     "fold_id": 86
+    },
+    {
+     "n_prior": 3459,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.547320472813467,
+     "nested_holdout_logloss": 0.5486250744997602,
+     "fold_id": 87
+    },
+    {
+     "n_prior": 3510,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.542062794086892,
+     "nested_holdout_logloss": 0.5435310700964263,
+     "fold_id": 88
+    },
+    {
+     "n_prior": 3562,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5432914634682289,
+     "nested_holdout_logloss": 0.545054414814922,
+     "fold_id": 89
+    },
+    {
+     "n_prior": 3613,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5443343688788371,
+     "nested_holdout_logloss": 0.5466642955897947,
+     "fold_id": 90
+    },
+    {
+     "n_prior": 3649,
+     "decision": "identity",
+     "reason": "gated_no_gain",
+     "raw_logloss": 0.5467859093767641,
+     "nested_holdout_logloss": 0.5492878068040473,
+     "fold_id": 91
+    }
+   ],
+   "final_serving": {
+    "n_prior": 3649,
+    "decision": "identity",
+    "reason": "gated_no_gain",
+    "raw_logloss": 0.546656922687178,
+    "nested_holdout_logloss": 0.545589660300446
+   }
+  },
+  "moneyline_retrospective_not_oof": {
+   "n": 3649,
+   "auc": 0.7580462516024681,
+   "logloss": 0.5793644582780774,
+   "brier": 0.1983423950330929,
+   "ece": 0.009885380249176588
+  }
+ },
+ "config": {
+  "sport": "nba",
+  "feature_set_version": "nba-prod-v3.7-ondaydarko",
+  "seed": 42,
+  "warmup_days": 30,
+  "cadence_days": 7,
+  "min_val_fold_games": 40,
+  "members": [
+   "xgboost",
+   "lightgbm",
+   "elasticnet"
+  ],
+  "market_free": true,
+  "moneyline_evaluation": {
+   "headline": "causal_rolling_blend",
+   "retrospective": "diagnostic_only_not_oof",
+   "calibration": "nested_prior_evidence_gate_at_every_origin",
+   "xgb_round_policy": "train_tail_probe_then_all_train_refit"
+  },
+  "source": "espn schedule + stats.nba.com LeagueGameLog + playbyplayv3",
+  "player_rows": 92322,
+  "frame_sources": {
+   "games": "espn scoreboard",
+   "team_stats": "stats.nba.com LeagueGameLog",
+   "player_stats": "stats.nba.com LeagueGameLog",
+   "play_by_play": "stats.nba.com playbyplayv3",
+   "team_events": "stats.nba.com playbyplayv3"
+  },
+  "play_by_play_rows": 2125790,
+  "event_rows": 8564
+ }
+}
