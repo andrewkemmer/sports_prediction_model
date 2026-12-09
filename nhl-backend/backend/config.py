@@ -564,6 +564,17 @@ ELASTICNET_PARAMS = {
     "random_state": RANDOM_SEED,
 }
 
+# Two-stage teacher-student distillation (Stage 2 student). The teacher is
+# arm E (offset ensemble, market logit fixed at coefficient 1); the student
+# trains on soft targets alpha * p_teacher_oof + (1 - alpha) * y and serves
+# with NO market input. Off by default (NHL_DISTILL env, pipeline-side,
+# NHL_MARKET_OFFSET pattern); the acceptance gate in master_pipeline must
+# pass before the student may serve.
+DISTILL_DEFAULT_ALPHA = 0.9
+# Backtest grid when NHL_DISTILL_ALPHAS is unset. 0.0 is the plumbing
+# control: it must reproduce arm A exactly (test_distillation pins it).
+DISTILL_ALPHAS = [0.0, 0.85, 0.9, 0.95, 1.0]
+
 # Regression members (goals + total regressions) — the run-line model's
 # per-side Poisson regressors (MLB/NFL structural parity).
 XGBOOST_REG_PARAMS = {

@@ -807,6 +807,14 @@ ELASTICNET_PARAMS = {
     "solver": "saga", "max_iter": 4000, "tol": 1e-4,
     "random_state": RANDOM_SEED,
 }
+# Two-stage teacher-student distillation (plan approved 2026-12-09): the
+# offset arm (m + f(x)) is the TEACHER; a standalone student is fitted on
+# soft targets y_target = alpha*p_teacher_oof + (1-alpha)*y and served with
+# NO market input. Off by default (NBA_DISTILL env, pipeline-owned); the
+# alpha grid includes 0.0 as the plumbing control (must reproduce the
+# incumbent walk exactly).
+DISTILL_ALPHAS = [0.0, 0.85, 0.9, 0.95, 1.0]
+DISTILL_DEFAULT_ALPHA = 0.9
 # Random-forest moneyline candidate (TRIAL ONLY, 2026-10-18 RF diversity
 # trial — NOT in ENSEMBLE_MEMBERS, so production never fits it until a
 # walk-forward verdict clears the 2.5 gate). Bagged trees against the

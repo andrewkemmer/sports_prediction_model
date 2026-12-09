@@ -888,6 +888,13 @@ def main(argv: list[str] | None = None) -> int:
                     oof_ml[f"{_dst}_nomarket"] = oof_ml[_dst]
                 oof_ml[_dst] = oof_ml[_src]
         weights = ml.get("offset_member_weights") or weights
+        # Distillation teacher capture (Stage 1 output): the offset arm's
+        # causal-earned blend BEFORE the clean-F0 overwrite below. This is
+        # p_teacher_oof for the Stage-2 student targets. Captured RAW here;
+        # the backtest also reports a prequential-Platt variant so small
+        # early folds cannot hide Platt noise inside the targets.
+        if "p_ensemble_off_earned" in oof_ml.columns:
+            oof_ml["p_teacher_oof"] = oof_ml["p_ensemble_off_earned"]
         logger.info("serving arm: market offset (weights %s; arm A kept as "
                     "*_nomarket)", json.dumps({k: round(v, 3)
                                                for k, v in weights.items()}))
@@ -1019,6 +1026,157 @@ def main(argv: list[str] | None = None) -> int:
     fold_tbl.to_csv(config.RUN_DIAGNOSTICS_DIR / "nhl_fold_table.csv", index=False)
     logger.info("moneyline OOF rows: %d; adaptive weights: %s",
                 len(oof_ml), json.dumps({k: round(v, 3) for k, v in weights.items()}))
+
+    # ── Distillation backtest (flag-gated, default OFF) ───────────────────
+    # NHL_DISTILL=1 runs the Stage-2 student walks on the captured teacher
+    # OOF and grades every arm against HARD outcomes on the same folds.
+    # The student may serve only when the gate passes (best student beats
+    # arm A on logloss pooled AND on the last season, ECE within +0.005).
+    # Default off changes nothing: production serves exactly as before.
+    _distill_on = _env_flag("NHL_DISTILL")
+    _distill_alphas: list[float] = []
+    _distill_pass = False
+    _distill_alpha_best: float | None = None
+    _student_final_models = None
+    _student_weights = None
+    if _distill_on and "p_teacher_oof" in oof_ml.columns:
+        try:
+            _distill_alphas = [float(v) for v in os.environ.get(
+                "NHL_DISTILL_ALPHAS", "").split(",") if v.strip()]
+        except ValueError:
+            _distill_alphas = []
+        if not _distill_alphas:
+            _distill_alphas = list(getattr(config, "DISTILL_ALPHAS",
+                                           [0.0, 0.85, 0.9, 0.95, 1.0]))
+        _teacher_by_game = (oof_ml.drop_duplicates("game_id")
+                            .set_index("game_id")["p_teacher_oof"])
+        _grading_mask = (oof_ml["grades_pooled"].astype(bool).to_numpy()
+                         if "grades_pooled" in oof_ml
+                         else np.ones(len(oof_ml), dtype=bool))
+        _y_hard = oof_ml["home_win"].to_numpy(float)
+        _last_season = (oof_ml["season"].max()
+                        if "season" in oof_ml else None)
+        _last_mask = ((oof_ml["season"].to_numpy() == _last_season)
+                      if _last_season is not None
+                      else np.zeros(len(oof_ml), dtype=bool))
+        def _arm_metrics(p_series, mask):
+            m = eval_mod.binary_metrics(
+                np.asarray(p_series, dtype=float)[mask], _y_hard[mask])
+            return {k: _round_or_none(m.get(k)) for k in
+                    ("n", "logloss", "brier", "ece", "auc")}
+        def _preq_platt(p_raw):
+            """Teacher with prequential Platt (prior folds only) — the
+            Platt-variant teacher the backtest must also grade."""
+            p_raw = np.asarray(p_raw, dtype=float)
+            out = p_raw.copy()
+            fids = oof_ml["fold_id"].to_numpy()
+            for fid in np.unique(fids):
+                prior = (fids < fid) & _grading_mask & np.isfinite(p_raw)
+                if prior.sum() < 2:
+                    continue
+                cal, _rec = ml_mod.gated_calibrator(
+                    p_raw[prior], _y_hard[prior])
+                if cal is not None:
+                    here = fids == fid
+                    out[here] = ml_mod.moneyline_apply(p_raw[here], cal)
+            return out
+        _p_teacher_raw = oof_ml["p_teacher_oof"].to_numpy(float)
+        _p_teacher_platt = _preq_platt(_p_teacher_raw)
+        _arms: dict = {
+            "incumbent": _arm_metrics(
+                oof_ml.get("p_ensemble_nomarket", oof_ml["p_ensemble"])
+                .to_numpy(float) if "p_ensemble_nomarket" in oof_ml
+                else oof_ml["p_ensemble"].to_numpy(float), _grading_mask),
+            "teacher_raw": _arm_metrics(_p_teacher_raw, _grading_mask),
+            "teacher_platt": _arm_metrics(_p_teacher_platt, _grading_mask),
+        }
+        _inc_ll = _arms["incumbent"]["logloss"]
+        _inc_ece = _arms["incumbent"]["ece"]
+        _inc_last_ll = None
+        if _inc_ll is not None and _last_mask.any():
+            _p_inc = (oof_ml["p_ensemble_nomarket"].to_numpy(float)
+                      if "p_ensemble_nomarket" in oof_ml
+                      else oof_ml["p_ensemble"].to_numpy(float))
+            _inc_last_ll = _arm_metrics(_p_inc, _last_mask)["logloss"]
+        _student_rows: dict = {}
+        _best = None  # (logloss, alpha, result, pooled, last)
+        for _alpha in _distill_alphas:
+            _stu = ml_mod.walk_forward_student(
+                game_df, fold_list=fold_list,
+                teacher_oof_by_game=_teacher_by_game, alpha=_alpha)
+            _soof = _stu["oof"]
+            if not len(_soof):
+                continue
+            _merged = _soof[["game_id", "p_ensemble"]].rename(
+                columns={"p_ensemble": "_p_student"}).merge(
+                oof_ml[["game_id"]].assign(_row=np.arange(len(oof_ml))),
+                on="game_id", how="left")
+            _p_stu = np.full(len(oof_ml), np.nan)
+            _ok_rows = _merged["_row"].to_numpy(float)
+            _fin = np.isfinite(_ok_rows)
+            _p_stu[_ok_rows[_fin].astype(int)] = _merged["_p_student"].to_numpy(float)[_fin]
+            _pooled = _arm_metrics(_p_stu, _grading_mask)
+            _last = (_arm_metrics(_p_stu, _grading_mask & _last_mask)
+                     if _last_mask.any() else {"logloss": None})
+            _row_rec = {"pooled": _pooled, "last_season": _last,
+                        "member_weights": {k: round(float(v), 4)
+                                           for k, v in _stu["member_weights"].items()}}
+            _student_rows[str(_alpha)] = _row_rec
+            logger.info("distillation student alpha=%g: pooled %s | last "
+                        "season %s (incumbent pooled logloss %s)",
+                        _alpha, _pooled, _last, _inc_ll)
+            _cand_ll = _pooled["logloss"]
+            if _cand_ll is not None and (_best is None or _cand_ll < _best[0]):
+                _best = (_cand_ll, _alpha, _stu, _pooled, _last)
+        _gate_pass = False
+        if _best is not None and _inc_ll is not None:
+            _gate_pass = bool(
+                _best[0] < _inc_ll
+                and (_best[3]["ece"] is None or _inc_ece is None
+                     or _best[3]["ece"] <= _inc_ece + 0.005)
+                and (_inc_last_ll is None or _best[4]["logloss"] is None
+                     or _best[4]["logloss"] < _inc_last_ll))
+        _distill_pass = _gate_pass
+        _distill_alpha_best = _best[1] if _best is not None else None
+        fold_info["distillation"] = {
+            "enabled": True,
+            "alphas": _distill_alphas,
+            "alpha_selected": _distill_alpha_best,
+            "arms": {**_arms, "student": _student_rows},
+            "teacher_variants": {"teacher_raw": "p_teacher_oof",
+                                 "teacher_platt": "prequential Platt on teacher"},
+            "gate": {"pass": bool(_gate_pass),
+                     "rule": "best student logloss < incumbent pooled AND "
+                             "last-season, ECE <= incumbent + 0.005"},
+        }
+        logger.info("distillation gate: %s (alpha=%s, incumbent logloss %s, "
+                    "best student %s)",
+                    "PASS" if _gate_pass else "FAIL", _distill_alpha_best,
+                    _inc_ll, _best[0] if _best else None)
+        if _gate_pass and _best is not None:
+            # Student final fit: soft targets with the selected alpha,
+            # hard outcome where the teacher never scored. No offset.
+            _y_all = pd.to_numeric(game_df["home_win"], errors="coerce")
+            _p_t_all = game_df["game_id"].astype(str).map(
+                _teacher_by_game).to_numpy(float)
+            _y_np = _y_all.to_numpy(float)
+            _soft = _y_np.copy()
+            _ok_t = np.isfinite(_p_t_all) & np.isfinite(_y_np)
+            _soft[_ok_t] = (_distill_alpha_best * np.clip(_p_t_all[_ok_t], 0, 1)
+                            + (1.0 - _distill_alpha_best) * _y_np[_ok_t])
+            game_df = game_df.assign(y_student=np.clip(_soft, 0.0, 1.0))
+            _student_final_models, _ = ml_mod.fit_final_models(
+                game_df, xgb_best_rounds=_best[2].get("xgb_best_rounds"),
+                student_target_col="y_student")
+            _student_weights = _best[2]["member_weights"]
+            logger.info("distillation: student final fit ready "
+                        "(alpha=%g) — slate serves with NO market input",
+                        _distill_alpha_best)
+    elif _distill_on:
+        fold_info["distillation"] = {"enabled": True, "gate": {"pass": False},
+                                     "reason": "no p_teacher_oof (offset arm off)"}
+        logger.warning("distillation requested but no teacher OOF exists "
+                       "(market offset off) — student cannot be built")
 
     key = game_df[["game_id", "gameday", "season", "home_team",
                    "away_team", "home_score", "away_score", "margin",
@@ -1272,6 +1430,14 @@ def main(argv: list[str] | None = None) -> int:
     # Serving score means come from the ensemble, fitted on the full frame
     # and blended with the walk's OOF-earned weights — never equal priors,
     # never an in-sample optimum (moneyline fit_final_models convention).
+    # Distillation serving switch: gate passed + student fitted => the
+    # student IS production. The offset final fit is not built (or built and
+    # unused) and no slate path may attach-live or re-score with a price.
+    _serve_student = bool(_distill_pass and _student_final_models is not None)
+    if _serve_student:
+        final_models_off = None
+        logger.info("distillation: serving the STUDENT (alpha=%s); market "
+                    "offset arms bypassed", _distill_alpha_best)
     final_reg = dist_mod.ScoreEnsembleRegressor().fit(game_df)
     final_reg.set_weights(dist["member_weights"])
     # This phase builds the models that ACTUALLY SERVE tonight. It used to log
@@ -1296,7 +1462,19 @@ def main(argv: list[str] | None = None) -> int:
                                           stints=_pool_excl)
     if len(slate):
         slate = slate.sort_values("gameday").reset_index(drop=True)
-        p_home = ml_mod.predict_slate(final_models, slate, weights)
+        if _serve_student:
+            # Standalone inference: features only, no base_margin, works
+            # with every price column blank. Platt below is refit on the
+            # student OOF by the shared phase-8 path? No: phase 8 fitted
+            # the offset arm. The student serves RAW causal-blend scores
+            # here; display prices attach later for the card only.
+            p_home = ml_mod.predict_slate(_student_final_models, slate,
+                                          _student_weights)
+            logger.info("distillation student slate: %d/%d game(s) scored "
+                        "with no market input", int(np.isfinite(p_home).sum()),
+                        len(slate))
+        else:
+            p_home = ml_mod.predict_slate(final_models, slate, weights)
         if final_models_off is not None:
             _sl = _market.attach_live(slate)
             # NaN, never None (2026-11-16): an absent price column must reach
@@ -1446,9 +1624,14 @@ def main(argv: list[str] | None = None) -> int:
         # price it can actually stand behind, with its age on the card.
         # The offset arm's own weights: the re-score inside must not score the
         # offset members with arm A's allocation (2026-12-04 review).
+        # Distillation: in student mode the published probability must not
+        # move with the quote. Passing final_models_off=None keeps the
+        # display refresh but disables the offset re-score inside.
         slate, p_home, p_home_cal = _refresh_serve_quotes(
-            slate, p_home, p_home_cal, final_models_off,
-            ml.get("offset_member_weights") or weights, platt, f0_coef)
+            slate, p_home, p_home_cal,
+            None if _serve_student else final_models_off,
+            ml.get("offset_member_weights") or weights, platt,
+            None if _serve_student else f0_coef)
         _board = serve_mod.board_date(slate, run_date)
         _board_c = _board.replace("-", "") if _board else date_c
         p = out_dir / config.MONEYLINE_JSON.format(date=_board_c)
