@@ -1,0 +1,81 @@
+{
+  "sport": "nba",
+  "b_form": "feature",
+  "b_feature_coverage_mean": 0.8478905627766558,
+  "scenario_A": "incumbent ensemble, offset 0, no market input",
+  "scenario_B": "EN logit as a prior-only TREE FEATURE (stack column) + trees, log-loss, raw sides allowed, no market/F0/SI",
+  "seed_note": "harness numpy seed 42; members use fixed config.RANDOM_SEED",
+  "n_folds": 92,
+  "n_skipped_folds": 1,
+  "n_oof_A": 4017,
+  "n_oof_B": 4017,
+  "n_merged": 4017,
+  "has_market_slice": true,
+  "weights_A": {
+    "elasticnet": 0.9269,
+    "lightgbm": 0.0,
+    "xgboost": 0.0731
+  },
+  "weights_B": {
+    "elasticnet": 0.9845,
+    "lightgbm": 0.0,
+    "xgboost": 0.0155
+  },
+  "metrics": [
+    {
+      "subset": "pooled",
+      "arm": "A",
+      "n": 3633,
+      "auc": 0.745013383753717,
+      "logloss": 0.593534303006523,
+      "brier": 0.20378464090598525,
+      "ece": 0.02050426158297328
+    },
+    {
+      "subset": "pooled_cal",
+      "arm": "A",
+      "n": 3633,
+      "auc": 0.745013383753717,
+      "logloss": 0.593534303006523,
+      "brier": 0.20378464090598525,
+      "ece": 0.02050426158297328
+    },
+    {
+      "subset": "pooled",
+      "arm": "B",
+      "n": 3633,
+      "auc": 0.7450210176538521,
+      "logloss": 0.5931832851049523,
+      "brier": 0.20378934125301015,
+      "ece": 0.01976556893283707
+    },
+    {
+      "subset": "pooled_cal",
+      "arm": "B",
+      "n": 3633,
+      "auc": 0.7450335372500738,
+      "logloss": 0.5932858705148066,
+      "brier": 0.2037974737759956,
+      "ece": 0.019157640398132288
+    },
+    {
+      "subset": "own_edge_gt1pp",
+      "arm": "A",
+      "n": 3174,
+      "auc": 0.7448343842285897,
+      "logloss": 0.5955626702317354,
+      "brier": 0.20450775142097113,
+      "ece": 0.025904238251978226
+    },
+    {
+      "subset": "own_edge_gt1pp",
+      "arm": "B",
+      "n": 3165,
+      "auc": 0.742148458784934,
+      "logloss": 0.5965006063489325,
+      "brier": 0.20509389029074424,
+      "ece": 0.023153185545804207
+    }
+  ],
+  "source_commit": "recorded by the Kaggle run cell (git log -1)"
+}
