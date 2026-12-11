@@ -1,0 +1,79 @@
+{
+  "sport": "nhl",
+  "scenario_A": "incumbent ensemble, offset 0, no market input",
+  "scenario_B": "EN logit init_score + tree residual, log-loss, raw sides allowed, no market/F0/SI",
+  "seed_note": "harness numpy seed 42; members use fixed config.RANDOM_SEED",
+  "n_folds": 101,
+  "n_skipped_folds": 0,
+  "n_oof_A": 4498,
+  "n_oof_B": 4498,
+  "n_merged": 4498,
+  "has_market_slice": true,
+  "weights_A": {
+    "elasticnet": 0.7256,
+    "lightgbm": 0.2744,
+    "xgboost": 0.0
+  },
+  "weights_B": {
+    "elasticnet": 0.4581,
+    "lightgbm": 0.1964,
+    "xgboost": 0.3455
+  },
+  "metrics": [
+    {
+      "subset": "pooled",
+      "arm": "A",
+      "n": 4158,
+      "auc": 0.6199148515958339,
+      "logloss": 0.6672689937158777,
+      "brier": 0.23744840437786383,
+      "ece": 0.009456660273690609
+    },
+    {
+      "subset": "pooled_cal",
+      "arm": "A",
+      "n": 4158,
+      "auc": 0.6198583732369436,
+      "logloss": 0.667485687512454,
+      "brier": 0.23752060683148543,
+      "ece": 0.009923794311618536
+    },
+    {
+      "subset": "pooled",
+      "arm": "B",
+      "n": 4158,
+      "auc": 0.6187946004359897,
+      "logloss": 0.6672205047433244,
+      "brier": 0.23746449497691577,
+      "ece": 0.00997856010595827
+    },
+    {
+      "subset": "pooled_cal",
+      "arm": "B",
+      "n": 4158,
+      "auc": 0.6188490991410631,
+      "logloss": 0.6674750096494274,
+      "brier": 0.23753482353533228,
+      "ece": 0.011643098447307126
+    },
+    {
+      "subset": "own_edge_gt1pp",
+      "arm": "A",
+      "n": 3547,
+      "auc": 0.6256501095830471,
+      "logloss": 0.6660355385109012,
+      "brier": 0.23682369678466558,
+      "ece": 0.009528969341894778
+    },
+    {
+      "subset": "own_edge_gt1pp",
+      "arm": "B",
+      "n": 3623,
+      "auc": 0.6168279660933758,
+      "logloss": 0.6683048436852463,
+      "brier": 0.23796617957229446,
+      "ece": 0.010113013428567593
+    }
+  ],
+  "source_commit": "recorded by the Kaggle run cell (git log -1)"
+}
