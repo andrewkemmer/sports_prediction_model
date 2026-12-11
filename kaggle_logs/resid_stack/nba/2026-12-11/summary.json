@@ -1,0 +1,79 @@
+{
+  "sport": "nba",
+  "scenario_A": "incumbent ensemble, offset 0, no market input",
+  "scenario_B": "EN logit init_score + tree residual, log-loss, raw sides allowed, no market/F0/SI",
+  "seed_note": "harness numpy seed 42; members use fixed config.RANDOM_SEED",
+  "n_folds": 92,
+  "n_skipped_folds": 0,
+  "n_oof_A": 4054,
+  "n_oof_B": 4054,
+  "n_merged": 4054,
+  "has_market_slice": true,
+  "weights_A": {
+    "elasticnet": 0.9129,
+    "lightgbm": 0.0,
+    "xgboost": 0.0871
+  },
+  "weights_B": {
+    "elasticnet": 0.2978,
+    "lightgbm": 0.2165,
+    "xgboost": 0.4857
+  },
+  "metrics": [
+    {
+      "subset": "pooled",
+      "arm": "A",
+      "n": 3682,
+      "auc": 0.7441770749803097,
+      "logloss": 0.5939250655696862,
+      "brier": 0.20391904370406025,
+      "ece": 0.020273986400736476
+    },
+    {
+      "subset": "pooled_cal",
+      "arm": "A",
+      "n": 3682,
+      "auc": 0.7441770749803097,
+      "logloss": 0.5939250655696862,
+      "brier": 0.20391904370406025,
+      "ece": 0.020273986400736476
+    },
+    {
+      "subset": "pooled",
+      "arm": "B",
+      "n": 3682,
+      "auc": 0.7438385916236969,
+      "logloss": 0.592846388913464,
+      "brier": 0.20369864231618404,
+      "ece": 0.011682219819707578
+    },
+    {
+      "subset": "pooled_cal",
+      "arm": "B",
+      "n": 3682,
+      "auc": 0.7438385916236969,
+      "logloss": 0.592846388913464,
+      "brier": 0.20369864231618404,
+      "ece": 0.011682219819707578
+    },
+    {
+      "subset": "own_edge_gt1pp",
+      "arm": "A",
+      "n": 3218,
+      "auc": 0.7444193032570559,
+      "logloss": 0.595935331048085,
+      "brier": 0.20463887689758203,
+      "ece": 0.02340601407678108
+    },
+    {
+      "subset": "own_edge_gt1pp",
+      "arm": "B",
+      "n": 3213,
+      "auc": 0.7374029361190662,
+      "logloss": 0.5989350411441814,
+      "brier": 0.20632589719902622,
+      "ece": 0.016673729838952732
+    }
+  ],
+  "source_commit": "recorded by the Kaggle run cell (git log -1)"
+}
