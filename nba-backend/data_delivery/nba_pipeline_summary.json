@@ -26,8 +26,8 @@
   "status": "ok",
   "prior_file": "nba_run_engine_markets_20261210.csv",
   "n_common": 4053,
-  "mean_abs_dmu_home": 0.0017,
-  "mean_abs_dmu_away": 0.0019,
+  "mean_abs_dmu_home": 0.0018,
+  "mean_abs_dmu_away": 0.0023,
   "derived_auc_new": 0.7366,
   "derived_logloss_new": 0.59984,
   "derived_auc_prior": 0.7366,
@@ -36,8 +36,8 @@
   "derived_logloss_delta_bps": -0.3
  },
  "weights": {
-  "elasticnet": 0.8684,
-  "lightgbm": 0.1316,
+  "elasticnet": 0.8712,
+  "lightgbm": 0.1288,
   "xgboost": 0.0
  },
  "folds": {
@@ -57,10 +57,10 @@
   "min_val_fold_games": 40,
   "oof_regular": {
    "n": 3682,
-   "auc": 0.7439016482771257,
-   "logloss": 0.5941991070216812,
-   "brier": 0.20402935911466302,
-   "ece": 0.02212783275373992,
+   "auc": 0.7438954020991917,
+   "logloss": 0.5942002296827913,
+   "brier": 0.20402968810917163,
+   "ece": 0.022125419116179046,
    "sufficient": true
   },
   "oof_postseason": {
@@ -73,18 +73,18 @@
   },
   "oof_provisional": {
    "n": 357,
-   "auc": 0.6738952536824877,
-   "logloss": 0.6443024565679215,
-   "brier": 0.2257560794206007,
-   "ece": 0.05378938513614767,
+   "auc": 0.673926727936548,
+   "logloss": 0.6442592440157162,
+   "brier": 0.2257386038538783,
+   "ece": 0.056567849006329406,
    "sufficient": true
   },
   "oof_all": {
    "n": 4066,
-   "auc": 0.7375158552053858,
-   "logloss": 0.5988611556136312,
-   "brier": 0.2060249518837242,
-   "ece": 0.023375919288376474,
+   "auc": 0.737511708459362,
+   "logloss": 0.5988583781313562,
+   "brier": 0.20602371543032053,
+   "ece": 0.02361936577990278,
    "sufficient": true
   },
   "calibration_gate": {
@@ -813,16 +813,16 @@
      "n_prior": 3639,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5584777708142371,
-     "nested_holdout_logloss": 0.5564546633258497,
+     "raw_logloss": 0.5584933524796548,
+     "nested_holdout_logloss": 0.5564690355351092,
      "fold_id": 90
     },
     {
      "n_prior": 3682,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5632060596618166,
-     "nested_holdout_logloss": 0.5619648370620594,
+     "raw_logloss": 0.5632105527468247,
+     "nested_holdout_logloss": 0.5619682661381814,
      "fold_id": 91
     }
    ],
@@ -830,16 +830,16 @@
     "n_prior": 3682,
     "decision": "identity",
     "reason": "gated_no_gain",
-    "raw_logloss": 0.5632060596618166,
-    "nested_holdout_logloss": 0.5619648370620594
+    "raw_logloss": 0.5632105527468247,
+    "nested_holdout_logloss": 0.5619682661381814
    }
   },
   "moneyline_retrospective_not_oof": {
    "n": 3682,
-   "auc": 0.7450503501428889,
-   "logloss": 0.593270464548033,
-   "brier": 0.20374053035435893,
-   "ece": 0.023041205326748516
+   "auc": 0.7450399398463321,
+   "logloss": 0.5932717655400024,
+   "brier": 0.203741431333075,
+   "ece": 0.02306477393972144
   }
  },
  "n_settled": 4296,
@@ -1020,7 +1020,7 @@
    }
   }
  },
- "elapsed_seconds": 3241.43,
+ "elapsed_seconds": 3297.11,
  "source_manifest": {
   "source_id": "espn schedule + stats.nba.com LeagueGameLog + playbyplayv3",
   "source_route": "espn schedule + stats.nba.com LeagueGameLog + playbyplayv3",
