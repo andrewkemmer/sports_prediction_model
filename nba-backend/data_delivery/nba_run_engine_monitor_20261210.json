@@ -1,0 +1,495 @@
+{
+ "schema": "run-engine-monitor/v2",
+ "date": "2026-12-10",
+ "markets_persisted": true,
+ "markets_persist_error": null,
+ "winner_cards": {
+  "over_under": {
+   "n": 3948,
+   "actual_win_rate": 0.5058,
+   "win_rate": 0.5058,
+   "predicted_mean": 0.5056,
+   "auc": 0.5067,
+   "ece_raw": 0.0113,
+   "ece_calibrated": 0.0113,
+   "brier": 0.2499,
+   "logloss": 0.693,
+   "holdout": {
+    "n": 133,
+    "actual_win_rate": 0.4962,
+    "win_rate": 0.4962,
+    "predicted_mean": 0.5056,
+    "auc": 0.5267,
+    "ece_raw": 0.0871,
+    "ece_calibrated": 0.0871,
+    "brier": 0.2499,
+    "logloss": 0.693
+   },
+   "source": "oof_decided_store",
+   "crps": 10.2936
+  },
+  "run_line": {
+   "n": 2004,
+   "actual_win_rate": 0.5145,
+   "win_rate": 0.5145,
+   "predicted_mean": 0.5074,
+   "auc": 0.5079,
+   "ece_raw": 0.0299,
+   "ece_calibrated": 0.0299,
+   "brier": 0.2498,
+   "logloss": 0.6928,
+   "holdout": {
+    "n": 69,
+    "actual_win_rate": 0.3768,
+    "win_rate": 0.3768,
+    "predicted_mean": 0.5075,
+    "auc": 0.4683,
+    "ece_raw": 0.1723,
+    "ece_calibrated": 0.1723,
+    "brier": 0.2513,
+    "logloss": 0.6957,
+    "auc_n": 133
+   },
+   "source": "oof_decided_store",
+   "auc_n": 3920,
+   "crps": 6.4995
+  },
+  "derived_ml": {
+   "n": 2413,
+   "actual_win_rate": 0.6846,
+   "win_rate": 0.6846,
+   "predicted_mean": 0.6688,
+   "auc": 0.7366,
+   "ece_raw": 0.0229,
+   "ece_calibrated": 0.0229,
+   "brier": 0.204,
+   "logloss": 0.5939,
+   "holdout": {
+    "n": 85,
+    "actual_win_rate": 0.5882,
+    "win_rate": 0.5882,
+    "predicted_mean": 0.6616,
+    "auc": 0.654,
+    "ece_raw": 0.1323,
+    "ece_calibrated": 0.1323,
+    "brier": 0.2351,
+    "logloss": 0.6616,
+    "auc_n": 137
+   },
+   "source": "oof_decided_store",
+   "auc_n": 4053,
+   "crps": 6.4995,
+   "ml_reference": {
+    "source": "ml_win_prob",
+    "n": 4053,
+    "win_rate": 0.6857,
+    "predicted_mean": 0.5525
+   }
+  }
+ },
+ "slate_history": [
+  {
+   "card": "over_under",
+   "date": "2026-12-10",
+   "ece_calibrated": 0.0113,
+   "brier": 0.2499,
+   "logloss": 0.693,
+   "predicted_mean": 0.5056,
+   "n": 3948
+  },
+  {
+   "card": "run_line",
+   "date": "2026-12-10",
+   "ece_calibrated": 0.0299,
+   "brier": 0.2498,
+   "logloss": 0.6928,
+   "predicted_mean": 0.5074,
+   "n": 2004
+  },
+  {
+   "card": "derived_ml",
+   "date": "2026-12-10",
+   "ece_calibrated": 0.0229,
+   "brier": 0.204,
+   "logloss": 0.5939,
+   "predicted_mean": 0.6688,
+   "n": 2413
+  }
+ ],
+ "fit": {
+  "distribution": "causal_split_skew_crps_mc",
+  "family": "two_sided_asymmetric_gaussian_split_skew",
+  "priced_by": "inverse_calibrated_cdf_monte_carlo",
+  "variance": {
+   "home_variance": 1.1829606065651725,
+   "away_variance": 1.202144581401382,
+   "correlation": 0.24941271088453182,
+   "total_skew": 0.030102260105106148,
+   "margin_skew": 0.0005118464782876417,
+   "total_parity_alpha": 0.0,
+   "total_tilt": {
+    "slope": 30.67681385819479,
+    "intercept": 0.01294178462749444,
+    "pace_mean": 0.036084995342288276,
+    "cap": 6.0
+   },
+   "margin_stretch": {
+    "intercept": -0.3803217054805398,
+    "slope": 0.13693320851714777,
+    "quad": 0.005801526504004744,
+    "margin_mean": 2.2510150302222756,
+    "cap": 5.0
+   }
+  },
+  "lattice": {
+   "totals": {
+    "target": "totals",
+    "sport": "nba",
+    "n_fit": 2838,
+    "n_test": 1215,
+    "significant": false,
+    "basis": "localized_per_bin_shrinkage",
+    "residual_mae_before": 0.00018222784674077505,
+    "residual_mae_after": 0.0001475934526876601,
+    "delta_l1": 0.030304,
+    "delta_max": 0.001482,
+    "collateral_max_excess": 0.0,
+    "collateral_ok": true,
+    "gate_z": -0.585,
+    "reason": "held_out_not_significant"
+   },
+   "margin": {
+    "keynumber_report": {
+     "estimator": "keynumber_spread_transfer",
+     "sport": "nba",
+     "mechanism": "keynumber_donor_recipient",
+     "bar": 1.5,
+     "demand_relief": 3.0,
+     "donors": [
+      -1,
+      1,
+      -6,
+      14,
+      15,
+      18
+     ],
+     "recipients": [
+      -10,
+      -9,
+      -2,
+      6,
+      7,
+      11,
+      13,
+      16
+     ],
+     "bins": [
+      {
+       "bin": -10,
+       "role": "recipient",
+       "residual": 0.000957,
+       "demand": 0.000804,
+       "gain": 0.002148
+      },
+      {
+       "bin": -9,
+       "role": "recipient",
+       "residual": 0.004163,
+       "demand": 0.003526,
+       "gain": 0.002148
+      },
+      {
+       "bin": -2,
+       "role": "recipient",
+       "residual": 0.000415,
+       "demand": 0.000363,
+       "gain": 0.002148
+      },
+      {
+       "bin": 6,
+       "role": "recipient",
+       "residual": 0.000964,
+       "demand": 0.00084,
+       "gain": 0.002148
+      },
+      {
+       "bin": 7,
+       "role": "recipient",
+       "residual": 0.005417,
+       "demand": 0.004706,
+       "gain": 0.002148
+      },
+      {
+       "bin": 11,
+       "role": "recipient",
+       "residual": 0.003621,
+       "demand": 0.003087,
+       "gain": 0.002148
+      },
+      {
+       "bin": 13,
+       "role": "recipient",
+       "residual": 0.002035,
+       "demand": 0.00171,
+       "gain": 0.002148
+      },
+      {
+       "bin": 16,
+       "role": "recipient",
+       "residual": -0.001537,
+       "demand": 0.0,
+       "gain": 0.0
+      },
+      {
+       "bin": -1,
+       "role": "donor",
+       "residual": -0.003102,
+       "capacity": 0.003102,
+       "drawn": 0.002861
+      },
+      {
+       "bin": 1,
+       "role": "donor",
+       "residual": -0.009432,
+       "capacity": 0.009432,
+       "drawn": 0.008701
+      },
+      {
+       "bin": -6,
+       "role": "donor",
+       "residual": 0.002851,
+       "capacity": 0.0,
+       "drawn": 0.0
+      },
+      {
+       "bin": 14,
+       "role": "donor",
+       "residual": -0.000466,
+       "capacity": 0.000466,
+       "drawn": 0.00043
+      },
+      {
+       "bin": 15,
+       "role": "donor",
+       "residual": 0.000579,
+       "capacity": 0.0,
+       "drawn": 0.0
+      },
+      {
+       "bin": 18,
+       "role": "donor",
+       "residual": -0.003299,
+       "capacity": 0.003299,
+       "drawn": 0.003043
+      }
+     ],
+     "demand_total": 0.015035,
+     "capacity_total": 0.016299,
+     "amount": 0.015035,
+     "template": "equal_per_active_recipient",
+     "funded_by_donors": 0.015035,
+     "funded_by_sink": 0.0,
+     "zero_sum_free": -0.0,
+     "collateral_max_excess": 0.0,
+     "z": 1.425,
+     "n_test": 1215,
+     "reason": "held_out_not_significant"
+    },
+    "target": "margin",
+    "sport": "nba",
+    "n_fit": 2838,
+    "n_test": 1215,
+    "significant": false,
+    "basis": "localized_per_bin_shrinkage+relief",
+    "residual_mae_before": 0.00010120952768625476,
+    "residual_mae_after": 5.778958988118076e-05,
+    "delta_l1": 0.092604,
+    "delta_max": 0.008144,
+    "collateral_max_excess": 0.00012,
+    "collateral_ok": false,
+    "gate_z": 0.098,
+    "reason": "collateral_violation"
+   }
+  },
+  "monte_carlo": {
+   "method": "inverse_calibrated_cdf_monte_carlo",
+   "family": "two_sided_asymmetric_gaussian_split_skew",
+   "n_draws": 50000,
+   "requested_draws": 50000,
+   "seed": 42,
+   "mc_se_totals_max": 0.00223606797749979,
+   "reason": "requested",
+   "memory_policy": "one_game_at_a_time"
+  },
+  "spread_grid": [
+   -20,
+   20
+  ],
+  "total_grid": [
+   180,
+   280
+  ],
+  "half_stops": [
+   -0.5,
+   0.5
+  ],
+  "holdout": {
+   "cutoff": "2026-11-17",
+   "n_pre": 3916,
+   "n_holdout": 137,
+   "holdout_days": 21,
+   "fitted_on": "strictly prior pre-holdout origins"
+  }
+ },
+ "market_metrics": {
+  "over_220": {
+   "engine_ece_raw": 0.017,
+   "engine_auc": 0.6903,
+   "engine_ece_calibrated": 0.017,
+   "engine_brier": 0.2051,
+   "engine_logloss": 0.5965,
+   "n": 3972,
+   "holdout": {
+    "n": 133,
+    "actual_win_rate": 0.5188,
+    "win_rate": 0.5188,
+    "predicted_mean": 0.5988,
+    "auc": 0.5987,
+    "ece_raw": 0.1224,
+    "ece_calibrated": 0.1224,
+    "brier": 0.2496,
+    "logloss": 0.6946
+   }
+  },
+  "over_225": {
+   "engine_ece_raw": 0.0182,
+   "engine_auc": 0.6836,
+   "engine_ece_calibrated": 0.0182,
+   "engine_brier": 0.2225,
+   "engine_logloss": 0.6351,
+   "n": 3980,
+   "holdout": {
+    "n": 137,
+    "actual_win_rate": 0.4015,
+    "win_rate": 0.4015,
+    "predicted_mean": 0.4931,
+    "auc": 0.6169,
+    "ece_raw": 0.1411,
+    "ece_calibrated": 0.1411,
+    "brier": 0.2402,
+    "logloss": 0.6733
+   }
+  },
+  "over_230": {
+   "engine_ece_raw": 0.02,
+   "engine_auc": 0.6874,
+   "engine_ece_calibrated": 0.02,
+   "engine_brier": 0.2215,
+   "engine_logloss": 0.6327,
+   "n": 3975,
+   "holdout": {
+    "n": 131,
+    "actual_win_rate": 0.2977,
+    "win_rate": 0.2977,
+    "predicted_mean": 0.388,
+    "auc": 0.6667,
+    "ece_raw": 0.1294,
+    "ece_calibrated": 0.1294,
+    "brier": 0.2025,
+    "logloss": 0.5946
+   }
+  },
+  "home_cover_2": {
+   "engine_ece_raw": 0.0288,
+   "engine_auc": 0.741,
+   "engine_ece_calibrated": 0.0288,
+   "engine_brier": 0.2065,
+   "engine_logloss": 0.5994,
+   "n": 3945,
+   "holdout": {
+    "n": 135,
+    "actual_win_rate": 0.4519,
+    "win_rate": 0.4519,
+    "predicted_mean": 0.5054,
+    "auc": 0.6633,
+    "ece_raw": 0.0961,
+    "ece_calibrated": 0.0961,
+    "brier": 0.233,
+    "logloss": 0.6589
+   }
+  },
+  "home_cover_5": {
+   "engine_ece_raw": 0.03,
+   "engine_auc": 0.7372,
+   "engine_ece_calibrated": 0.03,
+   "engine_brier": 0.2053,
+   "engine_logloss": 0.5961,
+   "n": 3946,
+   "holdout": {
+    "n": 132,
+    "actual_win_rate": 0.3788,
+    "win_rate": 0.3788,
+    "predicted_mean": 0.4312,
+    "auc": 0.6188,
+    "ece_raw": 0.1112,
+    "ece_calibrated": 0.1112,
+    "brier": 0.2349,
+    "logloss": 0.6663
+   }
+  },
+  "derived_moneyline": {
+   "engine_ece_raw": 0.0272,
+   "engine_auc": 0.7366,
+   "engine_ece_calibrated": 0.0272,
+   "engine_brier": 0.2065,
+   "engine_logloss": 0.5999,
+   "n": 4053,
+   "holdout": {
+    "n": 137,
+    "actual_win_rate": 0.5036,
+    "win_rate": 0.5036,
+    "predicted_mean": 0.537,
+    "auc": 0.654,
+    "ece_raw": 0.0925,
+    "ece_calibrated": 0.0925,
+    "brier": 0.237,
+    "logloss": 0.6688
+   }
+  }
+ },
+ "config": {
+  "sport": "nba",
+  "feature_set_version": "nba-prod-v3.7-ondaydarko",
+  "seed": 42,
+  "warmup_days": 30,
+  "cadence_days": 7,
+  "min_val_fold_games": 40,
+  "members": [
+   "xgboost",
+   "lightgbm",
+   "elasticnet"
+  ],
+  "market_free": true,
+  "moneyline_evaluation": {
+   "headline": "causal_rolling_blend",
+   "retrospective": "diagnostic_only_not_oof",
+   "calibration": "nested_prior_evidence_gate_at_every_origin",
+   "xgb_round_policy": "train_tail_probe_then_all_train_refit"
+  },
+  "source": "espn schedule + stats.nba.com LeagueGameLog + playbyplayv3",
+  "player_rows": 92326,
+  "frame_sources": {
+   "games": "espn scoreboard",
+   "team_stats": "stats.nba.com LeagueGameLog",
+   "player_stats": "stats.nba.com LeagueGameLog",
+   "play_by_play": "stats.nba.com playbyplayv3",
+   "team_events": "stats.nba.com playbyplayv3"
+  },
+  "play_by_play_rows": 2126336,
+  "event_rows": 8566
+ },
+ "holdout_gate": {
+  "n_holdout": 137,
+  "note": "recent OOF tail sealed from variance fitting, CDF calibration, and admission evidence"
+ }
+}
