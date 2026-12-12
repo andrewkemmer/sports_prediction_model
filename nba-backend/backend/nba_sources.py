@@ -1324,7 +1324,7 @@ def _rebound_sides(description: pd.Series) -> tuple[np.ndarray, np.ndarray,
 def team_events_from_actions(actions: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:
     """Count one game's action list into one row per team per game.
 
-    Everything here is counted, not inferred. Two derivations are worth
+    Everything here is counted, not inferred. Three derivations are worth
     naming:
 
     * **Possessions** use the standard ``FGA + 0.44*FTA - OREB + TOV`` estimate.
@@ -1333,6 +1333,16 @@ def team_events_from_actions(actions: pd.DataFrame, games: pd.DataFrame) -> pd.D
       makes the error a level shift in pace rather than a per-game distortion.
     * **And-ones** come from the ordered action list, not from the description
       text, because the wording varies and a missed and-one is invisible.
+    * **Corner-three distances** are recomputed from the ``x``/``y``
+      coordinates. The feed reports ``shotDistance`` 0 on roughly half of all
+      corner threes (measured 2026-12-10: 203 of 442 true-corner attempts read
+      0, the rest 24-25, none 22-23) while the same rows carry real corner
+      coordinates. The coordinates are tenths of a foot from the hoop -
+      rounding the radius reproduces the feed's own distance on 99.6% of
+      recorded shots - so the distance is recomputed from them rather than
+      kept as a false 0, which would otherwise land threes in the rim bucket
+      and drag the mean distance down by ~1 ft. Where the coordinates are
+      missing too, the distance stays unknown (NaN) rather than wearing a 0.
 
     The rollup deliberately re-counts the box score's own columns (``fga``,
     ``fgm``, ``fta``, ``ftm``, ``oreb``, ``dreb``, ``tov``, ``pf``). Two
@@ -1374,6 +1384,22 @@ def team_events_from_actions(actions: pd.DataFrame, games: pd.DataFrame) -> pd.D
     is_shot = kind.isin(["Made Shot", "Missed Shot"])
     is_made = kind.eq("Made Shot")
     is_three = value.eq(3)
+    # A three at distance 0 is a feed dropout, never a real shot: the
+    # shortest three on the floor is the 22-foot corner, and the same rows
+    # carry real corner coordinates (see the docstring). Recompute from
+    # x/y; where those are missing too the distance stays unknown.
+    _zero_three = is_shot & is_three & dist.eq(0)
+    if _zero_three.any():
+        _x = pd.to_numeric(acts.get("x", pd.Series(
+            np.nan, index=acts.index)), errors="coerce")
+        _y = pd.to_numeric(acts.get("y", pd.Series(
+            np.nan, index=acts.index)), errors="coerce")
+        _has_xy = (_x.notna() & _y.notna()
+                   & ((_x != 0) | (_y != 0)))
+        _geo = (np.sqrt(_x.fillna(0.0) ** 2 + _y.fillna(0.0) ** 2)
+                / 10).round()
+        dist = dist.mask(_zero_three & _has_xy, _geo)
+        dist = dist.mask(_zero_three & ~_has_xy, np.nan)
     is_ft = kind.eq("Free Throw")
     is_reb = kind.eq("Rebound")
     is_tov = kind.eq("Turnover")
@@ -1407,7 +1433,12 @@ def team_events_from_actions(actions: pd.DataFrame, games: pd.DataFrame) -> pd.D
     is_live_tov = is_tov & acts.sub_type.isin(LIVE_TURNOVER_SUBTYPES)
     is_player_foul = is_foul & acts.sub_type.isin(PLAYER_FOUL_SUBTYPES)
 
-    rim = is_shot & (dist <= RIM_FEET)
+    # A shot worth 3 points is never a rim attempt even when its distance
+    # reads short: the shortest three is the 22-foot corner, so any value-3
+    # row inside the rim band is a feed dropout (see the recompute above).
+    # Real 0-foot twos (dunks, layups, tips) still count - the guard is on
+    # the shot value, not the distance.
+    rim = is_shot & (dist <= RIM_FEET) & ~is_three
     mid = is_shot & (dist > RIM_FEET) & (dist <= MID_FEET)
     deep = is_shot & (dist > MID_FEET)
 
@@ -1457,7 +1488,19 @@ def team_events_from_actions(actions: pd.DataFrame, games: pd.DataFrame) -> pd.D
     events = (acts.groupby(["nba_game_id", "team"], sort=False)[list(counts)]
               .sum().reset_index())
     groups = acts.groupby(["nba_game_id", "team"], sort=False)
-    events["shot_distance"] = (acts.assign(_d=dist.where(dist > 0))
+    # Mean shot distance over FIELD-GOAL ATTEMPTS, made and missed alike.
+    # The filter is the feed's own ``is_field_goal`` flag, not "distance > 0":
+    # a dunk or layup recorded at 0 feet is a shot, and dropping it biased the
+    # mean upward (measured on the 2026-12-10 slate: 14.52 ft with the old
+    # filter, 13.30 ft over all attempts, worst team-game gap 3.05 ft). The
+    # attempt bins above already include distance 0, so one row basis now
+    # serves both the bins and the mean. When the column is absent (older
+    # fixtures), fall back to the action types that define an attempt.
+    fg = pd.to_numeric(acts.get("is_field_goal",
+                                pd.Series(np.nan, index=acts.index)),
+                       errors="coerce")
+    fg_attempt = fg.eq(1) if fg.notna().any() else is_shot
+    events["shot_distance"] = (acts.assign(_d=dist.where(fg_attempt))
                                    .groupby(["nba_game_id", "team"], sort=False)["_d"]
                                    .mean().reset_index()["_d"])
     for q in (1, 2, 3, 4):

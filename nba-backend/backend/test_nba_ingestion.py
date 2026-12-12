@@ -88,14 +88,14 @@ def _log_row(game_id, date_str, matchup, team, player=1, name="Player",
 
 def _pbp_action(number, kind, team="BOS", period=1, desc="", sub="",
                 result="", value=0, distance=0, person_id=1, name="Player",
-                home_score=None, away_score=None, action_id=None):
+                home_score=None, away_score=None, action_id=None, x=0, y=0):
     return {
         "actionId": action_id if action_id is not None else number,
         "actionNumber": number, "period": period, "clock": "PT10M00.00S",
         "teamId": 1610612738, "teamTricode": team, "personId": person_id,
         "playerName": name,
         "playerNameI": (f"{name[0]}. {name}" if name else ""),
-        "xLegacy": 0, "yLegacy": 0, "shotDistance": distance,
+        "xLegacy": x, "yLegacy": y, "shotDistance": distance,
         "shotResult": result, "isFieldGoal": 1 if kind in ("Made Shot",
                                                             "Missed Shot") else 0,
         "shotValue": value, "pointsTotal": 0, "description": desc,
@@ -477,6 +477,53 @@ class TestPlayByPlayRollup:
         assert self._rollup({"game": {"actions": []}}).empty
         assert src.team_events_from_actions(pd.DataFrame(),
                                             pd.DataFrame()).empty
+
+    def test_a_zero_distance_three_is_recomputed_from_the_coordinates(self):
+        """The feed reports shotDistance 0 on roughly half of all corner
+        threes while the same rows carry real corner coordinates. The
+        distance is recomputed from x/y (tenths of a foot from the hoop),
+        so the shot lands in the deep band, not the rim bucket, and the
+        mean distance reads ~23 ft instead of 0."""
+        payload = {"game": {"gameId": "0022301200", "actions": [
+            _pbp_action(1, "Missed Shot", team="BOS", result="Missed",
+                        value=3, distance=0, x=230, y=20, sub="Jump Shot",
+                        desc="MISS Player 3PT Jump Shot"),
+        ]}}
+        events = self._rollup(payload).set_index("team")
+        row = events.loc["BOS"]
+        assert row.fga == 1 and row.fg3a == 1
+        assert row.rim_attempts == 0
+        assert row.corner_three_attempts == 1
+        assert row.shot_distance == pytest.approx(23.0)
+
+    def test_a_three_is_never_a_rim_attempt(self):
+        """Even when the distance reads short and there are no coordinates
+        to recompute from, a value-3 shot must not count as a rim attempt -
+        the shortest three on the floor is the 22-foot corner. The distance
+        stays unknown (NaN) rather than wearing the false 0."""
+        payload = {"game": {"gameId": "0022301200", "actions": [
+            _pbp_action(1, "Missed Shot", team="BOS", result="Missed",
+                        value=3, distance=0, sub="Jump Shot",
+                        desc="MISS Player 3PT Jump Shot"),
+        ]}}
+        events = self._rollup(payload).set_index("team")
+        row = events.loc["BOS"]
+        assert row.fga == 1 and row.fg3a == 1
+        assert row.rim_attempts == 0
+        assert pd.isna(row.shot_distance)
+
+    def test_a_real_zero_foot_two_still_counts_as_rim(self):
+        """The value-3 guard must not nuke genuine 0-foot shots: a dunk or
+        layup recorded at 0 feet with shotValue 2 is a rim attempt."""
+        payload = {"game": {"gameId": "0022301200", "actions": [
+            _pbp_action(1, "Made Shot", team="BOS", result="Made",
+                        value=2, distance=0, sub="Running Dunk Shot",
+                        desc="Player Running Dunk Shot (2 PTS)"),
+        ]}}
+        events = self._rollup(payload).set_index("team")
+        row = events.loc["BOS"]
+        assert row.fga == 1 and row.rim_attempts == 1
+        assert row.shot_distance == pytest.approx(0.0)
 
 
 class TestCrossCheck:
