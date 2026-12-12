@@ -131,6 +131,9 @@ PLAY_BY_PLAY_SCHEMA: dict[str, str] = {
     "points": "float", "shot_distance": "float", "shot_result": "str",
     "is_field_goal": "float", "shot_value": "float",
     "x": "float", "y": "float",
+    # Derived, not a feed field: 1.0 on the made shot that drew a shooting
+    # foul and the single free throw (``nba_sources._and_one_shots``).
+    "is_and_one": "float",
 }
 PLAY_BY_PLAY_REQUIRED = ("game_id", "action_id")
 

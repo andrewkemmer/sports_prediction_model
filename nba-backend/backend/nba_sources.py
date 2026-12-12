@@ -1177,7 +1177,7 @@ def play_by_play_actions(payload: Any, nba_game_id: str, gameday: Any) -> pd.Dat
     frame = pd.DataFrame([{**{k: a.get(k) for k in fields},
                            "nba_game_id": nba_game_id, "gameday": gameday}
                           for a in actions])
-    return frame.rename(columns={
+    frame = frame.rename(columns={
         "actionId": "action_id", "actionNumber": "action_number",
         "teamTricode": "team", "personId": "player_id",
         "playerName": "player_name", "actionType": "action_type",
@@ -1187,6 +1187,11 @@ def play_by_play_actions(payload: Any, nba_game_id: str, gameday: Any) -> pd.Dat
         "scoreHome": "score_home", "scoreAway": "score_away",
         "xLegacy": "x", "yLegacy": "y",
     })
+    # Derived, not a feed field: 1.0 on the made shot that drew the shooting
+    # foul and the single free throw. Computed here, in feed order, because
+    # the rule reads the action sequence and the rollup below reorders rows.
+    frame["is_and_one"] = _and_one_shots(frame)
+    return frame
 
 
 def _and_one_flags(acts: pd.DataFrame) -> pd.Series:
@@ -1218,6 +1223,79 @@ def _and_one_flags(acts: pd.DataFrame) -> pd.Series:
     out = pd.Series(0.0, index=acts.index, dtype=float)
     out.loc[ordered.index] = flags
     return out
+
+
+#: How far past a made shot (and past a shooting foul) the and-one scan
+#: looks. Measured 2026-12-10: the largest observed gap between a foul and
+#: its free throw was 6 actions (timeout, substitution, replay, technical
+#: foul in between), so 8 covers the observed worst case with room.
+AND_ONE_WINDOW = 8
+
+
+def _and_one_shots(acts: pd.DataFrame) -> pd.Series:
+    """1.0 on the made shot that drew a shooting foul and one free throw.
+
+    The flag sits on the MADE SHOT, derived from three facts in the game's
+    action order: the make, the first foul after it, and the first
+    non-technical free throw after that foul. Each guard exists because the
+    26-game Dec 10 cache showed the failure it stops:
+
+    * The make must be a made field goal by a real team. Administrative
+      one-shot free throws (double technical, away-from-play, transition
+      take, loose ball) have no make before them - 7 of 136 ``1 of 1``
+      free throws on the slate.
+    * The first foul after the make must be Shooting by the OTHER team, and
+      the scan stops at any shot, free throw or turnover. Loose-ball fouls
+      sitting after a make, and a later possession's foul, otherwise pair
+      up (the 150-hit version had 20 false pairs this way).
+    * The conversion must be the first non-technical free throw: a technical
+      free throw in between is skipped, not terminal (3 real and-ones hid
+      behind one on the slate), and its sub-type must read ``1 of 1``.
+    * The free throw taker must be the shooter (missing taker accepted).
+      Loose-ball ``1 of 1`` attempts shot by a different player otherwise
+      count (2 cases: Adams, Omier).
+
+    Measured 2026-12-10: 129 and-ones, agreeing exactly with the independent
+    shooter-linked ``1 of 1`` reference - 129 of 129, no misses, no extras.
+    The old foul-row rule (``_and_one_flags``) found 72 and stays as the
+    fallback for cached frames that predate this column.
+    """
+    out = np.zeros(len(acts))
+    if acts is None or acts.empty:
+        return pd.Series(out, index=acts.index if acts is not None else [])
+    kind = acts["action_type"].astype(str).to_numpy()
+    sub = acts["sub_type"].fillna("").astype(str).str.strip().to_numpy()
+    team = acts["team"].fillna("").astype(str).to_numpy()
+    res = acts["shot_result"].fillna("").astype(str).to_numpy()
+    fg = pd.to_numeric(acts["is_field_goal"], errors="coerce").to_numpy()
+    pid = acts["player_id"].to_numpy()
+
+    for i in range(len(acts)):
+        if not (fg[i] == 1 and res[i] == "Made" and team[i]):
+            continue
+        # 1. the foul on the make: opponents only, before any
+        # shot/turnover/free throw.
+        foul = None
+        for j in range(i + 1, min(i + AND_ONE_WINDOW + 1, len(acts))):
+            if fg[j] == 1 or kind[j] in ("Turnover", "Free Throw"):
+                break
+            if kind[j] == "Foul":
+                if sub[j] == "Shooting" and team[j] and team[j] != team[i]:
+                    foul = j
+                break  # the first foul decides
+        if foul is None:
+            continue
+        # 2. the conversion: first non-technical free throw is 1 of 1,
+        # same team and (where known) same player as the shooter.
+        for k in range(foul + 1, min(foul + AND_ONE_WINDOW + 1, len(acts))):
+            if kind[k] == "Free Throw":
+                if sub[k] == "Free Throw Technical":
+                    continue  # a technical FT is not the shot's FT
+                if "1 of 1" in sub[k] and team[k] == team[i] and (
+                        pid[k] == pid[i] or pd.isna(pid[k])):
+                    out[i] = 1.0
+                break
+    return pd.Series(out, index=acts.index)
 
 
 def unattributed_rebounds(actions: pd.DataFrame) -> int:
@@ -1448,7 +1526,16 @@ def team_events_from_actions(actions: pd.DataFrame, games: pd.DataFrame) -> pd.D
     play_points = is_made.astype(float) * np.where(is_three, 3.0, 2.0)
     play_points = play_points + is_ft_made.astype(float)
 
-    acts["_and_in"] = _and_one_flags(acts)
+    # The and-one count rides the parser's derived ``is_and_one`` flag, which
+    # sits on the made shot and credits the team that drew the foul - the same
+    # team the old foul-row rule credited via the free throw. Cached frames
+    # parsed before the flag existed fall back to that rule instead of
+    # crashing, and keep its meaning (foul-row and-ones, fewer of them).
+    if "is_and_one" in acts.columns:
+        acts["_and_in"] = pd.to_numeric(acts["is_and_one"],
+                                        errors="coerce").fillna(0.0)
+    else:
+        acts["_and_in"] = _and_one_flags(acts)
     for period_no in (1, 2, 3, 4):
         acts[f"_q{period_no}_points"] = np.where(period == period_no,
                                                  play_points, 0.0)

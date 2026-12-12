@@ -369,25 +369,31 @@ def _full_game_pbp():
                     distance=25, sub="Jump Shot", desc="MISS Player 25' 3PT"),
         _pbp_action(6, "Rebound", team="BOS", sub="Unknown",
                     desc="Player REBOUND (Off:1 Def:1)"),
-        _pbp_action(7, "Foul", team="BOS", sub="Shooting",
+        # The and-one's make: NYK scores, BOS fouls on the shot, and the same
+        # NYK player converts the single free throw.
+        _pbp_action(7, "Made Shot", team="NYK", result="Made", value=2,
+                    distance=2, sub="Driving Layup Shot", person_id=2,
+                    desc="Player 2' Driving Layup Shot (4 PTS)"),
+        _pbp_action(8, "Foul", team="BOS", sub="Shooting",
                     desc="Helper S.FOUL (P1.T1)"),
-        _pbp_action(8, "Free Throw", team="NYK", sub="Free Throw 1 of 1",
-                    desc="Player Free Throw 1 of 1 (1 PTS)"),
-        _pbp_action(9, "Turnover", team="NYK", sub="Bad Pass",
+        _pbp_action(9, "Free Throw", team="NYK", sub="Free Throw 1 of 1",
+                    person_id=2,
+                    desc="Player Free Throw 1 of 1 (5 PTS)"),
+        _pbp_action(10, "Turnover", team="NYK", sub="Bad Pass",
                     desc="Player Bad Pass Turnover (P1.T2)"),
-        _pbp_action(10, "Free Throw", team="BOS", sub="Free Throw 1 of 2",
+        _pbp_action(11, "Free Throw", team="BOS", sub="Free Throw 1 of 2",
                     desc="MISS Player Free Throw 1 of 2"),
-        _pbp_action(11, "Free Throw", team="BOS", sub="Free Throw 2 of 2",
+        _pbp_action(12, "Free Throw", team="BOS", sub="Free Throw 2 of 2",
                     desc="Player Free Throw 2 of 2 (2 PTS)"),
-        _pbp_action(12, "Made Shot", team="NYK", result="Made", value=3,
+        _pbp_action(13, "Made Shot", team="NYK", result="Made", value=3,
                     distance=24, sub="Jump Shot",
-                    desc="Player 24' 3PT Jump Shot (3 PTS)"),
-        _pbp_action(13, "Foul", team="NYK", sub="Personal",
+                    desc="Player 24' 3PT Jump Shot (8 PTS)"),
+        _pbp_action(14, "Foul", team="NYK", sub="Personal",
                     desc="Helper P.FOUL (P2.T1)"),
-        _pbp_action(14, "period", team="", sub="start"),
+        _pbp_action(15, "period", team="", sub="start"),
         # A team rebound: the feed sends an empty player AND an empty team, so
         # there is nothing on the row to attribute it to.
-        _pbp_action(15, "Rebound", team="", sub="Unknown",
+        _pbp_action(16, "Rebound", team="", sub="Unknown",
                     desc="Hawks Rebound", name="", person_id=0),
     ]
     return {"game": {"gameId": "0022301200", "actions": acts}}
@@ -437,9 +443,10 @@ class TestPlayByPlayRollup:
         assert events.dreb.sum() == 2
 
     def test_an_and_one_is_found_across_the_two_teams(self):
-        """A shooting foul is charged to the team defending and the free throw
-        to the team attacking, so within one team's actions the pair is never
-        adjacent. Grouping by team finds no and-ones at all."""
+        """The make, the shooting foul and the free throw sit on different
+        teams' rows (NYK scores, BOS fouls, NYK shoots), so the flag is read
+        off the game-ordered action list - and it lands on the make, which
+        credits the team that drew the foul."""
         events = self._rollup().set_index("team")
         assert events.loc["NYK", "and_in"] == 1
         assert events.loc["BOS", "and_in"] == 0
@@ -525,6 +532,80 @@ class TestPlayByPlayRollup:
         assert row.fga == 1 and row.rim_attempts == 1
         assert row.shot_distance == pytest.approx(0.0)
 
+    def _flags(self, actions):
+        payload = {"game": {"gameId": "0022301200", "actions": actions}}
+        return src.play_by_play_actions(payload, "0022301200",
+                                        "2024-01-10").is_and_one.tolist()
+
+    def test_a_make_foul_and_single_free_throw_is_an_and_one(self):
+        """The flag sits on the made shot, not the foul or the free throw,
+        and the rollup credits the team that drew the foul."""
+        actions = [
+            _pbp_action(1, "Made Shot", team="BOS", result="Made", value=2,
+                        distance=2, sub="Driving Layup Shot", person_id=7,
+                        desc="Player 2' Driving Layup Shot (2 PTS)"),
+            _pbp_action(2, "Foul", team="NYK", sub="Shooting", person_id=9,
+                        desc="Helper S.FOUL (P1.T1)"),
+            _pbp_action(3, "Free Throw", team="BOS",
+                        sub="Free Throw 1 of 1", person_id=7,
+                        desc="Player Free Throw 1 of 1 (3 PTS)"),
+        ]
+        assert self._flags(actions) == [1.0, 0.0, 0.0]
+        events = self._rollup({"game": {"gameId": "0022301200",
+                                         "actions": actions}}).set_index("team")
+        assert events.loc["BOS", "and_in"] == 1
+
+    def test_a_made_shot_with_two_free_throws_is_not_an_and_one(self):
+        """A shooting foul with a 2-shot trip has no single conversion, so
+        the make stays unflagged even though the foul is Shooting."""
+        assert self._flags([
+            _pbp_action(1, "Made Shot", team="BOS", result="Made", value=2,
+                        distance=2, sub="Driving Layup Shot", person_id=7,
+                        desc="Player 2' Driving Layup Shot (2 PTS)"),
+            _pbp_action(2, "Foul", team="NYK", sub="Shooting", person_id=9,
+                        desc="Helper S.FOUL (P1.T1)"),
+            _pbp_action(3, "Free Throw", team="BOS",
+                        sub="Free Throw 1 of 2", person_id=7,
+                        desc="MISS Player Free Throw 1 of 2"),
+            _pbp_action(4, "Free Throw", team="BOS",
+                        sub="Free Throw 2 of 2", person_id=7,
+                        desc="Player Free Throw 2 of 2 (4 PTS)"),
+        ]) == [0.0, 0.0, 0.0, 0.0]
+
+    def test_a_technical_free_throw_does_not_hide_the_and_one(self):
+        """A technical free throw between the foul and the conversion is
+        skipped, not terminal: the first NON-technical free throw decides."""
+        assert self._flags([
+            _pbp_action(1, "Made Shot", team="BOS", result="Made", value=2,
+                        distance=2, sub="Driving Layup Shot", person_id=7,
+                        desc="Player 2' Driving Layup Shot (2 PTS)"),
+            _pbp_action(2, "Foul", team="NYK", sub="Shooting", person_id=9,
+                        desc="Helper S.FOUL (P1.T1)"),
+            _pbp_action(3, "Foul", team="NYK", sub="Technical", person_id=9,
+                        desc="Helper T.FOUL (P2.T2)"),
+            _pbp_action(4, "Free Throw", team="NYK",
+                        sub="Free Throw Technical", person_id=9,
+                        desc="Player Free Throw Technical (1 PTS)"),
+            _pbp_action(5, "Free Throw", team="BOS",
+                        sub="Free Throw 1 of 1", person_id=7,
+                        desc="Player Free Throw 1 of 1 (3 PTS)"),
+        ]) == [1.0, 0.0, 0.0, 0.0, 0.0]
+
+    def test_a_loose_ball_foul_with_another_players_free_throw_is_not_an_and_one(self):
+        """The first foul after the make decides: a loose-ball foul is not a
+        shooting foul, so its single free throw - shot by a different player
+        - must not flag the make."""
+        assert self._flags([
+            _pbp_action(1, "Made Shot", team="BOS", result="Made", value=2,
+                        distance=2, sub="Driving Layup Shot", person_id=7,
+                        desc="Player 2' Driving Layup Shot (2 PTS)"),
+            _pbp_action(2, "Foul", team="NYK", sub="Loose Ball", person_id=9,
+                        desc="Helper L.B.FOUL (P1.T1)"),
+            _pbp_action(3, "Free Throw", team="NYK",
+                        sub="Free Throw 1 of 1", person_id=9,
+                        desc="Player Free Throw 1 of 1 (1 PTS)"),
+        ]) == [0.0, 0.0, 0.0]
+
 
 class TestCrossCheck:
     def test_the_rollup_and_the_box_score_agree(self):
@@ -535,8 +616,8 @@ class TestCrossCheck:
                      fga=2, fgm=1, fg3a=1, fg3m=0, fta=2, ftm=1, oreb=1,
                      dreb=1, reb=2, ast=1, tov=0, pf=1, pts=3),
             _log_row("0022301200", "2024-01-10", "NYK @ BOS", "NYK",
-                     player=2, fga=1, fgm=1, fg3a=1, fg3m=1, fta=1, ftm=1,
-                     oreb=0, dreb=1, reb=1, ast=0, tov=1, pf=1, pts=4),
+                     player=2, fga=2, fgm=2, fg3a=1, fg3m=1, fta=1, ftm=1,
+                     oreb=0, dreb=1, reb=1, ast=0, tov=1, pf=1, pts=6),
         ]
         log = src.rename_log(pd.DataFrame(log_rows))
         games = pd.DataFrame([_schedule_row(home="BOS", away="NYK")])
