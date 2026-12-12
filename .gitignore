@@ -7,6 +7,18 @@ __pycache__/
 # pipeline run, produced by run_rl_bridge.py) — never committed.
 mlb-backend/data_delivery/run_engine_markets_*_rl.csv
 
+# Regenerable pipeline outputs — hundreds of MB, never committed.
+# (Removed Dec 2026 to bring the repo back under limits.)
+*-backend/data_delivery/*run_engine_markets_*.csv
+mlb-backend/data_delivery/game_level_features.csv
+mlb-backend/data_delivery/pbp_defense_*.parquet
+*-backend/data_delivery/*_calibration_*.json
+si_abc_out/
+kaggle_out/
+.nhl_cache/
+kaggle_data/
+publish/
+
 # IL / availability ledger caches (build_il_stints.py): rebuilt as Phase 1.5
 # of every daily run under MLB_IL_STINTS_DIR (outside the repo) and consumed
 # from there — runtime inputs, never GitHub artifacts.
