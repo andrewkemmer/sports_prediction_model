@@ -44,8 +44,8 @@
  },
  "weights": {
   "elasticnet": 0.9239,
-  "lightgbm": 0.0365,
-  "xgboost": 0.0396
+  "lightgbm": 0.037,
+  "xgboost": 0.0391
  },
  "folds": {
   "n_folds": 92,
@@ -64,10 +64,10 @@
   "min_val_fold_games": 40,
   "oof_regular": {
    "n": 3682,
-   "auc": 0.7439685716121325,
-   "logloss": 0.5942271533055143,
-   "brier": 0.20405254090709454,
-   "ece": 0.021860203299564614,
+   "auc": 0.7439676793009992,
+   "logloss": 0.5942276445358975,
+   "brier": 0.20405282396888594,
+   "ece": 0.021859914440117034,
    "sufficient": true
   },
   "oof_postseason": {
@@ -80,18 +80,18 @@
   },
   "oof_provisional": {
    "n": 357,
-   "auc": 0.6734546141256451,
-   "logloss": 0.6446670872590128,
-   "brier": 0.22597546934634102,
-   "ece": 0.06653177171569598,
+   "auc": 0.6735175626337656,
+   "logloss": 0.6446676552807834,
+   "brier": 0.2259754740063129,
+   "ece": 0.06652970105533788,
    "sufficient": true
   },
   "oof_all": {
    "n": 4066,
-   "auc": 0.7375573226656258,
-   "logloss": 0.5989095980106413,
-   "brier": 0.20605695825289283,
-   "ece": 0.024152803641916253,
+   "auc": 0.7375565908869157,
+   "logloss": 0.598910092721424,
+   "brier": 0.20605721499099564,
+   "ece": 0.02415097103772389,
    "sufficient": true
   },
   "calibration_gate": {
@@ -788,48 +788,48 @@
      "n_prior": 3424,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5720383899079727,
-     "nested_holdout_logloss": 0.569192720000828,
+     "raw_logloss": 0.5720382233442676,
+     "nested_holdout_logloss": 0.5691925601275044,
      "fold_id": 86
     },
     {
      "n_prior": 3485,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5610489189042899,
-     "nested_holdout_logloss": 0.5577758295051184,
+     "raw_logloss": 0.5610486121935931,
+     "nested_holdout_logloss": 0.5577755366514301,
      "fold_id": 87
     },
     {
      "n_prior": 3536,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5587830066870578,
-     "nested_holdout_logloss": 0.5552940510663641,
+     "raw_logloss": 0.5587824867652889,
+     "nested_holdout_logloss": 0.5552935626941806,
      "fold_id": 88
     },
     {
      "n_prior": 3588,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5597860126988156,
-     "nested_holdout_logloss": 0.5565488787305873,
+     "raw_logloss": 0.5597859966444532,
+     "nested_holdout_logloss": 0.5565488912839276,
      "fold_id": 89
     },
     {
      "n_prior": 3639,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5587765913776234,
-     "nested_holdout_logloss": 0.5563395829236409,
+     "raw_logloss": 0.5587772525589533,
+     "nested_holdout_logloss": 0.5563402736100975,
      "fold_id": 90
     },
     {
      "n_prior": 3682,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5635611976239833,
-     "nested_holdout_logloss": 0.561937649429642,
+     "raw_logloss": 0.563563163613408,
+     "nested_holdout_logloss": 0.5619396645080351,
      "fold_id": 91
     }
    ],
@@ -837,16 +837,16 @@
     "n_prior": 3682,
     "decision": "identity",
     "reason": "gated_no_gain",
-    "raw_logloss": 0.5635611976239833,
-    "nested_holdout_logloss": 0.561937649429642
+    "raw_logloss": 0.563563163613408,
+    "nested_holdout_logloss": 0.5619396645080351
    }
   },
   "moneyline_retrospective_not_oof": {
    "n": 3682,
-   "auc": 0.7451279812114968,
-   "logloss": 0.5933596890037942,
-   "brier": 0.20378828750107195,
-   "ece": 0.023697275304251163
+   "auc": 0.7451270889003634,
+   "logloss": 0.5933601739111835,
+   "brier": 0.20378870979239788,
+   "ece": 0.023689260600373938
   }
  },
  "n_settled": 4296,
@@ -1027,7 +1027,7 @@
    }
   }
  },
- "elapsed_seconds": 3547.1,
+ "elapsed_seconds": 3356.66,
  "source_manifest": {
   "source_id": "espn schedule + stats.nba.com LeagueGameLog + playbyplayv3",
   "source_route": "espn schedule + stats.nba.com LeagueGameLog + playbyplayv3",
