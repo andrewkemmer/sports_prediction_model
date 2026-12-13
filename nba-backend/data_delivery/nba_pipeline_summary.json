@@ -1,46 +1,44 @@
 {
  "status": "ok",
  "errors": [],
- "run_date": "2026-12-12",
+ "run_date": "2026-12-13",
  "artifacts": [
-  "nba_moneyline_v1_20261212.json",
-  "nba_player_leader_matchup_20261212.json",
-  "nba_calibration_20261212.json",
-  "nba_predictions_history_20261212.csv",
-  "nba_run_engine_markets_20261212.csv",
-  "nba_run_engine_markets_20261212.meta.json",
-  "nba_power_rankings_20261212.csv",
-  "nba_player_rapm_20261212.csv",
-  "nba_feature_v1_20261212.json",
-  "shap_game_20261212_MIL@MEM.csv",
-  "shap_game_20261212_CHA@WAS.csv",
-  "shap_game_20261212_ORL@PHI.csv",
-  "shap_game_20261212_GSW@CLE.csv",
-  "shap_game_20261212_NYK@MIA.csv",
-  "shap_game_20261212_MIN@PHX.csv",
-  "shap_game_20261212_DEN@UTA.csv",
-  "shap_game_20261212_ATL@POR.csv",
-  "nba_feature_selection_20261212.json",
-  "nba_run_engine_feature_drift_20261212.csv",
-  "nba_run_engine_feature_coverage_20261212.csv",
+  "nba_moneyline_v1_20261213.json",
+  "nba_player_leader_matchup_20261213.json",
+  "nba_calibration_20261213.json",
+  "nba_predictions_history_20261213.csv",
+  "nba_run_engine_markets_20261213.csv",
+  "nba_run_engine_markets_20261213.meta.json",
+  "nba_power_rankings_20261213.csv",
+  "nba_player_rapm_20261213.csv",
+  "nba_feature_v1_20261213.json",
+  "shap_game_20261213_BOS@BKN.csv",
+  "shap_game_20261213_TOR@OKC.csv",
+  "shap_game_20261213_DET@IND.csv",
+  "shap_game_20261213_HOU@CHI.csv",
+  "shap_game_20261213_LAC@SAS.csv",
+  "shap_game_20261213_NOP@SAC.csv",
+  "nba_feature_selection_20261213.json",
+  "nba_run_engine_feature_drift_20261213.csv",
+  "nba_run_engine_feature_coverage_20261213.csv",
   "models/nba_ensemble_latest.joblib",
-  "nba_model_monitor_20261212.json",
-  "nba_run_engine_monitor_20261212.json",
+  "nba_model_monitor_20261213.json",
+  "nba_run_engine_monitor_20261213.json",
   "nba_production_cards_history.csv",
   "nba_roster_history.parquet"
  ],
  "score_means_stability": {
   "status": "ok",
-  "prior_file": "nba_run_engine_markets_20261211.csv",
+  "prior_file": "nba_run_engine_markets_20261212.csv",
   "n_common": 4066,
-  "mean_abs_dmu_home": 0.1433,
-  "mean_abs_dmu_away": 0.1271,
+  "mean_abs_dmu_home": 0.0001,
+  "mean_abs_dmu_away": 0.0001,
   "derived_auc_new": 0.7354,
-  "derived_logloss_new": 0.60087,
-  "derived_auc_prior": 0.7355,
-  "derived_logloss_prior": 0.60065,
-  "derived_auc_delta_bps": -1.0,
-  "derived_logloss_delta_bps": 2.2
+  "derived_logloss_new": 0.60088,
+  "derived_auc_prior": 0.7354,
+  "derived_logloss_prior": 0.60087,
+  "derived_auc_delta_bps": 0.0,
+  "derived_logloss_delta_bps": 0.1
  },
  "weights": {
   "elasticnet": 0.9239,
@@ -51,15 +49,15 @@
   "n_folds": 92,
   "partial_tail_folds": 1,
   "first_val_start": "2023-11-25",
-  "last_val_end": "2026-12-10",
+  "last_val_end": "2026-12-12",
   "min_train": 230,
   "max_train": 4270,
-  "total_val_games": 4066,
+  "total_val_games": 4074,
   "n_candidates": 92,
   "dropped_windows": 0,
   "dropped_games": 0,
   "provisional_windows": 22,
-  "provisional_games": 357,
+  "provisional_games": 365,
   "postseason_windows": 21,
   "min_val_fold_games": 40,
   "oof_regular": {
@@ -79,19 +77,19 @@
    "sufficient": true
   },
   "oof_provisional": {
-   "n": 357,
-   "auc": 0.6735175626337656,
-   "logloss": 0.6446676552807834,
-   "brier": 0.2259754740063129,
-   "ece": 0.06652970105533788,
+   "n": 365,
+   "auc": 0.6772932330827067,
+   "logloss": 0.6440389483321496,
+   "brier": 0.2257043030068227,
+   "ece": 0.06439446070229339,
    "sufficient": true
   },
   "oof_all": {
-   "n": 4066,
-   "auc": 0.7375565908869157,
-   "logloss": 0.598910092721424,
-   "brier": 0.20605721499099564,
-   "ece": 0.02415097103772389,
+   "n": 4074,
+   "auc": 0.7377173148378471,
+   "logloss": 0.5989436181176498,
+   "brier": 0.20607203302175373,
+   "ece": 0.02420511760504821,
    "sufficient": true
   },
   "calibration_gate": {
@@ -849,51 +847,51 @@
    "ece": 0.023689260600373938
   }
  },
- "n_settled": 4296,
- "n_slate": 8,
+ "n_settled": 4304,
+ "n_slate": 6,
  "n_features": 92,
  "features_empty": {
   "frame": [],
   "slate": []
  },
  "play_by_play": {
-  "actions": 2133022,
-  "event_rows": 8592,
-  "games_covered": 4296,
+  "actions": 2137079,
+  "event_rows": 8608,
+  "games_covered": 4304,
   "cross_check": {
    "fga": {
-    "compared": 8592,
-    "exact": 8592,
+    "compared": 8608,
+    "exact": 8608,
     "max_abs_diff": 0.0,
     "mean_abs_diff": 0.0
    },
    "fgm": {
-    "compared": 8592,
-    "exact": 8592,
+    "compared": 8608,
+    "exact": 8608,
     "max_abs_diff": 0.0,
     "mean_abs_diff": 0.0
    },
    "fg3a": {
-    "compared": 8592,
-    "exact": 8592,
+    "compared": 8608,
+    "exact": 8608,
     "max_abs_diff": 0.0,
     "mean_abs_diff": 0.0
    },
    "fg3m": {
-    "compared": 8592,
-    "exact": 8592,
+    "compared": 8608,
+    "exact": 8608,
     "max_abs_diff": 0.0,
     "mean_abs_diff": 0.0
    },
    "fta": {
-    "compared": 8592,
-    "exact": 8592,
+    "compared": 8608,
+    "exact": 8608,
     "max_abs_diff": 0.0,
     "mean_abs_diff": 0.0
    },
    "ftm": {
-    "compared": 8592,
-    "exact": 8590,
+    "compared": 8608,
+    "exact": 8606,
     "max_abs_diff": 10.0,
     "mean_abs_diff": 0.0015,
     "worst_offenders": [
@@ -910,10 +908,10 @@
     ]
    },
    "oreb": {
-    "compared": 8592,
-    "exact": 8397,
+    "compared": 8608,
+    "exact": 8413,
     "max_abs_diff": 14.0,
-    "mean_abs_diff": 0.0297,
+    "mean_abs_diff": 0.0296,
     "worst_offenders": [
      {
       "game_id": "401910014",
@@ -933,10 +931,10 @@
     ]
    },
    "dreb": {
-    "compared": 8592,
-    "exact": 8037,
+    "compared": 8608,
+    "exact": 8053,
     "max_abs_diff": 38.0,
-    "mean_abs_diff": 0.1776,
+    "mean_abs_diff": 0.1773,
     "worst_offenders": [
      {
       "game_id": "401910014",
@@ -956,39 +954,39 @@
     ]
    },
    "tov": {
-    "compared": 8592,
-    "exact": 8592,
+    "compared": 8608,
+    "exact": 8608,
     "max_abs_diff": 0.0,
     "mean_abs_diff": 0.0
    },
    "pf": {
-    "compared": 8592,
-    "exact": 7922,
+    "compared": 8608,
+    "exact": 7935,
     "max_abs_diff": 3.0,
-    "mean_abs_diff": 0.0816,
+    "mean_abs_diff": 0.082,
     "worst_offenders": [
-     {
-      "game_id": "401705661",
-      "team": "BKN",
-      "abs_diff": 3.0
-     },
      {
       "game_id": "401810968",
       "team": "GSW",
       "abs_diff": 3.0
      },
      {
-      "game_id": "401909930",
+      "game_id": "401705661",
+      "team": "BKN",
+      "abs_diff": 3.0
+     },
+     {
+      "game_id": "401909974",
       "team": "HOU",
       "abs_diff": 2.0
      }
     ]
    },
    "assists": {
-    "compared": 8592,
-    "exact": 8233,
+    "compared": 8608,
+    "exact": 8249,
     "max_abs_diff": 32.0,
-    "mean_abs_diff": 0.1768,
+    "mean_abs_diff": 0.1765,
     "worst_offenders": [
      {
       "game_id": "401910014",
@@ -1008,8 +1006,8 @@
     ]
    },
    "points": {
-    "compared": 8592,
-    "exact": 8590,
+    "compared": 8608,
+    "exact": 8606,
     "max_abs_diff": 10.0,
     "mean_abs_diff": 0.0015,
     "worst_offenders": [
@@ -1027,7 +1025,7 @@
    }
   }
  },
- "elapsed_seconds": 3457.19,
+ "elapsed_seconds": 3224.0,
  "source_manifest": {
   "source_id": "espn schedule + stats.nba.com LeagueGameLog + playbyplayv3",
   "source_route": "espn schedule + stats.nba.com LeagueGameLog + playbyplayv3",
@@ -1040,7 +1038,7 @@
   },
   "window": [
    "2023-10-24",
-   "2026-12-12"
+   "2026-12-13"
   ],
   "seasons": [
    "2023-24",
@@ -1049,50 +1047,50 @@
    "2026-27"
   ],
   "tables": {
-   "games": 4319,
-   "team_stats": 8592,
-   "player_stats": 92612,
-   "team_events": 8592,
-   "play_by_play": 2133022
+   "games": 4325,
+   "team_stats": 8608,
+   "player_stats": 92789,
+   "team_events": 8608,
+   "play_by_play": 2137079
   },
   "event_rollup": {
-   "sweep_team_games": 8592,
+   "sweep_team_games": 8608,
    "archive_team_games": []
   },
   "play_by_play": {
    "fga": {
-    "compared": 8592,
-    "exact": 8592,
+    "compared": 8608,
+    "exact": 8608,
     "max_abs_diff": 0.0,
     "mean_abs_diff": 0.0
    },
    "fgm": {
-    "compared": 8592,
-    "exact": 8592,
+    "compared": 8608,
+    "exact": 8608,
     "max_abs_diff": 0.0,
     "mean_abs_diff": 0.0
    },
    "fg3a": {
-    "compared": 8592,
-    "exact": 8592,
+    "compared": 8608,
+    "exact": 8608,
     "max_abs_diff": 0.0,
     "mean_abs_diff": 0.0
    },
    "fg3m": {
-    "compared": 8592,
-    "exact": 8592,
+    "compared": 8608,
+    "exact": 8608,
     "max_abs_diff": 0.0,
     "mean_abs_diff": 0.0
    },
    "fta": {
-    "compared": 8592,
-    "exact": 8592,
+    "compared": 8608,
+    "exact": 8608,
     "max_abs_diff": 0.0,
     "mean_abs_diff": 0.0
    },
    "ftm": {
-    "compared": 8592,
-    "exact": 8590,
+    "compared": 8608,
+    "exact": 8606,
     "max_abs_diff": 10.0,
     "mean_abs_diff": 0.0015,
     "worst_offenders": [
@@ -1109,10 +1107,10 @@
     ]
    },
    "oreb": {
-    "compared": 8592,
-    "exact": 8397,
+    "compared": 8608,
+    "exact": 8413,
     "max_abs_diff": 14.0,
-    "mean_abs_diff": 0.0297,
+    "mean_abs_diff": 0.0296,
     "worst_offenders": [
      {
       "game_id": "401910014",
@@ -1132,10 +1130,10 @@
     ]
    },
    "dreb": {
-    "compared": 8592,
-    "exact": 8037,
+    "compared": 8608,
+    "exact": 8053,
     "max_abs_diff": 38.0,
-    "mean_abs_diff": 0.1776,
+    "mean_abs_diff": 0.1773,
     "worst_offenders": [
      {
       "game_id": "401910014",
@@ -1155,39 +1153,39 @@
     ]
    },
    "tov": {
-    "compared": 8592,
-    "exact": 8592,
+    "compared": 8608,
+    "exact": 8608,
     "max_abs_diff": 0.0,
     "mean_abs_diff": 0.0
    },
    "pf": {
-    "compared": 8592,
-    "exact": 7922,
+    "compared": 8608,
+    "exact": 7935,
     "max_abs_diff": 3.0,
-    "mean_abs_diff": 0.0816,
+    "mean_abs_diff": 0.082,
     "worst_offenders": [
-     {
-      "game_id": "401705661",
-      "team": "BKN",
-      "abs_diff": 3.0
-     },
      {
       "game_id": "401810968",
       "team": "GSW",
       "abs_diff": 3.0
      },
      {
-      "game_id": "401909930",
+      "game_id": "401705661",
+      "team": "BKN",
+      "abs_diff": 3.0
+     },
+     {
+      "game_id": "401909974",
       "team": "HOU",
       "abs_diff": 2.0
      }
     ]
    },
    "assists": {
-    "compared": 8592,
-    "exact": 8233,
+    "compared": 8608,
+    "exact": 8249,
     "max_abs_diff": 32.0,
-    "mean_abs_diff": 0.1768,
+    "mean_abs_diff": 0.1765,
     "worst_offenders": [
      {
       "game_id": "401910014",
@@ -1207,8 +1205,8 @@
     ]
    },
    "points": {
-    "compared": 8592,
-    "exact": 8590,
+    "compared": 8608,
+    "exact": 8606,
     "max_abs_diff": 10.0,
     "mean_abs_diff": 0.0015,
     "worst_offenders": [
