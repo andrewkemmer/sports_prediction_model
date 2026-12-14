@@ -1146,7 +1146,7 @@ def main(argv: list[str] | None = None) -> int:
         slate = slate.sort_values("gameday").reset_index(drop=True)
         p_home = ml_mod.predict_slate(final_models, slate, weights)
         if final_models_off is not None:
-            _sl = _market.attach_live(slate)
+            _sl = _attach_serve_quotes(slate)
             # NaN, never None (2026-11-16): an absent price column must reach
             # predict_slate as an ABSENT OFFSET (which yields NaN) - passing
             # None means "no offset supplied" and silently prices arm A.
@@ -1815,6 +1815,45 @@ def _stale_quote_detail(slate: pd.DataFrame, age: pd.Series,
     return n_stale, "; ".join(parts)
 
 
+def _attach_serve_quotes(slate, attach=None):
+    """Attach the live quote, and log WHICH book filled the display pair.
+
+    NBA parity (``nba-backend/backend/master_pipeline._attach_serve_quotes``):
+    the NBA log states ``N with a display pair (novig)`` on every attach. The
+    NHL log said only "arm E slate: N/M game(s) priced live", so the
+    2026-12-13 and 2026-12-14 boards - published on TAB because Stats Insider
+    quoted no no-vig price for those games - read exactly like a run that
+    ignored the no-vig book. The pair is DISPLAY only (``market_book`` names
+    it); the offset stays TAB. A feed outage prices nothing and never fails
+    the run.
+    """
+    if slate is None or not len(slate):
+        return slate
+    attach = attach or _market.attach_live
+    try:
+        fresh = attach(slate)
+    except Exception as exc:  # noqa: BLE001 - a feed outage never fails a run
+        logger.warning("serve quotes: live attach unavailable (%s) - "
+                       "publishing no market price", exc)
+        return slate
+    if fresh is None or len(fresh) != len(slate):
+        logger.warning("serve quotes: live attach returned %s row(s) for %d "
+                       "game(s) - publishing no market price",
+                       (0 if fresh is None else len(fresh)), len(slate))
+        return slate
+    priced = int(pd.to_numeric(
+        fresh.get("market_p_home", pd.Series(dtype=float)),
+        errors="coerce").notna().sum())
+    shown = int(pd.to_numeric(
+        fresh.get("market_home_odds", pd.Series(dtype=float)),
+        errors="coerce").notna().sum())
+    books = fresh.get("market_book", pd.Series(dtype=object)).dropna()
+    book = str(books.mode().iloc[0]) if len(books) else "none"
+    logger.info("serve quotes: %d/%d game(s) priced, %d with a display pair "
+                "(%s)", priced, len(fresh), shown, book)
+    return fresh
+
+
 def _refresh_serve_quotes(slate, p_home, p_home_cal, final_models_off,
                           weights, platt, f0_coef=None):
     """Re-pull the live price when the attached quote is already old.
@@ -1900,9 +1939,19 @@ def _refresh_serve_quotes(slate, p_home, p_home_cal, final_models_off,
     priced = int(pd.to_numeric(
         slate.get("market_p_home", pd.Series(dtype=float)),
         errors="coerce").notna().sum())
-    logger.info("serve quotes: %d/%d game(s) priced (refreshed%s), oldest "
-                "quote %s min against a %g-min bar",
+    # The display book is stated again because the refresh REPLACES the pair
+    # the attach logged: a run that attached novig and refreshed onto TAB (the
+    # 2026-12-14 case) must not read as a no-vig board.
+    shown = int(pd.to_numeric(
+        slate.get("market_home_odds", pd.Series(dtype=float)),
+        errors="coerce").notna().sum())
+    books = slate.get("market_book", pd.Series(dtype=object)).dropna()
+    book = str(books.mode().iloc[0]) if len(books) else "none"
+    logger.info("serve quotes: %d/%d game(s) priced (refreshed%s), %d with "
+                "a display pair (%s), oldest quote %s min against a %g-min "
+                "bar",
                 priced, len(slate), ", price moved" if moved else "",
+                shown, book,
                 ("n/a" if not np.isfinite(oldest) else f"{oldest:.1f}"),
                 max_age)
     if np.isfinite(oldest) and oldest > max_age:

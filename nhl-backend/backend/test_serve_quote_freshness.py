@@ -148,6 +148,62 @@ def test_the_card_stamps_and_ages_each_book_at_publish(tmp_path):
     assert g["offset_stale_minutes"] == pytest.approx(20.0, abs=0.5)
 
 
+# ── the attach names the display book (2026-12-14 board review) ──────────
+def test_the_attach_says_which_book_filled_the_display_pair(caplog):
+    """The 2026-12-13/14 boards published on TAB: Stats Insider quoted no
+    no-vig price, so `market_book` said "tab". The NHL log never stated that,
+    so a board with no no-vig quote read like one that ignored the book. The
+    NBA log has always printed the count and the book; this pins the pair.
+    """
+    import master_pipeline
+
+    slate = _frame()
+    fresh = _frame().assign(market_book=["tab", "tab"])
+
+    with caplog.at_level(logging.INFO):
+        out = master_pipeline._attach_serve_quotes(
+            slate, attach=lambda base: fresh)
+
+    assert out is fresh
+    info = [r.getMessage() for r in caplog.records
+            if r.levelno == logging.INFO]
+    assert len(info) == 1
+    assert "2/2 game(s) priced, 2 with a display pair (tab)" in info[0]
+
+
+def test_a_failed_attach_prices_nothing_and_keeps_the_run_alive(caplog):
+    import master_pipeline
+
+    slate = _frame()
+
+    with caplog.at_level(logging.WARNING):
+        out = master_pipeline._attach_serve_quotes(
+            slate, attach=lambda base: None)
+
+    assert out is slate
+    assert "publishing no market price" in caplog.records[-1].getMessage()
+
+
+def test_the_refresh_states_the_book_the_card_is_published_on(
+        monkeypatch, caplog):
+    # The refresh replaces the pair the attach logged, so the book is stated
+    # again: novig attached, TAB on the fresh pull -> the last line says tab.
+    import master_pipeline
+
+    slate = _frame()
+    fresh = _frame().assign(market_book=["tab", "tab"])
+    monkeypatch.setattr(master_pipeline._market, "attach_live",
+                        lambda base: fresh)
+    p = slate["market_p_home"].to_numpy()
+
+    with caplog.at_level(logging.INFO):
+        master_pipeline._refresh_serve_quotes(slate, p, p, None, None, None)
+
+    info = [r.getMessage() for r in caplog.records
+            if r.levelno == logging.INFO]
+    assert any("2 with a display pair (tab)" in m for m in info), info
+
+
 # ── the refresh path resolves the market module (2026-11-18 crash) ───────
 def test_the_pipeline_refresh_path_reads_the_market_module(monkeypatch):
     """``_refresh_serve_quotes`` referenced ``_market`` as a global while the
