@@ -46,8 +46,8 @@
   "derived_logloss_delta_bps": 0.2
  },
  "weights": {
-  "elasticnet": 0.8506,
-  "lightgbm": 0.1494,
+  "elasticnet": 0.8384,
+  "lightgbm": 0.1616,
   "xgboost": 0.0
  },
  "folds": {
@@ -67,10 +67,10 @@
   "min_val_fold_games": 40,
   "oof_regular": {
    "n": 3722,
-   "auc": 0.7424710889816897,
-   "logloss": 0.5954046724972822,
-   "brier": 0.20463355679665926,
-   "ece": 0.015961683461793746,
+   "auc": 0.7425109522013809,
+   "logloss": 0.5953704576069556,
+   "brier": 0.2046187481179913,
+   "ece": 0.015740551595544366,
    "sufficient": true
   },
   "oof_postseason": {
@@ -91,10 +91,10 @@
   },
   "oof_all": {
    "n": 4080,
-   "auc": 0.7377254948315068,
-   "logloss": 0.598809356175408,
-   "brier": 0.20608570752242067,
-   "ece": 0.01711391350500125,
+   "auc": 0.7377652189330881,
+   "logloss": 0.5987781434739875,
+   "brier": 0.20607219823271425,
+   "ece": 0.016877329527645882,
    "sufficient": true
   },
   "calibration_gate": {
@@ -815,24 +815,24 @@
      "n_prior": 3588,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5594566391420833,
-     "nested_holdout_logloss": 0.5566436840445065,
+     "raw_logloss": 0.559458624451233,
+     "nested_holdout_logloss": 0.5566457080174847,
      "fold_id": 89
     },
     {
      "n_prior": 3639,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5587484589116305,
-     "nested_holdout_logloss": 0.5563864583203899,
+     "raw_logloss": 0.5586975992200617,
+     "nested_holdout_logloss": 0.5563350664574294,
      "fold_id": 90
     },
     {
      "n_prior": 3682,
      "decision": "identity",
      "reason": "gated_no_gain",
-     "raw_logloss": 0.5636650059010818,
-     "nested_holdout_logloss": 0.5618124413772488,
+     "raw_logloss": 0.5635995838160709,
+     "nested_holdout_logloss": 0.5617464043647433,
      "fold_id": 91
     }
    ],
@@ -840,16 +840,16 @@
     "n_prior": 3722,
     "decision": "identity",
     "reason": "gated_no_gain",
-    "raw_logloss": 0.5683866920559122,
-    "nested_holdout_logloss": 0.566811878962253
+    "raw_logloss": 0.5682497589141962,
+    "nested_holdout_logloss": 0.5667143703518527
    }
   },
   "moneyline_retrospective_not_oof": {
    "n": 3722,
-   "auc": 0.743870375284571,
-   "logloss": 0.5944198850942248,
-   "brier": 0.20422420855851928,
-   "ece": 0.02107946135133326
+   "auc": 0.7439148940627662,
+   "logloss": 0.5943863878830101,
+   "brier": 0.20420713923630124,
+   "ece": 0.02094150377007117
   }
  },
  "n_settled": 4310,
@@ -860,7 +860,7 @@
   "slate": []
  },
  "play_by_play": {
-  "actions": 2140212,
+  "actions": 2140238,
   "event_rows": 8620,
   "games_covered": 4310,
   "cross_check": {
@@ -896,63 +896,51 @@
    },
    "ftm": {
     "compared": 8620,
-    "exact": 8618,
-    "max_abs_diff": 10.0,
-    "mean_abs_diff": 0.0015,
-    "worst_offenders": [
-     {
-      "game_id": "401910014",
-      "team": "OKC",
-      "abs_diff": 10.0
-     },
-     {
-      "game_id": "401910014",
-      "team": "ATL",
-      "abs_diff": 3.0
-     }
-    ]
+    "exact": 8620,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
    },
    "oreb": {
     "compared": 8620,
-    "exact": 8425,
-    "max_abs_diff": 14.0,
-    "mean_abs_diff": 0.0296,
+    "exact": 8427,
+    "max_abs_diff": 5.0,
+    "mean_abs_diff": 0.0274,
     "worst_offenders": [
-     {
-      "game_id": "401910014",
-      "team": "ATL",
-      "abs_diff": 14.0
-     },
      {
       "game_id": "401705312",
       "team": "OKC",
       "abs_diff": 5.0
      },
      {
-      "game_id": "401910014",
+      "game_id": "401705305",
       "team": "OKC",
-      "abs_diff": 5.0
+      "abs_diff": 3.0
+     },
+     {
+      "game_id": "401705293",
+      "team": "SAC",
+      "abs_diff": 3.0
      }
     ]
    },
    "dreb": {
     "compared": 8620,
-    "exact": 8064,
-    "max_abs_diff": 38.0,
-    "mean_abs_diff": 0.1776,
+    "exact": 8065,
+    "max_abs_diff": 10.0,
+    "mean_abs_diff": 0.1691,
     "worst_offenders": [
      {
-      "game_id": "401910014",
+      "game_id": "401705149",
       "team": "OKC",
-      "abs_diff": 38.0
-     },
-     {
-      "game_id": "401910014",
-      "team": "ATL",
-      "abs_diff": 36.0
+      "abs_diff": 10.0
      },
      {
       "game_id": "401705111",
+      "team": "OKC",
+      "abs_diff": 10.0
+     },
+     {
+      "game_id": "401705095",
       "team": "OKC",
       "abs_diff": 10.0
      }
@@ -989,48 +977,36 @@
    },
    "assists": {
     "compared": 8620,
-    "exact": 8261,
-    "max_abs_diff": 32.0,
-    "mean_abs_diff": 0.1762,
+    "exact": 8263,
+    "max_abs_diff": 22.0,
+    "mean_abs_diff": 0.169,
     "worst_offenders": [
-     {
-      "game_id": "401910014",
-      "team": "ATL",
-      "abs_diff": 32.0
-     },
-     {
-      "game_id": "401910014",
-      "team": "OKC",
-      "abs_diff": 30.0
-     },
      {
       "game_id": "401705475",
       "team": "DEN",
       "abs_diff": 22.0
+     },
+     {
+      "game_id": "401704679",
+      "team": "DEN",
+      "abs_diff": 16.0
+     },
+     {
+      "game_id": "401704743",
+      "team": "DEN",
+      "abs_diff": 16.0
      }
     ]
    },
    "points": {
     "compared": 8620,
-    "exact": 8618,
-    "max_abs_diff": 10.0,
-    "mean_abs_diff": 0.0015,
-    "worst_offenders": [
-     {
-      "game_id": "401910014",
-      "team": "OKC",
-      "abs_diff": 10.0
-     },
-     {
-      "game_id": "401910014",
-      "team": "ATL",
-      "abs_diff": 3.0
-     }
-    ]
+    "exact": 8620,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
    }
   }
  },
- "elapsed_seconds": 2727.69,
+ "elapsed_seconds": 3363.18,
  "source_manifest": {
   "source_id": "espn schedule + stats.nba.com LeagueGameLog + playbyplayv3",
   "source_route": "espn schedule + stats.nba.com LeagueGameLog + playbyplayv3",
@@ -1056,7 +1032,7 @@
    "team_stats": 8620,
    "player_stats": 92918,
    "team_events": 8620,
-   "play_by_play": 2140212
+   "play_by_play": 2140238
   },
   "event_rollup": {
    "sweep_team_games": 8620,
@@ -1095,63 +1071,51 @@
    },
    "ftm": {
     "compared": 8620,
-    "exact": 8618,
-    "max_abs_diff": 10.0,
-    "mean_abs_diff": 0.0015,
-    "worst_offenders": [
-     {
-      "game_id": "401910014",
-      "team": "OKC",
-      "abs_diff": 10.0
-     },
-     {
-      "game_id": "401910014",
-      "team": "ATL",
-      "abs_diff": 3.0
-     }
-    ]
+    "exact": 8620,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
    },
    "oreb": {
     "compared": 8620,
-    "exact": 8425,
-    "max_abs_diff": 14.0,
-    "mean_abs_diff": 0.0296,
+    "exact": 8427,
+    "max_abs_diff": 5.0,
+    "mean_abs_diff": 0.0274,
     "worst_offenders": [
-     {
-      "game_id": "401910014",
-      "team": "ATL",
-      "abs_diff": 14.0
-     },
      {
       "game_id": "401705312",
       "team": "OKC",
       "abs_diff": 5.0
      },
      {
-      "game_id": "401910014",
+      "game_id": "401705305",
       "team": "OKC",
-      "abs_diff": 5.0
+      "abs_diff": 3.0
+     },
+     {
+      "game_id": "401705293",
+      "team": "SAC",
+      "abs_diff": 3.0
      }
     ]
    },
    "dreb": {
     "compared": 8620,
-    "exact": 8064,
-    "max_abs_diff": 38.0,
-    "mean_abs_diff": 0.1776,
+    "exact": 8065,
+    "max_abs_diff": 10.0,
+    "mean_abs_diff": 0.1691,
     "worst_offenders": [
      {
-      "game_id": "401910014",
+      "game_id": "401705149",
       "team": "OKC",
-      "abs_diff": 38.0
-     },
-     {
-      "game_id": "401910014",
-      "team": "ATL",
-      "abs_diff": 36.0
+      "abs_diff": 10.0
      },
      {
       "game_id": "401705111",
+      "team": "OKC",
+      "abs_diff": 10.0
+     },
+     {
+      "game_id": "401705095",
       "team": "OKC",
       "abs_diff": 10.0
      }
@@ -1188,44 +1152,32 @@
    },
    "assists": {
     "compared": 8620,
-    "exact": 8261,
-    "max_abs_diff": 32.0,
-    "mean_abs_diff": 0.1762,
+    "exact": 8263,
+    "max_abs_diff": 22.0,
+    "mean_abs_diff": 0.169,
     "worst_offenders": [
-     {
-      "game_id": "401910014",
-      "team": "ATL",
-      "abs_diff": 32.0
-     },
-     {
-      "game_id": "401910014",
-      "team": "OKC",
-      "abs_diff": 30.0
-     },
      {
       "game_id": "401705475",
       "team": "DEN",
       "abs_diff": 22.0
+     },
+     {
+      "game_id": "401704679",
+      "team": "DEN",
+      "abs_diff": 16.0
+     },
+     {
+      "game_id": "401704743",
+      "team": "DEN",
+      "abs_diff": 16.0
      }
     ]
    },
    "points": {
     "compared": 8620,
-    "exact": 8618,
-    "max_abs_diff": 10.0,
-    "mean_abs_diff": 0.0015,
-    "worst_offenders": [
-     {
-      "game_id": "401910014",
-      "team": "OKC",
-      "abs_diff": 10.0
-     },
-     {
-      "game_id": "401910014",
-      "team": "ATL",
-      "abs_diff": 3.0
-     }
-    ]
+    "exact": 8620,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
    }
   },
   "pending_finals": [],
