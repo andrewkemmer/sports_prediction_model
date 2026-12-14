@@ -146,7 +146,25 @@ if oof is not None:
 # ---------------------------------------------------------------------------
 print("\n== 2. Representation contract ==")
 tree_cols = list(feat_mod.tree_view(feats).columns)
+ml_tree_cols = list(feat_mod.moneyline_tree_view(feats).columns)
 lin_cols = list(feat_mod.linear_view(feats).columns)
+
+# Scenario B: the moneyline tree members read raw per-side columns only.
+# The tree_view contract itself is unchanged (run-line models use it), so the
+# moneyline view must be the tree view minus exactly the twin diffs.
+_active = set(config.active_moneyline_feature_cols())
+_twin_diffs = [c for c in tree_cols
+               if c.endswith("_diff")
+               and f"{c[:-5]}_home" in _active and f"{c[:-5]}_away" in _active]
+check("scenario B drops twin diffs from the moneyline tree view",
+      ml_tree_cols == [c for c in tree_cols if c not in set(_twin_diffs)]
+      and bool(_twin_diffs)
+      and "net_rating_diff" in ml_tree_cols,
+      f"n_dropped={len(_twin_diffs)} kept={[c for c in ml_tree_cols if c.endswith('_diff')]}")
+check("run-line tree view keeps every contract column",
+      tree_cols[:-len(config.TREE_CATEGORICAL_COLS)]
+      == [c for c in config.active_moneyline_feature_cols() if c in feats.columns]
+      and all(c in tree_cols for c in _twin_diffs))
 
 # The tree view appends the categorical team-ID pair AFTER the served
 # contract; the linear view never sees it (MLB TREE_CATEGORICAL_COLS parity).
@@ -182,9 +200,9 @@ X_tr = ml_mod.member_matrix("lightgbm", train)
 model.fit(ml_mod.member_fit_input("lightgbm", X_tr, None),
           train["home_win"].astype(int).to_numpy())
 fitted_names = list(getattr(model, "feature_names_in_", []))
-check("lightgbm fitted with tree-view feature names",
-      fitted_names == tree_cols,
-      f"fitted={fitted_names[:4]}... expected={tree_cols[:4]}...")
+check("lightgbm fitted with moneyline tree-view feature names",
+      fitted_names == ml_tree_cols,
+      f"fitted={fitted_names[:4]}... expected={ml_tree_cols[:4]}...")
 
 # member_fit_input keeps trees on the named frame and linear members on
 # the preprocessor ndarray — at BOTH fit and predict.

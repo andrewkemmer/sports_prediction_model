@@ -810,10 +810,11 @@ class TestFeatureImportanceWeights:
     @staticmethod
     def _tree_member():
         import types
-        # Tree members train on the numeric active width PLUS the team-ID
-        # categoricals, so their importance vectors run two longer - the
-        # trim in the aggregation exists for exactly this shape.
-        n = len(config.active_moneyline_feature_cols()) + 2
+        # Scenario B: the moneyline trees train on the raw-side view (active
+        # contract minus the twin diffs) PLUS the team-ID categoricals, so
+        # their importance vectors run two longer than that reduced width -
+        # the scatter-back in the aggregation exists for exactly this shape.
+        n = len(feat_mod.moneyline_tree_cols()) + 2
         return types.SimpleNamespace(
             feature_importances_=np.linspace(1.0, 2.0, n))
 
@@ -923,10 +924,13 @@ class TestFeatureImportanceWeights:
         tree = self._tree_member()
         # A tree that puts its whole mass on one column, so the effect is
         # visible rather than buried in a linspace.
-        n = len(config.active_moneyline_feature_cols()) + 2
+        n = len(feat_mod.moneyline_tree_cols()) + 2
         peaked = np.zeros(n)
         peaked[0] = 1.0
         tree.feature_importances_ = peaked
+        # Column 0 of the SERVED tree view (scenario B drops the leading
+        # twin diff, so this is not active[0]).
+        first = feat_mod.moneyline_tree_cols()[0]
 
         solo = mp.feature_importance_weights(
             {"xgboost": {"model": tree}}, {"xgboost": 1.0})
@@ -940,8 +944,8 @@ class TestFeatureImportanceWeights:
         # In the solo case the peaked column takes the whole 100; in the
         # mixed case the elasticnet profile takes over, so the peaked
         # column can no longer be the whole story.
-        assert solo[config.active_moneyline_feature_cols()[0]] == 100.0
-        assert mixed[config.active_moneyline_feature_cols()[0]] < 100.0
+        assert solo[first] == 100.0
+        assert mixed[first] < 100.0
 
     def test_the_decomposition_takes_the_blend_apart(self):
         """The monitor JSON must let a reader reconstruct the MODEL
@@ -987,7 +991,7 @@ class TestFeatureImportanceWeights:
         column.
         """
         import types
-        n = len(config.active_moneyline_feature_cols()) + 2
+        n = len(feat_mod.moneyline_tree_cols()) + 2
         peaked = np.zeros(n)
         peaked[0] = 1.0
         tree = types.SimpleNamespace(feature_importances_=peaked)
@@ -996,7 +1000,7 @@ class TestFeatureImportanceWeights:
              "elasticnet": self._elasticnet_member()},
             {"xgboost": 0.0, "elasticnet": 1.0})
         assert decomp is not None
-        first = config.active_moneyline_feature_cols()[0]
+        first = feat_mod.moneyline_tree_cols()[0]
         assert decomp["member_shares"]["xgboost"] == 0.0
         assert decomp["member_profiles"]["xgboost"][first] == 100.0
         # Zero share means zero contribution to the published column.
@@ -1181,20 +1185,23 @@ class TestRunLineStructuralContract:
         oof["total"] = oof.home_score + oof.away_score
         return oof
 
-    def test_the_run_line_pulls_the_moneyline_contract_by_construction(self):
+    def test_the_run_line_pulls_the_tree_contract_by_construction(self):
         import distributions as dist_mod
-        import moneyline as ml_mod
+        import features as feat_mod
         df = self._decided()
         reg = dist_mod.ScoreRegressor().fit(df)
-        expected = ml_mod.member_matrix(dist_mod.MONEYLINE_TREE_MEMBER, df)
+        expected = dist_mod.score_member_matrix(dist_mod.MONEYLINE_TREE_MEMBER, df)
         assert list(reg.feature_columns) == list(expected.columns)
+        # Scenario B (2026-12-14): the run-line models were NOT retuned, so
+        # they keep the FULL tree view while the moneyline trees are
+        # sides-only.
+        assert list(expected.columns) == list(feat_mod.tree_view(df).columns)
 
-    def test_matrix_route_is_the_moneyline_member_helper_not_a_parallel_path(self):
+    def test_matrix_route_uses_the_shared_run_line_helper_not_a_parallel_path(self):
         import distributions as dist_mod
-        import moneyline as ml_mod
         df = self._decided(n=12)
         X = dist_mod.ScoreRegressor()._matrix(df)
-        expected = ml_mod.member_matrix(dist_mod.MONEYLINE_TREE_MEMBER, df)
+        expected = dist_mod.score_member_matrix(dist_mod.MONEYLINE_TREE_MEMBER, df)
         assert list(X.columns) == list(expected.columns)
         assert X.shape == expected.shape
 

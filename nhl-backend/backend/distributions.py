@@ -242,10 +242,13 @@ class ScoreRegressor:
         # is the single point where the production moneyline decides its
         # feature contract (adopted RFE subset or the full universe, plus the
         # tree family's categorical team-ID pair), so calling it here makes
-        # "the run line uses exactly the moneyline production feature set" a
+        # "the run line resolves its features through the moneyline helper" a
         # structural property instead of a convention two paths happen to
-        # agree on. Do not fill NaN: LightGBM handles missing natively.
-        X = ml_mod.member_matrix(MONEYLINE_TREE_MEMBER, df)
+        # agree on. sides_only=False on purpose: the run-line models keep the
+        # FULL contract tree view they were tuned on, while the moneyline
+        # tree members ride the raw-side view (scenario B, 2026-12-14).
+        # Do not fill NaN: LightGBM handles missing natively.
+        X = ml_mod.member_matrix(MONEYLINE_TREE_MEMBER, df, sides_only=False)
         if not self.feature_columns:
             self.feature_columns = list(X.columns)
         return X.reindex(columns=self.feature_columns)
@@ -402,8 +405,13 @@ def run_line_fit_check(oof: pd.DataFrame) -> dict[str, Any]:
 
 
 def feat_mod_tree(df: pd.DataFrame) -> pd.DataFrame:
-    """The moneyline tree view, without the member wrapper (fallback path)."""
-    return ml_mod.member_matrix(MONEYLINE_TREE_MEMBER, df)
+    """The full contract tree view, without the member wrapper (fallback).
+
+    ``sides_only=False``: this is the run-line view, which stays on the diff
+    view the totals/spread models were tuned on (scenario B applies to the
+    moneyline members only).
+    """
+    return ml_mod.member_matrix(MONEYLINE_TREE_MEMBER, df, sides_only=False)
 
 
 def run_engine_feature_cols(reg: "ScoreRegressor | None" = None) -> list[str]:
@@ -483,7 +491,8 @@ def feature_contract(df: pd.DataFrame | None = None) -> dict[str, Any]:
         "resolved_via": (f"moneyline.member_matrix({MONEYLINE_TREE_MEMBER!r})"),
     }
     if df is not None:
-        fitted = list(ml_mod.member_matrix(MONEYLINE_TREE_MEMBER, df).columns)
+        fitted = list(ml_mod.member_matrix(MONEYLINE_TREE_MEMBER, df,
+                                           sides_only=False).columns)
         contract["n_features_fitted"] = len(fitted)
         contract["fitted_cols"] = fitted
         if len(fitted) < len(active) + len(config.TREE_CATEGORICAL_COLS):
@@ -846,7 +855,9 @@ class ScoreEnsembleRegressor:
         if name == "elasticnet" and config.SCORE_EN_ELASTICNET_FULL_VIEW:
             X = _elasticnet_full_view(df)
         else:
-            X = ml_mod.member_matrix(name, df)
+            # Run-line view: full contract tree view, never the moneyline
+            # raw-side view (scenario B is moneyline-only).
+            X = ml_mod.member_matrix(name, df, sides_only=False)
         if name not in self.columns:
             self.columns[name] = list(X.columns)
         return X.reindex(columns=self.columns[name])
@@ -1045,7 +1056,8 @@ def predict_ensemble_slate(models: dict, slate_df: pd.DataFrame,
             model, pre = entry
             try:
                 X = ml_mod.member_fit_input(
-                    name, ml_mod.member_matrix(name, slate_df), pre)
+                    name, ml_mod.member_matrix(name, slate_df,
+                                               sides_only=False), pre)
                 cols.append((name, np.clip(np.asarray(model.predict(X),
                                                      dtype=float), 1e-6, None)))
             except Exception as exc:  # noqa: BLE001
@@ -1431,7 +1443,8 @@ def predict_mixture_slate(models: dict, slate_df: pd.DataFrame,
             model, pre = entry
             try:
                 X = ml_mod.member_fit_input(
-                    name, ml_mod.member_matrix(name, slate_df), pre)
+                    name, ml_mod.member_matrix(name, slate_df,
+                                               sides_only=False), pre)
                 mus.setdefault(name, {})[side] = np.clip(
                     np.asarray(model.predict(X), dtype=float), 1e-6, None)
             except Exception as exc:  # noqa: BLE001

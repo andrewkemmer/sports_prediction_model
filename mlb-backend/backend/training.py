@@ -32,6 +32,7 @@ from calibration import (
     moneyline_apply,
     gated_moneyline_fit,
 )
+import config as config_mod
 from config import (
     ADAPTIVE_WEIGHT_METRIC,
     BLEND_SPACE,
@@ -525,6 +526,37 @@ def active_moneyline_feature_cols() -> list[str]:
     """Model-facing feature list: adopted RFE subset, else the full universe."""
     return list(_FEATURE_SUBSET) if _FEATURE_SUBSET is not None \
         else list(MONEYLINE_FEATURE_COLS)
+
+
+def _tree_feature_cols() -> list[str]:
+    """Numeric columns the TREE members consume (scenario B, 2026-12-14).
+
+    Sides-only: every ``*_diff`` whose ``_home`` and ``_away`` halves are
+    both in the ACTIVE contract is dropped, so the tree members read the raw
+    per-side levels instead of the pre-computed differences. Diffs with no
+    side twin survive (net_rating_diff, sp_fbvelo_diff, travel_fatigue_diff,
+    closer_availability_diff).
+
+    This is a TREE-ONLY route. The elastic-net member's slice is POSITIONAL
+    into the full active width (_logistic_feature_indices) and never passes
+    through this filter, so the linear view is unchanged. The flag lives in
+    config.MONEYLINE_TREE_SIDES_ONLY.
+    """
+    cols = active_moneyline_feature_cols()
+    if not config_mod.MONEYLINE_TREE_SIDES_ONLY:
+        return list(cols)
+    active = set(cols)
+    return [c for c in cols
+            if not (c.endswith("_diff")
+                    and f"{c[:-5]}_home" in active
+                    and f"{c[:-5]}_away" in active)]
+
+
+def _tree_column_indices() -> list[int]:
+    """Positions of ``_tree_feature_cols()`` inside the active-width matrix."""
+    keep = set(_tree_feature_cols())
+    return [i for i, c in enumerate(active_moneyline_feature_cols())
+            if c in keep]
 
 
 def set_feature_subset(cols: list[str] | None) -> None:
@@ -1484,6 +1516,16 @@ def feature_importance_weights(ml_models: dict[str, Any]) -> dict[str, float] | 
                 continue
         except Exception:
             continue
+        # Scenario B tree route (2026-12-14): the tree members are fit on
+        # the sides-only numeric block + the categorical pair, so their
+        # importance vector is NARROWER than the active width. Scatter it
+        # back onto the active columns so the blend-weighted ranking still
+        # covers every served feature (dropped diffs simply receive 0).
+        _tree_idx = _tree_column_indices()
+        if len(_tree_idx) != nfc and len(imp) == len(_tree_idx) + len(TREE_CATEGORICAL_COLS):
+            _full_imp = np.zeros(nfc)
+            _full_imp[_tree_idx] = imp[:len(_tree_idx)]
+            imp = _full_imp
         # Tree members trained with team-ID categoricals have larger
         # feature-importance vectors; trim to numeric active cols only.
         if len(imp) >= nfc:
@@ -1575,12 +1617,15 @@ def ensemble_predict(
                 # Clamp to the fit-time vocabulary so predict-time newcomers
                 # (callup starters etc.) route to UNK instead of crashing
                 # XGBoost's "category not in the training set" check.
-                Xuse = _tree_dataframe(X, X_cat, active_moneyline_feature_cols(),
+                _tree_idx = _tree_column_indices()
+                Xuse = _tree_dataframe(X[:, _tree_idx], X_cat,
+                                       _tree_feature_cols(),
                                        vocabs=ml_models.get("categorical_vocab"))
             elif name == "lightgbm":
                 import pandas as pd
-                num_cols_in_data = active_moneyline_feature_cols()
-                _df = pd.DataFrame(X, columns=num_cols_in_data)
+                num_cols_in_data = _tree_feature_cols()
+                _tree_idx = _tree_column_indices()
+                _df = pd.DataFrame(X[:, _tree_idx], columns=num_cols_in_data)
                 _vocab = ml_models.get("categorical_vocab") or {}
                 for i, c_ in enumerate(TREE_CATEGORICAL_COLS):
                     vals = np.where(X_cat[:, i] < 0, _cat_unk_for(c_), X_cat[:, i])
@@ -1737,11 +1782,19 @@ def train_moneyline_ensemble(
                             XGBOOST_FOLD0_ROUNDS, XGBOOST_REFIT_ROUNDS)
         # XGBoost: named DataFrame with pd.Categorical team-ID columns.
         # enable_categorical=True (in XGBOOST_PARAMS) picks them up natively.
-        # Labels mirror _feature_matrix's guaranteed width/order.
-        num_cols_in_data = active_moneyline_feature_cols()
-        X_train_xgb = _tree_dataframe(X_train, X_cat_train, num_cols_in_data)
+        # Labels follow _feature_matrix's active-width ORDER, restricted to
+        # the scenario B tree columns below.
+        # Scenario B (2026-12-14): the tree members take the sides-only
+        # numeric route _tree_feature_cols(). The active-width matrix stays
+        # canonical (elastic net's positional slice reads it), so the tree
+        # frame is built from a column slice of it.
+        num_cols_in_data = _tree_feature_cols()
+        _tree_idx = _tree_column_indices()
+        X_train_xgb = _tree_dataframe(X_train[:, _tree_idx], X_cat_train,
+                                      num_cols_in_data)
         if X_val is not None:
-            X_val_xgb = _tree_dataframe(X_val, X_cat_val, num_cols_in_data)
+            X_val_xgb = _tree_dataframe(X_val[:, _tree_idx], X_cat_val,
+                                        num_cols_in_data)
             # CAUSAL FOLD ROUNDS (2026-09-30 PIT review; FLOORED
             # 2026-10-05): the early-stopped fit below is a MEASUREMENT
             # ONLY — its best_iteration enters the causal list and informs
@@ -1792,16 +1845,19 @@ def train_moneyline_ensemble(
     try:
         from lightgbm import LGBMClassifier
         import pandas as pd
-        num_cols_in_data = active_moneyline_feature_cols()
+        num_cols_in_data = _tree_feature_cols()
+        _tree_idx = _tree_column_indices()
         lgbm_cols = num_cols_in_data + TREE_CATEGORICAL_COLS
-        X_train_lgbm = pd.DataFrame(X_train, columns=num_cols_in_data)
+        X_train_lgbm = pd.DataFrame(X_train[:, _tree_idx],
+                                    columns=num_cols_in_data)
         for i, c in enumerate(TREE_CATEGORICAL_COLS):
             X_train_lgbm[c] = np.where(
                 X_cat_train[:, i] < 0, _cat_unk_for(c), X_cat_train[:, i]
             ).astype(int)
         lgbm = LGBMClassifier(**LIGHTGBM_PARAMS)
         if X_val is not None:
-            X_val_lgbm = pd.DataFrame(X_val, columns=num_cols_in_data)
+            X_val_lgbm = pd.DataFrame(X_val[:, _tree_idx],
+                                      columns=num_cols_in_data)
             for i, c in enumerate(TREE_CATEGORICAL_COLS):
                 X_val_lgbm[c] = np.where(
                     X_cat_val[:, i] < 0, _cat_unk_for(c), X_cat_val[:, i]

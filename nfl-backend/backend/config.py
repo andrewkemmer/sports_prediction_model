@@ -181,7 +181,11 @@ MIN_VAL_FOLD_GAMES = 15    # ordinary OOF validation minimum; final tail retaine
 # v11.1 adds the trailing components panel to the rating fit (2026-11-25):
 # the served list is unchanged at 80, but every rating value moves, so old
 # v11.0 bundles must be rebuilt again.
-FEATURE_SET_VERSION = "nfl-prod-v11.1-ratings-components"
+# v11.2 changes the moneyline TREE-MEMBER view (2026-12-14, scenario B):
+# xgboost/lightgbm read the raw per-side columns only, so their matrix is
+# narrower than the served list. The served contract is unchanged, but every
+# stored moneyline bundle trained on the full tree view is incompatible.
+FEATURE_SET_VERSION = "nfl-prod-v11.2-sides-tree-b"
 
 # ---------------------------------------------------------------------------
 # Moneyline calibration (MLB structural parity; favored-team space ONLY)
@@ -786,6 +790,21 @@ RAW_PER_SIDE_COLS = frozenset({
 #: the tree view stays the full contract.
 TREE_ONLY_COLS = RAW_PER_SIDE_COLS
 
+#: Scenario B (adopted 2026-12-14): the moneyline TREE members (xgboost,
+#: lightgbm) consume raw per-side columns only — every ``*_diff`` whose
+#: ``_home`` and ``_away`` halves are both in the ACTIVE contract is dropped
+#: from their matrix (23 diffs here; ``net_rating_diff`` has no twin and
+#: stays). The linear/MLP family is untouched (``linear_view``), and
+#: ``features.tree_view`` keeps the full contract so the run-line and
+#: distribution models are unchanged.
+#:
+#: Evidence: R-sides full tree-count retune (4 sealed folds, seeds 42/43/44),
+#: tree-member logloss 0.62971 / 0.70099 vs the incumbent 0.63052 / 0.69985;
+#: paired B-vs-A mean delta -0.00081 with 95% CI [-0.00219, +0.00057]. The
+#: interval crosses zero, so this is an owner-directed adoption, not a gate
+#: win. Blend weights under B: xgboost 0.642 / lightgbm 0.358 / elasticnet 0.0.
+MONEYLINE_TREE_SIDES_ONLY = True
+
 # The full candidate list (RFE trial space), defined ONCE. Additions may only
 # name these; the RFE never derives candidates from a frame. A candidate must
 # be a PIT-safe, pre-game column the feature engine produces and that is NOT
@@ -939,17 +958,27 @@ ENSEMBLE_WEIGHTS = {
 #
 # ADOPTED 2026-09-25. RE-TUNE AT SEASON END 2026 and re-run both gates against
 # a properly sized sealed holdout before this is treated as settled.
+# SCENARIO B ADOPTION (2026-12-14, owner directive): the R-sides full
+# tree-count retune's arm-B winner replaces the 2026-09-25 block. The search
+# covered every model parameter AND the tree count; it ran on the raw-side
+# tree view (config.MONEYLINE_TREE_SIDES_ONLY), so the block is only valid on
+# that view. max_delta_step is gone because the retune never used it. NFL has
+# no XGBOOST_FOLD_ROUNDS surface (no early-stopped fold probe): the tuned
+# 813-tree count goes straight into n_estimators.
 XGBOOST_PARAMS = {
-    "n_estimators": 1185,
+    "n_estimators": 813,
+    "grow_policy": "depthwise",
     "max_depth": 2,
-    "learning_rate": 0.005026386973106253,
-    "min_child_weight": 24,
-    "gamma": 3.9517423609998756,
-    "subsample": 0.8362063939495796,
-    "colsample_bytree": 0.5776054924033233,
-    "reg_alpha": 0.0011200063571888054,
-    "reg_lambda": 2.724319750551711,
-    "max_delta_step": 4.652742867089056,
+    "min_child_weight": 14.606370276586409,
+    "gamma": 4.131895178079748,
+    "subsample": 0.745892847554841,
+    "colsample_bytree": 0.393189739201471,
+    "colsample_bylevel": 0.5244649447122472,
+    "colsample_bynode": 0.6479529760566916,
+    "learning_rate": 0.005382901649498726,
+    "reg_alpha": 0.015180521813248617,
+    "reg_lambda": 0.004812504720209133,
+    "max_bin": 422,
     "random_state": RANDOM_SEED,
     "eval_metric": "logloss",
     # True pandas-categorical team columns (moneyline.member_fit_input
@@ -989,18 +1018,26 @@ XGBOOST_PARAMS = {
 # earns lightgbm a 0.1077 seat in the blend instead of zero. The small blend
 # delta and the paired 568/694 split are recorded deliberately, not buried.
 # RE-TUNE AT SEASON END 2026 with a properly sized sealed holdout.
+# SCENARIO B ADOPTION (2026-12-14, owner directive): arm-B winner of the
+# R-sides full tree-count retune (native LightGBM names; the old block used
+# the sklearn aliases). 153 trees is a fixed budget — the retune tuned it and
+# LightGBM has no causal round-transfer surface here. Valid only on the
+# raw-side tree view (config.MONEYLINE_TREE_SIDES_ONLY).
 LIGHTGBM_PARAMS = {
-    "n_estimators": 363,
-    "max_depth": 2,
-    "num_leaves": 35,
-    "min_child_samples": 18,
-    "learning_rate": 0.008009278323632461,
-    "subsample": 0.750334329272111,
-    "subsample_freq": 3,
-    "colsample_bytree": 0.4452810820437231,
-    "reg_alpha": 0.010526477985542971,
-    "reg_lambda": 0.00012983616609580498,
-    "min_split_gain": 0.238659514337898,
+    "n_estimators": 153,
+    "max_depth": 4,
+    "num_leaves": 98,
+    "min_child_samples": 58,
+    "min_gain_to_split": 0.10758850102008588,
+    "bagging_fraction": 0.8135461178353445,
+    "bagging_freq": 1,
+    "feature_fraction": 0.5678689175086011,
+    "feature_fraction_bynode": 0.5805806465164852,
+    "learning_rate": 0.023509501900831516,
+    "extra_trees": True,
+    "max_bin": 400,
+    "reg_alpha": 3.1362084025060695e-05,
+    "reg_lambda": 0.009759388240603992,
     "random_state": RANDOM_SEED,
     "verbose": -1,
 }

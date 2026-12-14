@@ -31,7 +31,9 @@ from training import (
     UNK_TEAM_ID,
     _add_team_ids,
     _categorical_matrix,
+    _tree_column_indices,
     _tree_dataframe,
+    _tree_feature_cols,
 )
 
 logger = logging.getLogger(__name__)
@@ -238,6 +240,11 @@ def compute_shap_per_game(
         games = _add_team_ids(games)
     X_cat = _categorical_matrix(games)
     n_full = X.shape[1] + len(TREE_CATEGORICAL_COLS)
+    # Scenario B tree route (2026-12-14): the tree members are fit AND
+    # served on the sides-only numeric block, so their SHAP input must be
+    # the same column slice of this active-width matrix.
+    tree_idx = _tree_column_indices()
+    tree_cols = _tree_feature_cols()
 
     def _model_input(name: str, i: int):
         """Row-slice input shaped exactly like that member's training matrix."""
@@ -248,9 +255,9 @@ def compute_shap_per_game(
             # fit AND served with (training.py routes the raw
             # frame to xgboost, NHL member_matrix parity); the
             # imputed row would misattribute the imputed cells.
-            return _tree_dataframe(xn, xc, cols)
+            return _tree_dataframe(xn[:, tree_idx], xc, tree_cols)
         if name == "lightgbm":
-            dfp = pd.DataFrame(xn, columns=cols)
+            dfp = pd.DataFrame(xn[:, tree_idx], columns=tree_cols)
             for j, c in enumerate(TREE_CATEGORICAL_COLS):
                 dfp[c] = np.where(xc[:, j] < 0, UNK_TEAM_ID, xc[:, j]).astype(int)
             return dfp

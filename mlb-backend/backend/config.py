@@ -188,7 +188,17 @@ RANDOM_SEED = 42
 # fitted two-sided run model (off_rating_*/def_rating_*/net_rating_diff); the
 # Elo / win-percentage columns left serving. A cached bundle trained at v4
 # must be rebuilt, not silently served at the old width.
-FEATURE_SCHEMA_VERSION = "mlb-v5-run-ratings"
+FEATURE_SCHEMA_VERSION = "mlb-v6-sides-tree-b"
+# Scenario B moneyline tree view (adopted 2026-12-14): the tree members
+# (xgboost, lightgbm) consume RAW PER-SIDE columns only — every ``*_diff``
+# whose ``_home`` and ``_away`` halves are both in the active contract is
+# dropped. The elastic net keeps the full linear view (its positional
+# slice is untouched); the tree route is training._tree_feature_cols.
+# Measured on the R-sides tune, n=7188 graded games (logloss / Brier):
+# arm B 0.68184 / 0.57435 vs arm A 0.68232 / 0.57581; B vs A mean paired
+# logloss delta -0.00047, CI [-0.00152, +0.00057]. Owner-directed adoption
+# (the interval crosses zero).
+MONEYLINE_TREE_SIDES_ONLY = True
 ELO_SEED = 1500  # Starting Elo for every team
 
 # ---------------------------------------------------------------------------
@@ -374,22 +384,26 @@ ELASTICNET_PARAMS = {
 # family) is untouched — it was not part of the A/B/C test and is not
 # served in the 109.
 XGBOOST_PARAMS = {
-    "max_depth": 2,
-    "min_child_weight": 12,
-    "gamma": 4.0,
-    "subsample": 0.5406,
-    "colsample_bytree": 0.6382,
-    "learning_rate": 0.055,
-    # L2 PARITY (2026-10-11 regularizer grid, 37-fold replay): explicit
-    # reg_lambda 5.0 (xgboost's constructor default is 1.0 — the member
-    # had never been pinned to an L2 value). The alpha x lambda grid
-    # {0,1,2} x {5,10} measured lambda 5 best for THIS member (AUC
-    # 0.5825 -> 0.5833, log-loss 0.6815 -> 0.6809); lambda 10 degraded
-    # it (0.6798 -> 0.6818) and every alpha > 0 was worse — so XGB takes
-    # lambda 5 with alpha 0, LGBM keeps its shipped alpha 0.385 at the
-    # same lambda 5 (roster parity). Provisional per the same-walk
-    # selection caveat above.
-    "reg_lambda": 5.0,
+    # Scenario B block (adopted 2026-12-14; R-sides full retune, 30 Optuna
+    # trials on folds[:-4] x seeds 42/43/44, tree count included). Replaces
+    # the depth-2 / lr 0.055 block. Tree count is NOT here: the tuned
+    # n_estimators 1492 is the probe ceiling (XGBOOST_FOLD_ROUNDS below).
+    "grow_policy": "depthwise",
+    "max_depth": 3,
+    "min_child_weight": 3.990478826621512,
+    "gamma": 4.2829180003681,
+    "subsample": 0.6533399488748322,
+    "colsample_bytree": 0.3836809755877187,
+    "colsample_bylevel": 0.30841295729689144,
+    "colsample_bynode": 0.8082049497985843,
+    "learning_rate": 0.018067658547163648,
+    "max_bin": 192,
+    # Superseded by the scenario B retune (2026-12-14): the 2026-10-11 L2
+    # parity block pinned reg_lambda 5.0 / alpha 0; the B search re-tuned
+    # both regularizers on the sides-only view and landed on lambda 0.0409
+    # with alpha 0.00207. The elastic net keeps its own penalty params.
+    "reg_lambda": 0.040883495540527955,
+    "reg_alpha": 0.0020656477615240564,
     "random_state": RANDOM_SEED,
     "eval_metric": "logloss",
     "enable_categorical": True,
@@ -572,7 +586,7 @@ SCORE_EN_ELASTICNET_DIFFS_ONLY = False
 # Separate from the constructor dict because xgboost 3.2 sklearn API
 # requires eval_set when early_stopping_rounds is set, and the full-refit
 # path has no validation window.
-XGBOOST_FOLD_ROUNDS = 2000
+XGBOOST_FOLD_ROUNDS = 1492
 XGBOOST_EARLY_STOP = 20
 # CAUSAL FOLD ROUNDS (2026-09-30 PIT review): fold k's SHIPPED XGBoost
 # model is fit WITHOUT any eval_set at the causal transfer (median) of
@@ -685,50 +699,30 @@ XGBOOST_REFIT_ROUNDS = 150
 # LIGHTGBM_PARAMS CONFIRMED — the block survives its fourth challenge
 # (L6, L7 confirmed; L8 adopted; L9 confirmed).
 LIGHTGBM_PARAMS = {
-    "n_estimators": 364,
+    # Scenario B block (adopted 2026-12-14; R-sides full retune, 30 Optuna
+    # trials on folds[:-4] x seeds 42/43/44, tree count included). Replaces
+    # the 364-tree d4/15-leaf block.
+    "n_estimators": 233,
     # OVERFIT-GAP REMEDIATION P0-1 (2026-10-10, 37-fold replay): the
-    # depth-7/40-leaf incumbent memorized its train folds (resubstitution
-    # AUC 0.7014 vs pooled OOF 0.5818, delta 0.120 — the largest of the
-    # roster; ElasticNet's is 0.022). Capacity reduction to d4/15-leaf
-    # with min_child_samples 64 -> 100 cut the gap to 0.093 and improved
-    # OOF ECE 0.0167 -> 0.0138 at OOF log-loss 0.6801 -> 0.6805 (within
-    # replay noise; the member earns its weight by log-loss, so the
-    # rolling weighting prices this honestly). A deeper cut (d3/7-leaf)
-    # measured gap 0.079 / ECE 0.0067 but AUC 0.5801; a REGULARIZED-
-    # LONGER arm (d5/31, reg_lambda 1.0, lr 0.03, 500r) measured the best
-    # single-member AUC 0.5843 at worse log-loss 0.6817 and gap 0.153 —
-    # traded, not adopted. A LGBM causal round-budget mechanism (P0-3,
-    # XGB-parity probe/transfer) was measured and REJECTED: floor 150
-    # underfits on every metric (OOF 0.5774/0.6821) and floor 364 is a
-    # byte-identical no-op (probe medians never reach it) — this member
-    # ships its fixed 364-tree budget by design. Arm table:
-    # docs/mlb_overfit_remediation_20261010/arms.json.
-    "max_depth": 4,
-    "num_leaves": 15,
-    "min_child_samples": 100,
-    "min_gain_to_split": 0.4182845581383924,
-    "bagging_fraction": 0.38979006549031003,
-    "bagging_freq": 4,
-    "feature_fraction": 0.5273799895070881,
-    "learning_rate": 0.01131605401240319,
-    "reg_alpha": 0.3851388837658578,
-    # L2 PARITY (2026-10-11 regularizer grid, 37-fold replay; alpha x
-    # lambda in {0,1,2} x {5,10} on both tree members): reg_lambda
-    # 0.0027 -> 5.0 brings the LGBM member to the same L2 operating point
-    # as XGBoost (structural parity across the tree roster). Measured
-    # LGBM member OOF: AUC 0.5806 -> 0.5824, log-loss 0.6805 -> 0.6800,
-    # ECE 0.0138 -> 0.0069, train-OOF gap 0.093 -> 0.085 (alpha kept at
-    # its shipped 0.385; alpha >= 1 measured WORSE at lambda 5 — 0.6804
-    # (a1) / 0.6812 (a2) — so L1 stays put). lambda 10 with alpha 0 tied
-    # this arm inside noise (0.6799) but the parity pair (both members
-    # lambda 5) blends IDENTICALLY well (0.5848/0.6791 vs the grid-best
-    # pair's 0.5847/0.6791), so parity costs nothing and is adopted for
-    # roster coherence. Same-walk selection caveat: provisional until
-    # confirmed on fresh production folds (docs/mlb_overfit_remediation_
-    # 20261010 CV-mechanics finding). Grid: analysis/remediation_arms3
-    # (workspace) mirrored in docs once committed.
-    "reg_lambda": 5.0,
-    "max_bin": 173,
+    # depth-7/40-leaf block that shipped before scenario B memorized its
+    # train folds (resubstitution AUC 0.7014 vs pooled OOF 0.5818). The
+    # d4/15-leaf cut it fixed was itself replaced by the scenario B retune
+    # (2026-12-14); the fixed tree budget is now 233.
+    "max_depth": 5,
+    "num_leaves": 100,
+    "min_child_samples": 115,
+    "min_gain_to_split": 0.081582708110922,
+    "bagging_fraction": 0.784824995106185,
+    "bagging_freq": 0,
+    "feature_fraction": 0.3419925873430123,
+    "feature_fraction_bynode": 0.6380544589012792,
+    "learning_rate": 0.016814213167760134,
+    "reg_alpha": 7.755932594826125e-05,
+    # Superseded by the scenario B retune (2026-12-14): the 2026-10-11 L2
+    # parity block pinned reg_lambda 5.0 with alpha 0.385; the B search
+    # re-tuned both on the sides-only view (lambda 0.2014, alpha 7.76e-05).
+    "reg_lambda": 0.20141270477343562,
+    "max_bin": 431,
     "extra_trees": True,
     "random_state": RANDOM_SEED,
     "verbose": -1,

@@ -753,6 +753,44 @@ def tree_view(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def moneyline_tree_cols() -> list[str]:
+    """The NUMERIC columns of the moneyline tree matrix, in contract order.
+
+    Scenario B (``config.MONEYLINE_TREE_SIDES_ONLY``): the active contract
+    minus every ``*_diff`` whose ``_home`` and ``_away`` halves are both
+    active. Derived from ``config.active_moneyline_feature_cols()`` at CALL
+    time, so the tree models and every other view read the same single
+    production feature set. There is no separate tree feature list: this is
+    the one derivation, and ``moneyline_tree_view`` slices the frame with it.
+    """
+    cols = list(config.active_moneyline_feature_cols())
+    if not getattr(config, "MONEYLINE_TREE_SIDES_ONLY", False):
+        return cols
+    active = set(cols)
+    return [c for c in cols
+            if not (c.endswith("_diff")
+                    and f"{c[:-5]}_home" in active
+                    and f"{c[:-5]}_away" in active)]
+
+
+def moneyline_tree_view(df: pd.DataFrame) -> pd.DataFrame:
+    """The MONEYLINE tree members' matrix (scenario B, adopted 2026-12-14).
+
+    Raw per-side columns only: every ``*_diff`` whose ``_home`` and ``_away``
+    halves are both in the ACTIVE contract is dropped, because the tree can
+    form that comparison itself from the two levels. Diffs with no published
+    side pair stay. The team-ID categoricals stay. ``config.
+    MONEYLINE_TREE_SIDES_ONLY = False`` restores the full tree view.
+
+    The filter reads the active contract at CALL time (not import time), so
+    an adopted RFE subset is honoured. Run-line / score models keep
+    ``tree_view`` — they were not retuned under B.
+    """
+    out = tree_view(df)
+    keep = set(moneyline_tree_cols()) | set(config.TREE_CATEGORICAL_COLS)
+    return out[[c for c in out.columns if c in keep]]
+
+
 def feature_coverage_report(df: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for feature in config.active_moneyline_feature_cols():

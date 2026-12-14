@@ -164,7 +164,12 @@ RFE_MAX_STEPS = 120
 # (max 0.11). seconds_played is still never read. Rebuild features, OOF
 # and refits together - the contract width stays 92, but the rating, O/D,
 # pace and expected-points values move (x_minutes already read this row).
-FEATURE_SET_VERSION = "nba-prod-v3.7-ondaydarko"
+# v3.8 (2026-12-14, scenario-B moneyline adoption): the moneyline tree
+# members (xgboost, lightgbm) consume RAW PER-SIDE columns only — see
+# MONEYLINE_TREE_SIDES_ONLY below. The feature CONTRACT is unchanged
+# (width 92); the member VIEW is not, so the bundle must be rebuilt and
+# refit. Bump again only when the contract itself moves.
+FEATURE_SET_VERSION = "nba-prod-v3.8-sides-tree-b"
 
 #: The raw per-side metrics behind the diff contract. Every ``*_diff`` in the
 #: list below is a home-minus-away comparison of a ladder statistic; the
@@ -479,6 +484,24 @@ def active_moneyline_feature_cols() -> list[str]:
     return list(_FEATURE_SUBSET) if _FEATURE_SUBSET is not None else list(MONEYLINE_FEATURE_COLS)
 
 
+#: Scenario B, adopted 2026-12-14 (owner directive): the moneyline TREE
+#: members see raw per-side columns only. Every ``*_diff`` whose ``_home``
+#: and ``_away`` halves are BOTH in the active contract is dropped from their
+#: matrix (26 of the contract's diffs today); diffs with no published side
+#: pair stay (7: free_throw_pct_ewm, ewm_efg_against, ewm_three_against,
+#: ewm_ft_against, turnovers_per_game_ewm, ewm_tov_forced, ewm_reb_against).
+#: The team-ID categoricals stay. The Elastic Net keeps the full linear view.
+#:
+#: Evidence (R-sides full-tree retune, 2026-12, n=3682 graded games): B
+#: 0.59370 logloss / 0.74429 AUC vs A 0.59357 / 0.74501; paired B vs A
+#: +0.00013 (CI [-0.00164, +0.00189]) — inside noise, adopted by owner
+#: directive, NOT a gate win. Arm B also earned xgboost 0.000 blend weight.
+#:
+#: The run-line / score models are NOT retuned under B and keep the full
+#: tree view explicitly (distributions.score_member_matrix).
+MONEYLINE_TREE_SIDES_ONLY = True
+
+
 def set_feature_subset(cols: list[str]) -> None:
     global _FEATURE_SUBSET
     if not cols:
@@ -526,15 +549,29 @@ ENSEMBLE_MEMBER_CAPS: dict = {}
 ENSEMBLE_MEMBER_FLOORS: dict = {}
 ADAPTIVE_WEIGHT_METRIC = "logloss"
 BLEND_SPACE = "logit"
+# SCENARIO B (2026-12-14): the full-tree retune winner on the R-sides
+# protocol (sides-only tree view, tune folds[:-4], sealed last 4, seeds
+# 42/43/44). Trial 25. The tuned tree COUNT is not a fixed budget: it
+# becomes the probe ceiling below, and each fold's shipped model refits at
+# the causal transfer of prior folds' measured best iterations.
 XGBOOST_PARAMS = {
-    "max_depth": 3, "min_child_weight": 14, "gamma": 0.554715808992905,
-    "subsample": 0.7429126143544483, "colsample_bytree": 0.475281865338598,
-    "learning_rate": 0.03216955918004776,
-    "reg_lambda": 1.6547035205533105, "reg_alpha": 0.002580235939504449,
+    "grow_policy": "depthwise",
+    "max_depth": 3, "min_child_weight": 18.04696354787643,
+    "gamma": 4.979855330849445,
+    "subsample": 0.995887666231006,
+    "colsample_bytree": 0.5138262183565676,
+    "colsample_bylevel": 0.32388866780211123,
+    "colsample_bynode": 0.7338352340819693,
+    "learning_rate": 0.010807046564059007,
+    "reg_lambda": 0.0026053358416809514,
+    "reg_alpha": 0.5478542005395722,
+    "max_bin": 257,
     "random_state": RANDOM_SEED,
     "eval_metric": "logloss", "enable_categorical": True,
 }
-XGBOOST_FOLD_ROUNDS = 2000
+# Scenario B tuning ceiling (was 2000). Measurement-only probe; the shipped
+# fold model uses the causal transfer of PRIOR folds' best iterations.
+XGBOOST_FOLD_ROUNDS = 652
 XGBOOST_EARLY_STOP = 20
 # Where xgboost's fold fits watch for early stopping: a held-out
 # chronological TAIL OF THE TRAINING FOLD - the last 15% (>= 30 rows when
@@ -789,17 +826,18 @@ XGBOOST_EARLY_STOP_MIN_ROWS = 30
 # No served-gate run: no candidate cleared pairing (10-21 stop rule).
 # Both members' params stand.
 LIGHTGBM_PARAMS = {
-    # 2026-10-04 from-scratch winner (scratch/nba_tune.py, stage "verify"):
-    # supersedes the 2026-10-03 trial28, which beat 2026-10-01 the same way.
-    "n_estimators": 191, "max_depth": 3, "num_leaves": 85,
-    "min_child_samples": 96, "min_gain_to_split": 0.04159703099643286,
-    "bagging_fraction": 0.938750119313862, "bagging_freq": 2,
-    "feature_fraction": 0.44095560633943776,
-    "feature_fraction_bynode": 0.38853714661198313,
-    "learning_rate": 0.03131184986120072,
-    "extra_trees": True, "max_bin": 500,
-    "reg_lambda": 0.004103712059528059,
-    "reg_alpha": 0.0006433107716727887,
+    # SCENARIO B (2026-12-14): R-sides full-tree retune winner, trial 23.
+    # The tuned tree count ships as a FIXED budget (LightGBM has no causal
+    # round-transfer surface here).
+    "n_estimators": 291, "max_depth": 5, "num_leaves": 109,
+    "min_child_samples": 74, "min_gain_to_split": 0.17285945468992608,
+    "bagging_fraction": 0.8901354287408895, "bagging_freq": 1,
+    "feature_fraction": 0.5045570633017568,
+    "feature_fraction_bynode": 0.32141787975650415,
+    "learning_rate": 0.02634713718723874,
+    "extra_trees": True, "max_bin": 365,
+    "reg_lambda": 0.7134027154419798,
+    "reg_alpha": 0.00013073445236709392,
     "random_state": RANDOM_SEED, "verbose": -1,
 }
 ELASTICNET_PARAMS = {

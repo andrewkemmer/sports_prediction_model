@@ -90,15 +90,25 @@ LINEAR_MEMBERS = {"elasticnet", "mlp"}
 
 
 def member_matrix(name: str, df: pd.DataFrame) -> pd.DataFrame:
-    """The feature matrix a member consumes (model-family representation)."""
-    return feat_mod.linear_view(df) if name in LINEAR_MEMBERS else feat_mod.tree_view(df)
+    """The feature matrix a member consumes (model-family representation).
+
+    Tree members route through ``features.moneyline_tree_view``: under
+    scenario B (config.MONEYLINE_TREE_SIDES_ONLY) that is the tree view minus
+    every diff whose home/away halves are both served, i.e. the raw per-side
+    representation the retuned blocks were measured on. Linear/MLP members
+    keep ``linear_view``. The run-line models build their own matrix from
+    ``features.tree_view`` and are unaffected.
+    """
+    if name in LINEAR_MEMBERS:
+        return feat_mod.linear_view(df)
+    return feat_mod.moneyline_tree_view(df)
 
 
 def member_matrix_ndarray(name: str, df: pd.DataFrame,
                           pre: "TrainFoldPreprocessor | None" = None) -> np.ndarray:
     """The member's matrix as a plain ndarray (explainers, diagnostics).
 
-    Tree members: the named tree_view frame (which now carries the
+    Tree members: the named moneyline_tree_view frame (which carries the
     categorical team-ID pair) passed through member_fit_input unchanged.
     Linear members: the fitted preprocessor's imputed+scaled ndarray —
     callers MUST pass the member's own ``pre``.

@@ -165,7 +165,11 @@ MIN_VAL_FOLD_GAMES = 40
 # Corrected hockey inputs + true XGB categories and shared fit/refit policy.
 # Existing v1.1/v1.2 bundles require a full feature rebuild/OOF/refit, not reuse.
 # v1.6 (2026-11-24): G3S240 goal ratings replace the Elo/win-pct strength block.
-FEATURE_SET_VERSION = "nhl-prod-v1.6-goal-ratings"
+# v1.7 (2026-12-14): scenario B — the moneyline tree members (XGBoost,
+# LightGBM) read the raw-side view (see MONEYLINE_TREE_SIDES_ONLY) and both
+# carry their re-tuned blocks. A stale v1.6 bundle was fit on the diff view
+# and must not serve it.
+FEATURE_SET_VERSION = "nhl-prod-v1.7-sides-tree-b"
 
 # ---------------------------------------------------------------------------
 # Moneyline calibration (MLB structural parity; favored-team space ONLY)
@@ -386,6 +390,21 @@ RAW_PER_SIDE_COLS = frozenset({
      for base_spec in spec.values()
      for m, ws in base_spec.items() for w in ws for s in ("home", "away")})
 
+# SCENARIO B (adopted 2026-12-14, owner directive): the moneyline TREE
+# members read raw per-side levels only. Every `*_diff` whose `_home` and
+# `_away` halves are both in the active contract is dropped from the tree
+# view, so the split learns the contrast instead of receiving it. Diffs with
+# no side twin stay (only off_rating_diff / def_rating_diff /
+# net_rating_diff here — the adopted G3S240 block ships no side levels).
+# Team-ID categoricals stay. The Elastic Net NEVER sees this flag: it keeps
+# the full linear (diff) view. Run-line/totals models keep the full tree
+# view they were tuned on and call with sides_only=False.
+#   Measured (full-tree retune, n=4158 graded): B pooled OOF logloss 0.66747
+#   vs incumbent A 0.66761 — B - A -0.00015, 95% CI [-0.00071, +0.00042].
+#   The interval spans zero; adopted as an owner-directed no-regression
+#   change, not a gate win.
+MONEYLINE_TREE_SIDES_ONLY = True
+
 # The full candidate list (RFE trial space), defined ONCE.
 RFE_CANDIDATE_COLS: list[str] = list(dict.fromkeys(
     [c for c in NHL_CANDIDATE_COLS if c not in set(MONEYLINE_FEATURE_COLS)]))
@@ -495,15 +514,24 @@ ENSEMBLE_WEIGHTS = {
 #     do not survive the causal walk — fourth documented instance. LGBM:
 #     no challenger passed even the member gate (selection wins reversed
 #     on the seal, same shape as the v2 rejection). Config CONFIRMED.
+# SCENARIO B BLOCK (adopted 2026-12-14): the full R-sides retune winner on
+# the cumulative tune folds (folds[:-4], seeds 42/43/44), measured on the
+# raw-side tree view this config now defaults to. Tree count is NOT pinned
+# here: XGBOOST_FOLD_ROUNDS carries the tuned 1481 as the probe ceiling and
+# the causal fold refit still ships the prior folds' median.
 XGBOOST_PARAMS = {
-    "max_depth": 5,
-    "min_child_weight": 3,
-    "gamma": 3.8647024781516848,
-    "subsample": 0.5404961775466538,
-    "colsample_bytree": 0.2523419543290211,
-    "learning_rate": 0.012169578446947962,
-    "reg_lambda": 1.8112200716183435,
-    "reg_alpha": 0.7554847263809663,
+    "grow_policy": "depthwise",
+    "max_depth": 3,
+    "min_child_weight": 8.430416363132162,
+    "gamma": 2.5875033093462565,
+    "subsample": 0.6206734910372183,
+    "colsample_bytree": 0.23522150110164228,
+    "colsample_bylevel": 0.5546394682930722,
+    "colsample_bynode": 0.6418146136981832,
+    "learning_rate": 0.04412813686940762,
+    "reg_lambda": 6.908710791270023,
+    "reg_alpha": 0.00025168998410751177,
+    "max_bin": 341,
     # Machine-stable regime: single-threaded histogram building removes
     # thread-order float reductions, so the walk is run-to-run deterministic
     # and the causal budget chain is reproducible within an environment
@@ -520,7 +548,9 @@ XGBOOST_PARAMS = {
 # fences): the walk's early-stop patience and rounds ceiling. The causal
 # mechanism still selects each fold's SHIPPED budget from PRIOR folds'
 # measured best-iterations; these bound the probe and the priors.
-XGBOOST_FOLD_ROUNDS = 886
+# Scenario B (2026-12-14): 886 -> 1481, the tuned tree count from the full
+# retune, shipped as the probe ceiling under the unchanged causal rule.
+XGBOOST_FOLD_ROUNDS = 1481
 XGBOOST_EARLY_STOP = 61
 # Causal fold-rounds priors (MLB parity, 2026-09-30 PIT remediation): the
 # SHIPPED fold model is refit at the median of PRIOR folds' early-stopped
@@ -537,20 +567,23 @@ XGBOOST_REFIT_ROUNDS = 50
 #     0.66953 vs incumbent 0.66981 (−2.8 bps), brier −1.3 bps, lgbm weight
 #     share 0.198 -> 0.335. XGB: no challenger passed the gate (best won
 #     5/6 with a sealed reversal) — XGB block unchanged.
+# SCENARIO B BLOCK (adopted 2026-12-14): full retune winner on the
+# raw-side tree view; the tree count here is a fixed budget (172).
 LIGHTGBM_PARAMS = {
-    "n_estimators": 150,
-    "max_depth": 3,
-    "num_leaves": 80,
-    "min_child_samples": 58,
-    "min_gain_to_split": 0.8638900372842315,
-    "bagging_fraction": 0.5747374841188252,
-    "bagging_freq": 4,
-    "feature_fraction": 0.3976457024564293,
-    "learning_rate": 0.013505263874802732,
-    "extra_trees": False,
-    "max_bin": 817,
-    "reg_lambda": 0.0009962513222055108,
-    "reg_alpha": 0.008523277722308596,
+    "n_estimators": 172,
+    "max_depth": 6,
+    "num_leaves": 71,
+    "min_child_samples": 66,
+    "min_gain_to_split": 0.5494477790910499,
+    "bagging_fraction": 0.7098161409533289,
+    "bagging_freq": 1,
+    "feature_fraction": 0.5453388587376817,
+    "feature_fraction_bynode": 0.5717868931258113,
+    "learning_rate": 0.02729616089800985,
+    "extra_trees": True,
+    "max_bin": 432,
+    "reg_lambda": 0.013449985278472125,
+    "reg_alpha": 0.00016279499809650712,
     "random_state": RANDOM_SEED,
     "verbose": -1,
 }

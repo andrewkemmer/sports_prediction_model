@@ -480,35 +480,75 @@ def test_upcoming_slate_all_foreign_dates_ships_honest_empty_slate():
 
 
 
-def test_xgboost_params_pin_depth2_and_causal_priors():
-    """Pin the 2026-09-30 PM adoption: the shipped member is the joint
-    depth-2 block (subsample 0.5406, gamma 4.0, lr 0.055) — owner-directed
-    replacement of the depth-1 stump, sealed-holdout confirmed at the
-    member level (seal folds 70-77: 0.68089/0.5861 vs stump 0.68107/0.5842,
-    3 seeds; full-walk 3-seed refit 0.68662/0.5562 vs 0.68755/0.5528)
-    while the walk regime's causal rounds stay the honest-mechanics
-    transfer FLOORED at the static budget (probe-median ~19-30 rounds,
-    every shipped model >= the pinned floor since 2026-10-05; the floor
-    itself moved 50 -> 150 in the 2026-10-10 budget review — see the
-    XGBOOST_REFIT_ROUNDS provenance in config).
-    A silent retune that flips max_depth, the shrinkage axes, or the round
-    priors must fail here and re-run BOTH operating-point experiments plus
-    the sealed window documented in config.XGBOOST_PARAMS provenance —
-    never re-hobble a baseline to manufacture an adoption."""
+def test_xgboost_params_pin_scenario_b_and_causal_priors():
+    """Pin the 2026-12-14 scenario-B adoption: the tree members ship the
+    full R-sides retune block (30 Optuna trials on folds[:-4] x seeds
+    42/43/44, tree count included) on the sides-only tree view, replacing
+    the depth-2 / lr 0.055 block and the 364-tree d4/15-leaf LGBM block.
+    The causal round machinery is unchanged: the walk's shipped model is
+    still the prior-fold transfer FLOORED at the static budget, and the
+    tuned XGB n_estimators 1492 is the PROBE CEILING, not a fixed budget.
+    A silent retune that flips any tuned axis or the round priors must
+    fail here and re-run the paired tune plus the sealed window."""
     import config
-    assert config.XGBOOST_PARAMS["max_depth"] == 2
-    assert config.XGBOOST_PARAMS["subsample"] == 0.5406
-    assert config.XGBOOST_PARAMS["gamma"] == 4.0
-    assert config.XGBOOST_PARAMS["learning_rate"] == 0.055
-    assert config.XGBOOST_PARAMS["min_child_weight"] == 12
-    assert config.XGBOOST_PARAMS["colsample_bytree"] == 0.6382
-    # 2026-10-11 L2-parity grid: both tree members pinned to lambda 5.
-    assert config.XGBOOST_PARAMS["reg_lambda"] == 5.0
-    assert config.LIGHTGBM_PARAMS["reg_lambda"] == 5.0
+    assert config.XGBOOST_PARAMS["grow_policy"] == "depthwise"
+    assert config.XGBOOST_PARAMS["max_depth"] == 3
+    assert config.XGBOOST_PARAMS["min_child_weight"] == 3.990478826621512
+    assert config.XGBOOST_PARAMS["subsample"] == 0.6533399488748322
+    assert config.XGBOOST_PARAMS["gamma"] == 4.2829180003681
+    assert config.XGBOOST_PARAMS["learning_rate"] == 0.018067658547163648
+    assert config.XGBOOST_PARAMS["colsample_bytree"] == 0.3836809755877187
+    assert config.XGBOOST_PARAMS["colsample_bylevel"] == 0.30841295729689144
+    assert config.XGBOOST_PARAMS["colsample_bynode"] == 0.8082049497985843
+    assert config.XGBOOST_PARAMS["max_bin"] == 192
+    assert config.XGBOOST_PARAMS["reg_lambda"] == 0.040883495540527955
+    assert config.XGBOOST_PARAMS["reg_alpha"] == 0.0020656477615240564
+    assert "n_estimators" not in config.XGBOOST_PARAMS
+    assert config.LIGHTGBM_PARAMS["n_estimators"] == 233
+    assert config.LIGHTGBM_PARAMS["max_depth"] == 5
+    assert config.LIGHTGBM_PARAMS["num_leaves"] == 100
+    assert config.LIGHTGBM_PARAMS["min_child_samples"] == 115
+    assert config.LIGHTGBM_PARAMS["feature_fraction_bynode"] == 0.6380544589012792
+    assert config.LIGHTGBM_PARAMS["reg_lambda"] == 0.20141270477343562
+    assert config.LIGHTGBM_PARAMS["reg_alpha"] == 7.755932594826125e-05
     assert config.XGBOOST_FOLD0_ROUNDS == 150
     assert config.XGBOOST_REFIT_ROUNDS == 150
-    assert config.XGBOOST_FOLD_ROUNDS == 2000
+    assert config.XGBOOST_FOLD_ROUNDS == 1492
     assert config.XGBOOST_EARLY_STOP == 20
+
+
+def test_moneyline_tree_route_is_sides_only():
+    """Scenario B contract: the tree members drop every ``*_diff`` whose
+    ``_home`` and ``_away`` halves are both in the active contract, while
+    the elastic net keeps the full linear view (its positional slice is
+    built from the active width and never passes the tree filter)."""
+    import config
+    import training
+
+    assert config.MONEYLINE_TREE_SIDES_ONLY is True
+    active = training.active_moneyline_feature_cols()
+    tree = training._tree_feature_cols()
+    a = set(active)
+    expected_drop = {c for c in active
+                     if c.endswith("_diff")
+                     and f"{c[:-5]}_home" in a
+                     and f"{c[:-5]}_away" in a}
+    assert set(active) - set(tree) == expected_drop
+    # Fixture pin for the 2026-12-14 contract: 33 twin diffs drop, and the
+    # four diffs with no side twin stay in the tree view.
+    assert len(expected_drop) == 33
+    assert [c for c in tree if c.endswith("_diff")] == [
+        "net_rating_diff", "sp_fbvelo_diff", "travel_fatigue_diff",
+        "closer_availability_diff"]
+    # Every raw per-side level the dropped diffs replace is still there.
+    for twin in ("off_rating_diff", "sp_k9_diff", "woba_30g_diff"):
+        if twin in expected_drop:
+            assert f"{twin[:-5]}_home" in tree
+            assert f"{twin[:-5]}_away" in tree
+    # Elastic net routing is untouched: a real subset of the active width.
+    en_cols = training._logistic_feature_cols()
+    assert set(en_cols) <= set(active)
+    assert len(en_cols) == len(active) - len(set(active) & set(training.RAW_PER_SIDE_COLS))
 
 
 def test_determinism_blueprint_params_pinned():

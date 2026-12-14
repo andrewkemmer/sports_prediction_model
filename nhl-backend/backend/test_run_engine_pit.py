@@ -2234,19 +2234,26 @@ def test_distributions_resolved_a_single_module_graph():
     assert dist_mod.config is _CFG and dist_mod.ml_mod is _ML
 
 
-def test_run_line_matrix_is_exactly_the_moneyline_production_matrix():
-    """The run line's regressor matrix must be the moneyline's, column for column.
+def test_run_line_matrix_is_the_full_contract_tree_view():
+    """The run line keeps the FULL contract tree view.
 
-    This is the requirement in its strictest form: not "a similar list", but
-    the identical ordered column vector the production binary model fits on,
-    tree categorical pair included.
+    Scenario B (2026-12-14) moved the moneyline tree members to the raw-side
+    view (twin diffs dropped). The totals/spread regressors were tuned on the
+    full view and stay there: the run line resolves through the SAME helper
+    with sides_only=False, so the divergence is explicit and pinned.
     """
     games = feat_mod.build_game_features(_synth_games(n_days=30))
     run_line_cols = list(dist_mod.ScoreRegressor()._matrix(games).columns)
     for member in ("lightgbm", "xgboost"):
-        prod = list(_ML.member_matrix(member, games).columns)
+        prod = list(_ML.member_matrix(member, games, sides_only=False).columns)
         assert run_line_cols == prod, (
-            f"run-line matrix diverged from the {member} moneyline member")
+            f"run-line matrix diverged from the full {member} tree view")
+        ml_cols = list(_ML.member_matrix(member, games).columns)
+        assert len(ml_cols) < len(run_line_cols), (
+            "the moneyline tree view must be the narrower raw-side view")
+        assert not [c for c in ml_cols if c.endswith("_diff")
+                    and f"{c[:-5]}_home" in run_line_cols
+                    and f"{c[:-5]}_away" in run_line_cols]
     # ...and it is the active moneyline contract, not a subset or superset.
     active = list(_CFG.active_moneyline_feature_cols())
     assert run_line_cols[:len(active)] == active
@@ -2333,9 +2340,9 @@ def test_run_line_resolves_features_through_the_moneyline_module():
     seen: list[tuple] = []
     real = _ML.member_matrix
 
-    def _spy(name, df):
+    def _spy(name, df, **kw):
         seen.append((name, id(df)))
-        return real(name, df)
+        return real(name, df, **kw)
 
     with _mock_patch.object(_ML, "member_matrix", _spy):
         dist_mod.ScoreRegressor()._matrix(games)

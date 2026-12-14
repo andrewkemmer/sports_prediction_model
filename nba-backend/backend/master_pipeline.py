@@ -1607,6 +1607,25 @@ def feature_importance_decomposition(
         try:
             if hasattr(model, "feature_importances_"):
                 imp = np.asarray(model.feature_importances_, dtype=float).ravel()
+                # Scenario B (2026-12-14): the moneyline trees train on the
+                # raw-side view, so their vector is the reduced numeric list
+                # plus the two team-ID categoricals. Scatter it back to
+                # active-column positions. A full-view vector (the
+                # randomforest trial, or a pre-B bundle) keeps the historical
+                # trim below.
+                tree_cols = feat_mod.moneyline_tree_cols()
+                n_tree = len(tree_cols)
+                if len(imp) == n_tree + len(config.TREE_CATEGORICAL_COLS):
+                    imp = imp[:n_tree]
+                if len(imp) == n_tree and n_tree != nfc:
+                    full = np.zeros(nfc)
+                    index = {c: i for i, c in enumerate(cols)}
+                    for col, importance in zip(tree_cols, imp):
+                        if col in index:
+                            full[index[col]] = importance
+                    imp = full
+                elif len(imp) > nfc:
+                    imp = imp[:nfc]
             elif hasattr(model, "coef_"):
                 coef = np.abs(np.asarray(model.coef_, dtype=float)).ravel()
                 imp = coef
