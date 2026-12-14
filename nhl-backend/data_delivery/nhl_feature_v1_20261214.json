@@ -1,6 +1,6 @@
 {
- "created_utc": "2026-12-03T23:27:20.873916+00:00",
- "feature_set_version": "nhl-prod-v1.6-goal-ratings",
+ "created_utc": "2026-12-14T17:53:39.968297+00:00",
+ "feature_set_version": "nhl-prod-v1.7-sides-tree-b",
  "manifest": {
   "off_rating_diff": {
    "description": "Home minus away fitted team offence rating",
@@ -840,432 +840,486 @@
  "coverage": [
   {
    "feature": "off_rating_diff",
-   "n_games": 4639,
-   "coverage_pct": 95.09,
-   "mean": -0.00041517838674704686,
-   "std": 0.22279146528919255
+   "n_games": 4722,
+   "coverage_pct": 95.17,
+   "measured_pct": 95.17,
+   "mean": -0.0008239662110282245,
+   "std": 0.22263319512773352
   },
   {
    "feature": "def_rating_diff",
-   "n_games": 4639,
-   "coverage_pct": 95.09,
-   "mean": 0.0023560035252344707,
-   "std": 0.1980168914580213
+   "n_games": 4722,
+   "coverage_pct": 95.17,
+   "measured_pct": 95.17,
+   "mean": 0.002750249165130682,
+   "std": 0.19772852252443487
   },
   {
    "feature": "net_rating_diff",
-   "n_games": 4639,
-   "coverage_pct": 95.09,
-   "mean": 0.0019408251384874222,
-   "std": 0.3453286089456729
+   "n_games": 4722,
+   "coverage_pct": 95.17,
+   "measured_pct": 95.17,
+   "mean": 0.0019262829541024553,
+   "std": 0.34496860615965375
   },
   {
    "feature": "rest_days_diff",
-   "n_games": 4639,
-   "coverage_pct": 99.57,
-   "mean": 0.27603377354405717,
-   "std": 12.844550294545488
+   "n_games": 4722,
+   "coverage_pct": 99.58,
+   "measured_pct": 99.58,
+   "mean": 0.2775414717141642,
+   "std": 12.731304376257558
   },
   {
    "feature": "ewm_net_goals_diff",
-   "n_games": 4639,
-   "coverage_pct": 99.57,
-   "mean": -0.021490227676282392,
-   "std": 1.4471180744015222
+   "n_games": 4722,
+   "coverage_pct": 99.58,
+   "measured_pct": 99.58,
+   "mean": -0.026269729575357018,
+   "std": 1.4531217763766606
   },
   {
    "feature": "ewm_goal_share_diff",
-   "n_games": 4639,
-   "coverage_pct": 99.57,
-   "mean": -0.0018723280701638519,
-   "std": 0.1320358228657593
+   "n_games": 4722,
+   "coverage_pct": 99.58,
+   "measured_pct": 99.58,
+   "mean": -0.00236770004760645,
+   "std": 0.13240708631464937
   },
   {
    "feature": "ga_per_game_diff",
-   "n_games": 4639,
-   "coverage_pct": 99.57,
-   "mean": 0.017922349714945513,
-   "std": 1.1808667307637515
+   "n_games": 4722,
+   "coverage_pct": 99.58,
+   "measured_pct": 99.58,
+   "mean": 0.019817808024953917,
+   "std": 1.1831970523653912
   },
   {
    "feature": "shots_for_per_game_diff",
-   "n_games": 4639,
-   "coverage_pct": 99.57,
-   "mean": -0.10862740852998484,
-   "std": 5.046446340727398
+   "n_games": 4722,
+   "coverage_pct": 99.58,
+   "measured_pct": 99.58,
+   "mean": -0.10904934070608252,
+   "std": 5.056189759417612
   },
   {
    "feature": "shots_against_per_game_diff",
-   "n_games": 4639,
-   "coverage_pct": 99.57,
-   "mean": 0.06556613985711192,
-   "std": 4.903082246198813
+   "n_games": 4722,
+   "coverage_pct": 99.58,
+   "measured_pct": 99.58,
+   "mean": 0.06406848149723522,
+   "std": 4.901940612083052
   },
   {
    "feature": "pp_success_diff",
-   "n_games": 4639,
-   "coverage_pct": 99.57,
-   "mean": -0.0014569663154243278,
-   "std": 0.16117566259616367
+   "n_games": 4722,
+   "coverage_pct": 99.58,
+   "measured_pct": 99.58,
+   "mean": -0.0021598594136014817,
+   "std": 0.16176931885364487
   },
   {
    "feature": "faceoff_win_diff",
-   "n_games": 4639,
-   "coverage_pct": 99.57,
-   "mean": 0.000233700285260591,
-   "std": 0.06091148042631683
+   "n_games": 4722,
+   "coverage_pct": 99.58,
+   "measured_pct": 99.58,
+   "mean": 0.00029236203774079037,
+   "std": 0.06069144260493788
   },
   {
    "feature": "back_to_back_diff",
-   "n_games": 4639,
-   "coverage_pct": 99.57,
-   "mean": -0.0937432344663347,
-   "std": 0.42811773400522984
+   "n_games": 4722,
+   "coverage_pct": 99.58,
+   "measured_pct": 99.58,
+   "mean": -0.09400255210548703,
+   "std": 0.42832365243808096
   },
   {
    "feature": "nhl_giveaways_pg_ewm_diff",
-   "n_games": 4639,
-   "coverage_pct": 99.57,
-   "mean": 0.02931214287459471,
-   "std": 2.4135774385319153
+   "n_games": 4722,
+   "coverage_pct": 99.58,
+   "measured_pct": 99.58,
+   "mean": 0.022888358135757708,
+   "std": 2.407138580848976
   },
   {
    "feature": "nhl_takeaways_pg_ewm_diff",
-   "n_games": 4639,
-   "coverage_pct": 99.57,
-   "mean": 0.0001743683550967377,
-   "std": 1.552899302343645
+   "n_games": 4722,
+   "coverage_pct": 99.58,
+   "measured_pct": 99.58,
+   "mean": -0.0016389965245794586,
+   "std": 1.5435356459145446
   },
   {
    "feature": "goalie_sv_pct_diff",
-   "n_games": 4639,
-   "coverage_pct": 98.06,
-   "mean": 0.0016160817590627709,
-   "std": 0.0449442160002124
+   "n_games": 4722,
+   "coverage_pct": 98.09,
+   "measured_pct": 98.09,
+   "mean": 0.001585907023876372,
+   "std": 0.04485022638392109
   },
   {
    "feature": "goalie_gaa_diff",
-   "n_games": 4639,
-   "coverage_pct": 98.06,
-   "mean": -0.04518318669780654,
-   "std": 1.3468632601741146
+   "n_games": 4722,
+   "coverage_pct": 98.09,
+   "measured_pct": 98.09,
+   "mean": -0.04483628919755088,
+   "std": 1.3462905333130195
   },
   {
    "feature": "goalie_starts_diff",
-   "n_games": 4639,
-   "coverage_pct": 98.06,
-   "mean": 0.7575291272807211,
-   "std": 11.86900387548786
+   "n_games": 4722,
+   "coverage_pct": 98.09,
+   "measured_pct": 98.09,
+   "mean": 0.7549654576856649,
+   "std": 11.804047611381598
   },
   {
    "feature": "is_playoffs",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 100.0,
-   "mean": 0.05518430696270748,
-   "std": 0.22836427243900817
+   "measured_pct": 100.0,
+   "mean": 0.05421431596781025,
+   "std": 0.2264640920424061
   },
   {
    "feature": "net_rating_sum",
-   "n_games": 4639,
-   "coverage_pct": 95.09,
-   "mean": 0.030876012788133688,
-   "std": 0.3565972232197537
+   "n_games": 4722,
+   "coverage_pct": 95.17,
+   "measured_pct": 95.17,
+   "mean": 0.030097321519051784,
+   "std": 0.3558869364111643
   },
   {
    "feature": "ewm_net_goals_home",
-   "n_games": 4639,
-   "coverage_pct": 99.61,
-   "mean": -0.01068263820038393,
-   "std": 1.0121063286559069
+   "n_games": 4722,
+   "coverage_pct": 99.62,
+   "measured_pct": 99.62,
+   "mean": -0.013274499830713195,
+   "std": 1.0161371017516403
   },
   {
    "feature": "ewm_net_goals_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 99.68,
-   "mean": 0.009351237410339833,
-   "std": 1.0227090645217853
+   "measured_pct": 99.68,
+   "mean": 0.011561132894049496,
+   "std": 1.0265748568307234
   },
   {
    "feature": "ewm_goal_share_home",
-   "n_games": 4639,
-   "coverage_pct": 99.61,
-   "mean": 0.4990706581902392,
-   "std": 0.0920795524855066
+   "n_games": 4722,
+   "coverage_pct": 99.62,
+   "measured_pct": 99.62,
+   "mean": 0.49880763815130447,
+   "std": 0.09236819684572403
   },
   {
    "feature": "ewm_goal_share_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 99.68,
-   "mean": 0.5008177237790493,
-   "std": 0.09391580322642505
+   "measured_pct": 99.68,
+   "mean": 0.5010519259376937,
+   "std": 0.09401749845012773
   },
   {
    "feature": "rest_days_home",
-   "n_games": 4639,
-   "coverage_pct": 99.61,
-   "mean": 4.069465483661545,
-   "std": 15.972058269477277
+   "n_games": 4722,
+   "coverage_pct": 99.62,
+   "measured_pct": 99.62,
+   "mean": 4.03890306122449,
+   "std": 15.832473221903724
   },
   {
    "feature": "rest_days_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 99.68,
-   "mean": 3.8295847750865053,
-   "std": 15.977648464152187
+   "measured_pct": 99.68,
+   "mean": 3.7968982366687913,
+   "std": 15.838243072644739
   },
   {
    "feature": "ga_per_game_home",
-   "n_games": 4639,
-   "coverage_pct": 99.61,
-   "mean": 3.104338887686648,
-   "std": 0.8347537612592323
+   "n_games": 4722,
+   "coverage_pct": 99.62,
+   "measured_pct": 99.62,
+   "mean": 3.106111819727891,
+   "std": 0.8360296738066699
   },
   {
    "feature": "ga_per_game_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 99.68,
-   "mean": 3.0871035178777393,
-   "std": 0.8449877022962337
+   "measured_pct": 99.68,
+   "mean": 3.086969761348346,
+   "std": 0.8467082542057175
   },
   {
    "feature": "shots_for_per_game_home",
-   "n_games": 4639,
-   "coverage_pct": 99.61,
-   "mean": 28.593771189497218,
-   "std": 3.6534910658071555
+   "n_games": 4722,
+   "coverage_pct": 99.62,
+   "measured_pct": 99.62,
+   "mean": 28.56297123015873,
+   "std": 3.6738241578563176
   },
   {
    "feature": "shots_for_per_game_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 99.68,
-   "mean": 28.703755767012684,
-   "std": 3.756867364493421
+   "measured_pct": 99.68,
+   "mean": 28.673372990581406,
+   "std": 3.7564061217143916
   },
   {
    "feature": "shots_against_per_game_home",
-   "n_games": 4639,
-   "coverage_pct": 99.61,
-   "mean": 28.68078338022073,
-   "std": 3.649652105019556
+   "n_games": 4722,
+   "coverage_pct": 99.62,
+   "measured_pct": 99.62,
+   "mean": 28.65605867346939,
+   "std": 3.6488053968802663
   },
   {
    "feature": "shots_against_per_game_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 99.68,
-   "mean": 28.620988321799302,
-   "std": 3.630914755002099
+   "measured_pct": 99.68,
+   "mean": 28.597673677501593,
+   "std": 3.625201195104163
   },
   {
    "feature": "pp_success_home",
-   "n_games": 4639,
-   "coverage_pct": 99.61,
-   "mean": 0.2117752250031583,
-   "std": 0.11412385891415146
+   "n_games": 4722,
+   "coverage_pct": 99.62,
+   "measured_pct": 99.62,
+   "mean": 0.2113636542311992,
+   "std": 0.1145920722750842
   },
   {
    "feature": "pp_success_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 99.68,
-   "mean": 0.21309649516991588,
-   "std": 0.1120171575596768
+   "measured_pct": 99.68,
+   "mean": 0.21338972593615185,
+   "std": 0.11228658138956014
   },
   {
    "feature": "faceoff_win_home",
-   "n_games": 4639,
-   "coverage_pct": 99.61,
-   "mean": 0.5001495818798689,
-   "std": 0.04209871234476338
+   "n_games": 4722,
+   "coverage_pct": 99.62,
+   "measured_pct": 99.62,
+   "mean": 0.500148845339521,
+   "std": 0.041961346769419
   },
   {
    "feature": "faceoff_win_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 99.68,
-   "mean": 0.4999023761970638,
-   "std": 0.042325019797370356
+   "measured_pct": 99.68,
+   "mean": 0.4998432788318709,
+   "std": 0.04215072501123593
   },
   {
    "feature": "back_to_back_home",
-   "n_games": 4639,
-   "coverage_pct": 99.61,
-   "mean": 0.09391906513741614,
-   "std": 0.2917476544567701
+   "n_games": 4722,
+   "coverage_pct": 99.62,
+   "measured_pct": 99.62,
+   "mean": 0.0939625850340136,
+   "std": 0.29180767575399336
   },
   {
    "feature": "back_to_back_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 99.68,
-   "mean": 0.1875,
-   "std": 0.3903545868045169
+   "measured_pct": 99.68,
+   "mean": 0.18780539621839812,
+   "std": 0.390598185027567
   },
   {
    "feature": "nhl_giveaways_pg_ewm_home",
-   "n_games": 4639,
-   "coverage_pct": 99.61,
-   "mean": 12.53860980173009,
-   "std": 3.8491224469176224
+   "n_games": 4722,
+   "coverage_pct": 99.62,
+   "measured_pct": 99.62,
+   "mean": 12.571930930094762,
+   "std": 3.8283750064009987
   },
   {
    "feature": "nhl_giveaways_pg_ewm_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 99.68,
-   "mean": 12.504485756742733,
-   "std": 3.8169632292757223
+   "measured_pct": 99.68,
+   "mean": 12.544287458791766,
+   "std": 3.800322367088273
   },
   {
    "feature": "nhl_takeaways_pg_ewm_home",
-   "n_games": 4639,
-   "coverage_pct": 99.61,
-   "mean": 5.353851029105404,
-   "std": 1.547278992920551
+   "n_games": 4722,
+   "coverage_pct": 99.62,
+   "measured_pct": 99.62,
+   "mean": 5.328071267710402,
+   "std": 1.5474169982844086
   },
   {
    "feature": "nhl_takeaways_pg_ewm_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 99.68,
-   "mean": 5.357583303211723,
-   "std": 1.5618689342099017
+   "measured_pct": 99.68,
+   "mean": 5.333562524103554,
+   "std": 1.5606426802873536
   },
   {
    "feature": "goalie_sv_pct_home",
-   "n_games": 4639,
-   "coverage_pct": 98.43,
-   "mean": 0.8941599226072734,
-   "std": 0.031983603350249544
+   "n_games": 4722,
+   "coverage_pct": 98.45,
+   "measured_pct": 98.45,
+   "mean": 0.8940074145218235,
+   "std": 0.03195630425689565
   },
   {
    "feature": "goalie_sv_pct_away",
-   "n_games": 4639,
-   "coverage_pct": 98.6,
-   "mean": 0.8925288162902674,
-   "std": 0.03162498873702118
+   "n_games": 4722,
+   "coverage_pct": 98.62,
+   "measured_pct": 98.62,
+   "mean": 0.8924068507163866,
+   "std": 0.03159955517380256
   },
   {
    "feature": "goalie_gaa_home",
-   "n_games": 4639,
-   "coverage_pct": 98.43,
-   "mean": 2.976763858514344,
-   "std": 0.9432047868450497
+   "n_games": 4722,
+   "coverage_pct": 98.45,
+   "measured_pct": 98.45,
+   "mean": 2.9783034591345556,
+   "std": 0.9434706462986553
   },
   {
    "feature": "goalie_gaa_away",
-   "n_games": 4639,
-   "coverage_pct": 98.6,
-   "mean": 3.0240102604799546,
-   "std": 0.9608334118301382
+   "n_games": 4722,
+   "coverage_pct": 98.62,
+   "measured_pct": 98.62,
+   "mean": 3.025165409115332,
+   "std": 0.9601888005417036
   },
   {
    "feature": "goalie_starts_home",
-   "n_games": 4639,
-   "coverage_pct": 98.43,
-   "mean": 21.866841874726237,
-   "std": 16.432576838963048
+   "n_games": 4722,
+   "coverage_pct": 98.45,
+   "measured_pct": 98.45,
+   "mean": 21.76188427618843,
+   "std": 16.31765280321894
   },
   {
    "feature": "goalie_starts_away",
-   "n_games": 4639,
-   "coverage_pct": 98.6,
-   "mean": 21.088106689986883,
-   "std": 16.17523418572445
+   "n_games": 4722,
+   "coverage_pct": 98.62,
+   "measured_pct": 98.62,
+   "mean": 20.98625724715482,
+   "std": 16.064137453567483
   },
   {
    "feature": "is_home",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 100.0,
+   "measured_pct": 100.0,
    "mean": 1.0,
    "std": 0.0
   },
   {
    "feature": "pl_xpm_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 100.0,
-   "mean": 0.20138368344492555,
-   "std": 0.46373031693402667
+   "measured_pct": 97.1,
+   "mean": 0.20012016162328197,
+   "std": 0.46386152657384117
   },
   {
    "feature": "pl_xpm_home",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 100.0,
-   "mean": 0.1930431922491526,
-   "std": 0.4577182905999904
+   "measured_pct": 97.27,
+   "mean": 0.19253020843697283,
+   "std": 0.46025513661398004
   },
   {
    "feature": "pl_xpm_diff",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 100.0,
-   "mean": -0.00834049119577295,
-   "std": 0.6542174235300021
+   "measured_pct": 94.88,
+   "mean": -0.007589953186309123,
+   "std": 0.6571618870872283
   },
   {
    "feature": "pl_xg_away",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 100.0,
-   "mean": 0.7264311017996614,
-   "std": 0.08165880753974307
+   "measured_pct": 97.1,
+   "mean": 0.7260309885388053,
+   "std": 0.08158920861714537
   },
   {
    "feature": "pl_xg_home",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 100.0,
-   "mean": 0.7248200249188188,
-   "std": 0.08016040255669127
+   "measured_pct": 97.27,
+   "mean": 0.7244889734746103,
+   "std": 0.08049231747325584
   },
   {
    "feature": "pl_xg_diff",
-   "n_games": 4639,
+   "n_games": 4722,
    "coverage_pct": 100.0,
-   "mean": -0.0016110768808425668,
-   "std": 0.11378794601873493
+   "measured_pct": 94.88,
+   "mean": -0.001542015064195046,
+   "std": 0.11412385646733521
   }
  ],
  "fold_geometry": {
-  "n_folds": 100,
+  "n_folds": 102,
   "first_val_start": "2023-11-09",
-  "last_val_end": "2026-12-02",
+  "last_val_end": "2026-12-13",
   "min_train": 192,
-  "max_train": 4577,
-  "total_val_games": 4447,
-  "n_candidates": 100,
+  "max_train": 4690,
+  "total_val_games": 4530,
+  "n_candidates": 102,
   "dropped_windows": 0,
   "dropped_games": 0,
-  "provisional_windows": 22,
-  "provisional_games": 331,
+  "provisional_windows": 23,
+  "provisional_games": 363,
   "postseason_windows": 22,
   "min_val_fold_games": 40,
   "oof_regular": {
-   "n": 4107,
-   "auc": 0.6178999406130414,
-   "logloss": 0.6683839671215355,
-   "brier": 0.23793632279490978,
-   "ece": 0.01247132874841247,
+   "n": 4158,
+   "auc": 0.6179905116357064,
+   "logloss": 0.6679423561931939,
+   "brier": 0.23773179895980806,
+   "ece": 0.009355369379769855,
    "sufficient": true
   },
   "oof_postseason": {
    "n": 256,
-   "auc": 0.627177700348432,
-   "logloss": 0.6694538617224015,
-   "brier": 0.23838971403885245,
-   "ece": 0.046739506145682924,
+   "auc": 0.62406015037594,
+   "logloss": 0.6693565620112585,
+   "brier": 0.23835840191353055,
+   "ece": 0.034584063564702575,
    "sufficient": true
   },
   "oof_provisional": {
-   "n": 331,
-   "auc": 0.5948830409356725,
-   "logloss": 0.6907159816391324,
-   "brier": 0.24601467648938188,
-   "ece": 0.03098832329067589,
+   "n": 363,
+   "auc": 0.6034011539629517,
+   "logloss": 0.6844259446593582,
+   "brier": 0.24380356007691278,
+   "ece": 0.03913089510293397,
    "sufficient": true
   },
   "oof_all": {
-   "n": 4447,
-   "auc": 0.6163237078862952,
-   "logloss": 0.6699511045103317,
-   "brier": 0.2384910245014513,
-   "ece": 0.012894077681773227,
+   "n": 4530,
+   "auc": 0.6169039141371806,
+   "logloss": 0.6691797572951583,
+   "brier": 0.23817755695108297,
+   "ece": 0.010296858654167627,
    "sufficient": true
   }
  },
  "config": {
-  "feature_set_version": "nhl-prod-v1.6-goal-ratings",
+  "feature_set_version": "nhl-prod-v1.7-sides-tree-b",
   "warmup_days": 30,
   "first_season": 2023,
   "oof_first_season": 2023,
@@ -1367,108 +1421,110 @@
    "training_population": "grades_pooled",
    "retrospective_column": "p_ensemble_retrospective",
    "retrospective_is_oof": false,
-   "final_xgb_rounds": 145,
+   "final_xgb_rounds": 95,
    "xgb_best_rounds": [
-    83,
-    103,
-    1,
-    172,
     12,
-    1,
-    256,
-    123,
-    123,
-    420,
-    157,
+    55,
     3,
-    223,
-    182,
-    203,
-    235,
-    228,
-    437,
-    152,
-    137,
-    105,
-    553,
-    675,
-    404,
-    539,
-    105,
-    135,
-    97,
-    54,
+    129,
     1,
-    689,
-    352,
-    116,
-    329,
-    171,
+    2,
+    228,
+    161,
+    159,
+    237,
+    194,
+    1,
+    33,
+    12,
+    132,
+    126,
+    113,
+    150,
+    226,
+    82,
+    76,
+    140,
+    63,
+    185,
+    22,
+    83,
+    114,
+    173,
+    9,
     13,
-    14,
-    188,
-    201,
-    189,
-    50,
-    86,
-    275,
-    133,
-    135,
-    347,
-    183,
-    41,
-    532,
-    259,
-    286,
-    89,
-    28,
+    172,
+    274,
+    72,
+    457,
+    98,
+    26,
+    5,
     75,
-    251,
-    225,
-    112,
-    168,
-    37,
-    7,
-    373,
-    277,
+    210,
+    130,
+    2,
+    66,
+    200,
     51,
-    64,
-    14,
-    37,
-    204,
-    195,
-    84,
-    263,
-    687,
+    140,
+    120,
+    87,
+    16,
+    140,
+    90,
+    144,
+    208,
+    29,
+    20,
+    207,
+    3,
+    74,
+    154,
+    32,
+    26,
+    189,
+    137,
+    44,
+    1,
+    85,
+    40,
+    104,
+    77,
+    1,
+    115,
+    178,
+    27,
+    4,
+    93,
+    65,
+    91,
+    196,
+    379,
     9,
     2,
-    154,
-    52,
-    109,
-    334,
-    383,
-    52,
-    17,
-    301,
-    189,
-    160,
-    246,
-    100,
-    118,
-    116,
-    468,
-    12,
-    1,
-    237,
-    326,
-    261,
-    139,
-    17,
-    395,
-    392,
-    104,
+    205,
+    286,
+    70,
+    122,
+    98,
+    204,
+    108,
+    197,
+    56,
+    6,
+    293,
+    347,
+    284,
+    152,
+    4,
+    382,
+    303,
+    55,
     50,
-    88
+    26,
+    213,
+    112
    ],
    "xgb_round_policy": "median_prior_probe_rounds"
   }
