@@ -574,7 +574,12 @@ def feature_drift(full_df: pd.DataFrame, recent_df: pd.DataFrame,
         null = psi_sampling_null(_base_vals, n_cur_n)
         noise = float(null["mean"])
         psi_adjusted = max(psi - noise, 0.0) if np.isfinite(psi) else np.nan
-        if n_base_n + n_cur_n > 2:
+        # Each variance needs two observations. A one-row window (a feature
+        # measured on the single slate game) has no sample variance; calling
+        # var(ddof=1) on it emitted "Degrees of freedom <= 0" plus two numpy
+        # divide warnings in the 2026-12-14 log. A zero pooled SD sends the
+        # location gate down its existing psi_adjusted fallback.
+        if n_base_n > 1 and n_cur_n > 1:
             pooled_sd = float(np.sqrt(
                 ((n_base_n - 1) * _base_vals.var(ddof=1)
                  + (n_cur_n - 1) * _cur_vals.var(ddof=1))

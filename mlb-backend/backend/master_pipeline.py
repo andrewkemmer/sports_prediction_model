@@ -356,8 +356,9 @@ print(f"  ✅ Raw pitches: {pitches_path}")
 # slate never resolved into predictions_history / today's record, and
 # nothing in the log said so. Warn loudly (never abort — posting lag is
 # transient and the next run's tail refresh recovers the games).
+_mf_info: dict = {}
 try:
-    warn_missing_finals(pitches_path, end)
+    warn_missing_finals(pitches_path, end, info=_mf_info)
 except Exception as _mf_exc:  # noqa: BLE001 — a guard must never kill the run
     logging.warning("missing-finals guard skipped (%s)", _mf_exc)
 
@@ -384,9 +385,24 @@ _il_dir = out_dir / "il_stints"
 _il_dir.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("MLB_IL_STINTS_DIR", str(_il_dir))
 print(f"  📁 IL ledgers → {_il_dir}")
-sys.argv = ["build_il_stints.py",
+_il_args = ["build_il_stints.py",
             "--end", CONFIG["end_date"],
             "--pbp", str(pitches_path)]
+# Off-season anchor (2026-12-14 remote-log review): the ledger's coverage
+# gate compares the pitch projection against the run window end. From
+# November to March the window ends after the last game, so the gate read
+# the calendar gap as a stale projection and refused to write — every
+# off-season run fell back to exposure-0 bullpen and forced-0 IL flags
+# (2026-11-21 log: "IL ledger rebuild failed ... 148 days"). When the
+# missing-finals guard positively established that no game was played after
+# the frame horizon, hand that horizon to the builder as the coverage
+# anchor; the transaction window still runs through the calendar end.
+_il_anchor = (_mf_info or {}).get("last_final")
+if _il_anchor and str(_il_anchor) < str(CONFIG["end_date"]):
+    _il_args += ["--expect-last-game", str(_il_anchor)]
+    print(f"  🗓️  IL coverage anchor: last official final {_il_anchor} "
+          f"(run window ends {CONFIG['end_date']})")
+sys.argv = _il_args
 try:
     _build_il_stints()
 except (Exception, SystemExit) as e:

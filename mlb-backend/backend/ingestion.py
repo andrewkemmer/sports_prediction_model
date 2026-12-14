@@ -494,6 +494,7 @@ def warn_missing_finals(
     pitches_path: str | Path,
     end_date: date,
     timeout: int = 20,
+    info: dict | None = None,
 ) -> list[dict]:
     """Flag official finals the just-pulled pitch frame does NOT contain.
 
@@ -518,6 +519,17 @@ def warn_missing_finals(
     home_team}), newest first. Empty when the frame is current, when no
     finals exist beyond it, or when every such final is already in the
     frame under an EARLIER date (suspended-and-resumed listings).
+
+    ``info`` (optional) is filled with ``horizon`` and, when the official
+    schedule proves that no game was played after the horizon,
+    ``last_final``. Phase 1.5 uses ``last_final`` as the IL ledger's
+    coverage anchor: in the off-season the run window ends months after
+    the last game, and judging the pitch projection against the calendar
+    end made the ledger rebuild fail on every off-season run (2026-11-21
+    remote log: "IL ledger rebuild failed ... features degrade loudly",
+    148-day gap). The anchor is only published from a positive schedule
+    answer; a failed or empty schedule response, or a missing final, leaves
+    it unset so the ledger keeps the strict calendar-end check.
     """
     path = Path(pitches_path)
     if not path.exists():
@@ -533,10 +545,14 @@ def warn_missing_finals(
         return []
     horizon = pd.Timestamp(frame["game_date"].max()).date()
     end_date = _to_date(end_date)
+    if info is not None:
+        info["horizon"] = str(horizon)
     if horizon >= end_date:
         logger.info(
             "missing-finals guard: frame horizon %s covers the run window "
             "through %s — nothing missing", horizon, end_date)
+        if info is not None:
+            info["last_final"] = str(horizon)
         return []
 
     from results import fetch_mlb_results  # local: results is network-side only
@@ -555,6 +571,11 @@ def warn_missing_finals(
         logger.info(
             "missing-finals guard: frame horizon %s; no official finals "
             "beyond it through %s", horizon, end_date)
+        if info is not None:
+            # The schedule answered and shows no played game after the
+            # horizon: the last official final IS the horizon, so the gap to
+            # the calendar end is the off-season, not a stale projection.
+            info["last_final"] = str(horizon)
         return []
 
     frame_pks = set()
@@ -571,6 +592,8 @@ def warn_missing_finals(
             "missing-finals guard: frame horizon %s, and every final beyond "
             "it through %s is already in the frame (e.g. resumed listings)",
             horizon, end_date)
+        if info is not None:
+            info["last_final"] = str(horizon)
         return []
 
     missing = missing.sort_values("game_date", kind="stable")
@@ -597,6 +620,8 @@ def warn_missing_finals(
         for r in shown)
     if len(rows) > len(shown):
         desc += f", +{len(rows) - len(shown)} more"
+    # Deliberately NO ``info['last_final']`` here: the projection is stale,
+    # so the IL ledger must keep measuring it against the calendar end.
     logger.warning(
         "missing-finals guard: frame horizon %s but %d official final(s) "
         "newer than the frame are ABSENT from pitches.parquet: %s — Savant "

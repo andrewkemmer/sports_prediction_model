@@ -416,22 +416,34 @@ def residual_on_il_player_games(iv: pd.DataFrame, pa: pd.DataFrame) -> int:
 
 
 def check_pbp_covers(pbp_name: str, pa: pd.DataFrame,
-                     end: pd.Timestamp) -> None:
-    """Refuse a pitch projection that stops long before the window end.
+                     end: pd.Timestamp,
+                     expected_last_game: pd.Timestamp | None = None) -> None:
+    """Refuse a pitch projection that stops long before the covered window.
 
     A projection that stops months early finds no appearances after that
     date, so reconciliation silently becomes a no-op and the residual counter
     -- measured against the SAME file -- still reports zero while every stint
     after the cut stays unclosed. That is the one way the second gate can be
     blinded, so it is checked before anything is written.
+
+    ``expected_last_game`` is the coverage anchor: the last date on which a
+    game was actually playable, when the pipeline has proven it from the
+    official schedule. In the off-season the window ``end`` sits months after
+    the final game, and measuring against it refused a legitimate rebuild
+    (2026-11-21 log). The anchor keeps the same budget for played games --
+    the projection may not stop early inside the season -- without reading
+    the calendar gap as staleness. When no anchor is supplied the window end
+    is the anchor, exactly as before.
     """
     if pa.empty:
         raise SystemExit(f"{pbp_name} yielded no plate appearances at all; "
                          f"reconciling against it would be a silent no-op")
-    lag = (end - pd.Timestamp(pa.game_date.max())).days
+    anchor = (pd.Timestamp(expected_last_game)
+              if expected_last_game is not None else end)
+    lag = (anchor - pd.Timestamp(pa.game_date.max())).days
     if lag > _MAX_PBP_LAG_DAYS:
         raise SystemExit(
-            f"{pbp_name} stops {lag} days before the window end "
+            f"{pbp_name} stops {lag} days before {anchor.date()} "
             f"(budget {_MAX_PBP_LAG_DAYS}). Reconciliation would find no "
             f"appearances after that date and silently do nothing while the "
             f"residual counter, measured against the same file, still reads "
@@ -707,6 +719,10 @@ def main() -> None:
     ap.add_argument("--pbp", type=Path, default=None,
                     help="pitch projection used to observe plate appearances "
                          "(default: newest data_delivery/pbp_defense_*.parquet)")
+    ap.add_argument("--expect-last-game", default=None,
+                    help="coverage anchor for --pbp: the last date a game was "
+                         "played (off-season windows end later). Default: "
+                         "--end, the strict calendar check")
     ap.add_argument("--no-reconcile", action="store_true",
                     help="skip plate-appearance reconciliation; only for "
                          "reproducing the pre-reconciliation table")
@@ -723,6 +739,11 @@ def main() -> None:
     start, end = pd.Timestamp(args.start), pd.Timestamp(args.end)
     if end < start:
         raise SystemExit(f"--end {end.date()} precedes --start {start.date()}")
+    expect_last = (pd.Timestamp(args.expect_last_game)
+                   if args.expect_last_game else None)
+    if expect_last is not None and expect_last > end:
+        raise SystemExit(f"--expect-last-game {expect_last.date()} is after "
+                         f"--end {end.date()}")
     # Whole calendar years, never clipped: the state machine is only correct
     # if it sees every placement/activation inside each year it walks.
     years = list(range(start.year, end.year + 1))
@@ -780,7 +801,11 @@ def main() -> None:
                 "closes his stint and the table claims he is on the IL for "
                 "years while he bats every day")
         pa = load_plate_appearances(pbp)
-        check_pbp_covers(pbp.name, pa, end)
+        check_pbp_covers(pbp.name, pa, end, expected_last_game=expect_last)
+        if expect_last is not None:
+            print(f"  coverage anchor {expect_last.date()} (window ends "
+                  f"{end.date()}, pbp through "
+                  f"{pd.Timestamp(pa.game_date.max()).date()})")
         tx_residual = residual_on_il_player_games(iv, pa)
         before = len(iv)
         iv = reconcile_with_plate_appearances(iv, pa)
@@ -823,6 +848,8 @@ def main() -> None:
         "open_at_window_end": int(iv.il_end.isna().sum()),
         "window_start": str(start.date()),
         "window_end": str(end.date()),
+        "coverage_anchor_last_game": (str(expect_last.date())
+                                      if expect_last is not None else None),
         "seasons_fetched": years,
         "transactions": len(tx),
         "median_on_il_weekly": med,

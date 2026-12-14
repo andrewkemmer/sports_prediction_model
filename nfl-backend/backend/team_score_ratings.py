@@ -503,7 +503,7 @@ def build_causal_panel(games: pd.DataFrame, alpha: float = ALPHA,
                                   ELO_BLEND * ELO_POINTS_PER_RATING * prior,
                                   np.nan)
                 if np.isfinite(warmup).any():
-                    block = panel.loc[in_window]
+                    block = panel.loc[in_window].copy()
                     block["net_rating_diff"] = warmup
                     panel.loc[in_window] = block
                     elo_fits += 1
@@ -528,7 +528,10 @@ def build_causal_panel(games: pd.DataFrame, alpha: float = ALPHA,
         net = {t: float(net_team[j]) for j, t in enumerate(teams)}
         home = g.loc[in_window, "home_team"].map(canonical_team)
         away = g.loc[in_window, "away_team"].map(canonical_team)
-        block = panel.loc[in_window]
+        # .copy(): the block is written column by column before it is put
+        # back; without it pandas emits a SettingWithCopyWarning for every
+        # assignment (20+ identical lines per run in the 2026-12-14 log).
+        block = panel.loc[in_window].copy()
         block["off_rating_home"] = home.map(off)
         block["off_rating_away"] = away.map(off)
         block["def_rating_home"] = home.map(dfn)

@@ -287,7 +287,8 @@ def test_phase1_runs_the_guard_right_after_the_frame_lands():
     assert "from ingestion import pull_statcast, warn_missing_finals" in MASTER_SRC, (
         "Phase 1 must import the guard with the pull")
     pull_i = MASTER_SRC.index('print(f"  ✅ Raw pitches: {pitches_path}")')
-    call_i = MASTER_SRC.index("warn_missing_finals(pitches_path, end)", pull_i)
+    call_i = MASTER_SRC.index(
+        "warn_missing_finals(pitches_path, end, info=_mf_info)", pull_i)
     phase15_i = MASTER_SRC.index("Phase 1.5", pull_i)
     assert pull_i < call_i < phase15_i, (
         "the missing-finals guard must run between the pull and Phase 1.5")
@@ -306,8 +307,9 @@ def test_phase1_guard_is_warn_only_and_never_kills_the_run():
     # The guard runs UNCONDITIONALLY on every pull — not behind a flag a
     # routine run could skip (unlike the MLB_FULL_REPULL optionals).
     call_lines = [ln.strip() for ln in block.splitlines()
-                  if "warn_missing_finals(pitches_path, end)" in ln]
-    assert call_lines == ["warn_missing_finals(pitches_path, end)"], (
+                  if "warn_missing_finals(pitches_path, end" in ln]
+    assert call_lines == [
+        "warn_missing_finals(pitches_path, end, info=_mf_info)"], (
         "the guard must be a bare call in Phase 1, not conditionally gated")
 
 
