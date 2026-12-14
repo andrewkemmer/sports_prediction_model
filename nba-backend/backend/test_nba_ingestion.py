@@ -3586,6 +3586,11 @@ class TestOfficialRosterHistory:
         else:
             block["headers"].remove("ROSTER_STATUS")
         assert src.roster_membership(payload).empty
+        # A refusal names the rule it tripped, so the run log can be acted on.
+        assert src.roster_refusal_reason(payload)
+
+    def test_accepted_pull_names_no_refusal(self):
+        assert src.roster_refusal_reason(self.payload()) == ""
 
     def test_unpublished_position_does_not_erase_membership(self):
         payload = self.payload()

@@ -1145,7 +1145,11 @@ def fetch_roster_history(cache_dir=None, delivery_dir=None) -> pd.DataFrame:
         observed = datetime.now(timezone.utc).isoformat()
         frame = sources.roster_membership(payload)
         if frame.empty:
-            raise ValueError("incomplete or ambiguous official league roster")
+            # Name the refusing rule: a bare "ambiguous" warning cannot be
+            # diagnosed from the run log, and this one repeated every run.
+            reason = sources.roster_refusal_reason(payload)
+            raise ValueError("incomplete or ambiguous official league roster"
+                             + (f" - {reason}" if reason else " - no active rows"))
     except Exception as exc:  # noqa: BLE001 - optional evidence must degrade visibly
         logger.warning("current roster unresolved (%s); using dated history/strict-prior appearances", _short(exc))
         return history

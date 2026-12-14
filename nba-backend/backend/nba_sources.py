@@ -253,11 +253,12 @@ def players_at_position(payload: Any) -> set:
     return {row[at] for row in rows if row and row[at] is not None}
 
 
-def roster_membership(payload: Any) -> "pd.DataFrame":
-    """Current NBA-id membership from playerindex; never a historical roster.
+def _roster_membership(payload: Any) -> "tuple[pd.DataFrame, str]":
+    """Parse the playerindex pull, or name the rule that refuses it.
 
-    ROSTER_STATUS is membership, not availability. Only a complete league
-    snapshot can establish absence; truncated/malformed pulls are refused.
+    The refusal is all-or-nothing on purpose, so the REASON has to be named
+    here: a run that only prints "incomplete or ambiguous" cannot be fixed
+    from its log, and this one repeated for weeks before the reason existed.
     """
     import pandas as pd
 
@@ -265,41 +266,72 @@ def roster_membership(payload: Any) -> "pd.DataFrame":
     empty = pd.DataFrame(columns=columns)
     blocks = payload.get("resultSets") if isinstance(payload, dict) else None
     if not isinstance(blocks, list) or not blocks or not isinstance(blocks[0], dict):
-        return empty
+        return empty, "the payload carries no resultSets block"
     headers = blocks[0].get("headers") or []
     required = {"PERSON_ID", "TEAM_ABBREVIATION", "POSITION", "ROSTER_STATUS"}
-    if not required <= set(headers):
-        return empty
+    missing = sorted(required - set(headers))
+    if missing:
+        return empty, "missing header(s) " + ", ".join(missing)
     records = []
     for values in blocks[0].get("rowSet") or []:
         if len(values) != len(headers):
-            return empty
+            return empty, (f"a row carries {len(values)} value(s) for "
+                           f"{len(headers)} header(s)")
         row = dict(zip(headers, values))
         try:
             active = float(row["ROSTER_STATUS"])
             pid = int(row["PERSON_ID"])
             if float(row["PERSON_ID"]) != pid or pid <= 0 or active not in (0, 1):
-                return empty
+                return empty, (f"unreadable record (PERSON_ID={row['PERSON_ID']!r}, "
+                               f"ROSTER_STATUS={row['ROSTER_STATUS']!r})")
         except (TypeError, ValueError, OverflowError):
-            return empty
+            return empty, (f"unreadable record (PERSON_ID={row['PERSON_ID']!r}, "
+                           f"ROSTER_STATUS={row['ROSTER_STATUS']!r})")
         if not active:
             continue
         team = config.normalize_team_abbr(row["TEAM_ABBREVIATION"])
         code = str(row["POSITION"] or "").strip().upper()
         listing = code.split("-") if code else []
-        if team not in config.NBA_TEAM_ID or not set(listing) <= set(config.PLAYER_EPM_POSITIONS):
-            return empty
+        if team not in config.NBA_TEAM_ID:
+            return empty, f"team {team!r} is not one of the 30 franchises"
+        if not set(listing) <= set(config.PLAYER_EPM_POSITIONS):
+            return empty, (f"position {code!r} is not one of "
+                           f"{'/'.join(config.PLAYER_EPM_POSITIONS)}")
         records.append({"player_id": str(pid), "team": team,
                         "player_name": " ".join(str(row.get(k) or "").strip()
                                                 for k in ("PLAYER_FIRST_NAME", "PLAYER_LAST_NAME")),
                         "position": listing[0] if listing else "", "positions": "|".join(listing)})
     frame = pd.DataFrame(records, columns=columns)
     counts = frame.groupby("team").size()
-    if (frame.player_id.duplicated().any()
-            or set(counts.index) != set(config.NBA_TEAM_ID)
-            or counts.min() < 10):
-        return empty
-    return frame
+    duplicated = frame.player_id[frame.player_id.duplicated()]
+    if len(duplicated):
+        return empty, (f"{duplicated.nunique()} player id(s) list more than one "
+                       f"active team (first {duplicated.iloc[0]})")
+    absent = sorted(set(config.NBA_TEAM_ID) - set(counts.index))
+    if absent:
+        return empty, (f"{len(absent)} franchise(s) absent "
+                       f"({', '.join(absent[:5])})")
+    thinnest = counts.idxmin()
+    if counts.min() < 10:
+        return empty, f"{thinnest} lists {int(counts.min())} active player(s), under 10"
+    return frame, ""
+
+
+def roster_membership(payload: Any) -> "pd.DataFrame":
+    """Current NBA-id membership from playerindex; never a historical roster.
+
+    ROSTER_STATUS is membership, not availability. Only a complete league
+    snapshot can establish absence; truncated/malformed pulls are refused.
+    """
+    return _roster_membership(payload)[0]
+
+
+def roster_refusal_reason(payload: Any) -> str:
+    """Which rule refuses this pull, so the warning can be acted on.
+
+    Empty when the pull is accepted.
+    """
+    return _roster_membership(payload)[1]
 
 
 def assign_positions(by_position: dict) -> dict:
