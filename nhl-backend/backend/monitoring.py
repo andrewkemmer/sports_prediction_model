@@ -135,8 +135,11 @@ def feature_importance_weights(models: dict,
         raw = getattr(model, "feature_importances_", None)
         if raw is not None:
             values = np.asarray(raw, dtype=float)
-            columns = feat_mod.tree_view(feature_frame if feature_frame is not None
-                                         else pd.DataFrame()).columns.tolist()
+            # The moneyline tree members fit the raw-side view (scenario B),
+            # so the importance vector is the length of THAT view.
+            columns = feat_mod.moneyline_tree_view(
+                feature_frame if feature_frame is not None
+                else pd.DataFrame()).columns.tolist()
         else:
             coef = getattr(model, "coef_", None)
             if coef is None:

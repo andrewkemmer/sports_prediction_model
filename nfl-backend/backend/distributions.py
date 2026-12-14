@@ -625,6 +625,20 @@ def _elasticnet_full_view(df: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([base, df[extra]], axis=1)
 
 
+def _run_line_member_matrix(name: str, df: pd.DataFrame) -> pd.DataFrame:
+    """Run-line member matrix: the FULL tree view for tree members.
+
+    The binary moneyline's scenario-B raw-side view (config.
+    MONEYLINE_TREE_SIDES_ONLY) was tuned on the moneyline members only. The
+    run-line / score models were not retuned, so they keep consuming
+    ``features.tree_view`` — the structural rule (the run line PULLS the
+    moneyline contract) still holds, only the moneyline HIDES its twin diffs.
+    """
+    if name in ml_mod.LINEAR_MEMBERS:
+        return ml_mod.member_matrix(name, df)
+    return feat_mod.tree_view(df)
+
+
 class ScoreEnsembleRegressor:
     """PIT per-side score-mean ensemble; blend weights set from prior OOF."""
 
@@ -646,7 +660,7 @@ class ScoreEnsembleRegressor:
         if name == "elasticnet" and config.SCORE_EN_ELASTICNET_FULL_VIEW:
             X = _elasticnet_full_view(df)
         else:
-            X = ml_mod.member_matrix(name, df)
+            X = _run_line_member_matrix(name, df)
         if name not in self.columns:
             self.columns[name] = list(X.columns)
         return X.reindex(columns=self.columns[name])
@@ -844,7 +858,7 @@ def predict_ensemble_slate(models: dict, slate_df: pd.DataFrame,
             model, pre = entry
             try:
                 X = ml_mod.member_fit_input(
-                    name, ml_mod.member_matrix(name, slate_df), pre)
+                    name, _run_line_member_matrix(name, slate_df), pre)
                 cols.append((name, np.clip(np.asarray(model.predict(X),
                                                      dtype=float), 1e-6, None)))
             except Exception as exc:  # noqa: BLE001
@@ -1230,7 +1244,7 @@ def predict_mixture_slate(models: dict, slate_df: pd.DataFrame,
             model, pre = entry
             try:
                 X = ml_mod.member_fit_input(
-                    name, ml_mod.member_matrix(name, slate_df), pre)
+                    name, _run_line_member_matrix(name, slate_df), pre)
                 mus.setdefault(name, {})[side] = np.clip(
                     np.asarray(model.predict(X), dtype=float), 1e-6, None)
             except Exception as exc:  # noqa: BLE001

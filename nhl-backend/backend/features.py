@@ -2272,6 +2272,31 @@ def tree_view(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def moneyline_tree_view(df: pd.DataFrame) -> pd.DataFrame:
+    """Scenario-B moneyline tree matrix: raw per-side levels only.
+
+    Same frame as ``tree_view`` minus every ``*_diff`` whose ``_home`` AND
+    ``_away`` halves are both in the ACTIVE contract (resolved at call time,
+    so an adopted RFE subset is handled). The tree members then read the two
+    sides and let the split build the contrast; a diff whose halves are not
+    both served (the fitted off/def/net rating block) stays, because nothing
+    replaces it. Team-ID categoricals stay. Returns the plain ``tree_view``
+    when ``config.MONEYLINE_TREE_SIDES_ONLY`` is False.
+
+    Moneyline members only: the Elastic Net never comes here, and the
+    run-line/totals models keep the full tree view (sides_only=False).
+    """
+    out = tree_view(df)
+    if not getattr(config, "MONEYLINE_TREE_SIDES_ONLY", False):
+        return out
+    active = set(config.active_moneyline_feature_cols())
+    drop = [c for c in out.columns
+            if c.endswith("_diff")
+            and f"{c[:-5]}_home" in active
+            and f"{c[:-5]}_away" in active]
+    return out.drop(columns=drop) if drop else out
+
+
 _POOL_ROLLED_COLS = frozenset(PLAYER_POOL_COLS + PLAYER_POOL_XG_COLS)
 
 

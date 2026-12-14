@@ -4358,6 +4358,30 @@ def tree_view(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def moneyline_tree_view(df: pd.DataFrame) -> pd.DataFrame:
+    """Moneyline tree-member matrix: the tree view, raw-side only under B.
+
+    Scenario B (``config.MONEYLINE_TREE_SIDES_ONLY``, adopted 2026-12-14)
+    drops every ``*_diff`` column whose ``_home`` and ``_away`` halves are
+    both in the ACTIVE contract, so the tree members read the raw per-side
+    representation instead of the same information as a home−away duplicate.
+    Diffs with no side twin (``net_rating_diff`` here) stay, and the team-ID
+    categorical pair stays: this is a numeric-column filter, not a new view.
+
+    The filter reads the active contract at CALL time, so an adopted RFE
+    subset is honoured. ``tree_view`` itself is deliberately unchanged —
+    the run-line/distribution models were not retuned and keep the full view.
+    """
+    out = tree_view(df)
+    if not getattr(config, "MONEYLINE_TREE_SIDES_ONLY", False):
+        return out
+    active = set(config.active_moneyline_feature_cols())
+    drop = [c for c in out.columns
+            if c.endswith("_diff")
+            and f"{c[:-5]}_home" in active and f"{c[:-5]}_away" in active]
+    return out.drop(columns=drop) if drop else out
+
+
 def feature_coverage_report(df: pd.DataFrame) -> pd.DataFrame:
     """Coverage + missingness diagnostics per served feature."""
     rows = []

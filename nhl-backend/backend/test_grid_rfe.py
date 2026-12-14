@@ -356,8 +356,19 @@ def test_linear_view_excludes_raw_sides_and_team_ids():
 def test_tree_view_carries_the_categorical_team_id_pair():
     df = _feature_frame()
     tv = ml_mod.member_matrix("xgboost", df)
-    want = set(config.active_moneyline_feature_cols()) | set(config.TREE_CATEGORICAL_COLS)
-    assert set(tv.columns) == want, "tree view must be contract + team-ID pair"
+    active = list(config.active_moneyline_feature_cols())
+    active_set = set(active)
+    # Scenario B (2026-12-14): the moneyline tree view is the raw-side view.
+    # Twin diffs (both halves served) are dropped; diffs with no side twin
+    # stay, because nothing replaces them.
+    twin_diffs = {c for c in active if c.endswith("_diff")
+                  and f"{c[:-5]}_home" in active_set
+                  and f"{c[:-5]}_away" in active_set}
+    assert twin_diffs, "contract sanity: there are twin diffs to drop"
+    want = (set(active) - twin_diffs) | set(config.TREE_CATEGORICAL_COLS)
+    assert set(tv.columns) == want, "tree view must be raw-side contract + team-ID pair"
+    assert not (twin_diffs & set(tv.columns)), "a twin diff survived the sides view"
+    assert {"off_rating_diff", "def_rating_diff", "net_rating_diff"} <= set(tv.columns)
     assert len(tv.columns) == len(set(tv.columns)), "duplicate column in tree view"
     assert list(tv[config.TREE_CATEGORICAL_COLS].dtypes) == ["int64", "int64"]
     # The linear family never sees the pair; tree_numeric_columns() agrees.
@@ -481,29 +492,37 @@ def test_member_params_nhl_tuned_xgb_plus_mlb_copies():
     tune + sealed last-4 x seeds 42/43/44): LGBM trial1 adopted — 6/6
     paired WINs (tune −17/−17/−22, sealed −33/−88/−61 bps), blend serve
     0.66953 vs 0.66981 (−2.8 bps). XGB: no challenger passed the gate."""
+    # SCENARIO B (2026-12-14): both tree blocks are the full R-sides retune
+    # winner on the raw-side view (tune folds[:-4], seeds 42/43/44; pooled
+    # 0.66747 vs 0.66761 incumbent). The v1/v2/v3 provenance above is the
+    # history of the blocks these supersede.
     xg = config.XGBOOST_PARAMS
     assert (xg["max_depth"], xg["min_child_weight"],
             round(xg["gamma"], 10), round(xg["subsample"], 10),
             round(xg["colsample_bytree"], 10),
+            round(xg["colsample_bylevel"], 10),
+            round(xg["colsample_bynode"], 10),
             round(xg["learning_rate"], 10),
             round(xg["reg_lambda"], 10), round(xg["reg_alpha"], 10),
-            xg["nthread"]) == \
-        (5, 3, 3.8647024782, 0.5404961775, 0.2523419543, 0.0121695784,
-         1.8112200716, 0.7554847264, 1)
-    # v2 trial-selected protocol knobs (searched as dimensions, no fences):
-    # the probe ceiling and patience; the causal mechanism still ships each
-    # fold at PRIOR folds' measured median.
-    assert (config.XGBOOST_FOLD_ROUNDS, config.XGBOOST_EARLY_STOP) == (886, 61)
+            xg["grow_policy"], xg["max_bin"], xg["nthread"]) == \
+        (3, 8.430416363132162, 2.5875033093, 0.6206734910, 0.2352215011,
+         0.5546394683, 0.6418146137, 0.0441281369, 6.9087107913,
+         0.0002516900, "depthwise", 341, 1)
+    # The tuned tree count rides in as the probe CEILING; the causal
+    # mechanism still ships each fold at PRIOR folds' measured median.
+    assert (config.XGBOOST_FOLD_ROUNDS, config.XGBOOST_EARLY_STOP) == (1481, 61)
+    assert "n_estimators" not in xg
     lg = config.LIGHTGBM_PARAMS
     assert (lg["n_estimators"], lg["max_depth"], lg["num_leaves"],
             lg["min_child_samples"], round(lg["min_gain_to_split"], 10),
             round(lg["bagging_fraction"], 10), lg["bagging_freq"],
             round(lg["feature_fraction"], 10),
+            round(lg["feature_fraction_bynode"], 10),
             round(lg["learning_rate"], 10), lg["extra_trees"],
             lg["max_bin"], round(lg["reg_lambda"], 10),
             round(lg["reg_alpha"], 10)) == \
-        (150, 3, 80, 58, 0.8638900373, 0.5747374841, 4, 0.3976457025,
-         0.0135052639, False, 817, 0.0009962513, 0.0085232777)
+        (172, 6, 71, 66, 0.5494477791, 0.7098161410, 1, 0.5453388587,
+         0.5717868931, 0.0272961609, True, 432, 0.0134499853, 0.0001627950)
     en = config.ELASTICNET_PARAMS
     assert (en["l1_ratio"], en["C"], en["max_iter"]) == (0.5, 0.03, 4000)
     # Elastic-net numeric parity against the MLB source of truth, verified

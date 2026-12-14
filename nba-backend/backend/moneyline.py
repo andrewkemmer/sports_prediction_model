@@ -98,10 +98,18 @@ def _make_member(
 
 
 def member_matrix(name: str, df: pd.DataFrame) -> pd.DataFrame:
-    """Return the named feature representation for one model family."""
+    """Return the named feature representation for one model family.
+
+    Scenario B (adopted 2026-12-14): the served tree members consume raw
+    per-side columns only (``features.moneyline_tree_view``). The trial-only
+    randomforest keeps the full tree view, and the linear family keeps the
+    full linear view. Run-line models route through
+    ``distributions.score_member_matrix`` and are unaffected.
+    """
     if name in LINEAR_MEMBERS:
         return feat_mod.linear_view(df)
-    out = feat_mod.tree_view(df)
+    out = (feat_mod.tree_view(df) if name == "randomforest"
+           else feat_mod.moneyline_tree_view(df))
     if name == "randomforest":
         out = out.copy()
         for col in config.TREE_CATEGORICAL_COLS:

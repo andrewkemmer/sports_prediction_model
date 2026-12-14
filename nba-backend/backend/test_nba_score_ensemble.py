@@ -454,11 +454,9 @@ def test_nb_leg_member_uses_tree_view_and_predicts_positive(monkeypatch):
     df = _frame()
     ens = dist_mod.ScoreEnsembleRegressor()
     got = ens._matrix("lightgbm_nb", df)
-    try:
-        from backend import moneyline as ml_mod
-    except ImportError:
-        import moneyline as ml_mod
-    want = ml_mod.member_matrix("lightgbm", df)
+    # Scenario B: the run-line legs keep the FULL tree view, not the
+    # sides-only moneyline member view.
+    want = dist_mod.score_member_matrix("lightgbm", df)
     assert list(got.columns) == list(want.columns)
     ens.fit(df)
     assert set(ens.nb_leg_state) == {"home_score", "away_score"}

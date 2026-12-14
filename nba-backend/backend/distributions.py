@@ -18,10 +18,12 @@ import pandas as pd
 
 try:
     from backend import config
+    from backend import features as feat_mod
     from backend import folds as folds_mod
     from backend import moneyline as ml_mod
 except ImportError:
     import config
+    import features as feat_mod
     import folds as folds_mod
     import moneyline as ml_mod
 
@@ -32,6 +34,21 @@ logger = logging.getLogger(__name__)
 # view is the correct one (mirrors MLB's RUN_TREE_CATEGORICAL_COLS routing:
 # the categorical team-ID pair rides with the tree view, never the linear one).
 MONEYLINE_TREE_MEMBER = "lightgbm"
+
+
+def score_member_matrix(name: str, df: pd.DataFrame) -> pd.DataFrame:
+    """The matrix a RUN-LINE member consumes: the FULL tree view for trees.
+
+    The run-line / score models were NOT part of the 2026-12-14 scenario-B
+    moneyline retune, so they keep the full tree view (``features.tree_view``)
+    they were tuned and validated on. ``moneyline.member_matrix`` is
+    sides-only for the served moneyline trees under B and must not leak in
+    here. Linear members route through the moneyline helper: the linear view
+    is identical either way.
+    """
+    if name in ml_mod.LINEAR_MEMBERS:
+        return ml_mod.member_matrix(name, df)
+    return feat_mod.tree_view(df)
 
 # Sealed-holdout convention (MLB derive_markets_v3 HOLDOUT_DAYS parity,
 # NHL 62d00fd port): the LAST ``HOLDOUT_DAYS`` of OOF games are SEALED — the
@@ -167,16 +184,13 @@ class ScoreRegressor:
         self.nb_dispersion: tuple[float, float] | None = None
 
     def _matrix(self, df: pd.DataFrame) -> pd.DataFrame:
-        # Resolved through the binary moneyline's OWN member_matrix helper —
-        # the NBA equivalent of MLB's
-        # ``from training import active_moneyline_feature_cols``. That helper
-        # is the single point where the production moneyline decides its
-        # feature contract (adopted RFE subset or the full universe, plus the
-        # tree family's categorical team-ID pair), so calling it here makes
-        # "the run line uses exactly the moneyline production feature set" a
-        # structural property instead of a convention two paths happen to
-        # agree on. Do not fill NaN: LightGBM handles missing natively.
-        X = ml_mod.member_matrix(MONEYLINE_TREE_MEMBER, df)
+        # Resolved from the tree family's FULL view (adopted RFE subset or the
+        # full universe, plus the categorical team-ID pair). Deliberately NOT
+        # ``moneyline.member_matrix``: under scenario B (2026-12-14) that view
+        # is sides-only for the moneyline trees, and these run-line models
+        # were not retuned under B. Do not fill NaN: LightGBM handles
+        # missing natively.
+        X = score_member_matrix(MONEYLINE_TREE_MEMBER, df)
         if not self.feature_columns:
             self.feature_columns = list(X.columns)
         return X.reindex(columns=self.feature_columns)
@@ -254,8 +268,8 @@ class ScoreRegressor:
 
 
 def feat_mod_tree(df: pd.DataFrame) -> pd.DataFrame:
-    """The moneyline tree view, without the member wrapper (fallback path)."""
-    return ml_mod.member_matrix(MONEYLINE_TREE_MEMBER, df)
+    """The run-line tree view, without the member wrapper (fallback path)."""
+    return score_member_matrix(MONEYLINE_TREE_MEMBER, df)
 
 
 def run_engine_feature_cols(reg: "ScoreRegressor | None" = None) -> list[str]:
@@ -760,9 +774,9 @@ class ScoreEnsembleRegressor:
         elif name == "lightgbm_nb":
             # Same tree view the Poisson leg consumes — the ONLY difference
             # between the legs is the likelihood, never the inputs.
-            X = ml_mod.member_matrix("lightgbm", df)
+            X = score_member_matrix("lightgbm", df)
         else:
-            X = ml_mod.member_matrix(name, df)
+            X = score_member_matrix(name, df)
         if name not in self.columns:
             self.columns[name] = list(X.columns)
         return X.reindex(columns=self.columns[name])
@@ -975,7 +989,7 @@ def predict_ensemble_slate(models: dict, slate_df: pd.DataFrame,
             model, pre = entry
             try:
                 X = ml_mod.member_fit_input(
-                    name, ml_mod.member_matrix(name, slate_df), pre)
+                    name, score_member_matrix(name, slate_df), pre)
                 cols.append((name, np.clip(np.asarray(model.predict(X),
                                                      dtype=float), 1e-6, None)))
             except Exception as exc:  # noqa: BLE001
@@ -1361,7 +1375,7 @@ def predict_mixture_slate(models: dict, slate_df: pd.DataFrame,
             model, pre = entry
             try:
                 X = ml_mod.member_fit_input(
-                    name, ml_mod.member_matrix(name, slate_df), pre)
+                    name, score_member_matrix(name, slate_df), pre)
                 mus.setdefault(name, {})[side] = np.clip(
                     np.asarray(model.predict(X), dtype=float), 1e-6, None)
             except Exception as exc:  # noqa: BLE001
