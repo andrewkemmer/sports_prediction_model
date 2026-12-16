@@ -1,7 +1,7 @@
   📝 Run log tee: /kaggle/working/sports_prediction_model/mlb-backend/data_delivery/mlb_pipeline_run_log.txt (one rolling master file, overwritten every run)
-2026-11-21 20:29:04,593 INFO delivery root: /kaggle/working/sports_prediction_model/mlb-backend/data_delivery
-2026-11-21 20:29:06,268 INFO code checkout: 6aaf849a26ee (dirty) pooled_crps_writer=True
-2026-11-21 20:29:06,268 INFO code checkout dirt: M mlb-backend/data_delivery/mlb_pipeline_run_log.txt
+2026-12-16 21:11:13,045 INFO delivery root: /kaggle/working/sports_prediction_model/mlb-backend/data_delivery
+2026-12-16 21:11:14,532 INFO code checkout: c67966b7fe00 (dirty) pooled_crps_writer=True
+2026-12-16 21:11:14,532 INFO code checkout dirt: M mlb-backend/data_delivery/mlb_pipeline_run_log.txt
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   PHASE 1 — Statcast Data Ingestion
@@ -9,458 +9,466 @@
 
 📅 2024-01-01 → 2027-03-25
   ♻️  MLB_FULL_REPULL set — discarding cache and re-pulling full history
-2026-11-21 20:29:06,275 INFO Pulling Statcast: 2024-01-01 → 2027-03-25 (chunk_days=60)
-2026-11-21 20:29:07,738 INFO   Chunk: 2024-01-01 → 2024-02-29 — skipped: known gameless window (deep offseason; no MLB games in any covered season)
-2026-11-21 20:29:07,738 INFO   Chunk: 2024-03-01 → 2024-04-29
+2026-12-16 21:11:14,539 INFO Pulling Statcast: 2024-01-01 → 2027-03-25 (chunk_days=60)
+2026-12-16 21:11:15,949 INFO   Chunk: 2024-01-01 → 2024-02-29 — skipped: known gameless window (deep offseason; no MLB games in any covered season)
+2026-12-16 21:11:15,950 INFO   Chunk: 2024-03-01 → 2024-04-29
 This is a large query, it may take a moment to complete
 Skipping offseason dates
-100%|##########| 46/46 [00:57<00:00,  1.26s/it]
-2026-11-21 20:30:08,934 INFO     → 164216 pitches
-2026-11-21 20:30:10,934 INFO   Chunk: 2024-04-30 → 2024-06-28
+100%|##########| 46/46 [01:03<00:00,  1.38s/it]
+2026-12-16 21:12:23,375 INFO     → 164216 pitches
+2026-12-16 21:12:25,376 INFO   Chunk: 2024-04-30 → 2024-06-28
+This is a large query, it may take a moment to complete
+100%|##########| 60/60 [01:27<00:00,  1.45s/it]
+2026-12-16 21:13:56,263 INFO     → 230719 pitches
+2026-12-16 21:13:58,264 INFO   Chunk: 2024-06-29 → 2024-08-27
 This is a large query, it may take a moment to complete
 100%|##########| 60/60 [01:24<00:00,  1.41s/it]
-2026-11-21 20:31:38,495 INFO     → 230719 pitches
-2026-11-21 20:31:40,495 INFO   Chunk: 2024-06-29 → 2024-08-27
+2026-12-16 21:15:28,273 INFO     → 222680 pitches
+2026-12-16 21:15:30,273 INFO   Chunk: 2024-08-28 → 2024-10-26
 This is a large query, it may take a moment to complete
-100%|##########| 60/60 [01:23<00:00,  1.39s/it]
-2026-11-21 20:33:08,265 INFO     → 222680 pitches
-2026-11-21 20:33:10,266 INFO   Chunk: 2024-08-28 → 2024-10-26
-This is a large query, it may take a moment to complete
-100%|##########| 60/60 [00:51<00:00,  1.17it/s]
-2026-11-21 20:34:04,292 INFO     → 141645 pitches
-2026-11-21 20:34:06,292 INFO   Chunk: 2024-10-27 → 2024-12-25
+100%|##########| 60/60 [00:56<00:00,  1.07it/s]
+2026-12-16 21:16:29,589 INFO     → 141645 pitches
+2026-12-16 21:16:31,589 INFO   Chunk: 2024-10-27 → 2024-12-25
 This is a large query, it may take a moment to complete
 Skipping offseason dates
-100%|##########| 20/20 [00:02<00:00,  6.91it/s]
-2026-11-21 20:34:09,241 INFO     → 989 pitches
-2026-11-21 20:34:11,241 INFO   Chunk: 2024-12-26 → 2025-02-23 — skipped: known gameless window (deep offseason; no MLB games in any covered season)
-2026-11-21 20:34:11,241 INFO   Chunk: 2025-02-24 → 2025-04-24
+100%|##########| 20/20 [00:04<00:00,  4.99it/s]
+2026-12-16 21:16:35,653 INFO     → 989 pitches
+2026-12-16 21:16:37,653 INFO   Chunk: 2024-12-26 → 2025-02-23 — skipped: known gameless window (deep offseason; no MLB games in any covered season)
+2026-12-16 21:16:37,654 INFO   Chunk: 2025-02-24 → 2025-04-24
 This is a large query, it may take a moment to complete
 Skipping offseason dates
-100%|##########| 41/41 [00:56<00:00,  1.37s/it]
-2026-11-21 20:35:10,233 INFO     → 154157 pitches
-2026-11-21 20:35:12,233 INFO   Chunk: 2025-04-25 → 2025-06-23
+100%|##########| 41/41 [00:55<00:00,  1.36s/it]
+2026-12-16 21:17:36,966 INFO     → 154157 pitches
+2026-12-16 21:17:38,966 INFO   Chunk: 2025-04-25 → 2025-06-23
 This is a large query, it may take a moment to complete
-100%|##########| 60/60 [01:23<00:00,  1.39s/it]
-2026-11-21 20:36:38,570 INFO     → 233471 pitches
-2026-11-21 20:36:40,570 INFO   Chunk: 2025-06-24 → 2025-08-22
+100%|##########| 60/60 [01:29<00:00,  1.49s/it]
+2026-12-16 21:19:12,123 INFO     → 233471 pitches
+2026-12-16 21:19:14,123 INFO   Chunk: 2025-06-24 → 2025-08-22
+This is a large query, it may take a moment to complete
+100%|##########| 60/60 [01:27<00:00,  1.46s/it]
+2026-12-16 21:20:47,038 INFO     → 221858 pitches
+2026-12-16 21:20:49,039 INFO   Chunk: 2025-08-23 → 2025-10-21
+This is a large query, it may take a moment to complete
+100%|##########| 60/60 [01:03<00:00,  1.06s/it]
+2026-12-16 21:21:56,410 INFO     → 158880 pitches
+2026-12-16 21:21:58,411 INFO   Chunk: 2025-10-22 → 2025-12-20
+This is a large query, it may take a moment to complete
+Skipping offseason dates
+100%|##########| 25/25 [00:04<00:00,  5.35it/s]
+2026-12-16 21:22:03,183 INFO     → 2429 pitches
+2026-12-16 21:22:05,183 INFO   Chunk: 2025-12-21 → 2026-02-18 — skipped: known gameless window (deep offseason; no MLB games in any covered season)
+2026-12-16 21:22:05,183 INFO   Chunk: 2026-02-19 → 2026-04-19
+This is a large query, it may take a moment to complete
+Skipping offseason dates
+100%|##########| 36/36 [00:53<00:00,  1.50s/it]
+2026-12-16 21:23:01,104 INFO     → 136267 pitches
+2026-12-16 21:23:03,105 INFO   Chunk: 2026-04-20 → 2026-06-18
 This is a large query, it may take a moment to complete
 100%|##########| 60/60 [01:23<00:00,  1.40s/it]
-2026-11-21 20:38:08,806 INFO     → 221858 pitches
-2026-11-21 20:38:10,807 INFO   Chunk: 2025-08-23 → 2025-10-21
+2026-12-16 21:24:30,771 INFO     → 231114 pitches
+2026-12-16 21:24:32,772 INFO   Chunk: 2026-06-19 → 2026-08-17
 This is a large query, it may take a moment to complete
-100%|##########| 60/60 [00:57<00:00,  1.04it/s]
-2026-11-21 20:39:11,154 INFO     → 158880 pitches
-2026-11-21 20:39:13,155 INFO   Chunk: 2025-10-22 → 2025-12-20
+100%|##########| 60/60 [01:24<00:00,  1.41s/it]
+2026-12-16 21:26:02,247 INFO     → 224816 pitches
+2026-12-16 21:26:04,247 INFO   Chunk: 2026-08-18 → 2026-10-16
 This is a large query, it may take a moment to complete
-Skipping offseason dates
-100%|##########| 25/25 [00:04<00:00,  5.85it/s]
-2026-11-21 20:39:17,587 INFO     → 2429 pitches
-2026-11-21 20:39:19,588 INFO   Chunk: 2025-12-21 → 2026-02-18 — skipped: known gameless window (deep offseason; no MLB games in any covered season)
-2026-11-21 20:39:19,588 INFO   Chunk: 2026-02-19 → 2026-04-19
+100%|##########| 60/60 [01:08<00:00,  1.14s/it]
+2026-12-16 21:27:16,647 INFO     → 171791 pitches
+2026-12-16 21:27:18,648 INFO   Chunk: 2026-10-17 → 2026-12-15
 This is a large query, it may take a moment to complete
 Skipping offseason dates
-100%|##########| 36/36 [00:51<00:00,  1.44s/it]
-2026-11-21 20:40:13,123 INFO     → 136267 pitches
-2026-11-21 20:40:15,123 INFO   Chunk: 2026-04-20 → 2026-06-18
-This is a large query, it may take a moment to complete
-100%|##########| 60/60 [01:17<00:00,  1.30s/it]
-2026-11-21 20:41:35,906 INFO     → 231114 pitches
-2026-11-21 20:41:37,907 INFO   Chunk: 2026-06-19 → 2026-08-17
-This is a large query, it may take a moment to complete
-100%|##########| 60/60 [01:18<00:00,  1.31s/it]
-2026-11-21 20:43:00,712 INFO     → 224816 pitches
-2026-11-21 20:43:02,712 INFO   Chunk: 2026-08-18 → 2026-10-16
-This is a large query, it may take a moment to complete
-100%|##########| 60/60 [01:02<00:00,  1.04s/it]
-2026-11-21 20:44:08,489 INFO     → 171791 pitches
-2026-11-21 20:44:10,489 INFO   Chunk: 2026-10-17 → 2026-12-15
-This is a large query, it may take a moment to complete
-Skipping offseason dates
-100%|##########| 30/30 [00:04<00:00,  6.36it/s]
-2026-11-21 20:44:15,293 INFO     → 2352 pitches
-2026-11-21 20:44:17,293 INFO   Chunk: 2026-12-16 → 2027-02-13
+100%|##########| 30/30 [00:04<00:00,  6.56it/s]
+2026-12-16 21:27:23,317 INFO     → 2352 pitches
+2026-12-16 21:27:25,317 INFO   Chunk: 2026-12-16 → 2027-02-13
 This is a large query, it may take a moment to complete
 Skipping offseason dates
 0it [00:00, ?it/s]
-2026-11-21 20:44:17,295 INFO     ↻ retrying 2026-12-16 → 2027-02-13 (attempt 2/3, backoff 1.0s)
+2026-12-16 21:27:25,319 INFO     ↻ retrying 2026-12-16 → 2027-02-13 (attempt 2/3, backoff 1.0s)
 This is a large query, it may take a moment to complete
 Skipping offseason dates
 0it [00:00, ?it/s]
-2026-11-21 20:44:18,297 INFO     ↻ retrying 2026-12-16 → 2027-02-13 (attempt 3/3, backoff 2.0s)
+2026-12-16 21:27:26,321 INFO     ↻ retrying 2026-12-16 → 2027-02-13 (attempt 3/3, backoff 2.0s)
 This is a large query, it may take a moment to complete
 Skipping offseason dates
 0it [00:00, ?it/s]
-2026-11-21 20:44:22,299 INFO   Chunk: 2027-02-14 → 2027-03-25
+2026-12-16 21:27:30,323 INFO   Chunk: 2027-02-14 → 2027-03-25
 This is a large query, it may take a moment to complete
 Skipping offseason dates
-100%|##########| 11/11 [00:01<00:00,  6.57it/s]
-2026-11-21 20:44:23,987 INFO     ↻ retrying 2027-02-14 → 2027-03-25 (attempt 2/3, backoff 1.0s)
+100%|##########| 11/11 [00:01<00:00,  5.99it/s]
+2026-12-16 21:27:32,176 INFO     ↻ retrying 2027-02-14 → 2027-03-25 (attempt 2/3, backoff 1.0s)
 This is a large query, it may take a moment to complete
 Skipping offseason dates
-100%|##########| 11/11 [00:00<00:00, 31.43it/s]
-2026-11-21 20:44:25,349 INFO     ↻ retrying 2027-02-14 → 2027-03-25 (attempt 3/3, backoff 2.0s)
+100%|##########| 11/11 [00:00<00:00, 37.11it/s]
+2026-12-16 21:27:33,485 INFO     ↻ retrying 2027-02-14 → 2027-03-25 (attempt 3/3, backoff 2.0s)
 This is a large query, it may take a moment to complete
 Skipping offseason dates
-100%|##########| 11/11 [00:00<00:00, 40.89it/s]
-2026-11-21 20:44:31,444 INFO Total raw pitches: 2297384
-2026-11-21 20:44:34,353 INFO Dropped 117501 non-regular-season pitches (game_type S/E)
-2026-11-21 20:44:56,810 INFO Saved 2179883 pitches → /content/mlb_clean_data/pitches.parquet (220.7 MB)
+100%|##########| 11/11 [00:00<00:00, 36.73it/s]
+2026-12-16 21:27:40,110 INFO Total raw pitches: 2297384
+2026-12-16 21:27:42,925 INFO Dropped 117501 non-regular-season pitches (game_type S/E)
+2026-12-16 21:28:05,128 INFO Saved 2179883 pitches → /content/mlb_clean_data/pitches.parquet (220.7 MB)
   ✅ Raw pitches: /content/mlb_clean_data/pitches.parquet
-2026-11-21 20:44:59,411 INFO missing-finals guard: frame horizon 2026-10-28; no official finals beyond it through 2027-03-25
+2026-12-16 21:28:07,626 INFO missing-finals guard: frame horizon 2026-10-28; no official finals beyond it through 2027-03-25
   📁 IL ledgers → /content/mlb_clean_data/il_stints
+  🗓️  IL coverage anchor: last official final 2026-10-28 (run window ends 2027-03-25)
 transactions 2023-01-01..2027-03-25 (5 season call(s)), cache=/kaggle/working/sports_prediction_model/.mlb_cache
-  2026: 17,285 transactions -> il_tx_2026.json
-  2025: 17,449 transactions -> il_tx_2025.json
-  2023: 18,791 transactions -> il_tx_2023.json
   2024: 14,866 transactions -> il_tx_2024.json
+  2023: 18,791 transactions -> il_tx_2023.json
+  2026: 17,789 transactions -> il_tx_2026.json
   2027: 0 transactions -> il_tx_2027.json
-  ⚠️  IL ledger rebuild failed (non-fatal; features degrade loudly): pitches.parquet stops 148 days before the window end (budget 45). Reconciliation would find no appearances after that date and silently do nothing while the residual counter, measured against the same file, still reads zero. Rebuild the projection or pass --pbp
+  2025: 17,449 transactions -> il_tx_2025.json
+  coverage anchor 2026-10-28 (window ends 2027-03-25, pbp through 2026-10-28)
+reconciled against pitches.parquet: 148,685 plate appearances, 10,538 -> 10,523 stints
+il stints: 10,523 over 2,239 batters (73 still open at window end)
+  stint length days: median 25 p90 101 max 708
+  on-IL weekly median by season: {'2023': 496.0, '2024': 507.0, '2025': 530.0, '2026': 548.0, '2027': 73.0}
+  on-IL league-wide (weekly median from 2023-03-02): 471
+  on-IL while batting: 0 player-games (3420 before reconciliation, budget 250)
+wrote /content/mlb_clean_data/il_stints/il_stints.parquet (60 KB) + .meta.json
+wrote /content/mlb_clean_data/il_stints/il_stints_pitchers.parquet (6,816 stints, 1,234 pitchers; stats={'stints_raw': 10538, 'reconciled': True, 'pitchers': 1310, 'appearances': 63694, 'stints_reconciled': 10523, 'stints_closed_by_appearance': 15, 'stints_pitchers': 6816, 'open_at_end': 42, 'median_on_il_weekly': 330.0})
   🧾 lineups: 7418 decided game(s) enumerated from fresh pitches (no stored game list)
 decided games to validate: 7418
 no pitches cache (None) — validation deferred; orders untouched
 snapshot backfill: full rebuild of 7418 decided games from pre-pitch snapshots (workers=8)
-2026-11-21 20:45:07,123 INFO StatsAPI schedule 2024-03-20→2024-05-18: 806 games (795 new)
-2026-11-21 20:45:08,523 INFO StatsAPI schedule 2024-05-19→2024-07-17: 772 games (762 new)
-2026-11-21 20:45:09,903 INFO StatsAPI schedule 2024-07-18→2024-09-15: 803 games (789 new)
-2026-11-21 20:45:10,969 INFO StatsAPI schedule 2024-09-16→2024-11-14: 232 games (228 new)
-2026-11-21 20:45:11,907 INFO StatsAPI schedule 2024-11-15→2025-01-13: 0 games (0 new)
-2026-11-21 20:45:12,820 INFO StatsAPI schedule 2025-01-14→2025-03-14: 322 games (322 new)
-2026-11-21 20:45:13,958 INFO StatsAPI schedule 2025-03-15→2025-05-13: 806 games (796 new)
-2026-11-21 20:45:15,202 INFO StatsAPI schedule 2025-05-14→2025-07-12: 817 games (801 new)
-2026-11-21 20:45:16,467 INFO StatsAPI schedule 2025-07-13→2025-09-10: 763 games (757 new)
-2026-11-21 20:45:17,324 INFO StatsAPI schedule 2025-09-11→2025-11-09: 287 games (285 new)
-2026-11-21 20:45:18,226 INFO StatsAPI schedule 2025-11-10→2026-01-08: 0 games (0 new)
-2026-11-21 20:45:19,007 INFO StatsAPI schedule 2026-01-09→2026-03-09: 277 games (277 new)
-2026-11-21 20:45:20,348 INFO StatsAPI schedule 2026-03-10→2026-05-08: 798 games (791 new)
-2026-11-21 20:45:21,454 INFO StatsAPI schedule 2026-05-09→2026-07-07: 806 games (801 new)
-2026-11-21 20:45:22,806 INFO StatsAPI schedule 2026-07-08→2026-09-05: 776 games (761 new)
-2026-11-21 20:45:23,837 INFO StatsAPI schedule 2026-09-06→2026-10-28: 333 games (330 new)
-snapshot backfill: 500/7418 games checked [20:47:07]
-snapshot backfill: 1000/7418 games checked [20:48:47]
-snapshot backfill: 1500/7418 games checked [20:50:20]
-snapshot backfill: 2000/7418 games checked [20:51:58]
-snapshot backfill: 2500/7418 games checked [20:53:36]
-snapshot backfill: 3000/7418 games checked [20:55:14]
-snapshot backfill: 3500/7418 games checked [20:56:51]
-snapshot backfill: 4000/7418 games checked [20:58:31]
-snapshot backfill: 4500/7418 games checked [21:00:19]
-snapshot backfill: 5000/7418 games checked [21:02:01]
-snapshot backfill: 5500/7418 games checked [21:03:45]
-snapshot backfill: 6000/7418 games checked [21:05:23]
-snapshot backfill: 6500/7418 games checked [21:07:03]
-snapshot backfill: 7000/7418 games checked [21:08:41]
-snapshot backfill: 7418/7418 games checked [21:10:07]
-snapshot backfill: 259 official posted nines restored (1502s); 27 games have no qualifying pre-pitch snapshot; 0 snapshot fetches failed; 0 games errored; 0 games lacked a first pitch
+2026-12-16 21:28:18,825 INFO StatsAPI schedule 2024-03-20→2024-05-18: 806 games (795 new)
+2026-12-16 21:28:20,021 INFO StatsAPI schedule 2024-05-19→2024-07-17: 772 games (762 new)
+2026-12-16 21:28:21,080 INFO StatsAPI schedule 2024-07-18→2024-09-15: 803 games (789 new)
+2026-12-16 21:28:22,220 INFO StatsAPI schedule 2024-09-16→2024-11-14: 232 games (228 new)
+2026-12-16 21:28:22,922 INFO StatsAPI schedule 2024-11-15→2025-01-13: 0 games (0 new)
+2026-12-16 21:28:23,758 INFO StatsAPI schedule 2025-01-14→2025-03-14: 322 games (322 new)
+2026-12-16 21:28:24,768 INFO StatsAPI schedule 2025-03-15→2025-05-13: 806 games (796 new)
+2026-12-16 21:28:25,777 INFO StatsAPI schedule 2025-05-14→2025-07-12: 817 games (801 new)
+2026-12-16 21:28:26,723 INFO StatsAPI schedule 2025-07-13→2025-09-10: 763 games (757 new)
+2026-12-16 21:28:27,683 INFO StatsAPI schedule 2025-09-11→2025-11-09: 287 games (285 new)
+2026-12-16 21:28:28,342 INFO StatsAPI schedule 2025-11-10→2026-01-08: 0 games (0 new)
+2026-12-16 21:28:29,172 INFO StatsAPI schedule 2026-01-09→2026-03-09: 277 games (277 new)
+2026-12-16 21:28:30,237 INFO StatsAPI schedule 2026-03-10→2026-05-08: 798 games (791 new)
+2026-12-16 21:28:31,390 INFO StatsAPI schedule 2026-05-09→2026-07-07: 806 games (801 new)
+2026-12-16 21:28:32,460 INFO StatsAPI schedule 2026-07-08→2026-09-05: 776 games (761 new)
+2026-12-16 21:28:33,329 INFO StatsAPI schedule 2026-09-06→2026-10-28: 333 games (330 new)
+snapshot backfill: 500/7418 games checked [21:32:31]
+snapshot backfill: 1000/7418 games checked [21:36:38]
+snapshot backfill: 1500/7418 games checked [21:40:34]
+snapshot backfill: 2000/7418 games checked [21:45:54]
+snapshot backfill: 2500/7418 games checked [21:49:52]
+snapshot backfill: 3000/7418 games checked [21:54:09]
+snapshot backfill: 3500/7418 games checked [21:58:16]
+snapshot backfill: 4000/7418 games checked [22:02:16]
+snapshot backfill: 4500/7418 games checked [22:06:06]
+snapshot backfill: 5000/7418 games checked [22:09:43]
+snapshot backfill: 5500/7418 games checked [22:13:01]
+snapshot backfill: 6000/7418 games checked [22:16:34]
+snapshot backfill: 6500/7418 games checked [22:20:09]
+snapshot backfill: 7000/7418 games checked [22:23:32]
+snapshot backfill: 7418/7418 games checked [22:26:00]
+snapshot backfill: 259 official posted nines restored (3463s); 27 games have no qualifying pre-pitch snapshot; 0 snapshot fetches failed; 0 games errored; 0 games lacked a first pitch
 snapshot backfill: grandfathered game_pks by reason: no_snapshot=[745169, 745310, 745659, 745708, 745713, 745816, 745843, 746468, 746481, 746490, 746602, 746773, 746799, 746809, 747039, 747064, 777458, 777938, 778029, 778046, 778170, 778195, 823356, 823489, 823637, 824460, 824850]
-  🧾 lineups: 259 official posted nine(s) restored from pre-pitch snapshots (1502s)
+  🧾 lineups: 259 official posted nine(s) restored from pre-pitch snapshots (3463s)
 actuals backfill: 7418 decided game(s) to pull
 actuals backfill: 7156 training-truth nine(s) upserted (0 fetch failures, 0 incomplete, 0 errored)
-  🧾 lineups: 7156 training-truth nine(s) restored from boxscores (726s)
-  🧾 lineups: 15 posted row(s) captured for 2027-03-25
+  🧾 lineups: 7156 training-truth nine(s) restored from boxscores (642s)
+  🧾 lineups: 14 posted row(s) captured for 2027-03-25
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   PHASE 2-3 — DuckDB Feature Engineering (pure SQL)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-21 21:22:25,945 INFO === DuckDB Feature Engineering ===
-2026-11-21 21:22:25,945 INFO [MEM] Start: 1048 MB
-2026-11-21 21:22:36,815 INFO [MEM] After DuckDB load: 2730 MB
-2026-11-21 21:22:36,815 INFO Building game-level features (corrected_outs=False, pl_rate_weights=False)...
-2026-11-21 21:22:39,877 WARNING il_stints_pitchers.parquet missing: bullpen availability degrades to exposure 0 / count 0 (pre-availability semantics)
-2026-11-21 21:22:40,909 WARNING il_stints.parquet not found in /kaggle/working/sports_prediction_model/mlb-backend/data_delivery — expected lineups fall back to the participant pool (no OUT/IR eligibility filter, lineup_il_flag_* forced 0). Run build_il_stints.py to restore the filter.
-2026-11-21 21:22:40,923 INFO player positions: 4381 rows, 2073 batters (source: /kaggle/working/sports_prediction_model/mlb-backend/data_delivery/player_positions.parquet)
-2026-11-21 21:22:40,945 INFO lineups: 7433 games (7418 with a complete nine)
-2026-11-21 21:22:41,283 WARNING il_stints_pitchers.parquet missing: bullpen availability degrades to exposure 0 / count 0 (pre-availability semantics)
-2026-11-21 21:22:41,897 INFO Bullpen shrinkage: k = 20.0 pitches (1.29 IP) = 20% of the mean reliever-season (20.0 pitch floor)
-2026-11-21 21:22:48,000 INFO Batter shrinkage arm: bayesian (k=120 PA/AB)
-2026-11-21 21:22:48,219 INFO pool_universe: 14866 team-games (30 upcoming/slate)
-2026-11-21 21:22:49,476 INFO lineup_effective: 133794 members across 7433 team-games (announced + projected)
-2026-11-21 21:22:50,554 INFO pl_* pool coverage: 100.0% non-NULL across 9 pools (9 served)
-2026-11-21 21:22:50,559 INFO slate pl_*: no upcoming team-games resolved — the serving slate marks every side 'carry'
-2026-11-21 21:22:59,027 INFO slate lineup ops: no upcoming team-games resolved — the serving slate marks every side 'carry'
-2026-11-21 21:23:01,941 INFO slate exp2 team inputs: 30 team-games resolved across 1 date(s) (membership tiers {3: 30}) → exp2_slate_20270325.parquet
-2026-11-21 21:23:08,326 INFO game_level built: 7418 games
-2026-11-21 21:23:08,444 INFO [MEM] After game_level: 3724 MB
-2026-11-21 21:23:08,619 INFO Exported game_level: 9.1 MB
-2026-11-21 21:23:08,620 INFO Building PBP-level features...
-2026-11-21 21:23:29,276 INFO pbp_level built: 2179883 pitches
-2026-11-21 21:23:29,398 INFO [MEM] After pbp_level: 3197 MB
-2026-11-21 21:23:35,715 INFO Exported pbp_level: 52.8 MB
-2026-11-21 21:23:36,136 INFO [MEM] After DuckDB close: 877 MB
-2026-11-21 21:23:50,527 INFO Official results applied: 7418 games verified/corrected
-2026-11-21 21:23:51,043 INFO [MEM] After pandas load: 3962 MB
-2026-11-21 21:23:51,043 INFO === Complete: 7418 games, 2179883 pitches ===
+2026-12-16 22:36:53,349 INFO === DuckDB Feature Engineering ===
+2026-12-16 22:36:53,349 INFO [MEM] Start: 1070 MB
+2026-12-16 22:37:05,930 INFO [MEM] After DuckDB load: 2792 MB
+2026-12-16 22:37:05,930 INFO Building game-level features (corrected_outs=False, pl_rate_weights=False)...
+2026-12-16 22:37:09,607 INFO pitcher availability ledger: 6816 stints, 1234 pitchers
+2026-12-16 22:37:09,660 INFO SP staleness gate: 63668 appearance rows, 2403 flagged stale (gap >= 10d overlapping an availability stint)
+2026-12-16 22:37:10,777 INFO injured list: 10523 stints, 2239 batters; coverage through 2027-03-25 (lag -148d vs data horizon 2026-10-28)
+2026-12-16 22:37:10,791 INFO player positions: 4381 rows, 2073 batters (source: /kaggle/working/sports_prediction_model/mlb-backend/data_delivery/player_positions.parquet)
+2026-12-16 22:37:10,813 INFO lineups: 7433 games (7418 with a complete nine)
+2026-12-16 22:37:11,375 INFO pitcher availability ledger: 6816 stints, 1234 pitchers
+2026-12-16 22:37:12,125 INFO Bullpen shrinkage: k = 93.4 pitches (6.03 IP) = 20% of the mean reliever-season (20.0 pitch floor)
+2026-12-16 22:37:19,615 INFO Batter shrinkage arm: bayesian (k=120 PA/AB)
+2026-12-16 22:37:19,856 INFO pool_universe: 14866 team-games (30 upcoming/slate)
+2026-12-16 22:37:21,478 INFO lineup_effective: 133794 members across 7433 team-games (announced + projected)
+2026-12-16 22:37:26,306 INFO pl_* pool coverage: 100.0% non-NULL across 9 pools (9 served)
+2026-12-16 22:37:26,313 INFO slate pl_*: no upcoming team-games resolved — the serving slate marks every side 'carry'
+2026-12-16 22:37:35,192 INFO slate lineup ops: no upcoming team-games resolved — the serving slate marks every side 'carry'
+2026-12-16 22:37:39,097 INFO slate exp2 team inputs: 30 team-games resolved across 1 date(s) (membership tiers {3: 30}) → exp2_slate_20270325.parquet
+2026-12-16 22:37:46,107 INFO game_level built: 7418 games
+2026-12-16 22:37:46,219 INFO [MEM] After game_level: 3766 MB
+2026-12-16 22:37:46,409 INFO Exported game_level: 9.0 MB
+2026-12-16 22:37:46,409 INFO Building PBP-level features...
+2026-12-16 22:38:12,089 INFO pbp_level built: 2179883 pitches
+2026-12-16 22:38:12,212 INFO [MEM] After pbp_level: 3326 MB
+2026-12-16 22:38:20,691 INFO Exported pbp_level: 52.8 MB
+2026-12-16 22:38:22,021 INFO [MEM] After DuckDB close: 936 MB
+2026-12-16 22:38:42,367 INFO Official results applied: 7418 games verified/corrected
+2026-12-16 22:38:43,040 INFO [MEM] After pandas load: 4670 MB
+2026-12-16 22:38:43,040 INFO === Complete: 7418 games, 2179883 pitches ===
   ✅ Game: (7418, 201)
   ✅ PBP:  (2179883, 88)
-2026-11-21 21:23:52,898 INFO Computing diff features for 7418 games...
-2026-11-21 21:23:52,958 INFO Diff features complete: 55 columns added
-2026-11-21 21:23:52,999 INFO add_exp2_features: 8 candidates + 16 twins computed, coverage {'exp2_centered_k_diff': 0.928, 'exp2_cat_k_fastball_diff': 0.993, 'exp2_cat_k_breaking_diff': 0.993, 'exp2_cat_k_offspeed_diff': 0.991, 'exp2_cat_xwoba_fastball_diff': 0.993, 'exp2_cat_xwoba_breaking_diff': 0.993, 'exp2_cat_xwoba_offspeed_diff': 0.991, 'exp2_cat_platoon_k_fastball_diff': 0.992, 'exp2_centered_k_home': 0.949, 'exp2_centered_k_away': 0.951, 'exp2_cat_k_fastball_home': 0.994, 'exp2_cat_k_fastball_away': 0.994, 'exp2_cat_k_breaking_home': 0.993, 'exp2_cat_k_breaking_away': 0.994, 'exp2_cat_k_offspeed_home': 0.992, 'exp2_cat_k_offspeed_away': 0.993, 'exp2_cat_xwoba_fastball_home': 0.994, 'exp2_cat_xwoba_fastball_away': 0.994, 'exp2_cat_xwoba_breaking_home': 0.993, 'exp2_cat_xwoba_breaking_away': 0.994, 'exp2_cat_xwoba_offspeed_home': 0.992, 'exp2_cat_xwoba_offspeed_away': 0.993, 'exp2_cat_platoon_k_fastball_home': 0.993, 'exp2_cat_platoon_k_fastball_away': 0.993}
+2026-12-16 22:38:45,230 INFO Computing diff features for 7418 games...
+2026-12-16 22:38:45,297 INFO Diff features complete: 55 columns added
+2026-12-16 22:38:45,342 INFO add_exp2_features: 8 candidates + 16 twins computed, coverage {'exp2_centered_k_diff': 0.87, 'exp2_cat_k_fastball_diff': 0.993, 'exp2_cat_k_breaking_diff': 0.993, 'exp2_cat_k_offspeed_diff': 0.991, 'exp2_cat_xwoba_fastball_diff': 0.993, 'exp2_cat_xwoba_breaking_diff': 0.993, 'exp2_cat_xwoba_offspeed_diff': 0.991, 'exp2_cat_platoon_k_fastball_diff': 0.992, 'exp2_centered_k_home': 0.92, 'exp2_centered_k_away': 0.919, 'exp2_cat_k_fastball_home': 0.994, 'exp2_cat_k_fastball_away': 0.994, 'exp2_cat_k_breaking_home': 0.993, 'exp2_cat_k_breaking_away': 0.994, 'exp2_cat_k_offspeed_home': 0.992, 'exp2_cat_k_offspeed_away': 0.993, 'exp2_cat_xwoba_fastball_home': 0.994, 'exp2_cat_xwoba_fastball_away': 0.994, 'exp2_cat_xwoba_breaking_home': 0.993, 'exp2_cat_xwoba_breaking_away': 0.994, 'exp2_cat_xwoba_offspeed_home': 0.992, 'exp2_cat_xwoba_offspeed_away': 0.993, 'exp2_cat_platoon_k_fastball_home': 0.993, 'exp2_cat_platoon_k_fastball_away': 0.993}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   PHASE 3.5 — Save Features
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-  📄 CSV: 21.3 MB
-  📄 Parquet: 51.0 MB
+  📄 CSV: 21.2 MB
+  📄 Parquet: 51.1 MB
 wrote /kaggle/working/sports_prediction_model/mlb-backend/data_delivery/pbp_defense_20270325.parquet rows=2179883 size=14.3MB range=2024-03-20..2026-10-28
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   PHASE 4 — Training + Prediction
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-2026-11-21 21:24:11,959 INFO Loaded 7418 games from game_level_features.csv (292 columns)
-2026-11-21 21:24:13,810 INFO Feature mapping complete: 7418 games, 295 columns
+2026-12-16 22:39:09,102 INFO Loaded 7418 games from game_level_features.csv (292 columns)
+2026-12-16 22:39:11,420 INFO Feature mapping complete: 7418 games, 295 columns
   📋 Training data: 7418 games, 295 features
-  📊 Feature coverage: home_elo:100%, home_win_pct:99%, sp_xfip_5g_home:98%, woba_30g_home:100%, bullpen_kbb_10g_home:99%, rest_days_home:99%
-2026-11-21 21:24:13,831 INFO Applied adopted feature subset: 115/285 pool features
+  📊 Feature coverage: home_elo:100%, home_win_pct:99%, sp_xfip_5g_home:94%, woba_30g_home:100%, bullpen_kbb_10g_home:99%, rest_days_home:99%
+2026-12-16 22:39:11,446 INFO Applied adopted feature subset: 115/285 pool features
   🎯 Feature width: RFE subset (115 cols)
   🛡️  Ingestion guard: 2179883 pitches, 7418 decided games (expected ≥2044874 pitches / 6960 decided)
-2026-11-21 21:24:13,861 INFO === Daily pipeline for 20270325 (model v2027.03.25) ===
-2026-11-21 21:24:13,861 INFO Step 1: Using pre-built game features (7418 games)
-2026-11-21 21:24:13,861 INFO Loaded 7418 games
-2026-11-21 21:24:23,731 INFO Official results applied: 7418 games verified/corrected
-2026-11-21 21:24:23,831 INFO StatsAPI schedule 2024-03-20→2026-10-28: cache hit (8495 games, 0 fetched)
-2026-11-21 21:24:23,883 INFO Start-time refresh: 7418/7418 games now carry observed first pitches (StatsAPI schedule); 0 suspended-game resume slot(s) restored to their real first pitch
-2026-11-21 21:24:23,883 INFO Recomputing all diff features from raw home/away columns
-2026-11-21 21:24:23,887 INFO Computing diff features for 7418 games...
-2026-11-21 21:24:23,924 INFO Diff features complete: 0 columns added
-2026-11-21 21:24:23,937 INFO Weather history: MLB_FULL_REPULL force-refresh — persistent cache bypassed, every decided game refetches its observation
-2026-11-21 21:24:23,951 INFO StatsAPI schedule 2024-03-20→2026-10-28: cache hit (8495 games, 0 fetched)
-2026-11-21 21:24:23,955 INFO Weather history: start times 2024: 2472/2472 (100%)
-2026-11-21 21:24:23,957 INFO Weather history: start times 2025: 2477/2477 (100%)
-2026-11-21 21:24:23,959 INFO Weather history: start times 2026: 2469/2469 (100%)
-2026-11-21 21:28:46,843 INFO Weather batches: skipped 18 gameless window(s) (2024-03-19→2026-10-29 span) — no Open-Meteo requests sent for them
-2026-11-21 21:28:47,361 INFO Weather fetched: 7418/7418 games from batched observations
-2026-11-21 21:28:47,788 INFO Weather cache saved: 7418 games → /kaggle/working/sports_prediction_model/.mlb_cache/weather_history.parquet
-2026-11-21 21:28:47,791 INFO Weather history: fetched 7418 new games (cache now 7418)
-2026-11-21 21:28:49,792 INFO Weather features applied to 7418/7418 games
-2026-11-21 21:28:49,816 INFO Weather history: 7418/7418 games with observed weather (cache)
-2026-11-21 21:28:50,272 INFO Dome refinement: 7418/7418 games resolved; 0 retractable games have UNKNOWN roof state (teams: {}) - venue fallback applied, never silently treated as closed
-2026-11-21 21:28:50,272 INFO Dome refinement: 6106 games play under real weather after refinement
-2026-11-21 21:28:50,306 INFO Env-level features (raw-derived): park_wind_factor 7418/7418, air_density_level 7418/7418, park_factor_slug 7418/7418
+2026-12-16 22:39:11,477 INFO === Daily pipeline for 20270325 (model v2027.03.25) ===
+2026-12-16 22:39:11,477 INFO Step 1: Using pre-built game features (7418 games)
+2026-12-16 22:39:11,477 INFO Loaded 7418 games
+2026-12-16 22:39:21,806 INFO Official results applied: 7418 games verified/corrected
+2026-12-16 22:39:21,906 INFO StatsAPI schedule 2024-03-20→2026-10-28: cache hit (8495 games, 0 fetched)
+2026-12-16 22:39:21,967 INFO Start-time refresh: 7418/7418 games now carry observed first pitches (StatsAPI schedule); 0 suspended-game resume slot(s) restored to their real first pitch
+2026-12-16 22:39:21,968 INFO Recomputing all diff features from raw home/away columns
+2026-12-16 22:39:21,972 INFO Computing diff features for 7418 games...
+2026-12-16 22:39:22,017 INFO Diff features complete: 0 columns added
+2026-12-16 22:39:22,030 INFO Weather history: MLB_FULL_REPULL force-refresh — persistent cache bypassed, every decided game refetches its observation
+2026-12-16 22:39:22,045 INFO StatsAPI schedule 2024-03-20→2026-10-28: cache hit (8495 games, 0 fetched)
+2026-12-16 22:39:22,050 INFO Weather history: start times 2024: 2472/2472 (100%)
+2026-12-16 22:39:22,052 INFO Weather history: start times 2025: 2477/2477 (100%)
+2026-12-16 22:39:22,054 INFO Weather history: start times 2026: 2469/2469 (100%)
+2026-12-16 22:43:12,688 INFO Weather batches: skipped 18 gameless window(s) (2024-03-19→2026-10-29 span) — no Open-Meteo requests sent for them
+2026-12-16 22:43:13,314 INFO Weather fetched: 7418/7418 games from batched observations
+2026-12-16 22:43:13,853 INFO Weather cache saved: 7418 games → /kaggle/working/sports_prediction_model/.mlb_cache/weather_history.parquet
+2026-12-16 22:43:13,855 INFO Weather history: fetched 7418 new games (cache now 7418)
+2026-12-16 22:43:16,274 INFO Weather features applied to 7418/7418 games
+2026-12-16 22:43:16,303 INFO Weather history: 7418/7418 games with observed weather (cache)
+2026-12-16 22:43:16,821 INFO Dome refinement: 7418/7418 games resolved; 0 retractable games have UNKNOWN roof state (teams: {}) - venue fallback applied, never silently treated as closed
+2026-12-16 22:43:16,821 INFO Dome refinement: 6106 games play under real weather after refinement
+2026-12-16 22:43:16,858 INFO Env-level features (raw-derived): park_wind_factor 7418/7418, air_density_level 7418/7418, park_factor_slug 7418/7418
 run ratings: 87 causal fits, 30 teams, coverage off_rating_diff 96.6%, off_rating_home 96.6%, off_rating_away 96.6%, def_rating_diff 96.6%, def_rating_home 96.6%, def_rating_away 96.6%, net_rating_diff 96.6%
-2026-11-21 21:29:04,536 INFO Run-model ratings attached in 14.2s (off/def/net, causal panel)
-2026-11-21 21:29:04,610 INFO Pipeline snapshot: 7418 decided games, hash=a19c737041fb
-2026-11-21 21:29:04,611 INFO Re-exporting features CSV with applied weather (wind coverage 7015/7418, air-density 7195/7418)
-2026-11-21 21:29:06,973 INFO Refreshed game_level_features.csv with applied weather
-2026-11-21 21:29:06,991 INFO Umpire map: MLB_FULL_REPULL force-refetch — re-pulling 3 season(s) instead of trusting the stored map
-2026-11-21 21:29:09,539 INFO Umpire season 2025: 0 new games (total 11798)
-2026-11-21 21:29:12,126 INFO Umpire season 2026: 0 new games (total 11798)
-2026-11-21 21:29:14,018 INFO Umpire season 2027: 0 new games (total 11798)
-2026-11-21 21:29:14,087 INFO Umpire map: 11798 games, 139 umpires (fetched seasons 2025,2026,2027, gap-filled none, rows added 0)
-2026-11-21 21:29:14,414 INFO Step 2: Generating market lines
-2026-11-21 21:29:31,991 INFO Step 3: Walk-forward evaluation
-2026-11-21 21:29:36,211 INFO Applied adopted feature subset: 115/285 pool features
-2026-11-21 21:29:38,332 INFO Fold 0 [2024-04-25 → 2024-05-01]: train=371 val=96 auc=0.5810 brier=0.2452
-2026-11-21 21:29:39,003 INFO Fold 1 [2024-05-02 → 2024-05-08]: train=467 val=91 auc=0.5856 brier=0.2410
-2026-11-21 21:29:39,642 INFO Fold 2 [2024-05-09 → 2024-05-15]: train=558 val=95 auc=0.4920 brier=0.2594
-2026-11-21 21:29:40,681 INFO Fold 3 [2024-05-16 → 2024-05-22]: train=653 val=92 auc=0.4668 brier=0.2602
-2026-11-21 21:29:41,634 INFO Fold 4 [2024-05-23 → 2024-05-29]: train=745 val=93 auc=0.5902 brier=0.2450
-2026-11-21 21:29:42,492 INFO Fold 5 [2024-05-30 → 2024-06-05]: train=838 val=90 auc=0.5520 brier=0.2459
-2026-11-21 21:29:43,519 INFO Fold 6 [2024-06-06 → 2024-06-12]: train=928 val=91 auc=0.6647 brier=0.2355
-2026-11-21 21:29:44,364 INFO Fold 7 [2024-06-13 → 2024-06-19]: train=1019 val=95 auc=0.5519 brier=0.2428
-2026-11-21 21:29:45,245 INFO Fold 8 [2024-06-20 → 2024-06-26]: train=1114 val=94 auc=0.5428 brier=0.2436
-2026-11-21 21:29:46,204 INFO Fold 9 [2024-06-27 → 2024-07-03]: train=1208 val=87 auc=0.5444 brier=0.2521
-2026-11-21 21:29:47,250 INFO Fold 10 [2024-07-04 → 2024-07-10]: train=1295 val=97 auc=0.4970 brier=0.2529
-2026-11-21 21:29:48,205 INFO Fold 11 [2024-07-11 → 2024-07-21]: train=1392 val=102 auc=0.5373 brier=0.2474
-2026-11-21 21:29:49,500 INFO Fold 12 [2024-07-22 → 2024-07-28]: train=1494 val=96 auc=0.5857 brier=0.2461
-2026-11-21 21:29:50,773 INFO Fold 13 [2024-07-29 → 2024-08-04]: train=1590 val=91 auc=0.6078 brier=0.2406
-2026-11-21 21:29:51,982 INFO Fold 14 [2024-08-05 → 2024-08-11]: train=1681 val=93 auc=0.6116 brier=0.2434
-2026-11-21 21:29:53,103 INFO Fold 15 [2024-08-12 → 2024-08-18]: train=1774 val=92 auc=0.5791 brier=0.2393
-2026-11-21 21:29:54,372 INFO Fold 16 [2024-08-19 → 2024-08-25]: train=1866 val=95 auc=0.6364 brier=0.2364
-2026-11-21 21:29:55,647 INFO Fold 17 [2024-08-26 → 2024-09-01]: train=1961 val=98 auc=0.5892 brier=0.2476
-2026-11-21 21:29:56,762 INFO Fold 18 [2024-09-02 → 2024-09-08]: train=2059 val=93 auc=0.5181 brier=0.2530
-2026-11-21 21:29:58,197 INFO Fold 19 [2024-09-09 → 2024-09-15]: train=2152 val=92 auc=0.6389 brier=0.2333
-2026-11-21 21:29:59,763 INFO Fold 20 [2024-09-16 → 2024-09-22]: train=2244 val=97 auc=0.6312 brier=0.2371
-2026-11-21 21:30:01,036 INFO Fold 21 [2024-09-23 → 2024-09-29]: train=2341 val=86 auc=0.5636 brier=0.2531
-2026-11-21 21:30:01,086 INFO Fold 22 [2024-09-30 → 2024-10-07]: PROVISIONAL (19 val games < 40) — fit + scored, excluded from grading
-2026-11-21 21:30:02,359 INFO Fold 22 [2024-09-30 → 2024-10-07]: train=2427 val=19 auc=0.3636 brier=0.2635  [PROVISIONAL — excluded from grading]
-2026-11-21 21:30:02,408 INFO Fold 23 [2024-10-08 → 2024-10-14]: PROVISIONAL (13 val games < 40) — fit + scored, excluded from grading
-2026-11-21 21:30:04,004 INFO Fold 23 [2024-10-08 → 2024-10-14]: train=2446 val=13 auc=0.7750 brier=0.2218  [PROVISIONAL — excluded from grading]
-2026-11-21 21:30:04,050 INFO Fold 24 [2024-10-15 → 2024-10-25]: PROVISIONAL (9 val games < 40) — fit + scored, excluded from grading
-2026-11-21 21:30:05,415 INFO Fold 24 [2024-10-15 → 2024-10-25]: train=2459 val=9 auc=0.7000 brier=0.2327  [PROVISIONAL — excluded from grading]
-2026-11-21 21:30:05,466 INFO Fold 25 [2024-10-26 → 2025-03-27]: PROVISIONAL (20 val games < 40) — fit + scored, excluded from grading
-2026-11-21 21:30:06,684 INFO Fold 25 [2024-10-26 → 2025-03-27]: train=2468 val=20 auc=0.6900 brier=0.2335  [PROVISIONAL — excluded from grading]
-2026-11-21 21:30:08,165 INFO Fold 26 [2025-03-28 → 2025-04-03]: train=2488 val=84 auc=0.5872 brier=0.2406
-2026-11-21 21:30:09,379 INFO Fold 27 [2025-04-04 → 2025-04-10]: train=2572 val=90 auc=0.5226 brier=0.2484
-2026-11-21 21:30:11,027 INFO Fold 28 [2025-04-11 → 2025-04-17]: train=2662 val=94 auc=0.6988 brier=0.2253
-2026-11-21 21:30:12,393 INFO Fold 29 [2025-04-18 → 2025-04-24]: train=2756 val=91 auc=0.6078 brier=0.2335
-2026-11-21 21:30:13,704 INFO Fold 30 [2025-04-25 → 2025-05-01]: train=2847 val=94 auc=0.5845 brier=0.2444
-2026-11-21 21:30:15,289 INFO Fold 31 [2025-05-02 → 2025-05-08]: train=2941 val=93 auc=0.6924 brier=0.2269
-2026-11-21 21:30:16,695 INFO Fold 32 [2025-05-09 → 2025-05-15]: train=3034 val=92 auc=0.5745 brier=0.2467
-2026-11-21 21:30:18,225 INFO Fold 33 [2025-05-16 → 2025-05-22]: train=3126 val=93 auc=0.5352 brier=0.2510
-2026-11-21 21:30:19,979 INFO Fold 34 [2025-05-23 → 2025-05-29]: train=3219 val=92 auc=0.6117 brier=0.2352
-2026-11-21 21:30:21,812 INFO Fold 35 [2025-05-30 → 2025-06-05]: train=3311 val=94 auc=0.6159 brier=0.2414
-2026-11-21 21:30:23,574 INFO Fold 36 [2025-06-06 → 2025-06-12]: train=3405 val=92 auc=0.5911 brier=0.2397
-2026-11-21 21:30:25,414 INFO Fold 37 [2025-06-13 → 2025-06-19]: train=3497 val=95 auc=0.5183 brier=0.2512
-2026-11-21 21:30:27,048 INFO Fold 38 [2025-06-20 → 2025-06-26]: train=3592 val=93 auc=0.5949 brier=0.2430
-2026-11-21 21:30:28,532 INFO Fold 39 [2025-06-27 → 2025-07-03]: train=3685 val=93 auc=0.4786 brier=0.2566
-2026-11-21 21:30:30,290 INFO Fold 40 [2025-07-04 → 2025-07-10]: train=3778 val=94 auc=0.5357 brier=0.2487
-2026-11-21 21:30:31,740 INFO Fold 41 [2025-07-11 → 2025-07-21]: train=3872 val=106 auc=0.5339 brier=0.2512
-2026-11-21 21:30:33,211 INFO Fold 42 [2025-07-22 → 2025-07-28]: train=3978 val=95 auc=0.4067 brier=0.2691
-2026-11-21 21:30:34,856 INFO Fold 43 [2025-07-29 → 2025-08-04]: train=4073 val=91 auc=0.5591 brier=0.2423
-2026-11-21 21:30:37,057 INFO Fold 44 [2025-08-05 → 2025-08-11]: train=4164 val=91 auc=0.6618 brier=0.2356
-2026-11-21 21:30:38,572 INFO Fold 45 [2025-08-12 → 2025-08-18]: train=4255 val=94 auc=0.4479 brier=0.2637
-2026-11-21 21:30:40,594 INFO Fold 46 [2025-08-19 → 2025-08-25]: train=4349 val=96 auc=0.6793 brier=0.2318
-2026-11-21 21:30:42,406 INFO Fold 47 [2025-08-26 → 2025-09-01]: train=4445 val=96 auc=0.5778 brier=0.2477
-2026-11-21 21:30:44,048 INFO Fold 48 [2025-09-02 → 2025-09-08]: train=4541 val=91 auc=0.5034 brier=0.2527
-2026-11-21 21:30:45,994 INFO Fold 49 [2025-09-09 → 2025-09-15]: train=4632 val=93 auc=0.6316 brier=0.2313
-2026-11-21 21:30:48,300 INFO Fold 50 [2025-09-16 → 2025-09-22]: train=4725 val=90 auc=0.5683 brier=0.2480
-2026-11-21 21:30:50,162 INFO Fold 51 [2025-09-23 → 2025-09-30]: train=4815 val=91 auc=0.6256 brier=0.2334
-2026-11-21 21:30:50,224 INFO Fold 52 [2025-10-01 → 2025-10-08]: PROVISIONAL (21 val games < 40) — fit + scored, excluded from grading
-2026-11-21 21:30:51,809 INFO Fold 52 [2025-10-01 → 2025-10-08]: train=4906 val=21 auc=0.5288 brier=0.2400  [PROVISIONAL — excluded from grading]
-2026-11-21 21:30:51,863 INFO Fold 53 [2025-10-09 → 2025-10-15]: PROVISIONAL (9 val games < 40) — fit + scored, excluded from grading
-2026-11-21 21:30:53,375 INFO Fold 53 [2025-10-09 → 2025-10-15]: train=4927 val=9 auc=0.4000 brier=0.2649  [PROVISIONAL — excluded from grading]
-2026-11-21 21:30:53,437 INFO Fold 54 [2025-10-16 → 2025-10-27]: PROVISIONAL (9 val games < 40) — fit + scored, excluded from grading
-2026-11-21 21:30:55,362 INFO Fold 54 [2025-10-16 → 2025-10-27]: train=4936 val=9 auc=0.8571 brier=0.2085  [PROVISIONAL — excluded from grading]
-2026-11-21 21:30:55,420 INFO Fold 55 [2025-10-28 → 2026-03-27]: PROVISIONAL (24 val games < 40) — fit + scored, excluded from grading
-2026-11-21 21:30:57,346 INFO Fold 55 [2025-10-28 → 2026-03-27]: train=4945 val=24 auc=0.6643 brier=0.2419  [PROVISIONAL — excluded from grading]
-2026-11-21 21:30:59,000 INFO Fold 56 [2026-03-28 → 2026-04-03]: train=4969 val=88 auc=0.5601 brier=0.2404
-2026-11-21 21:31:00,850 INFO Fold 57 [2026-04-04 → 2026-04-10]: train=5057 val=95 auc=0.4556 brier=0.2583
-2026-11-21 21:31:02,612 INFO Fold 58 [2026-04-11 → 2026-04-17]: train=5152 val=95 auc=0.5270 brier=0.2464
-2026-11-21 21:31:04,475 INFO Fold 59 [2026-04-18 → 2026-04-24]: train=5247 val=93 auc=0.5626 brier=0.2494
-2026-11-21 21:31:06,395 INFO Fold 60 [2026-04-25 → 2026-05-01]: train=5340 val=92 auc=0.5456 brier=0.2484
-2026-11-21 21:31:08,549 INFO Fold 61 [2026-05-02 → 2026-05-08]: train=5432 val=95 auc=0.6867 brier=0.2329
-2026-11-21 21:31:10,552 INFO Fold 62 [2026-05-09 → 2026-05-15]: train=5527 val=91 auc=0.5444 brier=0.2438
-2026-11-21 21:31:12,474 INFO Fold 63 [2026-05-16 → 2026-05-22]: train=5618 val=95 auc=0.6061 brier=0.2464
-2026-11-21 21:31:14,490 INFO Fold 64 [2026-05-23 → 2026-05-29]: train=5713 val=93 auc=0.5782 brier=0.2464
-2026-11-21 21:31:16,356 INFO Fold 65 [2026-05-30 → 2026-06-05]: train=5806 val=93 auc=0.5427 brier=0.2505
-2026-11-21 21:31:18,163 INFO Fold 66 [2026-06-06 → 2026-06-12]: train=5899 val=89 auc=0.5676 brier=0.2435
-2026-11-21 21:31:20,641 INFO Fold 67 [2026-06-13 → 2026-06-19]: train=5988 val=90 auc=0.6130 brier=0.2383
-2026-11-21 21:31:22,407 INFO Fold 68 [2026-06-20 → 2026-06-26]: train=6078 val=94 auc=0.5408 brier=0.2519
-2026-11-21 21:31:24,795 INFO Fold 69 [2026-06-27 → 2026-07-03]: train=6172 val=94 auc=0.6392 brier=0.2380
-2026-11-21 21:31:26,792 INFO Fold 70 [2026-07-04 → 2026-07-10]: train=6266 val=96 auc=0.6344 brier=0.2426
-2026-11-21 21:31:28,782 INFO Fold 71 [2026-07-11 → 2026-07-20]: train=6362 val=92 auc=0.5567 brier=0.2448
-2026-11-21 21:31:31,039 INFO Fold 72 [2026-07-21 → 2026-07-27]: train=6454 val=91 auc=0.5623 brier=0.2479
-2026-11-21 21:31:33,241 INFO Fold 73 [2026-07-28 → 2026-08-03]: train=6545 val=94 auc=0.5974 brier=0.2412
-2026-11-21 21:31:35,249 INFO Fold 74 [2026-08-04 → 2026-08-10]: train=6639 val=96 auc=0.5393 brier=0.2434
-2026-11-21 21:31:37,311 INFO Fold 75 [2026-08-11 → 2026-08-17]: train=6735 val=94 auc=0.5226 brier=0.2521
-2026-11-21 21:31:39,741 INFO Fold 76 [2026-08-18 → 2026-08-24]: train=6829 val=94 auc=0.6373 brier=0.2296
-2026-11-21 21:31:42,259 INFO Fold 77 [2026-08-25 → 2026-08-31]: train=6923 val=95 auc=0.6316 brier=0.2379
-2026-11-21 21:31:44,704 INFO Fold 78 [2026-09-01 → 2026-09-07]: train=7018 val=96 auc=0.5874 brier=0.2439
-2026-11-21 21:31:46,909 INFO Fold 79 [2026-09-08 → 2026-09-14]: train=7114 val=90 auc=0.5916 brier=0.2397
-2026-11-21 21:31:49,725 INFO Fold 80 [2026-09-15 → 2026-09-21]: train=7204 val=87 auc=0.7137 brier=0.2250
-2026-11-21 21:31:52,682 INFO Fold 81 [2026-09-22 → 2026-09-29]: train=7291 val=91 auc=0.6425 brier=0.2402
-2026-11-21 21:31:52,749 INFO Fold 82 [2026-09-30 → 2026-10-07]: PROVISIONAL (19 val games < 40) — fit + scored, excluded from grading
-2026-11-21 21:31:54,945 INFO Fold 82 [2026-09-30 → 2026-10-07]: train=7382 val=19 auc=0.5222 brier=0.2481  [PROVISIONAL — excluded from grading]
-2026-11-21 21:31:55,010 INFO Fold 83 [2026-10-08 → 2026-10-15]: PROVISIONAL (9 val games < 40) — fit + scored, excluded from grading
-2026-11-21 21:31:56,995 INFO Fold 83 [2026-10-08 → 2026-10-15]: train=7401 val=9 auc=0.1500 brier=0.2651  [PROVISIONAL — excluded from grading]
-2026-11-21 21:31:57,058 INFO Fold 84 [2026-10-17 → 2026-10-27]: PROVISIONAL (7 val games < 40) — fit + scored, excluded from grading
-2026-11-21 21:31:59,896 INFO Fold 84 [2026-10-17 → 2026-10-27]: train=7410 val=7 auc=1.0000 brier=0.2102  [PROVISIONAL — excluded from grading]
-2026-11-21 21:31:59,956 INFO Fold 85 [2026-10-28 → 2026-10-28]: PROVISIONAL (1 val games < 40) — fit + scored, excluded from grading
-2026-11-21 21:32:02,371 INFO Fold 85 [2026-10-28 → 2026-10-28]: train=7417 val=1 auc=nan brier=0.2549  [PROVISIONAL — excluded from grading]
-2026-11-21 21:32:03,052 INFO Published blend: 7047 OOF rows use strictly-prior rolling weights; deployed weights {'elasticnet': '47.4%', 'lightgbm': '28.5%', 'xgboost': '24.2%'} replay THE serving blend in a separate retrospective diagnostic — NOT OOF, never headline metrics
-2026-11-21 21:32:03,145 INFO Retrospective final-weight replay (NOT OOF): {'auc': 0.5785, 'brier': 0.2439, 'logloss': 0.6807, 'ece': 0.0092}
-2026-11-21 21:32:03,164 INFO Calibration (OOF, prequential): ECE 0.0103 → 0.0103, log-loss 0.6813 → 0.6813
-2026-11-21 21:32:03,164 INFO Calibration final-origin gate: {'n_prior': 6879, 'decision': 'identity', 'reason': 'gated_no_gain', 'raw_logloss': 0.6775184600919839, 'calibrated_logloss': 0.6783546776750361}
-2026-11-21 21:32:04,832 INFO Rolling blend weights (last fold earned): {'elasticnet': '47.4%', 'lightgbm': '28.5%', 'xgboost': '24.2%'}
-2026-11-21 21:32:04,832 INFO XGBoost shipped rounds: 86 probe measurement(s), causal transfer 35 floored at the static budget — refit ships 150
-2026-11-21 21:32:04,893 INFO Walk-forward season split: 7047 OOF rows = 6879 grading + 168 non-grading (160 provisional incl. 122 postseason, 8 postseason outside provisional folds); blocks OVERLAP — grading n=6879, postseason n=130, provisional n=160
-2026-11-21 21:32:04,900 INFO Walk-forward metrics (causal rolling blend): {'auc': 0.5766, 'brier': 0.2442, 'logloss': 0.6813, 'ece': 0.0103, 'brier_calibrated': 0.2442, 'logloss_calibrated': 0.6813, 'ece_calibrated': 0.0103, 'calibrator_gated_out': True}
-2026-11-21 21:32:07,331 INFO Ensemble persisted to /kaggle/working/sports_prediction_model/mlb-backend/data_delivery/models/ensemble_latest.joblib
-2026-11-21 21:32:07,336 INFO Version history: 20 versions recorded (v2027.03.25 latest)
-2026-11-21 21:32:07,336 INFO Step 4: Predicting games for 20270325
-2026-11-21 21:32:10,553 INFO slate exp2 team inputs: 30 team-date resolution(s) for 2027-03-25 (3-tier membership; carry only as fall-through)
-2026-11-21 21:32:12,283 WARNING SP slate staleness gate unavailable (availability ledger missing) — no gating applied to the slate's SP features
-2026-11-21 21:32:14,668 WARNING Slate pitcher features unresolved for 20270325_ATH@PIT (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,668 WARNING Slate pitcher features unresolved for 20270325_ATH@PIT (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,669 WARNING Slate pitcher features unresolved for 20270325_ATL@LAD (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,669 WARNING Slate pitcher features unresolved for 20270325_ATL@LAD (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,669 WARNING Slate pitcher features unresolved for 20270325_BAL@TB (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,669 WARNING Slate pitcher features unresolved for 20270325_BAL@TB (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,670 WARNING Slate pitcher features unresolved for 20270325_BOS@SEA (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,670 WARNING Slate pitcher features unresolved for 20270325_BOS@SEA (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,670 WARNING Slate pitcher features unresolved for 20270325_CHW@DET (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,671 WARNING Slate pitcher features unresolved for 20270325_CHW@DET (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,671 WARNING Slate pitcher features unresolved for 20270325_CLE@CHC (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,671 WARNING Slate pitcher features unresolved for 20270325_CLE@CHC (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,672 WARNING Slate pitcher features unresolved for 20270325_COL@SF (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,672 WARNING Slate pitcher features unresolved for 20270325_COL@SF (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,672 WARNING Slate pitcher features unresolved for 20270325_NYM@MIA (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,672 WARNING Slate pitcher features unresolved for 20270325_NYM@MIA (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,673 WARNING Slate pitcher features unresolved for 20270325_TEX@HOU (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,673 WARNING Slate pitcher features unresolved for 20270325_TEX@HOU (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,673 WARNING Slate pitcher features unresolved for 20270325_TOR@NYY (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,673 WARNING Slate pitcher features unresolved for 20270325_TOR@NYY (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,674 WARNING Slate pitcher features unresolved for 20270325_LAA@MIL (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,674 WARNING Slate pitcher features unresolved for 20270325_LAA@MIL (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,674 WARNING Slate pitcher features unresolved for 20270325_PHI@WSH (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,675 WARNING Slate pitcher features unresolved for 20270325_PHI@WSH (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,675 WARNING Slate pitcher features unresolved for 20270325_ARI@SD (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,675 WARNING Slate pitcher features unresolved for 20270325_ARI@SD (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,676 WARNING Slate pitcher features unresolved for 20270325_MIN@KC (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,676 WARNING Slate pitcher features unresolved for 20270325_MIN@KC (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,676 WARNING Slate pitcher features unresolved for 20270325_STL@CIN (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,676 WARNING Slate pitcher features unresolved for 20270325_STL@CIN (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
-2026-11-21 21:32:14,686 INFO slate pl_* sources (home/away): {'carry/carry': 15}
-2026-11-21 21:32:14,687 INFO slate lineup ops sources (home/away): {'carry/carry': 15}
-2026-11-21 21:32:14,687 INFO slate exp2 team-input sources (home/away): {'carry/pool-t3': 15}
-2026-11-21 21:32:14,688 WARNING Slate pitcher resolution: 30 of 30 starter slots unresolved — those sides price without SP/exp2 features (20270325_ATH@PIT:home, 20270325_ATH@PIT:away, 20270325_ATL@LAD:home, 20270325_ATL@LAD:away, 20270325_BAL@TB:home, 20270325_BAL@TB:away, 20270325_BOS@SEA:home, 20270325_BOS@SEA:away, 20270325_CHW@DET:home, 20270325_CHW@DET:away, 20270325_CLE@CHC:home, 20270325_CLE@CHC:away, 20270325_COL@SF:home, 20270325_COL@SF:away, 20270325_NYM@MIA:home, 20270325_NYM@MIA:away, 20270325_TEX@HOU:home, 20270325_TEX@HOU:away, 20270325_TOR@NYY:home, 20270325_TOR@NYY:away, 20270325_LAA@MIL:home, 20270325_LAA@MIL:away, 20270325_PHI@WSH:home, 20270325_PHI@WSH:away, 20270325_ARI@SD:home, 20270325_ARI@SD:away, 20270325_MIN@KC:home, 20270325_MIN@KC:away, 20270325_STL@CIN:home, 20270325_STL@CIN:away)
-2026-11-21 21:32:14,688 INFO Upcoming slate built: 15 games for 2027-03-25
-2026-11-21 21:32:14,714 INFO No completed games in the pitch frame on 20270325 -- built 15-game upcoming slate (pre-game PIT features; official-results overlay follows)
-2026-11-21 21:32:16,499 INFO Weather fetched: 0/15 games from batched observations
-2026-11-21 21:32:16,499 WARNING Weather fetched only 0/15 games (0%) — observations unavailable for many games; wind/air-density features stay NULL
-2026-11-21 21:32:16,501 INFO Computing diff features for 15 games...
-2026-11-21 21:32:16,527 INFO Diff features complete: 17 columns added
-2026-11-21 21:32:16,535 INFO add_form_delta_features: computed 38 delta column(s) missing from the frame
-2026-11-21 21:32:16,554 INFO add_exp2_features: 8 candidates + 16 twins computed, coverage {'exp2_centered_k_diff': 0.0, 'exp2_cat_k_fastball_diff': 0.0, 'exp2_cat_k_breaking_diff': 0.0, 'exp2_cat_k_offspeed_diff': 0.0, 'exp2_cat_xwoba_fastball_diff': 0.0, 'exp2_cat_xwoba_breaking_diff': 0.0, 'exp2_cat_xwoba_offspeed_diff': 0.0, 'exp2_cat_platoon_k_fastball_diff': 0.0, 'exp2_centered_k_home': 0.0, 'exp2_centered_k_away': 0.0, 'exp2_cat_k_fastball_home': 0.0, 'exp2_cat_k_fastball_away': 0.0, 'exp2_cat_k_breaking_home': 0.0, 'exp2_cat_k_breaking_away': 0.0, 'exp2_cat_k_offspeed_home': 0.0, 'exp2_cat_k_offspeed_away': 0.0, 'exp2_cat_xwoba_fastball_home': 0.0, 'exp2_cat_xwoba_fastball_away': 0.0, 'exp2_cat_xwoba_breaking_home': 0.0, 'exp2_cat_xwoba_breaking_away': 0.0, 'exp2_cat_xwoba_offspeed_home': 0.0, 'exp2_cat_xwoba_offspeed_away': 0.0, 'exp2_cat_platoon_k_fastball_home': 0.0, 'exp2_cat_platoon_k_fastball_away': 0.0}
-2026-11-21 21:32:16,561 INFO Weather features applied to 0/15 games
+2026-12-16 22:43:30,011 INFO Run-model ratings attached in 13.2s (off/def/net, causal panel)
+2026-12-16 22:43:30,082 INFO Pipeline snapshot: 7418 decided games, hash=a19c737041fb
+2026-12-16 22:43:30,083 INFO Re-exporting features CSV with applied weather (wind coverage 6651/7418, air-density 6727/7418)
+2026-12-16 22:43:32,879 INFO Refreshed game_level_features.csv with applied weather
+2026-12-16 22:43:32,900 INFO Umpire map: MLB_FULL_REPULL force-refetch — re-pulling 3 season(s) instead of trusting the stored map
+2026-12-16 22:43:36,202 INFO Umpire season 2025: 0 new games (total 11798)
+2026-12-16 22:43:38,168 INFO Umpire season 2026: 0 new games (total 11798)
+2026-12-16 22:43:39,807 INFO Umpire season 2027: 0 new games (total 11798)
+2026-12-16 22:43:39,891 INFO Umpire map: 11798 games, 139 umpires (fetched seasons 2025,2026,2027, gap-filled none, rows added 0)
+2026-12-16 22:43:40,247 INFO Step 2: Generating market lines
+2026-12-16 22:43:58,835 INFO Step 3: Walk-forward evaluation
+2026-12-16 22:44:03,099 INFO Applied adopted feature subset: 115/285 pool features
+2026-12-16 22:44:05,247 INFO Fold 0 [2024-04-25 → 2024-05-01]: train=371 val=96 auc=0.5784 brier=0.2451
+2026-12-16 22:44:05,744 INFO Fold 1 [2024-05-02 → 2024-05-08]: train=467 val=91 auc=0.5646 brier=0.2419
+2026-12-16 22:44:06,176 INFO Fold 2 [2024-05-09 → 2024-05-15]: train=558 val=95 auc=0.4796 brier=0.2597
+2026-12-16 22:44:06,741 INFO Fold 3 [2024-05-16 → 2024-05-22]: train=653 val=92 auc=0.4880 brier=0.2540
+2026-12-16 22:44:07,396 INFO Fold 4 [2024-05-23 → 2024-05-29]: train=745 val=93 auc=0.6041 brier=0.2435
+2026-12-16 22:44:08,059 INFO Fold 5 [2024-05-30 → 2024-06-05]: train=838 val=90 auc=0.5750 brier=0.2438
+2026-12-16 22:44:08,798 INFO Fold 6 [2024-06-06 → 2024-06-12]: train=928 val=91 auc=0.6758 brier=0.2336
+2026-12-16 22:44:09,463 INFO Fold 7 [2024-06-13 → 2024-06-19]: train=1019 val=95 auc=0.5595 brier=0.2427
+2026-12-16 22:44:10,107 INFO Fold 8 [2024-06-20 → 2024-06-26]: train=1114 val=94 auc=0.5592 brier=0.2428
+2026-12-16 22:44:10,800 INFO Fold 9 [2024-06-27 → 2024-07-03]: train=1208 val=87 auc=0.5328 brier=0.2544
+2026-12-16 22:44:11,477 INFO Fold 10 [2024-07-04 → 2024-07-10]: train=1295 val=97 auc=0.5115 brier=0.2522
+2026-12-16 22:44:12,164 INFO Fold 11 [2024-07-11 → 2024-07-21]: train=1392 val=102 auc=0.5318 brier=0.2480
+2026-12-16 22:44:12,999 INFO Fold 12 [2024-07-22 → 2024-07-28]: train=1494 val=96 auc=0.6009 brier=0.2452
+2026-12-16 22:44:13,921 INFO Fold 13 [2024-07-29 → 2024-08-04]: train=1590 val=91 auc=0.6035 brier=0.2414
+2026-12-16 22:44:14,873 INFO Fold 14 [2024-08-05 → 2024-08-11]: train=1681 val=93 auc=0.6018 brier=0.2453
+2026-12-16 22:44:15,718 INFO Fold 15 [2024-08-12 → 2024-08-18]: train=1774 val=92 auc=0.6231 brier=0.2378
+2026-12-16 22:44:16,679 INFO Fold 16 [2024-08-19 → 2024-08-25]: train=1866 val=95 auc=0.6507 brier=0.2361
+2026-12-16 22:44:17,814 INFO Fold 17 [2024-08-26 → 2024-09-01]: train=1961 val=98 auc=0.6494 brier=0.2404
+2026-12-16 22:44:18,737 INFO Fold 18 [2024-09-02 → 2024-09-08]: train=2059 val=93 auc=0.5177 brier=0.2508
+2026-12-16 22:44:19,809 INFO Fold 19 [2024-09-09 → 2024-09-15]: train=2152 val=92 auc=0.6174 brier=0.2368
+2026-12-16 22:44:20,768 INFO Fold 20 [2024-09-16 → 2024-09-22]: train=2244 val=97 auc=0.6321 brier=0.2389
+2026-12-16 22:44:21,692 INFO Fold 21 [2024-09-23 → 2024-09-29]: train=2341 val=86 auc=0.5565 brier=0.2532
+2026-12-16 22:44:21,744 INFO Fold 22 [2024-09-30 → 2024-10-07]: PROVISIONAL (19 val games < 40) — fit + scored, excluded from grading
+2026-12-16 22:44:22,629 INFO Fold 22 [2024-09-30 → 2024-10-07]: train=2427 val=19 auc=0.4318 brier=0.2600  [PROVISIONAL — excluded from grading]
+2026-12-16 22:44:22,680 INFO Fold 23 [2024-10-08 → 2024-10-14]: PROVISIONAL (13 val games < 40) — fit + scored, excluded from grading
+2026-12-16 22:44:24,059 INFO Fold 23 [2024-10-08 → 2024-10-14]: train=2446 val=13 auc=0.7750 brier=0.2252  [PROVISIONAL — excluded from grading]
+2026-12-16 22:44:24,111 INFO Fold 24 [2024-10-15 → 2024-10-25]: PROVISIONAL (9 val games < 40) — fit + scored, excluded from grading
+2026-12-16 22:44:25,045 INFO Fold 24 [2024-10-15 → 2024-10-25]: train=2459 val=9 auc=0.7000 brier=0.2405  [PROVISIONAL — excluded from grading]
+2026-12-16 22:44:25,095 INFO Fold 25 [2024-10-26 → 2025-03-27]: PROVISIONAL (20 val games < 40) — fit + scored, excluded from grading
+2026-12-16 22:44:25,983 INFO Fold 25 [2024-10-26 → 2025-03-27]: train=2468 val=20 auc=0.7000 brier=0.2380  [PROVISIONAL — excluded from grading]
+2026-12-16 22:44:26,976 INFO Fold 26 [2025-03-28 → 2025-04-03]: train=2488 val=84 auc=0.5697 brier=0.2425
+2026-12-16 22:44:28,084 INFO Fold 27 [2025-04-04 → 2025-04-10]: train=2572 val=90 auc=0.5199 brier=0.2464
+2026-12-16 22:44:29,536 INFO Fold 28 [2025-04-11 → 2025-04-17]: train=2662 val=94 auc=0.6940 brier=0.2283
+2026-12-16 22:44:30,735 INFO Fold 29 [2025-04-18 → 2025-04-24]: train=2756 val=91 auc=0.5857 brier=0.2345
+2026-12-16 22:44:31,790 INFO Fold 30 [2025-04-25 → 2025-05-01]: train=2847 val=94 auc=0.5791 brier=0.2447
+2026-12-16 22:44:33,524 INFO Fold 31 [2025-05-02 → 2025-05-08]: train=2941 val=93 auc=0.7271 brier=0.2246
+2026-12-16 22:44:34,711 INFO Fold 32 [2025-05-09 → 2025-05-15]: train=3034 val=92 auc=0.5872 brier=0.2472
+2026-12-16 22:44:36,011 INFO Fold 33 [2025-05-16 → 2025-05-22]: train=3126 val=93 auc=0.5393 brier=0.2498
+2026-12-16 22:44:37,511 INFO Fold 34 [2025-05-23 → 2025-05-29]: train=3219 val=92 auc=0.6437 brier=0.2312
+2026-12-16 22:44:38,977 INFO Fold 35 [2025-05-30 → 2025-06-05]: train=3311 val=94 auc=0.6322 brier=0.2404
+2026-12-16 22:44:40,307 INFO Fold 36 [2025-06-06 → 2025-06-12]: train=3405 val=92 auc=0.5576 brier=0.2438
+2026-12-16 22:44:41,795 INFO Fold 37 [2025-06-13 → 2025-06-19]: train=3497 val=95 auc=0.5593 brier=0.2451
+2026-12-16 22:44:43,018 INFO Fold 38 [2025-06-20 → 2025-06-26]: train=3592 val=93 auc=0.5764 brier=0.2467
+2026-12-16 22:44:44,169 INFO Fold 39 [2025-06-27 → 2025-07-03]: train=3685 val=93 auc=0.4725 brier=0.2539
+2026-12-16 22:44:45,436 INFO Fold 40 [2025-07-04 → 2025-07-10]: train=3778 val=94 auc=0.5403 brier=0.2471
+2026-12-16 22:44:46,688 INFO Fold 41 [2025-07-11 → 2025-07-21]: train=3872 val=106 auc=0.5461 brier=0.2488
+2026-12-16 22:44:47,891 INFO Fold 42 [2025-07-22 → 2025-07-28]: train=3978 val=95 auc=0.3982 brier=0.2669
+2026-12-16 22:44:49,247 INFO Fold 43 [2025-07-29 → 2025-08-04]: train=4073 val=91 auc=0.5377 brier=0.2436
+2026-12-16 22:44:50,689 INFO Fold 44 [2025-08-05 → 2025-08-11]: train=4164 val=91 auc=0.6309 brier=0.2390
+2026-12-16 22:44:51,935 INFO Fold 45 [2025-08-12 → 2025-08-18]: train=4255 val=94 auc=0.4380 brier=0.2635
+2026-12-16 22:44:53,403 INFO Fold 46 [2025-08-19 → 2025-08-25]: train=4349 val=96 auc=0.6550 brier=0.2341
+2026-12-16 22:44:55,166 INFO Fold 47 [2025-08-26 → 2025-09-01]: train=4445 val=96 auc=0.5900 brier=0.2470
+2026-12-16 22:44:56,534 INFO Fold 48 [2025-09-02 → 2025-09-08]: train=4541 val=91 auc=0.5329 brier=0.2479
+2026-12-16 22:44:58,629 INFO Fold 49 [2025-09-09 → 2025-09-15]: train=4632 val=93 auc=0.6550 brier=0.2294
+2026-12-16 22:45:00,500 INFO Fold 50 [2025-09-16 → 2025-09-22]: train=4725 val=90 auc=0.5840 brier=0.2487
+2026-12-16 22:45:02,324 INFO Fold 51 [2025-09-23 → 2025-09-30]: train=4815 val=91 auc=0.6147 brier=0.2351
+2026-12-16 22:45:02,386 INFO Fold 52 [2025-10-01 → 2025-10-08]: PROVISIONAL (21 val games < 40) — fit + scored, excluded from grading
+2026-12-16 22:45:03,714 INFO Fold 52 [2025-10-01 → 2025-10-08]: train=4906 val=21 auc=0.5000 brier=0.2394  [PROVISIONAL — excluded from grading]
+2026-12-16 22:45:03,775 INFO Fold 53 [2025-10-09 → 2025-10-15]: PROVISIONAL (9 val games < 40) — fit + scored, excluded from grading
+2026-12-16 22:45:05,038 INFO Fold 53 [2025-10-09 → 2025-10-15]: train=4927 val=9 auc=0.5500 brier=0.2581  [PROVISIONAL — excluded from grading]
+2026-12-16 22:45:05,102 INFO Fold 54 [2025-10-16 → 2025-10-27]: PROVISIONAL (9 val games < 40) — fit + scored, excluded from grading
+2026-12-16 22:45:06,478 INFO Fold 54 [2025-10-16 → 2025-10-27]: train=4936 val=9 auc=0.8571 brier=0.2097  [PROVISIONAL — excluded from grading]
+2026-12-16 22:45:06,540 INFO Fold 55 [2025-10-28 → 2026-03-27]: PROVISIONAL (24 val games < 40) — fit + scored, excluded from grading
+2026-12-16 22:45:07,973 INFO Fold 55 [2025-10-28 → 2026-03-27]: train=4945 val=24 auc=0.6853 brier=0.2418  [PROVISIONAL — excluded from grading]
+2026-12-16 22:45:09,470 INFO Fold 56 [2026-03-28 → 2026-04-03]: train=4969 val=88 auc=0.5596 brier=0.2405
+2026-12-16 22:45:10,804 INFO Fold 57 [2026-04-04 → 2026-04-10]: train=5057 val=95 auc=0.4432 brier=0.2577
+2026-12-16 22:45:12,404 INFO Fold 58 [2026-04-11 → 2026-04-17]: train=5152 val=95 auc=0.5364 brier=0.2453
+2026-12-16 22:45:13,915 INFO Fold 59 [2026-04-18 → 2026-04-24]: train=5247 val=93 auc=0.5946 brier=0.2484
+2026-12-16 22:45:15,375 INFO Fold 60 [2026-04-25 → 2026-05-01]: train=5340 val=92 auc=0.5404 brier=0.2490
+2026-12-16 22:45:17,214 INFO Fold 61 [2026-05-02 → 2026-05-08]: train=5432 val=95 auc=0.6764 brier=0.2352
+2026-12-16 22:45:18,837 INFO Fold 62 [2026-05-09 → 2026-05-15]: train=5527 val=91 auc=0.5682 brier=0.2410
+2026-12-16 22:45:20,499 INFO Fold 63 [2026-05-16 → 2026-05-22]: train=5618 val=95 auc=0.6170 brier=0.2477
+2026-12-16 22:45:22,092 INFO Fold 64 [2026-05-23 → 2026-05-29]: train=5713 val=93 auc=0.5495 brier=0.2498
+2026-12-16 22:45:23,634 INFO Fold 65 [2026-05-30 → 2026-06-05]: train=5806 val=93 auc=0.5404 brier=0.2488
+2026-12-16 22:45:25,143 INFO Fold 66 [2026-06-06 → 2026-06-12]: train=5899 val=89 auc=0.5593 brier=0.2437
+2026-12-16 22:45:26,880 INFO Fold 67 [2026-06-13 → 2026-06-19]: train=5988 val=90 auc=0.6033 brier=0.2386
+2026-12-16 22:45:28,522 INFO Fold 68 [2026-06-20 → 2026-06-26]: train=6078 val=94 auc=0.5343 brier=0.2525
+2026-12-16 22:45:30,550 INFO Fold 69 [2026-06-27 → 2026-07-03]: train=6172 val=94 auc=0.6496 brier=0.2389
+2026-12-16 22:45:32,497 INFO Fold 70 [2026-07-04 → 2026-07-10]: train=6266 val=96 auc=0.6370 brier=0.2427
+2026-12-16 22:45:34,193 INFO Fold 71 [2026-07-11 → 2026-07-20]: train=6362 val=92 auc=0.5657 brier=0.2427
+2026-12-16 22:45:35,943 INFO Fold 72 [2026-07-21 → 2026-07-27]: train=6454 val=91 auc=0.5686 brier=0.2483
+2026-12-16 22:45:37,987 INFO Fold 73 [2026-07-28 → 2026-08-03]: train=6545 val=94 auc=0.6486 brier=0.2378
+2026-12-16 22:45:39,781 INFO Fold 74 [2026-08-04 → 2026-08-10]: train=6639 val=96 auc=0.5460 brier=0.2423
+2026-12-16 22:45:41,588 INFO Fold 75 [2026-08-11 → 2026-08-17]: train=6735 val=94 auc=0.5340 brier=0.2499
+2026-12-16 22:45:43,493 INFO Fold 76 [2026-08-18 → 2026-08-24]: train=6829 val=94 auc=0.6420 brier=0.2320
+2026-12-16 22:45:45,944 INFO Fold 77 [2026-08-25 → 2026-08-31]: train=6923 val=95 auc=0.6422 brier=0.2376
+2026-12-16 22:45:48,119 INFO Fold 78 [2026-09-01 → 2026-09-07]: train=7018 val=96 auc=0.6100 brier=0.2426
+2026-12-16 22:45:50,172 INFO Fold 79 [2026-09-08 → 2026-09-14]: train=7114 val=90 auc=0.6002 brier=0.2404
+2026-12-16 22:45:52,562 INFO Fold 80 [2026-09-15 → 2026-09-21]: train=7204 val=87 auc=0.7078 brier=0.2282
+2026-12-16 22:45:54,706 INFO Fold 81 [2026-09-22 → 2026-09-29]: train=7291 val=91 auc=0.6517 brier=0.2410
+2026-12-16 22:45:54,777 INFO Fold 82 [2026-09-30 → 2026-10-07]: PROVISIONAL (19 val games < 40) — fit + scored, excluded from grading
+2026-12-16 22:45:56,518 INFO Fold 82 [2026-09-30 → 2026-10-07]: train=7382 val=19 auc=0.6222 brier=0.2455  [PROVISIONAL — excluded from grading]
+2026-12-16 22:45:56,585 INFO Fold 83 [2026-10-08 → 2026-10-15]: PROVISIONAL (9 val games < 40) — fit + scored, excluded from grading
+2026-12-16 22:45:58,272 INFO Fold 83 [2026-10-08 → 2026-10-15]: train=7401 val=9 auc=0.1000 brier=0.2683  [PROVISIONAL — excluded from grading]
+2026-12-16 22:45:58,341 INFO Fold 84 [2026-10-17 → 2026-10-27]: PROVISIONAL (7 val games < 40) — fit + scored, excluded from grading
+2026-12-16 22:46:00,352 INFO Fold 84 [2026-10-17 → 2026-10-27]: train=7410 val=7 auc=0.9167 brier=0.2162  [PROVISIONAL — excluded from grading]
+2026-12-16 22:46:00,421 INFO Fold 85 [2026-10-28 → 2026-10-28]: PROVISIONAL (1 val games < 40) — fit + scored, excluded from grading
+2026-12-16 22:46:02,088 INFO Fold 85 [2026-10-28 → 2026-10-28]: train=7417 val=1 auc=nan brier=0.2828  [PROVISIONAL — excluded from grading]
+2026-12-16 22:46:02,651 INFO Published blend: 7047 OOF rows use strictly-prior rolling weights; deployed weights {'elasticnet': '37.9%', 'lightgbm': '29.0%', 'xgboost': '33.1%'} replay THE serving blend in a separate retrospective diagnostic — NOT OOF, never headline metrics
+2026-12-16 22:46:02,709 INFO Retrospective final-weight replay (NOT OOF): {'auc': 0.5815, 'brier': 0.2435, 'logloss': 0.68, 'ece': 0.0069}
+2026-12-16 22:46:02,723 INFO Calibration (OOF, prequential): ECE 0.0054 → 0.0054, log-loss 0.6807 → 0.6807
+2026-12-16 22:46:02,723 INFO Calibration final-origin gate: {'n_prior': 6879, 'decision': 'identity', 'reason': 'gated_no_gain', 'raw_logloss': 0.6776584202259017, 'calibrated_logloss': 0.6775232391814241}
+2026-12-16 22:46:04,200 INFO Rolling blend weights (last fold earned): {'elasticnet': '37.9%', 'lightgbm': '29.0%', 'xgboost': '33.1%'}
+2026-12-16 22:46:04,201 INFO XGBoost shipped rounds: 86 probe measurement(s), causal transfer 71 floored at the static budget — refit ships 150
+2026-12-16 22:46:04,277 INFO Walk-forward season split: 7047 OOF rows = 6879 grading + 168 non-grading (160 provisional incl. 122 postseason, 8 postseason outside provisional folds); blocks OVERLAP — grading n=6879, postseason n=130, provisional n=160
+2026-12-16 22:46:04,284 INFO Walk-forward metrics (causal rolling blend): {'auc': 0.5789, 'brier': 0.2439, 'logloss': 0.6807, 'ece': 0.0054, 'brier_calibrated': 0.2439, 'logloss_calibrated': 0.6807, 'ece_calibrated': 0.0054, 'calibrator_gated_out': True}
+2026-12-16 22:46:07,250 INFO Ensemble persisted to /kaggle/working/sports_prediction_model/mlb-backend/data_delivery/models/ensemble_latest.joblib
+2026-12-16 22:46:07,255 INFO Version history: 20 versions recorded (v2027.03.25 latest)
+2026-12-16 22:46:07,255 INFO Step 4: Predicting games for 20270325
+2026-12-16 22:46:10,936 INFO slate exp2 team inputs: 30 team-date resolution(s) for 2027-03-25 (3-tier membership; carry only as fall-through)
+2026-12-16 22:46:13,705 WARNING SP slate staleness gate: 147 pitcher(s) enter 2027-03-25 off a >=10d availability-stint gap — announced starters among them have their carried SP lines withheld (pre-stint form)
+2026-12-16 22:46:16,845 WARNING Slate pitcher features unresolved for 20270325_ATL@LAD (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,845 WARNING Slate pitcher features unresolved for 20270325_ATL@LAD (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,846 WARNING Slate pitcher features unresolved for 20270325_CLE@CHC (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,846 WARNING Slate pitcher features unresolved for 20270325_CLE@CHC (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,847 WARNING Slate pitcher features unresolved for 20270325_COL@SF (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,847 WARNING Slate pitcher features unresolved for 20270325_COL@SF (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,847 WARNING Slate pitcher features unresolved for 20270325_CHW@DET (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,847 WARNING Slate pitcher features unresolved for 20270325_CHW@DET (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,848 WARNING Slate pitcher features unresolved for 20270325_TOR@NYY (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,848 WARNING Slate pitcher features unresolved for 20270325_TOR@NYY (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,848 WARNING Slate pitcher features unresolved for 20270325_LAA@MIL (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,849 WARNING Slate pitcher features unresolved for 20270325_LAA@MIL (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,849 WARNING Slate pitcher features unresolved for 20270325_PHI@WSH (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,849 WARNING Slate pitcher features unresolved for 20270325_PHI@WSH (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,850 WARNING Slate pitcher features unresolved for 20270325_ARI@SD (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,850 WARNING Slate pitcher features unresolved for 20270325_ARI@SD (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,850 WARNING Slate pitcher features unresolved for 20270325_BAL@TB (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,850 WARNING Slate pitcher features unresolved for 20270325_BAL@TB (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,851 WARNING Slate pitcher features unresolved for 20270325_MIN@KC (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,851 WARNING Slate pitcher features unresolved for 20270325_MIN@KC (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,851 WARNING Slate pitcher features unresolved for 20270325_NYM@MIA (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,851 WARNING Slate pitcher features unresolved for 20270325_NYM@MIA (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,852 WARNING Slate pitcher features unresolved for 20270325_STL@CIN (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,852 WARNING Slate pitcher features unresolved for 20270325_STL@CIN (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,852 WARNING Slate pitcher features unresolved for 20270325_TEX@HOU (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,852 WARNING Slate pitcher features unresolved for 20270325_TEX@HOU (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,853 WARNING Slate pitcher features unresolved for 20270325_ATH@PIT (TBD) — probable starter absent or unmappable at run time; home-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,853 WARNING Slate pitcher features unresolved for 20270325_ATH@PIT (TBD) — probable starter absent or unmappable at run time; away-side SP and exp2 features ship NaN for this game
+2026-12-16 22:46:16,862 INFO slate pl_* sources (home/away): {'carry/carry': 14}
+2026-12-16 22:46:16,863 INFO slate lineup ops sources (home/away): {'carry/carry': 14}
+2026-12-16 22:46:16,864 INFO slate exp2 team-input sources (home/away): {'carry/pool-t3': 14}
+2026-12-16 22:46:16,864 WARNING Slate pitcher resolution: 28 of 28 starter slots unresolved — those sides price without SP/exp2 features (20270325_ATL@LAD:home, 20270325_ATL@LAD:away, 20270325_CLE@CHC:home, 20270325_CLE@CHC:away, 20270325_COL@SF:home, 20270325_COL@SF:away, 20270325_CHW@DET:home, 20270325_CHW@DET:away, 20270325_TOR@NYY:home, 20270325_TOR@NYY:away, 20270325_LAA@MIL:home, 20270325_LAA@MIL:away, 20270325_PHI@WSH:home, 20270325_PHI@WSH:away, 20270325_ARI@SD:home, 20270325_ARI@SD:away, 20270325_BAL@TB:home, 20270325_BAL@TB:away, 20270325_MIN@KC:home, 20270325_MIN@KC:away, 20270325_NYM@MIA:home, 20270325_NYM@MIA:away, 20270325_STL@CIN:home, 20270325_STL@CIN:away, 20270325_TEX@HOU:home, 20270325_TEX@HOU:away, 20270325_ATH@PIT:home, 20270325_ATH@PIT:away)
+2026-12-16 22:46:16,865 INFO Upcoming slate built: 14 games for 2027-03-25
+2026-12-16 22:46:16,899 INFO No completed games in the pitch frame on 20270325 -- built 14-game upcoming slate (pre-game PIT features; official-results overlay follows)
+2026-12-16 22:46:18,304 INFO Weather fetched: 0/14 games from batched observations
+2026-12-16 22:46:18,305 WARNING Weather fetched only 0/14 games (0%) — observations unavailable for many games; wind/air-density features stay NULL
+2026-12-16 22:46:18,306 INFO Computing diff features for 14 games...
+2026-12-16 22:46:18,337 INFO Diff features complete: 17 columns added
+2026-12-16 22:46:18,350 INFO add_form_delta_features: computed 38 delta column(s) missing from the frame
+2026-12-16 22:46:18,376 INFO add_exp2_features: 8 candidates + 16 twins computed, coverage {'exp2_centered_k_diff': 0.0, 'exp2_cat_k_fastball_diff': 0.0, 'exp2_cat_k_breaking_diff': 0.0, 'exp2_cat_k_offspeed_diff': 0.0, 'exp2_cat_xwoba_fastball_diff': 0.0, 'exp2_cat_xwoba_breaking_diff': 0.0, 'exp2_cat_xwoba_offspeed_diff': 0.0, 'exp2_cat_platoon_k_fastball_diff': 0.0, 'exp2_centered_k_home': 0.0, 'exp2_centered_k_away': 0.0, 'exp2_cat_k_fastball_home': 0.0, 'exp2_cat_k_fastball_away': 0.0, 'exp2_cat_k_breaking_home': 0.0, 'exp2_cat_k_breaking_away': 0.0, 'exp2_cat_k_offspeed_home': 0.0, 'exp2_cat_k_offspeed_away': 0.0, 'exp2_cat_xwoba_fastball_home': 0.0, 'exp2_cat_xwoba_fastball_away': 0.0, 'exp2_cat_xwoba_breaking_home': 0.0, 'exp2_cat_xwoba_breaking_away': 0.0, 'exp2_cat_xwoba_offspeed_home': 0.0, 'exp2_cat_xwoba_offspeed_away': 0.0, 'exp2_cat_platoon_k_fastball_home': 0.0, 'exp2_cat_platoon_k_fastball_away': 0.0}
+2026-12-16 22:46:18,384 INFO Weather features applied to 0/14 games
 run ratings: 87 causal fits, 30 teams, coverage off_rating_diff 96.6%, off_rating_home 96.6%, off_rating_away 96.6%, def_rating_diff 96.6%, def_rating_home 96.6%, def_rating_away 96.6%, net_rating_diff 96.6%
-2026-11-21 21:32:30,276 INFO Carried forward 30 slate details from earlier artifact
-2026-11-21 21:32:31,460 INFO Today's board post-results: 0 post/Final + 15 pre/Scheduled (15 rows) -- reconciles with todays_games CSV
-2026-11-21 21:32:31,491 INFO Probability freeze: 15/15 slate games carry first-published pre-game prices
-2026-11-21 21:32:31,491 INFO Step 5: Writing artifacts
-2026-11-21 21:32:36,561 INFO Prediction history written: 7047 games -> predictions_history_20270325.csv
-2026-11-21 21:32:36,896 INFO Rolling Brier: 511 points (2024-04-25 → 2026-09-27), 6888 of 7047 games in-series (159 excluded on 85 sparse days, <5 games/day), all-game mean 0.2441
-2026-11-21 21:32:36,897 WARNING Rolling Brier: series is STALE — last point 2026-09-27 is 31 day(s) behind the newest decided game 2026-10-28; 40 later game(s) on 23 day(s) stay under the 5-game floor and enter NO series point, so the trailing monitor does not describe the current window
-2026-11-21 21:32:36,904 INFO Feature metadata: 115 features written -> features_metadata_20270325.json
-2026-11-21 21:32:37,830 INFO Run engine: active moneyline feature view (115 features)
-2026-11-21 21:33:16,861 INFO score-ensemble OOF fold 10/86
-2026-11-21 21:33:48,332 INFO score-ensemble OOF fold 20/86
-2026-11-21 21:34:25,244 INFO score-ensemble OOF fold 30/86
-2026-11-21 21:35:02,621 INFO score-ensemble OOF fold 40/86
-2026-11-21 21:35:41,089 INFO score-ensemble OOF fold 50/86
-2026-11-21 21:36:22,758 INFO score-ensemble OOF fold 60/86
-2026-11-21 21:37:06,592 INFO score-ensemble OOF fold 70/86
-2026-11-21 21:37:52,380 INFO score-ensemble OOF fold 80/86
-2026-11-21 21:38:21,226 INFO score-ensemble serving weights (OOF-earned): {'elasticnet': 0.3249, 'lightgbm': 0.2782, 'xgboost': 0.3969}
-2026-11-21 21:38:21,275 INFO causal_distribution_frame: 7047 rows over 86 origins (n_draws=50000)
-2026-11-21 21:38:21,764 INFO causal_distribution_frame: origin 0/86 (0.5s)
-2026-11-21 21:38:47,465 INFO causal_distribution_frame: origin 25/86 (26.2s)
-2026-11-21 21:39:36,228 INFO causal_distribution_frame: origin 50/86 (75.0s)
-2026-11-21 21:40:42,058 INFO causal_distribution_frame: origin 75/86 (140.8s)
-2026-11-21 21:41:59,076 INFO Run engine OOF: 7047 rows -> run_engine_oof_20270325.csv
-2026-11-21 21:42:01,157 INFO Run engine markets: 7062 rows -> run_engine_markets_20270325.csv (+ meta json)
-2026-11-21 21:42:01,261 INFO Totals history store: 7349 rows (0 added this run, seeded=False) -> run_engine_totals_history.csv
-2026-11-21 21:42:04,507 INFO Run-engine monitor: 3 winner cards, rolling 45 days -> run_engine_monitor_20270325.json
-2026-11-21 21:42:04,507 INFO Step 6: Explainability
-2026-11-21 21:42:08,506 INFO SHAP stack in tested range (shap (0, 50), xgboost (3, 2))
-2026-11-21 21:42:08,994 INFO SHAP additivity [xgboost via native_pred_contribs]: worst |Σφ + base − log-odds| = 1.70e-07 over 3 games
-2026-11-21 21:42:08,994 INFO SHAP additivity [lightgbm via shap_TreeExplainer]: worst |Σφ + base − log-odds| = 6.66e-16 over 3 games
-2026-11-21 21:42:08,994 INFO SHAP attributions written for 15 games
-2026-11-21 21:42:08,998 INFO Drift decided frame: 7418 games, hash=a19c737041fb
-2026-11-21 21:42:10,067 INFO Drift post-margin frame: 7418 games, hash=d16d1c58e395
-2026-11-21 21:42:10,079 INFO Drift anchor re-based to 2026-10-29 (target 2027-03-25 is beyond the newest decided game 2026-10-28)
-2026-11-21 21:42:10,088 INFO Drift current window widened: 7d → 28d (sparse tail) — 32 rows meets the judge floor 30; the floor is unchanged
-2026-11-21 21:42:10,532 INFO Feature drift [moneyline]: 115 features, 115 evaluated, 0 INSUFFICIENT, 0 warnings, 12 alerts, 10 seasonal (statuses on noise-adjusted PSI; mean noise floor 0.159)
-2026-11-21 21:42:10,663 INFO Feature coverage [moneyline]: 230 feature-window pairs — 228 OK, 2 STRUCTURAL by declared policy, 0 alarms
-2026-11-21 21:42:10,664 INFO Feature coverage [moneyline]: STRUCTURAL (declared missing-value policy, not starvation): wind_advantage_flyball_factor/current=66%, air_density_velocity_boost/current=66% — declared missing-value policy on all 11 unmeasured row(s): 11 closed-roof policy zero(s) (indoor-neutral fill, never an observation) + 0 open-air NULL(s) gated by a missing sp_fbvelo_diff (SP staleness gate); every open-air row with a valid input is observed; declared missing-value policy on all 11 unmeasured row(s): 11 closed-roof policy zero(s) (indoor-neutral fill, never an observation) + 0 open-air NULL(s) gated by a missing sp_xfip_diff (SP staleness gate); every open-air row with a valid input is observed
-2026-11-21 21:42:10,664 INFO Run-engine monitoring view: 115 active moneyline features
-2026-11-21 21:42:10,920 INFO Feature drift [run-engine]: 115 features, 115 evaluated, 0 INSUFFICIENT, 0 warnings, 12 alerts, 10 seasonal (statuses on noise-adjusted PSI; mean noise floor 0.159)
-2026-11-21 21:42:11,062 INFO Feature coverage [run-engine]: 230 feature-window pairs — 228 OK, 2 STRUCTURAL by declared policy, 0 alarms
-2026-11-21 21:42:11,063 INFO Feature coverage [run-engine]: STRUCTURAL (declared missing-value policy, not starvation): wind_advantage_flyball_factor/current=66%, air_density_velocity_boost/current=66% — declared missing-value policy on all 11 unmeasured row(s): 11 closed-roof policy zero(s) (indoor-neutral fill, never an observation) + 0 open-air NULL(s) gated by a missing sp_fbvelo_diff (SP staleness gate); every open-air row with a valid input is observed; declared missing-value policy on all 11 unmeasured row(s): 11 closed-roof policy zero(s) (indoor-neutral fill, never an observation) + 0 open-air NULL(s) gated by a missing sp_xfip_diff (SP staleness gate); every open-air row with a valid input is observed
-2026-11-21 21:42:12,926 INFO Step 7: Skipping GitHub sync (Phase 5 owns the artifact push)
-2026-11-21 21:42:12,926 INFO === Pipeline complete: ok ===
+2026-12-16 22:46:31,825 INFO Carried forward 28 slate details from earlier artifact
+2026-12-16 22:46:33,057 INFO Today's board post-results: 0 post/Final + 14 pre/Scheduled (14 rows) -- reconciles with todays_games CSV
+2026-12-16 22:46:33,092 INFO Probability freeze: 14/14 slate games carry first-published pre-game prices
+2026-12-16 22:46:33,092 INFO Step 5: Writing artifacts
+2026-12-16 22:46:39,301 INFO Prediction history written: 7047 games -> predictions_history_20270325.csv
+2026-12-16 22:46:39,714 INFO Rolling Brier: 511 points (2024-04-25 → 2026-09-27), 6888 of 7047 games in-series (159 excluded on 85 sparse days, <5 games/day), all-game mean 0.2438
+2026-12-16 22:46:39,714 WARNING Rolling Brier: series is STALE — last point 2026-09-27 is 31 day(s) behind the newest decided game 2026-10-28; 40 later game(s) on 23 day(s) stay under the 5-game floor and enter NO series point, so the trailing monitor does not describe the current window
+2026-12-16 22:46:39,723 INFO Feature metadata: 115 features written -> features_metadata_20270325.json
+2026-12-16 22:46:40,776 INFO Run engine: active moneyline feature view (115 features)
+2026-12-16 22:47:06,918 INFO score-ensemble OOF fold 10/86
+2026-12-16 22:47:38,812 INFO score-ensemble OOF fold 20/86
+2026-12-16 22:48:12,567 INFO score-ensemble OOF fold 30/86
+2026-12-16 22:48:48,683 INFO score-ensemble OOF fold 40/86
+2026-12-16 22:49:34,094 INFO score-ensemble OOF fold 50/86
+2026-12-16 22:50:20,091 INFO score-ensemble OOF fold 60/86
+2026-12-16 22:51:03,656 INFO score-ensemble OOF fold 70/86
+2026-12-16 22:51:49,439 INFO score-ensemble OOF fold 80/86
+2026-12-16 22:52:17,519 INFO score-ensemble serving weights (OOF-earned): {'elasticnet': 0.3556, 'lightgbm': 0.179, 'xgboost': 0.4654}
+2026-12-16 22:52:17,587 INFO causal_distribution_frame: 7047 rows over 86 origins (n_draws=50000)
+2026-12-16 22:52:18,214 INFO causal_distribution_frame: origin 0/86 (0.6s)
+2026-12-16 22:52:46,080 INFO causal_distribution_frame: origin 25/86 (28.5s)
+2026-12-16 22:53:38,079 INFO causal_distribution_frame: origin 50/86 (80.5s)
+2026-12-16 22:54:49,736 INFO causal_distribution_frame: origin 75/86 (152.1s)
+2026-12-16 22:56:24,101 INFO Run engine OOF: 7047 rows -> run_engine_oof_20270325.csv
+2026-12-16 22:56:26,544 INFO Run engine markets: 7061 rows -> run_engine_markets_20270325.csv (+ meta json)
+2026-12-16 22:56:26,664 INFO Totals history store: 7349 rows (0 added this run, seeded=False) -> run_engine_totals_history.csv
+2026-12-16 22:56:30,727 INFO Run-engine monitor: 3 winner cards, rolling 45 days -> run_engine_monitor_20270325.json
+2026-12-16 22:56:30,727 INFO Step 6: Explainability
+2026-12-16 22:56:34,505 INFO SHAP stack in tested range (shap (0, 50), xgboost (3, 2))
+2026-12-16 22:56:35,058 INFO SHAP additivity [xgboost via native_pred_contribs]: worst |Σφ + base − log-odds| = 2.31e-07 over 3 games
+2026-12-16 22:56:35,058 INFO SHAP additivity [lightgbm via shap_TreeExplainer]: worst |Σφ + base − log-odds| = 7.22e-16 over 3 games
+2026-12-16 22:56:35,058 INFO SHAP attributions written for 14 games
+2026-12-16 22:56:35,061 INFO Drift decided frame: 7418 games, hash=a19c737041fb
+2026-12-16 22:56:36,335 INFO Drift post-margin frame: 7418 games, hash=d16d1c58e395
+2026-12-16 22:56:36,346 INFO Drift anchor re-based to 2026-10-29 (target 2027-03-25 is beyond the newest decided game 2026-10-28)
+2026-12-16 22:56:36,355 INFO Drift current window widened: 7d → 28d (sparse tail) — 32 rows meets the judge floor 30; the floor is unchanged
+2026-12-16 22:56:36,676 INFO Feature drift [moneyline]: 115 features, 115 evaluated, 0 INSUFFICIENT, 0 warnings, 12 alerts, 9 seasonal (statuses on noise-adjusted PSI; mean noise floor 0.159)
+2026-12-16 22:56:36,845 INFO Feature coverage [moneyline]: 230 feature-window pairs — 226 OK, 4 STRUCTURAL by declared policy, 0 alarms
+2026-12-16 22:56:36,846 INFO Feature coverage [moneyline]: STRUCTURAL (declared missing-value policy, not starvation): wind_advantage_flyball_factor/current=62%, air_density_velocity_boost/current=62%, wind_advantage_flyball_factor/baseline=75%, air_density_velocity_boost/baseline=75% — declared missing-value policy on all 12 unmeasured row(s): 11 closed-roof policy zero(s) (indoor-neutral fill, never an observation) + 1 open-air NULL(s) gated by a missing sp_fbvelo_diff (SP staleness gate); every open-air row with a valid input is observed; declared missing-value policy on all 12 unmeasured row(s): 11 closed-roof policy zero(s) (indoor-neutral fill, never an observation) + 1 open-air NULL(s) gated by a missing sp_xfip_diff (SP staleness gate); every open-air row with a valid input is observed; declared missing-value policy on all 63 unmeasured row(s): 47 closed-roof policy zero(s) (indoor-neutral fill, never an observation) + 16 open-air NULL(s) gated by a missing sp_fbvelo_diff (SP staleness gate); every open-air row with a valid input is observed; declared missing-value policy on all 63 unmeasured row(s): 47 closed-roof policy zero(s) (indoor-neutral fill, never an observation) + 16 open-air NULL(s) gated by a missing sp_xfip_diff (SP staleness gate); every open-air row with a valid input is observed
+2026-12-16 22:56:36,846 INFO Run-engine monitoring view: 115 active moneyline features
+2026-12-16 22:56:37,150 INFO Feature drift [run-engine]: 115 features, 115 evaluated, 0 INSUFFICIENT, 0 warnings, 12 alerts, 9 seasonal (statuses on noise-adjusted PSI; mean noise floor 0.159)
+2026-12-16 22:56:37,336 INFO Feature coverage [run-engine]: 230 feature-window pairs — 226 OK, 4 STRUCTURAL by declared policy, 0 alarms
+2026-12-16 22:56:37,338 INFO Feature coverage [run-engine]: STRUCTURAL (declared missing-value policy, not starvation): wind_advantage_flyball_factor/current=62%, air_density_velocity_boost/current=62%, wind_advantage_flyball_factor/baseline=75%, air_density_velocity_boost/baseline=75% — declared missing-value policy on all 12 unmeasured row(s): 11 closed-roof policy zero(s) (indoor-neutral fill, never an observation) + 1 open-air NULL(s) gated by a missing sp_fbvelo_diff (SP staleness gate); every open-air row with a valid input is observed; declared missing-value policy on all 12 unmeasured row(s): 11 closed-roof policy zero(s) (indoor-neutral fill, never an observation) + 1 open-air NULL(s) gated by a missing sp_xfip_diff (SP staleness gate); every open-air row with a valid input is observed; declared missing-value policy on all 63 unmeasured row(s): 47 closed-roof policy zero(s) (indoor-neutral fill, never an observation) + 16 open-air NULL(s) gated by a missing sp_fbvelo_diff (SP staleness gate); every open-air row with a valid input is observed; declared missing-value policy on all 63 unmeasured row(s): 47 closed-roof policy zero(s) (indoor-neutral fill, never an observation) + 16 open-air NULL(s) gated by a missing sp_xfip_diff (SP staleness gate); every open-air row with a valid input is observed
+2026-12-16 22:56:39,343 INFO Step 7: Skipping GitHub sync (Phase 5 owns the artifact push)
+2026-12-16 22:56:39,343 INFO === Pipeline complete: ok ===
   📊 Status: ok
   📈 Metrics: {
-  "auc": 0.5766,
-  "brier": 0.2442,
-  "logloss": 0.6813,
-  "ece": 0.0103,
-  "brier_calibrated": 0.2442,
-  "logloss_calibrated": 0.6813,
-  "ece_calibrated": 0.0103,
+  "auc": 0.5789,
+  "brier": 0.2439,
+  "logloss": 0.6807,
+  "ece": 0.0054,
+  "brier_calibrated": 0.2439,
+  "logloss_calibrated": 0.6807,
+  "ece_calibrated": 0.0054,
   "calibrator_gated_out": true
 }
   📁 Artifacts: 15 files
@@ -485,74 +493,3 @@ run ratings: 87 causal fits, 30 teams, coverage off_rating_diff 96.6%, off_ratin
   PHASE 5 — GitHub Sync — push new artifacts
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-  📋 Staging 43 files:
-    mlb-backend/data_delivery/game_level_features.csv
-    mlb-backend/data_delivery/calibration_20270325.json
-    mlb-backend/data_delivery/exp2_slate_20270325.parquet
-    mlb-backend/data_delivery/feature_coverage_20270325.csv
-    mlb-backend/data_delivery/feature_drift_20270325.csv
-    mlb-backend/data_delivery/features_metadata_20270325.json
-    mlb-backend/data_delivery/lineups.parquet
-    mlb-backend/data_delivery/mlb_pipeline_run_log.txt
-    mlb-backend/data_delivery/model_history.json
-    mlb-backend/data_delivery/model_monitor_20270325.json
-    mlb-backend/data_delivery/model_version_history.json
-    mlb-backend/data_delivery/models/ensemble_latest.joblib
-    mlb-backend/data_delivery/pbp_defense_20270325.meta.json
-    mlb-backend/data_delivery/pbp_defense_20270325.parquet
-    mlb-backend/data_delivery/power_rankings_20270325.csv
-    mlb-backend/data_delivery/predictions_history_20270325.csv
-    mlb-backend/data_delivery/rolling_brier_20270325.json
-    mlb-backend/data_delivery/run_engine_feature_coverage_20270325.csv
-    mlb-backend/data_delivery/run_engine_feature_drift_20270325.csv
-    mlb-backend/data_delivery/run_engine_markets_20270325.csv
-    mlb-backend/data_delivery/run_engine_markets_20270325.meta.json
-    mlb-backend/data_delivery/run_engine_monitor_20270325.json
-    mlb-backend/data_delivery/run_engine_oof_20270325.csv
-    mlb-backend/data_delivery/run_engine_totals_history.csv
-    mlb-backend/data_delivery/run_engine_totals_history.meta.json
-    mlb-backend/data_delivery/shap_game_20270325_ARI@SD.csv
-    mlb-backend/data_delivery/shap_game_20270325_ATH@PIT.csv
-    mlb-backend/data_delivery/shap_game_20270325_ATL@LAD.csv
-    mlb-backend/data_delivery/shap_game_20270325_BAL@TB.csv
-    mlb-backend/data_delivery/shap_game_20270325_BOS@SEA.csv
-    mlb-backend/data_delivery/shap_game_20270325_CHW@DET.csv
-    mlb-backend/data_delivery/shap_game_20270325_CLE@CHC.csv
-    mlb-backend/data_delivery/shap_game_20270325_COL@SF.csv
-    mlb-backend/data_delivery/shap_game_20270325_LAA@MIL.csv
-    mlb-backend/data_delivery/shap_game_20270325_MIN@KC.csv
-    mlb-backend/data_delivery/shap_game_20270325_NYM@MIA.csv
-    mlb-backend/data_delivery/shap_game_20270325_PHI@WSH.csv
-    mlb-backend/data_delivery/shap_game_20270325_STL@CIN.csv
-    mlb-backend/data_delivery/shap_game_20270325_TEX@HOU.csv
-    mlb-backend/data_delivery/shap_game_20270325_TOR@NYY.csv
-    mlb-backend/data_delivery/todays_games_20270325.csv
-    mlb-backend/data_delivery/umpire_map.csv
-    mlb-backend/data_delivery/umpire_stats.csv
-  ✅ Pushed and remotely verified 43 files — confirmed on sports_prediction_model@main
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  PHASE 6 — Stale artifact cleanup (final step)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-  synced clone to remote tip bba39a50b3 (main)
-  🛡️  Kept 68 protected file(s) (never deleted)
-  📅 Kept 33 artifact(s) within the retention window (anchor 20261028 -10d)
-  ✅ No stale files — data_delivery holds exactly this run's artifacts
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  DONE ✅ — 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-  Games: 7418  |  Pitches: 2,179,883  |  Columns: 292 game + 88 pbp
-  Output: /content/mlb_clean_data
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  run delivery
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-  status ok
-  artifacts — 43 file(s) committed to main at bba39a50b3, remotely verified
-  run log — this file, re-delivered after the sync so the run's final state ships with it
-  📝 Final run-log delivery — pushing the complete log (Phase 5 staged a snapshot before Phase 5/6 finished)
-  synced clone to remote tip bba39a50b3 (main)
