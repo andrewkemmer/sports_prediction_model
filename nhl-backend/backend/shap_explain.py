@@ -116,7 +116,10 @@ def compute_nhl_shap_per_game(bundle: dict, games: pd.DataFrame,
             logger.warning("TreeExplainer init failed for %s: %s", name, exc)
     if not explainers:
         return 0
-    feature_cols = list(ml_mod.member_matrix("xgboost", games).columns)
+    # Scenario E (2026-12-16): XGBoost and LightGBM use different views, so
+    # each member keeps its own ordered column list for attribution.
+    member_cols = {name: list(ml_mod.member_matrix(name, games).columns)
+                   for name in explainers}
 
     for idx, row in games.iterrows():
         if time.monotonic() > _deadline:
@@ -153,13 +156,15 @@ def compute_nhl_shap_per_game(bundle: dict, games: pd.DataFrame,
                     else:
                         sv = arr
                 sv = np.ravel(sv)
-                if sv.size == 0 or sv.size != len(feature_cols):
+                cols = member_cols[name]
+                if sv.size == 0 or sv.size != len(cols):
                     logger.warning(
                         "SHAP size mismatch for %s/%s: %d values, expected %d "
                         "— excluding member from attributions.",
-                        row.get("game_id"), name, sv.size, len(feature_cols))
+                        row.get("game_id"), name, sv.size, len(cols))
                     continue
-                per_member.append((name, sv))
+                per_member.append((name, {c: float(v)
+                                          for c, v in zip(cols, sv)}))
             except Exception as exc:  # noqa: BLE001
                 logger.warning("SHAP failed for %s/%s: %s",
                                row.get("game_id"), name, exc)
@@ -170,26 +175,34 @@ def compute_nhl_shap_per_game(bundle: dict, games: pd.DataFrame,
         # Weighted blend in log-odds space: the tree members' attributions
         # are summed per member (log-odds additive), then combined with the
         # SAME adaptive weights the ensemble blend uses (renormalized over
-        # the members that produced values).
+        # the members that produced values). Members have different feature
+        # sets (XGBoost raw-side vs LightGBM full tree), so the blend runs
+        # over the column union with absent columns contributing zero
+        # (NBA parity).
         w = np.array([float(weights.get(n, 0.0)) for n, _ in per_member])
         if w.sum() <= 0:
             continue
         w = w / w.sum()
-        avg = sum(wi * sv for wi, (_, sv) in zip(w, per_member))
+        cols: list[str] = []
+        for _, contrib in per_member:
+            for col in contrib:
+                if col not in cols:
+                    cols.append(col)
+        avg = {col: sum(w_i * contrib.get(col, 0.0)
+                        for w_i, (_, contrib) in zip(w, per_member))
+               for col in cols}
 
         # Favored-team perspective (P(home win) model output).
         p_home = row.get("home_win_prob_model")
         perspective = str(row.get("home_team", "") or "HOME")
         try:
             if pd.notna(p_home) and float(p_home) < 0.5:
-                avg = -avg
+                avg = {col: -val for col, val in avg.items()}
                 perspective = str(row.get("away_team", "") or "AWAY")
         except (TypeError, ValueError):
             pass
 
-        shap_values = {c: round(float(avg[i]), 6)
-                       for i, c in enumerate(feature_cols)
-                       if i < len(avg)}
+        shap_values = {c: round(float(avg[c]), 6) for c in cols}
         rows = [{"feature": feat,
                  "shap_value": val,
                  "signed_effect": "positive" if val > 0 else "negative",

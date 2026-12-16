@@ -169,7 +169,12 @@ MIN_VAL_FOLD_GAMES = 40
 # LightGBM) read the raw-side view (see MONEYLINE_TREE_SIDES_ONLY) and both
 # carry their re-tuned blocks. A stale v1.6 bundle was fit on the diff view
 # and must not serve it.
-FEATURE_SET_VERSION = "nhl-prod-v1.7-sides-tree-b"
+# v1.8 (2026-12-16): scenario E — LightGBM reads the FULL tree view (diff +
+# raw-side + team IDs, see MONEYLINE_LGB_FULL_TREE) with the same shipped
+# params. XGBoost keeps the raw-side view and Elastic Net keeps diff-only.
+# A stale v1.7 bundle was fit on the raw-side LightGBM view and must not
+# serve it.
+FEATURE_SET_VERSION = "nhl-prod-v1.8-lgb-full-tree-e"
 
 # ---------------------------------------------------------------------------
 # Moneyline calibration (MLB structural parity; favored-team space ONLY)
@@ -390,9 +395,9 @@ RAW_PER_SIDE_COLS = frozenset({
      for base_spec in spec.values()
      for m, ws in base_spec.items() for w in ws for s in ("home", "away")})
 
-# SCENARIO B (adopted 2026-12-14, owner directive): the moneyline TREE
-# members read raw per-side levels only. Every `*_diff` whose `_home` and
-# `_away` halves are both in the active contract is dropped from the tree
+# SCENARIO B (adopted 2026-12-14, owner directive): the XGBoost moneyline
+# member reads raw per-side levels only. Every `*_diff` whose `_home` and
+# `_away` halves are both in the active contract is dropped from that tree
 # view, so the split learns the contrast instead of receiving it. Diffs with
 # no side twin stay (only off_rating_diff / def_rating_diff /
 # net_rating_diff here — the adopted G3S240 block ships no side levels).
@@ -404,6 +409,16 @@ RAW_PER_SIDE_COLS = frozenset({
 #   The interval spans zero; adopted as an owner-directed no-regression
 #   change, not a gate win.
 MONEYLINE_TREE_SIDES_ONLY = True
+
+# SCENARIO E (adopted 2026-12-16, owner directive): the LightGBM moneyline
+# member reads the FULL tree view (diff + raw per-side + team IDs) with the
+# same shipped params. XGBoost stays on the raw-side view above; Elastic Net
+# stays diff-only. Shared baseline A/B/C/D/E, same frame and folds, n=4206
+# graded games: E 0.66728 logloss / 0.61946 AUC vs A 0.66747 / 0.61846
+# (logloss +1.88 bps, paired t -0.59; AUC +9.93 bps, DeLong z +1.01;
+# LightGBM blend weight 0.2658). Run-line/totals models keep their full tree
+# view via sides_only=False.
+MONEYLINE_LGB_FULL_TREE = True
 
 # The full candidate list (RFE trial space), defined ONCE.
 RFE_CANDIDATE_COLS: list[str] = list(dict.fromkeys(

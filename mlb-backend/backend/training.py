@@ -528,21 +528,28 @@ def active_moneyline_feature_cols() -> list[str]:
         else list(MONEYLINE_FEATURE_COLS)
 
 
-def _tree_feature_cols() -> list[str]:
-    """Numeric columns the TREE members consume (scenario B, 2026-12-14).
+def _tree_feature_cols(member: str = "xgboost") -> list[str]:
+    """Numeric columns a TREE member consumes (scenarios B and E).
 
-    Sides-only: every ``*_diff`` whose ``_home`` and ``_away`` halves are
-    both in the ACTIVE contract is dropped, so the tree members read the raw
-    per-side levels instead of the pre-computed differences. Diffs with no
-    side twin survive (net_rating_diff, sp_fbvelo_diff, travel_fatigue_diff,
+    Scenario B (2026-12-14): XGBoost is sides-only: every ``*_diff`` whose
+    ``_home`` and ``_away`` halves are both in the ACTIVE contract is
+    dropped, so XGBoost reads the raw per-side levels instead of the
+    pre-computed differences. Diffs with no side twin survive
+    (net_rating_diff, sp_fbvelo_diff, travel_fatigue_diff,
     closer_availability_diff).
+
+    Scenario E (2026-12-16): LightGBM consumes the FULL active numeric
+    list (diff + raw per-side) when config.MONEYLINE_LGB_FULL_TREE is True.
 
     This is a TREE-ONLY route. The elastic-net member's slice is POSITIONAL
     into the full active width (_logistic_feature_indices) and never passes
-    through this filter, so the linear view is unchanged. The flag lives in
-    config.MONEYLINE_TREE_SIDES_ONLY.
+    through this filter, so the linear view is unchanged. The flags live in
+    config.MONEYLINE_TREE_SIDES_ONLY and config.MONEYLINE_LGB_FULL_TREE.
     """
     cols = active_moneyline_feature_cols()
+    if member == "lightgbm" and getattr(config_mod,
+                                        "MONEYLINE_LGB_FULL_TREE", False):
+        return list(cols)
     if not config_mod.MONEYLINE_TREE_SIDES_ONLY:
         return list(cols)
     active = set(cols)
@@ -552,9 +559,9 @@ def _tree_feature_cols() -> list[str]:
                     and f"{c[:-5]}_away" in active)]
 
 
-def _tree_column_indices() -> list[int]:
-    """Positions of ``_tree_feature_cols()`` inside the active-width matrix."""
-    keep = set(_tree_feature_cols())
+def _tree_column_indices(member: str = "xgboost") -> list[int]:
+    """Positions of ``_tree_feature_cols(member)`` in the active-width matrix."""
+    keep = set(_tree_feature_cols(member))
     return [i for i, c in enumerate(active_moneyline_feature_cols())
             if c in keep]
 
@@ -1516,12 +1523,13 @@ def feature_importance_weights(ml_models: dict[str, Any]) -> dict[str, float] | 
                 continue
         except Exception:
             continue
-        # Scenario B tree route (2026-12-14): the tree members are fit on
-        # the sides-only numeric block + the categorical pair, so their
-        # importance vector is NARROWER than the active width. Scatter it
-        # back onto the active columns so the blend-weighted ranking still
-        # covers every served feature (dropped diffs simply receive 0).
-        _tree_idx = _tree_column_indices()
+        # Scenario B/E tree route: XGBoost is fit on the sides-only numeric
+        # block + the categorical pair, so its importance vector is NARROWER
+        # than the active width; scatter it back onto the active columns so
+        # the blend-weighted ranking still covers every served feature
+        # (dropped diffs simply receive 0). LightGBM's full-tree vector is
+        # active width + categoricals, handled by the trim below.
+        _tree_idx = _tree_column_indices("xgboost")
         if len(_tree_idx) != nfc and len(imp) == len(_tree_idx) + len(TREE_CATEGORICAL_COLS):
             _full_imp = np.zeros(nfc)
             _full_imp[_tree_idx] = imp[:len(_tree_idx)]
@@ -1617,14 +1625,16 @@ def ensemble_predict(
                 # Clamp to the fit-time vocabulary so predict-time newcomers
                 # (callup starters etc.) route to UNK instead of crashing
                 # XGBoost's "category not in the training set" check.
-                _tree_idx = _tree_column_indices()
+                _tree_idx = _tree_column_indices("xgboost")
                 Xuse = _tree_dataframe(X[:, _tree_idx], X_cat,
-                                       _tree_feature_cols(),
+                                       _tree_feature_cols("xgboost"),
                                        vocabs=ml_models.get("categorical_vocab"))
             elif name == "lightgbm":
+                # Scenario E (2026-12-16): LightGBM consumes the FULL tree
+                # view (all active numeric columns + team-ID categoricals).
                 import pandas as pd
-                num_cols_in_data = _tree_feature_cols()
-                _tree_idx = _tree_column_indices()
+                num_cols_in_data = _tree_feature_cols("lightgbm")
+                _tree_idx = _tree_column_indices("lightgbm")
                 _df = pd.DataFrame(X[:, _tree_idx], columns=num_cols_in_data)
                 _vocab = ml_models.get("categorical_vocab") or {}
                 for i, c_ in enumerate(TREE_CATEGORICAL_COLS):
@@ -1784,12 +1794,12 @@ def train_moneyline_ensemble(
         # enable_categorical=True (in XGBOOST_PARAMS) picks them up natively.
         # Labels follow _feature_matrix's active-width ORDER, restricted to
         # the scenario B tree columns below.
-        # Scenario B (2026-12-14): the tree members take the sides-only
-        # numeric route _tree_feature_cols(). The active-width matrix stays
+        # Scenario B (2026-12-14): XGBoost takes the sides-only numeric
+        # route _tree_feature_cols("xgboost"). The active-width matrix stays
         # canonical (elastic net's positional slice reads it), so the tree
         # frame is built from a column slice of it.
-        num_cols_in_data = _tree_feature_cols()
-        _tree_idx = _tree_column_indices()
+        num_cols_in_data = _tree_feature_cols("xgboost")
+        _tree_idx = _tree_column_indices("xgboost")
         X_train_xgb = _tree_dataframe(X_train[:, _tree_idx], X_cat_train,
                                       num_cols_in_data)
         if X_val is not None:
@@ -1845,8 +1855,9 @@ def train_moneyline_ensemble(
     try:
         from lightgbm import LGBMClassifier
         import pandas as pd
-        num_cols_in_data = _tree_feature_cols()
-        _tree_idx = _tree_column_indices()
+        # Scenario E (2026-12-16): LightGBM consumes the FULL tree view.
+        num_cols_in_data = _tree_feature_cols("lightgbm")
+        _tree_idx = _tree_column_indices("lightgbm")
         lgbm_cols = num_cols_in_data + TREE_CATEGORICAL_COLS
         X_train_lgbm = pd.DataFrame(X_train[:, _tree_idx],
                                     columns=num_cols_in_data)

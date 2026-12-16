@@ -185,7 +185,11 @@ MIN_VAL_FOLD_GAMES = 15    # ordinary OOF validation minimum; final tail retaine
 # xgboost/lightgbm read the raw per-side columns only, so their matrix is
 # narrower than the served list. The served contract is unchanged, but every
 # stored moneyline bundle trained on the full tree view is incompatible.
-FEATURE_SET_VERSION = "nfl-prod-v11.2-sides-tree-b"
+# v11.3 changes the LightGBM moneyline view again (2026-12-16, scenario E):
+# LightGBM reads the FULL tree view (diff + raw per-side + team IDs) with the
+# same shipped params; XGBoost keeps the raw-side view and Elastic Net stays
+# diff-only. Every stored v11.2 bundle is incompatible.
+FEATURE_SET_VERSION = "nfl-prod-v11.3-lgb-full-tree-e"
 
 # ---------------------------------------------------------------------------
 # Moneyline calibration (MLB structural parity; favored-team space ONLY)
@@ -790,11 +794,11 @@ RAW_PER_SIDE_COLS = frozenset({
 #: the tree view stays the full contract.
 TREE_ONLY_COLS = RAW_PER_SIDE_COLS
 
-#: Scenario B (adopted 2026-12-14): the moneyline TREE members (xgboost,
-#: lightgbm) consume raw per-side columns only — every ``*_diff`` whose
-#: ``_home`` and ``_away`` halves are both in the ACTIVE contract is dropped
-#: from their matrix (23 diffs here; ``net_rating_diff`` has no twin and
-#: stays). The linear/MLP family is untouched (``linear_view``), and
+#: Scenario B (adopted 2026-12-14): the XGBoost moneyline member consumes
+#: raw per-side columns only — every ``*_diff`` whose ``_home`` and
+#: ``_away`` halves are both in the ACTIVE contract is dropped from its
+#: matrix (23 diffs here; ``net_rating_diff`` has no twin and stays). The
+#: linear/MLP family is untouched (``linear_view``), and
 #: ``features.tree_view`` keeps the full contract so the run-line and
 #: distribution models are unchanged.
 #:
@@ -804,6 +808,15 @@ TREE_ONLY_COLS = RAW_PER_SIDE_COLS
 #: interval crosses zero, so this is an owner-directed adoption, not a gate
 #: win. Blend weights under B: xgboost 0.642 / lightgbm 0.358 / elasticnet 0.0.
 MONEYLINE_TREE_SIDES_ONLY = True
+
+#: Scenario E (adopted 2026-12-16, owner directive): the LightGBM moneyline
+#: member consumes the FULL tree view (diff + raw per-side columns + team-ID
+#: categoricals) with the same shipped params. XGBoost keeps the raw-side
+#: view above; Elastic Net keeps the diff-only linear view. Shared baseline
+#: A/B/C/D/E, same frame and folds, n=1749 graded games: E 0.62853 logloss /
+#: 0.70248 AUC vs A 0.62902 / 0.70177 (logloss +4.96 bps, paired t -1.44;
+#: AUC +7.14 bps, DeLong z +1.14; LightGBM blend weight 0.4994).
+MONEYLINE_LGB_FULL_TREE = True
 
 # The full candidate list (RFE trial space), defined ONCE. Additions may only
 # name these; the RFE never derives candidates from a frame. A candidate must
@@ -1021,8 +1034,9 @@ XGBOOST_PARAMS = {
 # SCENARIO B ADOPTION (2026-12-14, owner directive): arm-B winner of the
 # R-sides full tree-count retune (native LightGBM names; the old block used
 # the sklearn aliases). 153 trees is a fixed budget — the retune tuned it and
-# LightGBM has no causal round-transfer surface here. Valid only on the
-# raw-side tree view (config.MONEYLINE_TREE_SIDES_ONLY).
+# LightGBM has no causal round-transfer surface here. Measured on the
+# raw-side tree view (config.MONEYLINE_TREE_SIDES_ONLY); scenario E ships
+# these same params on the full tree view (config.MONEYLINE_LGB_FULL_TREE).
 LIGHTGBM_PARAMS = {
     "n_estimators": 153,
     "max_depth": 4,

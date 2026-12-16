@@ -142,17 +142,23 @@ def member_matrix(name: str, df: pd.DataFrame,
                   sides_only: bool | None = None) -> pd.DataFrame:
     """The feature matrix a member consumes (model-family representation).
 
-    ``sides_only`` selects the moneyline tree view: raw per-side levels only,
-    with every ``*_diff`` whose home and away halves are both served dropped
-    (scenario B, see features.moneyline_tree_view). Defaults to
-    config.MONEYLINE_TREE_SIDES_ONLY. Linear members always take the linear
-    view and never see the flag. The run-line/totals models pass False to
-    keep the full contract tree view they were tuned on.
+    Scenario E (adopted 2026-12-16): LightGBM consumes the full tree view
+    (diff + raw per-side + team IDs) when config.MONEYLINE_LGB_FULL_TREE is
+    True. XGBoost keeps the scenario B raw-side view
+    (features.moneyline_tree_view). ``sides_only`` explicitly selects the
+    raw-side view for any tree member (defaults per member: True for XGBoost,
+    False for LightGBM under E). Linear members always take the linear view
+    and never see the flag. The run-line/totals models pass False to keep
+    the full contract tree view they were tuned on.
     """
     if name in LINEAR_MEMBERS:
         return feat_mod.linear_view(df)
     if sides_only is None:
-        sides_only = bool(getattr(config, "MONEYLINE_TREE_SIDES_ONLY", False))
+        if (name == "lightgbm"
+                and getattr(config, "MONEYLINE_LGB_FULL_TREE", False)):
+            sides_only = False
+        else:
+            sides_only = bool(getattr(config, "MONEYLINE_TREE_SIDES_ONLY", False))
     return (feat_mod.moneyline_tree_view(df) if sides_only
             else feat_mod.tree_view(df))
 

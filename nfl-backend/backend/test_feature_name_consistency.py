@@ -149,18 +149,23 @@ tree_cols = list(feat_mod.tree_view(feats).columns)
 ml_tree_cols = list(feat_mod.moneyline_tree_view(feats).columns)
 lin_cols = list(feat_mod.linear_view(feats).columns)
 
-# Scenario B: the moneyline tree members read raw per-side columns only.
-# The tree_view contract itself is unchanged (run-line models use it), so the
-# moneyline view must be the tree view minus exactly the twin diffs.
+# Scenario B: the XGBoost moneyline member reads raw per-side columns only.
+# Scenario E: LightGBM reads the full tree view. The tree_view contract
+# itself is unchanged (run-line models use it), so the XGBoost view must be
+# the tree view minus exactly the twin diffs.
 _active = set(config.active_moneyline_feature_cols())
 _twin_diffs = [c for c in tree_cols
                if c.endswith("_diff")
                and f"{c[:-5]}_home" in _active and f"{c[:-5]}_away" in _active]
-check("scenario B drops twin diffs from the moneyline tree view",
+check("scenario B drops twin diffs from the XGBoost moneyline tree view",
       ml_tree_cols == [c for c in tree_cols if c not in set(_twin_diffs)]
       and bool(_twin_diffs)
       and "net_rating_diff" in ml_tree_cols,
       f"n_dropped={len(_twin_diffs)} kept={[c for c in ml_tree_cols if c.endswith('_diff')]}")
+check("scenario E gives LightGBM the full moneyline tree view",
+      config.MONEYLINE_LGB_FULL_TREE is True
+      and list(ml_mod.member_matrix("lightgbm", feats).columns) == tree_cols,
+      "LightGBM must keep every contract column + team-ID pair")
 check("run-line tree view keeps every contract column",
       tree_cols[:-len(config.TREE_CATEGORICAL_COLS)]
       == [c for c in config.active_moneyline_feature_cols() if c in feats.columns]
@@ -200,9 +205,13 @@ X_tr = ml_mod.member_matrix("lightgbm", train)
 model.fit(ml_mod.member_fit_input("lightgbm", X_tr, None),
           train["home_win"].astype(int).to_numpy())
 fitted_names = list(getattr(model, "feature_names_in_", []))
-check("lightgbm fitted with moneyline tree-view feature names",
-      fitted_names == ml_tree_cols,
-      f"fitted={fitted_names[:4]}... expected={ml_tree_cols[:4]}...")
+check("lightgbm fitted with the full moneyline tree-view feature names",
+      fitted_names == tree_cols,
+      f"fitted={fitted_names[:4]}... expected={tree_cols[:4]}...")
+check("xgboost keeps the scenario B raw-side moneyline feature names",
+      list(ml_mod.member_matrix("xgboost", train).columns) == ml_tree_cols,
+      f"xgb={len(ml_mod.member_matrix('xgboost', train).columns)} "
+      f"expected={len(ml_tree_cols)}")
 
 # member_fit_input keeps trees on the named frame and linear members on
 # the preprocessor ndarray — at BOTH fit and predict.
@@ -237,11 +246,12 @@ with warnings_as_errors():
 check("slate predictions finite and in (0,1)",
       np.isfinite(p).all() and ((p > 0) & (p < 1)).all())
 
-# fitted feature names on every tree member match the tree view
+# fitted feature names on every tree member match its own moneyline view
 for name in ("lightgbm", "xgboost"):
     fitted = list(getattr(models[name]["model"], "feature_names_in_", []))
-    check(f"{name} final-fit feature names == tree_view columns",
-          fitted == tree_cols)
+    expected_cols = tree_cols if name == "lightgbm" else ml_tree_cols
+    check(f"{name} final-fit feature names == {name} moneyline view",
+          fitted == expected_cols)
 
 # ---------------------------------------------------------------------------
 print("\n== 4. ScoreRegressor (distribution model, warnings-as-errors) ==")

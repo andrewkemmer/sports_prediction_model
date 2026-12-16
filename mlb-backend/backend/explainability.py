@@ -240,11 +240,18 @@ def compute_shap_per_game(
         games = _add_team_ids(games)
     X_cat = _categorical_matrix(games)
     n_full = X.shape[1] + len(TREE_CATEGORICAL_COLS)
-    # Scenario B tree route (2026-12-14): the tree members are fit AND
-    # served on the sides-only numeric block, so their SHAP input must be
-    # the same column slice of this active-width matrix.
-    tree_idx = _tree_column_indices()
-    tree_cols = _tree_feature_cols()
+    # Scenarios B/E tree route: XGBoost is fit AND served on the sides-only
+    # numeric block (raw-side view); LightGBM consumes the FULL active
+    # numeric block (diff + raw-side) under scenario E. Each SHAP input must
+    # match its own member's column slice of this active-width matrix.
+    tree_idx = {member: _tree_column_indices(member)
+                for member in ("xgboost", "lightgbm")}
+    tree_cols = {member: _tree_feature_cols(member)
+                 for member in ("xgboost", "lightgbm")}
+
+    def _attribution_cols(name: str) -> list[str]:
+        numeric = tree_cols.get(name, cols)
+        return list(numeric) + list(TREE_CATEGORICAL_COLS)
 
     def _model_input(name: str, i: int):
         """Row-slice input shaped exactly like that member's training matrix."""
@@ -255,9 +262,9 @@ def compute_shap_per_game(
             # fit AND served with (training.py routes the raw
             # frame to xgboost, NHL member_matrix parity); the
             # imputed row would misattribute the imputed cells.
-            return _tree_dataframe(xn[:, tree_idx], xc, tree_cols)
+            return _tree_dataframe(xn[:, tree_idx[name]], xc, tree_cols[name])
         if name == "lightgbm":
-            dfp = pd.DataFrame(xn[:, tree_idx], columns=tree_cols)
+            dfp = pd.DataFrame(xn[:, tree_idx[name]], columns=tree_cols[name])
             for j, c in enumerate(TREE_CATEGORICAL_COLS):
                 dfp[c] = np.where(xc[:, j] < 0, UNK_TEAM_ID, xc[:, j]).astype(int)
             return dfp
@@ -333,7 +340,10 @@ def compute_shap_per_game(
                             sv = None
                     if sv is None and name in explainers:
                         explainer, base = explainers[name]
-                        sv = _shap_vector(explainer.shap_values(Xin), n_full)
+                        expected = (len(_attribution_cols(name))
+                                    if name in ("xgboost", "lightgbm")
+                                    else n_full)
+                        sv = _shap_vector(explainer.shap_values(Xin), expected)
                         if sv is not None:
                             # Record the path for EVERY member, not just
                             # xgboost. lightgbm reaches TreeExplainer through
@@ -351,7 +361,7 @@ def compute_shap_per_game(
                                 else "shap_TreeExplainer")
                     if sv is None:
                         continue  # loud logging already happened upstream
-                    tree_shaps.append(sv)
+                    tree_shaps.append((name, _attribution_cols(name), sv))
                     # End-to-end additivity spot-check on margin-space members:
                     # Σφ + base must reconstruct the model's own log-odds.
                     if idx < 3 and name in ("xgboost", "lightgbm") and base is not None:
@@ -371,7 +381,20 @@ def compute_shap_per_game(
                 )
 
             if tree_shaps:
-                avg_shap = np.mean(tree_shaps, axis=0)
+                # Members can have different feature sets (XGBoost raw-side
+                # vs LightGBM full tree), so average over the column union
+                # with absent columns contributing zero (NBA parity).
+                all_cols: list[str] = []
+                per_member: list[dict[str, float]] = []
+                for _, member_columns, sv in tree_shaps:
+                    for col in member_columns:
+                        if col not in all_cols:
+                            all_cols.append(col)
+                    per_member.append({col: float(val)
+                                       for col, val in zip(member_columns, sv)})
+                avg = {col: float(np.mean([contrib.get(col, 0.0)
+                                           for contrib in per_member]))
+                       for col in all_cols}
                 # FAVORED-team perspective: the model outputs P(home win).
                 # When the AWAY team is favored (p < 0.5), negate — shap
                 # values then describe the favorite's win probability, with
@@ -380,18 +403,11 @@ def compute_shap_per_game(
                 p_home = pd.to_numeric(pd.Series([row.get("home_win_prob_model")]),
                                        errors="coerce").iloc[0]
                 if pd.notna(p_home) and float(p_home) < 0.5:
-                    avg_shap = -avg_shap
+                    avg = {col: -val for col, val in avg.items()}
                     away = row.get("away_team")
                     perspective_team = away if isinstance(away, str) and away else "AWAY"
-                for i, col in enumerate(cols):
-                    shap_values[col] = round(float(avg_shap[i]), 6)
-                # Surface team-ID contributions: they carry real ensemble
-                # weight, so omitting them would make the importance view lie.
-                # IDs sit AFTER numeric cols in every member's input builder.
-                for j, tcol in enumerate(TREE_CATEGORICAL_COLS):
-                    pos = len(cols) + j
-                    if pos < len(avg_shap):
-                        shap_values[tcol] = round(float(avg_shap[pos]), 6)
+                shap_values = {col: round(float(avg[col]), 6)
+                               for col in all_cols}
             else:
                 for col in cols:
                     shap_values[col] = 0.0

@@ -92,15 +92,20 @@ LINEAR_MEMBERS = {"elasticnet", "mlp"}
 def member_matrix(name: str, df: pd.DataFrame) -> pd.DataFrame:
     """The feature matrix a member consumes (model-family representation).
 
-    Tree members route through ``features.moneyline_tree_view``: under
-    scenario B (config.MONEYLINE_TREE_SIDES_ONLY) that is the tree view minus
-    every diff whose home/away halves are both served, i.e. the raw per-side
-    representation the retuned blocks were measured on. Linear/MLP members
-    keep ``linear_view``. The run-line models build their own matrix from
-    ``features.tree_view`` and are unaffected.
+    Scenario E (adopted 2026-12-16): LightGBM consumes ``features.tree_view``
+    (diff + raw per-side + team IDs) when config.MONEYLINE_LGB_FULL_TREE is
+    True. XGBoost keeps ``features.moneyline_tree_view``: under scenario B
+    (config.MONEYLINE_TREE_SIDES_ONLY) that is the tree view minus every diff
+    whose home/away halves are both served, i.e. the raw per-side
+    representation. Linear/MLP members keep ``linear_view``. The run-line
+    models build their own matrix from ``features.tree_view`` and are
+    unaffected.
     """
     if name in LINEAR_MEMBERS:
         return feat_mod.linear_view(df)
+    if (name == "lightgbm"
+            and getattr(config, "MONEYLINE_LGB_FULL_TREE", False)):
+        return feat_mod.tree_view(df)
     return feat_mod.moneyline_tree_view(df)
 
 

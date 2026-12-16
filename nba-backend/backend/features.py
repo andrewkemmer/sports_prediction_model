@@ -754,14 +754,17 @@ def tree_view(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def moneyline_tree_cols() -> list[str]:
-    """The NUMERIC columns of the moneyline tree matrix, in contract order.
+    """The NUMERIC columns of the XGBoost moneyline tree matrix, in contract order.
 
     Scenario B (``config.MONEYLINE_TREE_SIDES_ONLY``): the active contract
     minus every ``*_diff`` whose ``_home`` and ``_away`` halves are both
-    active. Derived from ``config.active_moneyline_feature_cols()`` at CALL
-    time, so the tree models and every other view read the same single
-    production feature set. There is no separate tree feature list: this is
-    the one derivation, and ``moneyline_tree_view`` slices the frame with it.
+    active. Under scenario E (2026-12-16) this raw-side view belongs to
+    XGBoost only; LightGBM consumes the full ``tree_view``.
+
+    Derived from ``config.active_moneyline_feature_cols()`` at CALL time, so
+    the tree models and every other view read the same single production
+    feature set. There is no separate tree feature list: this is the one
+    derivation, and ``moneyline_tree_view`` slices the frame with it.
     """
     cols = list(config.active_moneyline_feature_cols())
     if not getattr(config, "MONEYLINE_TREE_SIDES_ONLY", False):
@@ -774,7 +777,7 @@ def moneyline_tree_cols() -> list[str]:
 
 
 def moneyline_tree_view(df: pd.DataFrame) -> pd.DataFrame:
-    """The MONEYLINE tree members' matrix (scenario B, adopted 2026-12-14).
+    """The XGBoost moneyline matrix (scenario B, adopted 2026-12-14).
 
     Raw per-side columns only: every ``*_diff`` whose ``_home`` and ``_away``
     halves are both in the ACTIVE contract is dropped, because the tree can
@@ -782,9 +785,11 @@ def moneyline_tree_view(df: pd.DataFrame) -> pd.DataFrame:
     side pair stay. The team-ID categoricals stay. ``config.
     MONEYLINE_TREE_SIDES_ONLY = False`` restores the full tree view.
 
-    The filter reads the active contract at CALL time (not import time), so
-    an adopted RFE subset is honoured. Run-line / score models keep
-    ``tree_view`` — they were not retuned under B.
+    Scenario E (2026-12-16) gives LightGBM the full ``tree_view``; this
+    function remains the XGBoost moneyline view. The filter reads the active
+    contract at CALL time (not import time), so an adopted RFE subset is
+    honoured. Run-line / score models keep ``tree_view`` — they were not
+    retuned under B/E.
     """
     out = tree_view(df)
     keep = set(moneyline_tree_cols()) | set(config.TREE_CATEGORICAL_COLS)
