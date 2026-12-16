@@ -169,7 +169,12 @@ RFE_MAX_STEPS = 120
 # MONEYLINE_TREE_SIDES_ONLY below. The feature CONTRACT is unchanged
 # (width 92); the member VIEW is not, so the bundle must be rebuilt and
 # refit. Bump again only when the contract itself moves.
-FEATURE_SET_VERSION = "nba-prod-v3.8-sides-tree-b"
+# v3.9 (2026-12-16, scenario-E adoption): LightGBM moves to the FULL tree
+# view (diff + raw per-side + team IDs, see MONEYLINE_LGB_FULL_TREE below).
+# XGBoost keeps the raw-side view and Elastic Net keeps the linear view. The
+# contract is unchanged, but the LightGBM member view is not, so the bundle
+# must be rebuilt and refit.
+FEATURE_SET_VERSION = "nba-prod-v3.9-lgb-full-tree-e"
 
 #: The raw per-side metrics behind the diff contract. Every ``*_diff`` in the
 #: list below is a home-minus-away comparison of a ladder statistic; the
@@ -484,9 +489,9 @@ def active_moneyline_feature_cols() -> list[str]:
     return list(_FEATURE_SUBSET) if _FEATURE_SUBSET is not None else list(MONEYLINE_FEATURE_COLS)
 
 
-#: Scenario B, adopted 2026-12-14 (owner directive): the moneyline TREE
-#: members see raw per-side columns only. Every ``*_diff`` whose ``_home``
-#: and ``_away`` halves are BOTH in the active contract is dropped from their
+#: Scenario B, adopted 2026-12-14 (owner directive): the XGBoost moneyline
+#: member sees raw per-side columns only. Every ``*_diff`` whose ``_home``
+#: and ``_away`` halves are BOTH in the active contract is dropped from its
 #: matrix (26 of the contract's diffs today); diffs with no published side
 #: pair stay (7: free_throw_pct_ewm, ewm_efg_against, ewm_three_against,
 #: ewm_ft_against, turnovers_per_game_ewm, ewm_tov_forced, ewm_reb_against).
@@ -500,6 +505,16 @@ def active_moneyline_feature_cols() -> list[str]:
 #: The run-line / score models are NOT retuned under B and keep the full
 #: tree view explicitly (distributions.score_member_matrix).
 MONEYLINE_TREE_SIDES_ONLY = True
+
+#: Scenario E, adopted 2026-12-16 (owner directive): the LightGBM moneyline
+#: member reads the FULL tree view (diff + raw per-side columns + team-ID
+#: categoricals). XGBoost stays on the raw-side view above; Elastic Net
+#: stays on the linear (diff) view. Shared baseline A/B/C/D/E, same frame and
+#: folds, n=3733 graded games: E 0.60211 logloss / 0.73364 AUC vs A 0.60337
+#: / 0.73243 (logloss +12.55 bps, paired t -2.03; AUC +12.02 bps, DeLong
+#: z +1.46; LightGBM blend weight 0.5142). The run-line / score models keep
+#: their full tree view explicitly (distributions.score_member_matrix).
+MONEYLINE_LGB_FULL_TREE = True
 
 
 def set_feature_subset(cols: list[str]) -> None:

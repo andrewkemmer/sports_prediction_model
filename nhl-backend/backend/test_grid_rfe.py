@@ -356,11 +356,12 @@ def test_linear_view_excludes_raw_sides_and_team_ids():
 def test_tree_view_carries_the_categorical_team_id_pair():
     df = _feature_frame()
     tv = ml_mod.member_matrix("xgboost", df)
+    lgb = ml_mod.member_matrix("lightgbm", df)
     active = list(config.active_moneyline_feature_cols())
     active_set = set(active)
-    # Scenario B (2026-12-14): the moneyline tree view is the raw-side view.
-    # Twin diffs (both halves served) are dropped; diffs with no side twin
-    # stay, because nothing replaces them.
+    # Scenario B (2026-12-14): the XGBoost moneyline view is the raw-side
+    # view. Twin diffs (both halves served) are dropped; diffs with no side
+    # twin stay, because nothing replaces them.
     twin_diffs = {c for c in active if c.endswith("_diff")
                   and f"{c[:-5]}_home" in active_set
                   and f"{c[:-5]}_away" in active_set}
@@ -371,6 +372,12 @@ def test_tree_view_carries_the_categorical_team_id_pair():
     assert {"off_rating_diff", "def_rating_diff", "net_rating_diff"} <= set(tv.columns)
     assert len(tv.columns) == len(set(tv.columns)), "duplicate column in tree view"
     assert list(tv[config.TREE_CATEGORICAL_COLS].dtypes) == ["int64", "int64"]
+    # Scenario E (2026-12-16): LightGBM carries the FULL tree view — every
+    # active numeric column (diff + raw sides) plus the team-ID pair.
+    assert config.MONEYLINE_LGB_FULL_TREE is True
+    assert set(lgb.columns) == set(active) | set(config.TREE_CATEGORICAL_COLS)
+    assert twin_diffs <= set(lgb.columns), "LightGBM full view must keep the diffs"
+    assert list(lgb[config.TREE_CATEGORICAL_COLS].dtypes) == ["int64", "int64"]
     # The linear family never sees the pair; tree_numeric_columns() agrees.
     assert "home_team_id" not in feat_cols_tree_numeric()
 

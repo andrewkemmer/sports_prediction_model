@@ -188,17 +188,26 @@ RANDOM_SEED = 42
 # fitted two-sided run model (off_rating_*/def_rating_*/net_rating_diff); the
 # Elo / win-percentage columns left serving. A cached bundle trained at v4
 # must be rebuilt, not silently served at the old width.
-FEATURE_SCHEMA_VERSION = "mlb-v6-sides-tree-b"
-# Scenario B moneyline tree view (adopted 2026-12-14): the tree members
-# (xgboost, lightgbm) consume RAW PER-SIDE columns only — every ``*_diff``
-# whose ``_home`` and ``_away`` halves are both in the active contract is
-# dropped. The elastic net keeps the full linear view (its positional
-# slice is untouched); the tree route is training._tree_feature_cols.
+FEATURE_SCHEMA_VERSION = "mlb-v7-lgb-full-tree-e"
+# Scenario B moneyline view (adopted 2026-12-14): XGBoost consumes RAW
+# PER-SIDE columns only — every ``*_diff`` whose ``_home`` and ``_away``
+# halves are both in the active contract is dropped. The elastic net keeps
+# the full linear view (its positional slice is untouched). Scenario E
+# (adopted 2026-12-16) gives LightGBM the FULL tree view (diff + raw per-side
+# + team IDs) with the same shipped params; see MONEYLINE_LGB_FULL_TREE.
 # Measured on the R-sides tune, n=7188 graded games (logloss / Brier):
 # arm B 0.68184 / 0.57435 vs arm A 0.68232 / 0.57581; B vs A mean paired
 # logloss delta -0.00047, CI [-0.00152, +0.00057]. Owner-directed adoption
 # (the interval crosses zero).
 MONEYLINE_TREE_SIDES_ONLY = True
+# Scenario E (adopted 2026-12-16, owner directive): LightGBM consumes the
+# full tree view (all active numeric columns + TREE_CATEGORICAL_COLS) with
+# the unchanged scenario B params. XGBoost keeps the raw-side view above;
+# Elastic Net keeps the diff-only linear view. Shared baseline A/B/C/D/E,
+# same frame and folds, n=7188 graded games: E 0.68205 logloss / 0.57410 AUC
+# vs A 0.68204 / 0.57407 (logloss -0.09 bps, paired t +0.34; AUC +0.27 bps,
+# DeLong z +0.21; LightGBM blend weight 0.0762).
+MONEYLINE_LGB_FULL_TREE = True
 ELO_SEED = 1500  # Starting Elo for every team
 
 # ---------------------------------------------------------------------------

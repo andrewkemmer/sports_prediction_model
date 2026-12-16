@@ -228,10 +228,15 @@ def feature_importance_weights(models: dict,
         raw = getattr(model, "feature_importances_", None)
         if raw is not None:
             values = np.asarray(raw, dtype=float)
-            # Recreate the exact named tree-view columns used by the final
-            # moneyline fit so importances stay aligned with the model.
-            columns = feat_mod.tree_view(feature_frame if feature_frame is not None
-                                         else pd.DataFrame()).columns.tolist()
+            # Scenario E (2026-12-16): LightGBM fits the full tree view;
+            # XGBoost fits the raw-side view. Recreate each member's exact
+            # named columns so importances stay aligned with the model.
+            frame = feature_frame if feature_frame is not None else pd.DataFrame()
+            if (name == "lightgbm"
+                    and getattr(config, "MONEYLINE_LGB_FULL_TREE", False)):
+                columns = feat_mod.tree_view(frame).columns.tolist()
+            else:
+                columns = feat_mod.moneyline_tree_view(frame).columns.tolist()
         else:
             coef = getattr(model, "coef_", None)
             if coef is None:

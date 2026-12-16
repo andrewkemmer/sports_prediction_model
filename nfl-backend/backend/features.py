@@ -4359,18 +4359,20 @@ def tree_view(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def moneyline_tree_view(df: pd.DataFrame) -> pd.DataFrame:
-    """Moneyline tree-member matrix: the tree view, raw-side only under B.
+    """XGBoost moneyline matrix: the tree view, raw-side only under B.
 
     Scenario B (``config.MONEYLINE_TREE_SIDES_ONLY``, adopted 2026-12-14)
     drops every ``*_diff`` column whose ``_home`` and ``_away`` halves are
-    both in the ACTIVE contract, so the tree members read the raw per-side
+    both in the ACTIVE contract, so XGBoost reads the raw per-side
     representation instead of the same information as a home−away duplicate.
     Diffs with no side twin (``net_rating_diff`` here) stay, and the team-ID
     categorical pair stays: this is a numeric-column filter, not a new view.
 
-    The filter reads the active contract at CALL time, so an adopted RFE
-    subset is honoured. ``tree_view`` itself is deliberately unchanged —
-    the run-line/distribution models were not retuned and keep the full view.
+    Scenario E (2026-12-16) gives LightGBM the full ``tree_view``; this
+    function remains the XGBoost moneyline view. The filter reads the active
+    contract at CALL time, so an adopted RFE subset is honoured.
+    ``tree_view`` itself is deliberately unchanged — the run-line/distribution
+    models were not retuned and keep the full view.
     """
     out = tree_view(df)
     if not getattr(config, "MONEYLINE_TREE_SIDES_ONLY", False):

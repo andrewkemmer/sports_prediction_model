@@ -1607,12 +1607,13 @@ def feature_importance_decomposition(
         try:
             if hasattr(model, "feature_importances_"):
                 imp = np.asarray(model.feature_importances_, dtype=float).ravel()
-                # Scenario B (2026-12-14): the moneyline trees train on the
-                # raw-side view, so their vector is the reduced numeric list
-                # plus the two team-ID categoricals. Scatter it back to
-                # active-column positions. A full-view vector (the
-                # randomforest trial, or a pre-B bundle) keeps the historical
-                # trim below.
+                # Scenarios B/E (2026-12-16): XGBoost trains on the raw-side
+                # view, so its vector is the reduced numeric list plus the
+                # two team-ID categoricals; scatter it back to active-column
+                # positions. LightGBM trains on the full tree view, so its
+                # vector is the full active width plus the two categoricals
+                # and keeps the historical trim below (the randomforest trial
+                # does the same).
                 tree_cols = feat_mod.moneyline_tree_cols()
                 n_tree = len(tree_cols)
                 if len(imp) == n_tree + len(config.TREE_CATEGORICAL_COLS):

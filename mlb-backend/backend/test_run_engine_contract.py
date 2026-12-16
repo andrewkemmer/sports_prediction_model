@@ -517,17 +517,20 @@ def test_xgboost_params_pin_scenario_b_and_causal_priors():
     assert config.XGBOOST_EARLY_STOP == 20
 
 
-def test_moneyline_tree_route_is_sides_only():
-    """Scenario B contract: the tree members drop every ``*_diff`` whose
-    ``_home`` and ``_away`` halves are both in the active contract, while
-    the elastic net keeps the full linear view (its positional slice is
-    built from the active width and never passes the tree filter)."""
+def test_moneyline_tree_route_xgb_sides_lgb_full():
+    """Scenarios B/E contract: XGBoost drops every ``*_diff`` whose ``_home``
+    and ``_away`` halves are both in the active contract, while LightGBM
+    keeps the full active numeric view. The elastic net keeps its diff-only
+    positional slice (built from the active width and never passing the
+    tree filter)."""
     import config
     import training
 
     assert config.MONEYLINE_TREE_SIDES_ONLY is True
+    assert config.MONEYLINE_LGB_FULL_TREE is True
     active = training.active_moneyline_feature_cols()
-    tree = training._tree_feature_cols()
+    tree = training._tree_feature_cols("xgboost")
+    lgb = training._tree_feature_cols("lightgbm")
     a = set(active)
     expected_drop = {c for c in active
                      if c.endswith("_diff")
@@ -535,7 +538,7 @@ def test_moneyline_tree_route_is_sides_only():
                      and f"{c[:-5]}_away" in a}
     assert set(active) - set(tree) == expected_drop
     # Fixture pin for the 2026-12-14 contract: 33 twin diffs drop, and the
-    # four diffs with no side twin stay in the tree view.
+    # four diffs with no side twin stay in the XGBoost tree view.
     assert len(expected_drop) == 33
     assert [c for c in tree if c.endswith("_diff")] == [
         "net_rating_diff", "sp_fbvelo_diff", "travel_fatigue_diff",
@@ -545,6 +548,10 @@ def test_moneyline_tree_route_is_sides_only():
         if twin in expected_drop:
             assert f"{twin[:-5]}_home" in tree
             assert f"{twin[:-5]}_away" in tree
+    # Scenario E (2026-12-16): LightGBM keeps every active numeric column.
+    assert lgb == active
+    assert expected_drop <= set(lgb)
+    assert training._tree_column_indices("lightgbm") == list(range(len(active)))
     # Elastic net routing is untouched: a real subset of the active width.
     en_cols = training._logistic_feature_cols()
     assert set(en_cols) <= set(active)

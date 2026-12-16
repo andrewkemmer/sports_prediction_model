@@ -2237,8 +2237,9 @@ def test_distributions_resolved_a_single_module_graph():
 def test_run_line_matrix_is_the_full_contract_tree_view():
     """The run line keeps the FULL contract tree view.
 
-    Scenario B (2026-12-14) moved the moneyline tree members to the raw-side
-    view (twin diffs dropped). The totals/spread regressors were tuned on the
+    Scenario B (2026-12-14) moved XGBoost to the raw-side view (twin diffs
+    dropped); scenario E (2026-12-16) gives LightGBM the full tree view and
+    keeps XGBoost raw-side. The totals/spread regressors were tuned on the
     full view and stay there: the run line resolves through the SAME helper
     with sides_only=False, so the divergence is explicit and pinned.
     """
@@ -2248,12 +2249,15 @@ def test_run_line_matrix_is_the_full_contract_tree_view():
         prod = list(_ML.member_matrix(member, games, sides_only=False).columns)
         assert run_line_cols == prod, (
             f"run-line matrix diverged from the full {member} tree view")
-        ml_cols = list(_ML.member_matrix(member, games).columns)
-        assert len(ml_cols) < len(run_line_cols), (
-            "the moneyline tree view must be the narrower raw-side view")
-        assert not [c for c in ml_cols if c.endswith("_diff")
-                    and f"{c[:-5]}_home" in run_line_cols
-                    and f"{c[:-5]}_away" in run_line_cols]
+    xgb_cols = list(_ML.member_matrix("xgboost", games).columns)
+    assert len(xgb_cols) < len(run_line_cols), (
+        "the XGBoost moneyline view must be the narrower raw-side view")
+    assert not [c for c in xgb_cols if c.endswith("_diff")
+                and f"{c[:-5]}_home" in run_line_cols
+                and f"{c[:-5]}_away" in run_line_cols]
+    lgb_cols = list(_ML.member_matrix("lightgbm", games).columns)
+    assert lgb_cols == run_line_cols, (
+        "the LightGBM moneyline view must be the full tree view")
     # ...and it is the active moneyline contract, not a subset or superset.
     active = list(_CFG.active_moneyline_feature_cols())
     assert run_line_cols[:len(active)] == active

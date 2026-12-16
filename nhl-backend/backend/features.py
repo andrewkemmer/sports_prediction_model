@@ -2273,18 +2273,20 @@ def tree_view(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def moneyline_tree_view(df: pd.DataFrame) -> pd.DataFrame:
-    """Scenario-B moneyline tree matrix: raw per-side levels only.
+    """XGBoost moneyline tree matrix (scenario B): raw per-side levels only.
 
     Same frame as ``tree_view`` minus every ``*_diff`` whose ``_home`` AND
     ``_away`` halves are both in the ACTIVE contract (resolved at call time,
-    so an adopted RFE subset is handled). The tree members then read the two
-    sides and let the split build the contrast; a diff whose halves are not
-    both served (the fitted off/def/net rating block) stays, because nothing
-    replaces it. Team-ID categoricals stay. Returns the plain ``tree_view``
-    when ``config.MONEYLINE_TREE_SIDES_ONLY`` is False.
+    so an adopted RFE subset is handled). The XGBoost member then reads the
+    two sides and lets the split build the contrast; a diff whose halves are
+    not both served (the fitted off/def/net rating block) stays, because
+    nothing replaces it. Team-ID categoricals stay. Returns the plain
+    ``tree_view`` when ``config.MONEYLINE_TREE_SIDES_ONLY`` is False.
 
-    Moneyline members only: the Elastic Net never comes here, and the
-    run-line/totals models keep the full tree view (sides_only=False).
+    Scenario E (2026-12-16) gives LightGBM the full ``tree_view``; this
+    function remains the XGBoost moneyline view. The Elastic Net never comes
+    here, and the run-line/totals models keep the full tree view
+    (sides_only=False).
     """
     out = tree_view(df)
     if not getattr(config, "MONEYLINE_TREE_SIDES_ONLY", False):
