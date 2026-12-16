@@ -6,48 +6,48 @@
  "winner_cards": {
   "over_under": {
    "n": 4003,
-   "actual_win_rate": 0.4999,
-   "win_rate": 0.4999,
+   "actual_win_rate": 0.5001,
+   "win_rate": 0.5001,
    "predicted_mean": 0.5056,
-   "auc": 0.4982,
-   "ece_raw": 0.0235,
-   "ece_calibrated": 0.0235,
+   "auc": 0.4981,
+   "ece_raw": 0.0243,
+   "ece_calibrated": 0.0243,
    "brier": 0.2501,
    "logloss": 0.6933,
    "holdout": {
     "n": 121,
-    "actual_win_rate": 0.5289,
-    "win_rate": 0.5289,
+    "actual_win_rate": 0.5372,
+    "win_rate": 0.5372,
     "predicted_mean": 0.5057,
-    "auc": 0.5058,
-    "ece_raw": 0.0616,
-    "ece_calibrated": 0.0616,
-    "brier": 0.2497,
-    "logloss": 0.6925
+    "auc": 0.5022,
+    "ece_raw": 0.0691,
+    "ece_calibrated": 0.0691,
+    "brier": 0.2496,
+    "logloss": 0.6923
    },
    "source": "oof_decided_store",
    "crps": 10.3951
   },
   "run_line": {
    "n": 1937,
-   "actual_win_rate": 0.5194,
-   "win_rate": 0.5194,
+   "actual_win_rate": 0.5188,
+   "win_rate": 0.5188,
    "predicted_mean": 0.5074,
-   "auc": 0.5174,
-   "ece_raw": 0.0319,
-   "ece_calibrated": 0.0319,
+   "auc": 0.5168,
+   "ece_raw": 0.0303,
+   "ece_calibrated": 0.0303,
    "brier": 0.2496,
    "logloss": 0.6923,
    "holdout": {
     "n": 57,
     "actual_win_rate": 0.3333,
     "win_rate": 0.3333,
-    "predicted_mean": 0.5069,
-    "auc": 0.4132,
-    "ece_raw": 0.1735,
-    "ece_calibrated": 0.1735,
+    "predicted_mean": 0.5068,
+    "auc": 0.4086,
+    "ece_raw": 0.1768,
+    "ece_calibrated": 0.1768,
     "brier": 0.2524,
-    "logloss": 0.6979,
+    "logloss": 0.698,
     "auc_n": 123
    },
    "source": "oof_decided_store",
@@ -69,7 +69,7 @@
     "actual_win_rate": 0.5634,
     "win_rate": 0.5634,
     "predicted_mean": 0.6374,
-    "auc": 0.6326,
+    "auc": 0.6331,
     "ece_raw": 0.154,
     "ece_calibrated": 0.154,
     "brier": 0.2392,
@@ -82,7 +82,7 @@
    "ml_reference": {
     "source": "ml_win_prob",
     "n": 4093,
-    "win_rate": 0.6702,
+    "win_rate": 0.6709,
     "predicted_mean": 0.5513
    }
   }
@@ -91,7 +91,7 @@
   {
    "card": "over_under",
    "date": "2026-12-16",
-   "ece_calibrated": 0.0235,
+   "ece_calibrated": 0.0243,
    "brier": 0.2501,
    "logloss": 0.6933,
    "predicted_mean": 0.5056,
@@ -100,7 +100,7 @@
   {
    "card": "run_line",
    "date": "2026-12-16",
-   "ece_calibrated": 0.0319,
+   "ece_calibrated": 0.0303,
    "brier": 0.2496,
    "logloss": 0.6923,
    "predicted_mean": 0.5074,
@@ -121,23 +121,23 @@
   "family": "two_sided_asymmetric_gaussian_split_skew",
   "priced_by": "inverse_calibrated_cdf_monte_carlo",
   "variance": {
-   "home_variance": 1.205811097343092,
-   "away_variance": 1.2291432711592098,
-   "correlation": 0.24815954349546293,
-   "total_skew": 0.03097014291785967,
-   "margin_skew": 0.003437495145126646,
+   "home_variance": 1.2058151125049286,
+   "away_variance": 1.2291438677062057,
+   "correlation": 0.24816002375291019,
+   "total_skew": 0.03096550493428873,
+   "margin_skew": 0.0034356443360826186,
    "total_parity_alpha": 0.0,
    "total_tilt": {
-    "slope": 25.18732867635523,
-    "intercept": 0.31180024526973604,
-    "pace_mean": 0.0347064851255036,
+    "slope": 25.186071892123902,
+    "intercept": 0.3119175910552125,
+    "pace_mean": 0.03470595173556961,
     "cap": 6.0
    },
    "margin_stretch": {
-    "intercept": -0.35072079747366974,
-    "slope": 0.12171989325593963,
-    "quad": 0.0037377934756914555,
-    "margin_mean": 2.2287021739798054,
+    "intercept": -0.35067563926852163,
+    "slope": 0.12171082370856742,
+    "quad": 0.003737096540445892,
+    "margin_mean": 2.2286578859727597,
     "cap": 5.0
    }
   },
@@ -149,13 +149,13 @@
     "n_test": 1227,
     "significant": false,
     "basis": "localized_per_bin_shrinkage",
-    "residual_mae_before": 0.0001812158238879856,
-    "residual_mae_after": 0.00014443716835219067,
-    "delta_l1": 0.030746000000000002,
+    "residual_mae_before": 0.00018121624924411913,
+    "residual_mae_after": 0.00014443552987797464,
+    "delta_l1": 0.030745,
     "delta_max": 0.001519,
     "collateral_max_excess": 0.0,
     "collateral_ok": true,
-    "gate_z": -0.442,
+    "gate_z": -0.441,
     "reason": "held_out_not_significant"
    },
    "margin": {
@@ -303,9 +303,9 @@
     "n_test": 1227,
     "significant": true,
     "basis": "localized_per_bin_shrinkage+relief",
-    "residual_mae_before": 7.911642123177114e-05,
-    "residual_mae_after": 5.563457541014541e-05,
-    "delta_l1": 0.071294,
+    "residual_mae_before": 7.91166107932202e-05,
+    "residual_mae_after": 5.563399034532298e-05,
+    "delta_l1": 0.071295,
     "delta_max": 0.005935,
     "collateral_max_excess": 0.000505,
     "collateral_ok": false,
@@ -360,12 +360,12 @@
     "n": 119,
     "actual_win_rate": 0.5546,
     "win_rate": 0.5546,
-    "predicted_mean": 0.6018,
-    "auc": 0.5863,
+    "predicted_mean": 0.6017,
+    "auc": 0.5855,
     "ece_raw": 0.1064,
     "ece_calibrated": 0.1064,
     "brier": 0.247,
-    "logloss": 0.6904
+    "logloss": 0.6906
    }
   },
   "over_225": {
@@ -379,12 +379,12 @@
     "n": 124,
     "actual_win_rate": 0.4113,
     "win_rate": 0.4113,
-    "predicted_mean": 0.495,
-    "auc": 0.5474,
-    "ece_raw": 0.1257,
-    "ece_calibrated": 0.1257,
-    "brier": 0.2551,
-    "logloss": 0.7053
+    "predicted_mean": 0.4949,
+    "auc": 0.5466,
+    "ece_raw": 0.1256,
+    "ece_calibrated": 0.1256,
+    "brier": 0.2552,
+    "logloss": 0.7054
    }
   },
   "over_230": {
@@ -407,9 +407,9 @@
    }
   },
   "home_cover_2": {
-   "engine_ece_raw": 0.0203,
+   "engine_ece_raw": 0.02,
    "engine_auc": 0.7334,
-   "engine_ece_calibrated": 0.0203,
+   "engine_ece_calibrated": 0.02,
    "engine_brier": 0.2092,
    "engine_logloss": 0.6059,
    "n": 3985,
@@ -418,11 +418,11 @@
     "actual_win_rate": 0.4553,
     "win_rate": 0.4553,
     "predicted_mean": 0.4858,
-    "auc": 0.6402,
+    "auc": 0.641,
     "ece_raw": 0.0709,
     "ece_calibrated": 0.0709,
     "brier": 0.2376,
-    "logloss": 0.6718
+    "logloss": 0.6717
    }
   },
   "home_cover_5": {
@@ -436,12 +436,12 @@
     "n": 118,
     "actual_win_rate": 0.3898,
     "win_rate": 0.3898,
-    "predicted_mean": 0.4017,
-    "auc": 0.6087,
-    "ece_raw": 0.0952,
-    "ece_calibrated": 0.0952,
+    "predicted_mean": 0.4016,
+    "auc": 0.609,
+    "ece_raw": 0.0953,
+    "ece_calibrated": 0.0953,
     "brier": 0.2346,
-    "logloss": 0.6668
+    "logloss": 0.6667
    }
   },
   "derived_moneyline": {
@@ -456,7 +456,7 @@
     "actual_win_rate": 0.4839,
     "win_rate": 0.4839,
     "predicted_mean": 0.5233,
-    "auc": 0.6326,
+    "auc": 0.6331,
     "ece_raw": 0.1026,
     "ece_calibrated": 0.1026,
     "brier": 0.2418,
@@ -466,7 +466,7 @@
  },
  "config": {
   "sport": "nba",
-  "feature_set_version": "nba-prod-v3.8-sides-tree-b",
+  "feature_set_version": "nba-prod-v3.9-lgb-full-tree-e",
   "seed": 42,
   "warmup_days": 30,
   "cadence_days": 7,
@@ -492,7 +492,7 @@
    "play_by_play": "stats.nba.com playbyplayv3",
    "team_events": "stats.nba.com playbyplayv3"
   },
-  "play_by_play_rows": 2146757,
+  "play_by_play_rows": 2146755,
   "event_rows": 8646
  },
  "holdout_gate": {
