@@ -2293,6 +2293,7 @@ def distribution_score_report(frame, bundle):
         "auc": float(roc_auc_score(target, conditional)) if len(np.unique(target)) == 2 else None,
         "logloss": float(-np.mean(target * np.log(conditional) + (~target) * np.log1p(-conditional))),
         "brier": float(np.mean((conditional - target) ** 2)),
+        "crps": float(np.mean((conditional - target) ** 2)),
         "settlement": "conditional_non_tie" if DISTRIBUTION_SPORT == "nfl" else "final_score_no_tie"}
     result["fixed_thresholds"] = {}
     for kind, prefix, lines in (

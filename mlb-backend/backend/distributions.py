@@ -2629,6 +2629,10 @@ def run_engine_daily(games: pd.DataFrame, target_games: pd.DataFrame,
     member_weights = dict(result["member_weights"])
     logger.info("score-ensemble serving weights (OOF-earned): %s",
                 {k: round(float(v), 4) for k, v in member_weights.items()})
+    logger.info("score-ensemble distribution views: "
+                "xgboost=full_tree, lightgbm=full_tree, elasticnet=%s",
+                "diffs_only" if config_mod.SCORE_EN_ELASTICNET_DIFFS_ONLY
+                else "full_view")
 
     history_path = DATA_DELIVERY_DIR / f"predictions_history_{target_date_str}.csv"
     if not history_path.exists():
@@ -3861,6 +3865,7 @@ def distribution_score_report(frame, bundle):
         "auc": float(roc_auc_score(target, conditional)) if len(np.unique(target)) == 2 else None,
         "logloss": float(-np.mean(target * np.log(conditional) + (~target) * np.log1p(-conditional))),
         "brier": float(np.mean((conditional - target) ** 2)),
+        "crps": float(np.mean((conditional - target) ** 2)),
         "settlement": "conditional_non_tie" if DISTRIBUTION_SPORT == "nfl" else "final_score_no_tie"}
     result["fixed_thresholds"] = {}
     for kind, prefix, lines in (

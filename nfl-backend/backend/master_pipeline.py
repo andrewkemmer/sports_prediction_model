@@ -262,8 +262,16 @@ def main(argv: list[str] | None = None) -> int:
         # against the stack that produced them.
         "library_stack": _library_stack(),
         "run_line_model": {
-            "home_model": "lightgbm_poisson",
-            "away_model": "lightgbm_poisson",
+            "home_model": "score_ensemble",
+            "away_model": "score_ensemble",
+            "members": list(config.SCORE_ENSEMBLE_MEMBERS),
+            "member_views": {
+                "xgboost": "full_tree",
+                "lightgbm": "full_tree",
+                "elasticnet": ("full_view"
+                               if getattr(config, "SCORE_EN_ELASTICNET_FULL_VIEW", False)
+                               else "diff_only"),
+            },
             "distribution": "two_sided_asymmetric_gaussian_split_skew",
             "simulation": "monte_carlo",
             "mc_draws": dist_mod.MC_DRAWS,
@@ -594,6 +602,10 @@ def main(argv: list[str] | None = None) -> int:
     logger.info("score-ensemble serving weights (OOF-earned): %s",
                   {k: round(float(v), 4)
                    for k, v in dist["member_weights"].items()})
+    logger.info("score-ensemble distribution views: "
+                "xgboost=full_tree, lightgbm=full_tree, elasticnet=%s",
+                "full_view" if config.SCORE_EN_ELASTICNET_FULL_VIEW
+                else "diff_only")
     oof_dist = dist["oof"]
 
     # ── 8. Ensemble calibration (prequential OOF Platt, FAVORED space) ──────────────────

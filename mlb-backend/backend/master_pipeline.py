@@ -2853,6 +2853,10 @@ def run_daily_pipeline(
             _re = run_engine_daily(games, target_games, target_date_str,
                                         decided_snapshot=_decided_snapshot)
             run_engine_block = _re.get("block")
+            _re_metrics = (run_engine_block or {}).get("distribution_metrics") or {}
+            if _re_metrics:
+                logger.info("split-skew distribution OOF: %s",
+                            json.dumps(_re_metrics))
             summary["artifacts"].extend(_re.get("artifacts") or [])
             # Run-Line & Totals Monitor artifact: per-line calibration
             # + fit + rolling history + markets_persisted flag. run_engine_

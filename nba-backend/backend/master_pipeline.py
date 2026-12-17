@@ -2299,6 +2299,10 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
         logger.info("score-ensemble serving weights (OOF-earned): %s",
                       {k: round(float(v), 4)
                        for k, v in dist["member_weights"].items()})
+        logger.info("score-ensemble distribution views: "
+                    "xgboost=full_tree, lightgbm=full_tree, elasticnet=%s",
+                    "full_view" if config.SCORE_EN_ELASTICNET_FULL_VIEW
+                    else "diff_only")
         dist_oof = _merge_oof_metadata(dist["oof"], game_df)
         # Score-mean adequacy diagnostics remain distinct from challenger pricing.
         _fit_check = dist_mod.run_line_fit_check(dist_oof)
@@ -2672,6 +2676,9 @@ def run(run_date: str | None = None, out_dir: str | Path | None = None,
     if dist_metrics:
         logger.info("run-line OOF:  %s", json.dumps(dist_metrics.get("run_line", {})))
         logger.info("totals OOF:    %s", json.dumps(dist_metrics.get("totals", {})))
+        logger.info("derived-moneyline OOF: %s",
+                    json.dumps(dist_metrics.get("derived_moneyline", {})))
+        logger.info("split-skew distribution OOF: %s", json.dumps(dist_metrics))
     # The derived-ML card's comparison anchor (MLB/NHL/NFL parity): the
     # shared moneyline ensemble's pooled pick win rate, so the run engine's
     # own moneyline is read as a coherence report beside it.
