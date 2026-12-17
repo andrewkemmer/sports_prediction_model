@@ -184,7 +184,7 @@ def _nba_mirror_card_html(game: pd.Series, player_row=None, run_html: str = "") 
             # here would report a de-vigged number under a "Tab" label, i.e.
             # claim a margin-free price the bettor cannot get.
             _mv_home, _mv_away = _ih, _ia
-        _label = {"novig": " NoVig", "tab": " Tab"}.get(_book, "")
+        _label = {"novig": " Novig", "tab": " Tab"}.get(_book, "")
         pregame = (f'<div class="fb-pregame">Market{_label}: {away} '
                    f'{_mv_away:.0%} &middot; {home} {_mv_home:.0%}</div>')
     else:

@@ -336,10 +336,13 @@ def fetch_live(match_ids, workers: int = 8, timeout: float = 20.0):
                 # that is the offset input and the serve gate's clock.
                 rec["market_price_utc"] = (nov.get("LastUpdated")
                                            or tab.get("LastUpdated"))
-            elif tab.get("HomeOdds") and tab.get("AwayOdds"):
-                rec["market_home_odds"] = float(tab["HomeOdds"])
-                rec["market_away_odds"] = float(tab["AwayOdds"])
-                rec["market_book"] = "tab"
+            elif np.isfinite(p):
+                # Same fallback as NHL: when the novig book does not quote
+                # the match, publish the de-vigged TAB pair under the same
+                # no-vig caption so both dashboards stay aligned.
+                rec["market_home_odds"] = round(float(1.0 / p), 5)
+                rec["market_away_odds"] = round(float(1.0 / (1.0 - p)), 5)
+                rec["market_book"] = "novig"
                 rec["market_price_utc"] = tab.get("LastUpdated")
         except Exception as exc:  # noqa: BLE001
             rec["error"] = str(exc)[:120]

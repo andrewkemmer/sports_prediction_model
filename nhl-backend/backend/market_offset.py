@@ -45,10 +45,9 @@ CLIP = 1e-6
 
 # Both books: TAB is the OFFSET series (every training price is TAB), novig
 # is the DISPLAY price — it carries a ~1% margin against TAB's ~4%, so it is
-# the best line a bettor can actually take. Requesting `tab` alone is why
-# novig never appeared at serve time.
+# the best line a bettor can actually take. Request both exactly as NBA does.
 SI_URL = ("https://levy-edge.statsinsider.com.au/pre/{mid}"
-          "?Sport=NHL&bookmakers=novig,tab")
+          "?best_bets=true&bookmakers=novig,tab")
 HEADERS = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 
 
@@ -450,16 +449,22 @@ def fetch_live(match_ids, timeout: float = 20.0) -> pd.DataFrame:
             # best available to a bettor. TAB stays the OFFSET book — the
             # training series is TAB-priced, so switching the offset here
             # would score the models against a distribution they never fit.
-            if nov.get("HomeOdds") and nov.get("AwayOdds"):
+            disp_home, disp_away, _ = de_vig(nov.get("HomeOdds"),
+                                             nov.get("AwayOdds"))
+            if np.isfinite(disp_home) and np.isfinite(disp_away):
                 rec["market_home_odds"] = float(nov["HomeOdds"])
                 rec["market_away_odds"] = float(nov["AwayOdds"])
                 rec["market_book"] = "novig"
                 rec["market_price_utc"] = (nov.get("LastUpdated")
                                            or tab.get("LastUpdated"))
-            elif tab.get("HomeOdds") and tab.get("AwayOdds"):
-                rec["market_home_odds"] = float(tab["HomeOdds"])
-                rec["market_away_odds"] = float(tab["AwayOdds"])
-                rec["market_book"] = "tab"
+            elif np.isfinite(p):
+                # Stats Insider has stopped quoting the novig book for some
+                # NHL matches. Publish the de-vigged TAB pair as the no-vig
+                # display pair (NBA label + odds semantics) instead of
+                # falling back to a second TAB-labelled caption.
+                rec["market_home_odds"] = round(float(1.0 / p), 5)
+                rec["market_away_odds"] = round(float(1.0 / (1.0 - p)), 5)
+                rec["market_book"] = "novig"
                 rec["market_price_utc"] = tab.get("LastUpdated")
             if tab.get("LastUpdated"):
                 t = pd.Timestamp(tab["LastUpdated"]).tz_convert("UTC")

@@ -275,7 +275,8 @@ def write_moneyline_json(path, slate_df: pd.DataFrame, p_home: np.ndarray,
             "home_score": None,
             "away_score": None,
             # The market the model priced against, for the card caption:
-            # no-vig price when that book quotes the match, else TAB.
+            # the novig book quote, or the de-vigged TAB pair when that book
+            # does not quote the match (same NoVig caption as NBA).
             "market_home_odds": _clean(g.get("market_home_odds")),
             "market_away_odds": _clean(g.get("market_away_odds")),
             "market_book": g.get("market_book") or None,

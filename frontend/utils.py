@@ -3951,6 +3951,30 @@ def feature_weight_pct(row: dict) -> str:
     return f"{f:.2f}%"
 
 
+def _novig_display_pair(home_odds, away_odds):
+    """Return a fair no-vig decimal pair from a two-way price, or (None, None)."""
+    h, a = _nl(home_odds), _nl(away_odds)
+    if h is None or a is None or h <= 1.0 or a <= 1.0:
+        return None, None
+    ih, ia = 1.0 / h, 1.0 / a
+    overround = ih + ia
+    if overround < 1.0 or overround > 1.1:
+        return None, None
+    p_home = ih / overround
+    return round(1.0 / p_home, 5), round(1.0 / (1.0 - p_home), 5)
+
+
+def _card_market_fields(record):
+    """Resolve the NoVig card caption pair, matching the NBA board contract."""
+    mh, ma = _nl(record.get("market_home_odds")), _nl(record.get("market_away_odds"))
+    book = str(record.get("market_book") or "").strip().lower() or None
+    if book != "novig":
+        fair_h, fair_a = _novig_display_pair(mh, ma)
+        if fair_h is not None:
+            return fair_h, fair_a, "novig"
+    return mh, ma, book
+
+
 # ==========================================================================
 # NHL adapter — nhl_moneyline_v1_*.json → the shared card DataFrame contract
 # ==========================================================================
@@ -4020,6 +4044,7 @@ def nhl_moneyline_to_frame(data) -> pd.DataFrame:
             str(status).lower(), str(status).title())
 
         pick = r.get("model_pick") or (home if (ph is not None and ph >= 0.5) else away)
+        market_home, market_away, market_book = _card_market_fields(r)
         row = {
             "game_id": game_id,
             "home_team": home,
@@ -4048,9 +4073,9 @@ def nhl_moneyline_to_frame(data) -> pd.DataFrame:
             or r.get("away_team_name") or "",
             # Market caption fields: the price the card probabilities were
             # priced against, published by serving.write_moneyline_json.
-            "market_home_odds": _nl(r.get("market_home_odds")),
-            "market_away_odds": _nl(r.get("market_away_odds")),
-            "market_book": r.get("market_book") or None,
+            "market_home_odds": market_home,
+            "market_away_odds": market_away,
+            "market_book": market_book,
             "market_price_utc": r.get("market_price_utc") or None,
         }
         # Starting-goal enrichment (serving.write_goalie_matchup_json contract
@@ -4585,6 +4610,7 @@ def nba_moneyline_to_frame(data) -> pd.DataFrame:
         status = {"post": "Final", "in": "Live", "pre": "Scheduled"}.get(
             str(status).lower(), str(status).title())
         pick = record.get("model_pick") or (home if ph is not None and ph >= 0.5 else away)
+        market_home, market_away, market_book = _card_market_fields(record)
         row = {
             "game_id": game_id, "home_team": home, "away_team": away,
             "home_win_prob_model": ph, "away_win_prob_model": None if ph is None else 1 - ph,
@@ -4605,9 +4631,9 @@ def nba_moneyline_to_frame(data) -> pd.DataFrame:
             "home_team_name": record.get("home_team_name") or NBA_TEAM_NAMES.get(home, home),
             "away_team_name": record.get("away_team_name") or NBA_TEAM_NAMES.get(away, away),
             # Market caption fields (serving.write_moneyline_json contract).
-            "market_home_odds": _nl(record.get("market_home_odds")),
-            "market_away_odds": _nl(record.get("market_away_odds")),
-            "market_book": record.get("market_book") or None,
+            "market_home_odds": market_home,
+            "market_away_odds": market_away,
+            "market_book": market_book,
         }
         for field in ("name", "ppg", "apg", "games"):
             for side in ("home", "away"):
