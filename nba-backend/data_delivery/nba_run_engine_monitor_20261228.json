@@ -6,12 +6,12 @@
  "winner_cards": {
   "over_under": {
    "n": 4095,
-   "actual_win_rate": 0.5143,
-   "win_rate": 0.5143,
+   "actual_win_rate": 0.514,
+   "win_rate": 0.514,
    "predicted_mean": 0.5056,
-   "auc": 0.5035,
-   "ece_raw": 0.0189,
-   "ece_calibrated": 0.0189,
+   "auc": 0.503,
+   "ece_raw": 0.0191,
+   "ece_calibrated": 0.0191,
    "brier": 0.2499,
    "logloss": 0.6929,
    "holdout": {
@@ -19,9 +19,9 @@
     "actual_win_rate": 0.5106,
     "win_rate": 0.5106,
     "predicted_mean": 0.5056,
-    "auc": 0.4698,
-    "ece_raw": 0.1197,
-    "ece_calibrated": 0.1197,
+    "auc": 0.47,
+    "ece_raw": 0.1194,
+    "ece_calibrated": 0.1194,
     "brier": 0.2501,
     "logloss": 0.6933
    },
@@ -30,12 +30,12 @@
   },
   "run_line": {
    "n": 2055,
-   "actual_win_rate": 0.5168,
-   "win_rate": 0.5168,
+   "actual_win_rate": 0.5173,
+   "win_rate": 0.5173,
    "predicted_mean": 0.5074,
-   "auc": 0.5155,
-   "ece_raw": 0.0273,
-   "ece_calibrated": 0.0273,
+   "auc": 0.5156,
+   "ece_raw": 0.0258,
+   "ece_calibrated": 0.0258,
    "brier": 0.2498,
    "logloss": 0.6927,
    "holdout": {
@@ -51,14 +51,14 @@
     "auc_n": 145
    },
    "source": "oof_decided_store",
-   "auc_n": 4074,
+   "auc_n": 4075,
    "crps": 6.5779
   },
   "derived_ml": {
-   "n": 2476,
-   "actual_win_rate": 0.6785,
-   "win_rate": 0.6785,
-   "predicted_mean": 0.666,
+   "n": 2475,
+   "actual_win_rate": 0.6788,
+   "win_rate": 0.6788,
+   "predicted_mean": 0.6661,
    "auc": 0.7281,
    "ece_raw": 0.0206,
    "ece_calibrated": 0.0206,
@@ -91,7 +91,7 @@
   {
    "card": "over_under",
    "date": "2026-12-28",
-   "ece_calibrated": 0.0189,
+   "ece_calibrated": 0.0191,
    "brier": 0.2499,
    "logloss": 0.6929,
    "predicted_mean": 0.5056,
@@ -100,7 +100,7 @@
   {
    "card": "run_line",
    "date": "2026-12-28",
-   "ece_calibrated": 0.0273,
+   "ece_calibrated": 0.0258,
    "brier": 0.2498,
    "logloss": 0.6927,
    "predicted_mean": 0.5074,
@@ -112,8 +112,8 @@
    "ece_calibrated": 0.0206,
    "brier": 0.2058,
    "logloss": 0.5984,
-   "predicted_mean": 0.666,
-   "n": 2476
+   "predicted_mean": 0.6661,
+   "n": 2475
   }
  ],
  "fit": {
@@ -121,23 +121,23 @@
   "family": "two_sided_asymmetric_gaussian_split_skew",
   "priced_by": "inverse_calibrated_cdf_monte_carlo",
   "variance": {
-   "home_variance": 1.2023676596559278,
-   "away_variance": 1.2285800534884932,
-   "correlation": 0.2454423656321597,
-   "total_skew": 0.03250839591712717,
-   "margin_skew": 0.004204270656007862,
+   "home_variance": 1.2023668605143747,
+   "away_variance": 1.2285802149248755,
+   "correlation": 0.24544266462780306,
+   "total_skew": 0.03250844373952437,
+   "margin_skew": 0.0042044173973459715,
    "total_parity_alpha": 0.0,
    "total_tilt": {
-    "slope": 24.864574851394025,
-    "intercept": 0.24180268415546657,
-    "pace_mean": 0.03452757918593916,
+    "slope": 24.864790687223167,
+    "intercept": 0.24179635346360465,
+    "pace_mean": 0.034527607961811264,
     "cap": 6.0
    },
    "margin_stretch": {
-    "intercept": -0.37830043688278636,
-    "slope": 0.11269864485750282,
-    "quad": 0.004406995433620379,
-    "margin_mean": 2.219382576440455,
+    "intercept": -0.37831001868362946,
+    "slope": 0.11269633183328613,
+    "quad": 0.0044070545526316346,
+    "margin_mean": 2.2193919839934217,
     "cap": 5.0
    }
   },
@@ -149,8 +149,8 @@
     "n_test": 1256,
     "significant": false,
     "basis": "localized_per_bin_shrinkage",
-    "residual_mae_before": 0.00018003528403664172,
-    "residual_mae_after": 0.00014361324142535986,
+    "residual_mae_before": 0.0001800353719670693,
+    "residual_mae_after": 0.0001436132795832413,
     "delta_l1": 0.029913000000000002,
     "delta_max": 0.001517,
     "collateral_max_excess": 0.0,
@@ -303,8 +303,8 @@
     "n_test": 1256,
     "significant": true,
     "basis": "localized_per_bin_shrinkage+relief",
-    "residual_mae_before": 8.17336520651424e-05,
-    "residual_mae_after": 5.6029506705195965e-05,
+    "residual_mae_before": 8.17336658532582e-05,
+    "residual_mae_after": 5.602954211901345e-05,
     "delta_l1": 0.066502,
     "delta_max": 0.005419,
     "collateral_max_excess": 0.000259,
