@@ -1,5 +1,5 @@
 {
- "created_utc": "2026-12-28T16:54:47.474129+00:00",
+ "created_utc": "2026-12-28T17:50:48.538930+00:00",
  "feature_set_version": "nhl-prod-v1.8-lgb-full-tree-e",
  "manifest": {
   "off_rating_diff": {
@@ -899,16 +899,16 @@
    "n_games": 4810,
    "coverage_pct": 99.58,
    "measured_pct": 99.58,
-   "mean": -0.10107515657620042,
-   "std": 5.0492504962537765
+   "mean": -0.10099164926931106,
+   "std": 5.049233971312933
   },
   {
    "feature": "shots_against_per_game_diff",
    "n_games": 4810,
    "coverage_pct": 99.58,
    "measured_pct": 99.58,
-   "mean": 0.03637787056367432,
-   "std": 4.916751807855498
+   "mean": 0.03633611691022965,
+   "std": 4.916783543975899
   },
   {
    "feature": "pp_success_diff",
@@ -1059,8 +1059,8 @@
    "n_games": 4810,
    "coverage_pct": 99.63,
    "measured_pct": 99.63,
-   "mean": 28.552591124095713,
-   "std": 3.670317761662594
+   "mean": 28.552674596549803,
+   "std": 3.670250596576242
   },
   {
    "feature": "shots_for_per_game_away",
@@ -1083,8 +1083,8 @@
    "n_games": 4810,
    "coverage_pct": 99.69,
    "measured_pct": 99.69,
-   "mean": 28.59254431699687,
-   "std": 3.6325145049605534
+   "mean": 28.592586027111576,
+   "std": 3.632518035795861
   },
   {
    "feature": "pp_success_home",
@@ -1287,59 +1287,35 @@
   "min_val_fold_games": 40,
   "oof_regular": {
    "n": 4271,
-   "auc": 0.6301002715780721,
-   "logloss": 0.6628907320325187,
-   "brier": 0.23540007912000416,
-   "ece": 0.009792880854513552,
+   "auc": 0.6165363108759335,
+   "logloss": 0.668478605199208,
+   "brier": 0.23800934411732555,
+   "ece": 0.010593523698717622,
    "sufficient": true
   },
   "oof_postseason": {
    "n": 256,
-   "auc": 0.6715764821890792,
-   "logloss": 0.6555774226977695,
-   "brier": 0.23183942757460668,
-   "ece": 0.08206470924051606,
+   "auc": 0.6228375817592764,
+   "logloss": 0.6692126545149861,
+   "brier": 0.2383048658058713,
+   "ece": 0.0383845988227118,
    "sufficient": true
   },
   "oof_provisional": {
    "n": 338,
-   "auc": 0.6230324276950043,
-   "logloss": 0.6696303783330156,
-   "brier": 0.23858718491224135,
-   "ece": 0.05717306510001548,
+   "auc": 0.5797020157756354,
+   "logloss": 0.6893841644244295,
+   "brier": 0.24683802673528105,
+   "ece": 0.026027166889700956,
    "sufficient": true
   },
   "oof_all": {
    "n": 4618,
-   "auc": 0.6298070739549839,
-   "logloss": 0.6632164098440905,
-   "brier": 0.2355521111566971,
-   "ece": 0.011176639615487339,
+   "auc": 0.6140747027805036,
+   "logloss": 0.6699218212125619,
+   "brier": 0.23861295389734255,
+   "ece": 0.011193002053279368,
    "sufficient": true
-  },
-  "market_offset_f0": {
-   "form": "clean_f0",
-   "bA": 0.4077325321256932,
-   "lam_scale": 2.0,
-   "n": 4613,
-   "a_level_a": 0.027794027111671324,
-   "a_level_b": 0.05745885654354253,
-   "folds_scored": 100,
-   "fallback_folds": [
-    0,
-    1,
-    2,
-    3
-   ],
-   "bA_mean": 0.2357907694348443,
-   "bA_row_weighted": 0.33447,
-   "bA_last_fold": 0.404154,
-   "served_card_is_price": false,
-   "a_scale": 1.0324,
-   "a_pinned_folds": 35,
-   "card_logloss": 0.663216,
-   "price_logloss": 0.663568,
-   "vs_price": -0.000352
   }
  },
  "config": {
