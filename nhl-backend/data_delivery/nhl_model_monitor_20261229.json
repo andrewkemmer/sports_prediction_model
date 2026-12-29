@@ -1,264 +1,264 @@
 {
- "date": "20261218",
- "version": "v2026.12.18",
- "last_retrained": "2026-12-18",
+ "date": "20261229",
+ "version": "v2026.12.29",
+ "last_retrained": "2026-12-29",
  "last_retrained_note": null,
- "next_retrain": "2026-12-18",
+ "next_retrain": "2026-12-29",
  "next_retrain_note": null,
  "upset_note": null,
  "feature_drift": [
   {
    "feature": "off_rating_diff",
-   "current_mean": 0.0319,
-   "baseline_mean": 0.0066,
-   "psi": 0.16477684470313647,
-   "psi_adjusted": 0.071777,
+   "current_mean": 0.0155,
+   "baseline_mean": 0.015,
+   "psi": 0.09985774245179968,
+   "psi_adjusted": 0.006858,
    "noise_floor": 0.093,
-   "mean_shift": 0.025394,
-   "shift_se": 0.043257,
+   "mean_shift": 0.000467,
+   "shift_se": 0.042188,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 13.36,
+   "weight_pct": 13.68,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "def_rating_diff",
-   "current_mean": 0.0427,
-   "baseline_mean": 0.0079,
-   "psi": 0.12417490327616035,
-   "psi_adjusted": 0.031175,
+   "current_mean": -0.0109,
+   "baseline_mean": 0.0246,
+   "psi": 0.1586165372367068,
+   "psi_adjusted": 0.065617,
    "noise_floor": 0.093,
-   "mean_shift": 0.03482,
-   "shift_se": 0.037948,
+   "mean_shift": -0.035507,
+   "shift_se": 0.037875,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.64,
+   "weight_pct": 0.39,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "net_rating_diff",
-   "current_mean": 0.0746,
-   "baseline_mean": 0.0144,
-   "psi": 0.11041192565349917,
-   "psi_adjusted": 0.017412,
+   "current_mean": 0.0046,
+   "baseline_mean": 0.0396,
+   "psi": 0.1411195018283955,
+   "psi_adjusted": 0.04812,
    "noise_floor": 0.093,
-   "mean_shift": 0.060214,
-   "shift_se": 0.065297,
+   "mean_shift": -0.03504,
+   "shift_se": 0.06535,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 3.97,
+   "weight_pct": 5.07,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "rest_days_diff",
-   "current_mean": 0.25,
-   "baseline_mean": 0.316,
-   "psi": 0.13798273393368407,
-   "psi_adjusted": 0.044983,
+   "current_mean": -0.1833,
+   "baseline_mean": 0.26,
+   "psi": 0.08761052301875039,
+   "psi_adjusted": 0.0,
    "noise_floor": 0.093,
-   "mean_shift": -0.066,
-   "shift_se": 0.232901,
+   "mean_shift": -0.443333,
+   "shift_se": 0.247909,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.68,
+   "weight_pct": 0.86,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ewm_net_goals_diff",
-   "current_mean": 0.0543,
-   "baseline_mean": -0.0247,
-   "psi": 0.3033846690404328,
-   "psi_adjusted": 0.210385,
+   "current_mean": 0.0531,
+   "baseline_mean": 0.0244,
+   "psi": 0.1421790704132432,
+   "psi_adjusted": 0.049179,
    "noise_floor": 0.093,
-   "mean_shift": 0.079025,
-   "shift_se": 0.33373,
+   "mean_shift": 0.028688,
+   "shift_se": 0.329549,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 2.37,
+   "weight_pct": 1.14,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ewm_goal_share_diff",
-   "current_mean": 0.0048,
-   "baseline_mean": -0.0048,
-   "psi": 0.13168345086654032,
-   "psi_adjusted": 0.038683,
+   "current_mean": 0.0129,
+   "baseline_mean": -0.0007,
+   "psi": 0.13161302165330066,
+   "psi_adjusted": 0.038613,
    "noise_floor": 0.093,
-   "mean_shift": 0.009517,
-   "shift_se": 0.028955,
+   "mean_shift": 0.013565,
+   "shift_se": 0.028453,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.1,
+   "weight_pct": 0.12,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ga_per_game_diff",
-   "current_mean": -0.25,
-   "baseline_mean": 0.0576,
-   "psi": 0.4573161775846027,
-   "psi_adjusted": 0.364316,
+   "current_mean": -0.0033,
+   "baseline_mean": -0.044,
+   "psi": 0.14278902244016412,
+   "psi_adjusted": 0.049789,
    "noise_floor": 0.093,
-   "mean_shift": -0.3076,
-   "shift_se": 0.258749,
+   "mean_shift": 0.040667,
+   "shift_se": 0.259859,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 2.93,
+   "weight_pct": 2.17,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "shots_for_per_game_diff",
-   "current_mean": -0.0667,
-   "baseline_mean": -0.0176,
-   "psi": 0.2536249807825263,
-   "psi_adjusted": 0.160625,
+   "current_mean": 1.0233,
+   "baseline_mean": 0.0872,
+   "psi": 0.1795415686792048,
+   "psi_adjusted": 0.086542,
    "noise_floor": 0.093,
-   "mean_shift": -0.049067,
-   "shift_se": 1.041415,
+   "mean_shift": 0.936133,
+   "shift_se": 1.042946,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 7.09,
+   "weight_pct": 8.2,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "shots_against_per_game_diff",
-   "current_mean": -1.5467,
-   "baseline_mean": 0.016,
-   "psi": 0.4777050248863007,
-   "psi_adjusted": 0.384705,
+   "current_mean": -0.7633,
+   "baseline_mean": -0.5144,
+   "psi": 0.2456414763832972,
+   "psi_adjusted": 0.152641,
    "noise_floor": 0.093,
-   "mean_shift": -1.562667,
-   "shift_se": 0.935962,
+   "mean_shift": -0.248933,
+   "shift_se": 1.033068,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 13.81,
+   "weight_pct": 15.67,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pp_success_diff",
-   "current_mean": -0.0087,
-   "baseline_mean": -0.0081,
-   "psi": 0.2544422254573117,
-   "psi_adjusted": 0.161442,
+   "current_mean": 0.0002,
+   "baseline_mean": -0.0095,
+   "psi": 0.15727280483458547,
+   "psi_adjusted": 0.064273,
    "noise_floor": 0.093,
-   "mean_shift": -0.000626,
-   "shift_se": 0.034815,
+   "mean_shift": 0.00973,
+   "shift_se": 0.035094,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.21,
+   "weight_pct": 0.06,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "faceoff_win_diff",
-   "current_mean": -0.0012,
-   "baseline_mean": -0.0006,
-   "psi": 0.07047154224553066,
-   "psi_adjusted": 0.0,
+   "current_mean": -0.0033,
+   "baseline_mean": -0.0012,
+   "psi": 0.1453355672568821,
+   "psi_adjusted": 0.052336,
    "noise_floor": 0.093,
-   "mean_shift": -0.000606,
-   "shift_se": 0.013118,
+   "mean_shift": -0.00205,
+   "shift_se": 0.012524,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 1.41,
+   "weight_pct": 0.59,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "back_to_back_diff",
-   "current_mean": -0.05,
-   "baseline_mean": -0.084,
-   "psi": 0.0002150918336012466,
+   "current_mean": 0.0333,
+   "baseline_mean": -0.068,
+   "psi": 0.0001747002540106457,
    "psi_adjusted": 0.0,
    "noise_floor": 0.093,
-   "mean_shift": 0.034,
-   "shift_se": 0.081583,
+   "mean_shift": 0.101333,
+   "shift_se": 0.08493,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 12.93,
+   "weight_pct": 14.66,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "nhl_giveaways_pg_ewm_diff",
-   "current_mean": 0.2274,
-   "baseline_mean": -0.0785,
-   "psi": 0.19039168814351262,
-   "psi_adjusted": 0.097392,
+   "current_mean": -0.3215,
+   "baseline_mean": 0.077,
+   "psi": 0.172950083351361,
+   "psi_adjusted": 0.07995,
    "noise_floor": 0.093,
-   "mean_shift": 0.305963,
-   "shift_se": 0.423864,
+   "mean_shift": -0.39845,
+   "shift_se": 0.448313,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 1.48,
+   "weight_pct": 1.9,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "nhl_takeaways_pg_ewm_diff",
-   "current_mean": 0.0116,
-   "baseline_mean": 0.0142,
-   "psi": 1.2543102714640764,
-   "psi_adjusted": 1.16131,
+   "current_mean": 0.1472,
+   "baseline_mean": 0.0029,
+   "psi": 0.2346572581428992,
+   "psi_adjusted": 0.141657,
    "noise_floor": 0.093,
-   "mean_shift": -0.002633,
-   "shift_se": 0.185671,
+   "mean_shift": 0.144293,
+   "shift_se": 0.190752,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.18,
+   "weight_pct": 0.2,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "goalie_sv_pct_diff",
-   "current_mean": -0.0043,
-   "baseline_mean": 0.0019,
-   "psi": 0.13606232800473017,
-   "psi_adjusted": 0.043062,
+   "current_mean": -0.0076,
+   "baseline_mean": 0.0001,
+   "psi": 0.0947887030698913,
+   "psi_adjusted": 0.001789,
    "noise_floor": 0.093,
-   "mean_shift": -0.006183,
-   "shift_se": 0.009344,
+   "mean_shift": -0.007745,
+   "shift_se": 0.009214,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 1.22,
+   "weight_pct": 0.91,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "goalie_gaa_diff",
-   "current_mean": -0.0519,
-   "baseline_mean": -0.0265,
-   "psi": 0.169226151054566,
-   "psi_adjusted": 0.076226,
+   "current_mean": 0.1689,
+   "baseline_mean": -0.0294,
+   "psi": 0.27390295329886327,
+   "psi_adjusted": 0.180903,
    "noise_floor": 0.093,
-   "mean_shift": -0.025353,
-   "shift_se": 0.289933,
+   "mean_shift": 0.198355,
+   "shift_se": 0.289838,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.35,
+   "weight_pct": 0.17,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "goalie_starts_diff",
-   "current_mean": 1.1333,
-   "baseline_mean": -0.208,
-   "psi": 1.0569197581214869,
-   "psi_adjusted": 0.96392,
+   "current_mean": -0.2167,
+   "baseline_mean": 0.104,
+   "psi": 0.22096770325243137,
+   "psi_adjusted": 0.127968,
    "noise_floor": 0.093,
-   "mean_shift": 1.341333,
-   "shift_se": 1.4325,
+   "mean_shift": -0.320667,
+   "shift_se": 1.625784,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 1.02,
+   "weight_pct": 0.34,
    "n_baseline": 250,
    "n_current": 60
   },
@@ -273,94 +273,94 @@
    "shift_se": 0.0,
    "location_shift": false,
    "status": "INSUFFICIENT",
-   "weight_pct": 0.13,
+   "weight_pct": 0.09,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "net_rating_sum",
-   "current_mean": -0.0055,
+   "current_mean": 0.012,
    "baseline_mean": -0.011,
-   "psi": 0.204717228111105,
-   "psi_adjusted": 0.111717,
+   "psi": 0.2764160237594115,
+   "psi_adjusted": 0.183416,
    "noise_floor": 0.093,
-   "mean_shift": 0.00553,
-   "shift_se": 0.066724,
+   "mean_shift": 0.022971,
+   "shift_se": 0.069464,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.35,
+   "weight_pct": 0.11,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ewm_net_goals_home",
-   "current_mean": -0.0071,
-   "baseline_mean": -0.0171,
-   "psi": 0.20354366525510104,
-   "psi_adjusted": 0.110544,
+   "current_mean": 0.0552,
+   "baseline_mean": 0.0058,
+   "psi": 0.1304544573943766,
+   "psi_adjusted": 0.037454,
    "noise_floor": 0.093,
-   "mean_shift": 0.010078,
-   "shift_se": 0.23285,
+   "mean_shift": 0.049414,
+   "shift_se": 0.229849,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.25,
+   "weight_pct": 0.08,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ewm_net_goals_away",
-   "current_mean": -0.0614,
-   "baseline_mean": 0.0076,
-   "psi": 0.22080571967108148,
-   "psi_adjusted": 0.127806,
+   "current_mean": 0.0021,
+   "baseline_mean": -0.0186,
+   "psi": 0.3034599713618974,
+   "psi_adjusted": 0.21046,
    "noise_floor": 0.093,
-   "mean_shift": -0.068947,
-   "shift_se": 0.243326,
+   "mean_shift": 0.020725,
+   "shift_se": 0.237544,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.23,
+   "weight_pct": 0.12,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ewm_goal_share_home",
-   "current_mean": 0.498,
-   "baseline_mean": 0.4976,
-   "psi": 0.21404415791002873,
-   "psi_adjusted": 0.121044,
+   "current_mean": 0.5094,
+   "baseline_mean": 0.4987,
+   "psi": 0.16928158167072566,
+   "psi_adjusted": 0.076282,
    "noise_floor": 0.093,
-   "mean_shift": 0.000394,
-   "shift_se": 0.020188,
+   "mean_shift": 0.010739,
+   "shift_se": 0.019842,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.3,
+   "weight_pct": 0.13,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ewm_goal_share_away",
-   "current_mean": 0.4933,
-   "baseline_mean": 0.5024,
-   "psi": 0.10246180243936247,
-   "psi_adjusted": 0.009462,
+   "current_mean": 0.4966,
+   "baseline_mean": 0.4994,
+   "psi": 0.23220588437618456,
+   "psi_adjusted": 0.139206,
    "noise_floor": 0.093,
-   "mean_shift": -0.009123,
-   "shift_se": 0.021483,
+   "mean_shift": -0.002826,
+   "shift_se": 0.02101,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.23,
+   "weight_pct": 0.05,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "rest_days_home",
-   "current_mean": 2.35,
-   "baseline_mean": 2.408,
-   "psi": 0.04535883589679102,
+   "current_mean": 2.5667,
+   "baseline_mean": 2.352,
+   "psi": 0.0321420393475526,
    "psi_adjusted": 0.0,
    "noise_floor": 0.093,
-   "mean_shift": -0.058,
-   "shift_se": 0.198137,
+   "mean_shift": 0.214667,
+   "shift_se": 0.215554,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.03,
@@ -369,28 +369,28 @@
   },
   {
    "feature": "rest_days_away",
-   "current_mean": 2.1,
+   "current_mean": 2.75,
    "baseline_mean": 2.092,
-   "psi": 0.04713108571561346,
-   "psi_adjusted": 0.0,
+   "psi": 0.10553935447516677,
+   "psi_adjusted": 0.012539,
    "noise_floor": 0.093,
-   "mean_shift": 0.008,
-   "shift_se": 0.164979,
-   "location_shift": false,
+   "mean_shift": 0.658,
+   "shift_se": 0.210729,
+   "location_shift": true,
    "status": "OK",
-   "weight_pct": 0.03,
+   "weight_pct": 0.01,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "ga_per_game_home",
-   "current_mean": 3.1167,
-   "baseline_mean": 3.2232,
-   "psi": 0.3387714033598979,
-   "psi_adjusted": 0.245771,
+   "current_mean": 3.0667,
+   "baseline_mean": 3.1536,
+   "psi": 0.04929905670555675,
+   "psi_adjusted": 0.0,
    "noise_floor": 0.093,
-   "mean_shift": -0.106533,
-   "shift_se": 0.187349,
+   "mean_shift": -0.086933,
+   "shift_se": 0.182808,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.05,
@@ -399,58 +399,73 @@
   },
   {
    "feature": "ga_per_game_away",
-   "current_mean": 3.3667,
-   "baseline_mean": 3.1656,
-   "psi": 0.3306174130944113,
-   "psi_adjusted": 0.237617,
+   "current_mean": 3.07,
+   "baseline_mean": 3.1976,
+   "psi": 0.2664574029546093,
+   "psi_adjusted": 0.173457,
    "noise_floor": 0.093,
-   "mean_shift": 0.201067,
-   "shift_se": 0.188502,
+   "mean_shift": -0.1276,
+   "shift_se": 0.187323,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.17,
+   "weight_pct": 0.05,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "shots_for_per_game_home",
-   "current_mean": 27.1567,
-   "baseline_mean": 27.324,
-   "psi": 0.1808720930706349,
-   "psi_adjusted": 0.087872,
+   "current_mean": 28.6167,
+   "baseline_mean": 27.3344,
+   "psi": 0.1843148017446581,
+   "psi_adjusted": 0.091315,
    "noise_floor": 0.093,
-   "mean_shift": -0.167333,
-   "shift_se": 0.742848,
+   "mean_shift": 1.282267,
+   "shift_se": 0.767984,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.17,
+   "weight_pct": 0.07,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "shots_for_per_game_away",
-   "current_mean": 27.2233,
-   "baseline_mean": 27.3416,
-   "psi": 0.2730221226479339,
-   "psi_adjusted": 0.180022,
+   "current_mean": 27.5933,
+   "baseline_mean": 27.2472,
+   "psi": 1.162606080086325,
+   "psi_adjusted": 1.069606,
    "noise_floor": 0.093,
-   "mean_shift": -0.118267,
-   "shift_se": 0.685706,
+   "mean_shift": 0.346133,
+   "shift_se": 0.698615,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.31,
+   "weight_pct": 0.15,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "shots_against_per_game_home",
-   "current_mean": 26.7533,
-   "baseline_mean": 27.3608,
-   "psi": 0.5504090528847673,
-   "psi_adjusted": 0.457409,
+   "current_mean": 27.38,
+   "baseline_mean": 27.0936,
+   "psi": 0.1342273985631231,
+   "psi_adjusted": 0.041227,
    "noise_floor": 0.093,
-   "mean_shift": -0.607467,
-   "shift_se": 0.690473,
+   "mean_shift": 0.2864,
+   "shift_se": 0.752582,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 0.19,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "shots_against_per_game_away",
+   "current_mean": 28.1433,
+   "baseline_mean": 27.608,
+   "psi": 0.19121675957877726,
+   "psi_adjusted": 0.098217,
+   "noise_floor": 0.093,
+   "mean_shift": 0.535333,
+   "shift_se": 0.723553,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.28,
@@ -458,59 +473,14 @@
    "n_current": 60
   },
   {
-   "feature": "shots_against_per_game_away",
-   "current_mean": 28.3,
-   "baseline_mean": 27.3448,
-   "psi": 0.5629245601296674,
-   "psi_adjusted": 0.469925,
-   "noise_floor": 0.093,
-   "mean_shift": 0.9552,
-   "shift_se": 0.67247,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 0.43,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
    "feature": "pp_success_home",
-   "current_mean": 0.216,
-   "baseline_mean": 0.2192,
-   "psi": 0.25199740368986606,
-   "psi_adjusted": 0.158997,
+   "current_mean": 0.2118,
+   "baseline_mean": 0.2121,
+   "psi": 0.09697763631006759,
+   "psi_adjusted": 0.003978,
    "noise_floor": 0.093,
-   "mean_shift": -0.00316,
-   "shift_se": 0.02508,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 0.12,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
-   "feature": "pp_success_away",
-   "current_mean": 0.2247,
-   "baseline_mean": 0.2272,
-   "psi": 1.3056112315786381,
-   "psi_adjusted": 1.212611,
-   "noise_floor": 0.093,
-   "mean_shift": -0.002534,
-   "shift_se": 0.024508,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 0.08,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
-   "feature": "faceoff_win_home",
-   "current_mean": 0.5001,
-   "baseline_mean": 0.4999,
-   "psi": 0.14973118306153987,
-   "psi_adjusted": 0.056731,
-   "noise_floor": 0.093,
-   "mean_shift": 0.000213,
-   "shift_se": 0.009368,
+   "mean_shift": -0.000314,
+   "shift_se": 0.024836,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.1,
@@ -518,32 +488,62 @@
    "n_current": 60
   },
   {
-   "feature": "faceoff_win_away",
-   "current_mean": 0.5013,
-   "baseline_mean": 0.5005,
-   "psi": 0.24603441810386054,
-   "psi_adjusted": 0.153034,
+   "feature": "pp_success_away",
+   "current_mean": 0.2116,
+   "baseline_mean": 0.2216,
+   "psi": 0.19876276462347794,
+   "psi_adjusted": 0.105763,
    "noise_floor": 0.093,
-   "mean_shift": 0.000819,
-   "shift_se": 0.009385,
+   "mean_shift": -0.010044,
+   "shift_se": 0.024359,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.68,
+   "weight_pct": 0.11,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "faceoff_win_home",
+   "current_mean": 0.4986,
+   "baseline_mean": 0.4995,
+   "psi": 0.20420522327410862,
+   "psi_adjusted": 0.111205,
+   "noise_floor": 0.093,
+   "mean_shift": -0.000841,
+   "shift_se": 0.008924,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 0.12,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "faceoff_win_away",
+   "current_mean": 0.5019,
+   "baseline_mean": 0.5007,
+   "psi": 0.32106631370357536,
+   "psi_adjusted": 0.228066,
+   "noise_floor": 0.093,
+   "mean_shift": 0.001208,
+   "shift_se": 0.009047,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 0.39,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "back_to_back_home",
-   "current_mean": 0.1,
-   "baseline_mean": 0.104,
+   "current_mean": 0.1833,
+   "baseline_mean": 0.12,
    "psi": null,
    "psi_adjusted": 0.0,
    "noise_floor": 0.093,
-   "mean_shift": -0.004,
-   "shift_se": 0.065821,
+   "mean_shift": 0.063333,
+   "shift_se": 0.073089,
    "location_shift": false,
    "status": "INSUFFICIENT",
-   "weight_pct": 0.36,
+   "weight_pct": 0.27,
    "n_baseline": 250,
    "n_current": 60
   },
@@ -558,124 +558,109 @@
    "shift_se": 0.083167,
    "location_shift": false,
    "status": "INSUFFICIENT",
-   "weight_pct": 1.45,
+   "weight_pct": 0.86,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "nhl_giveaways_pg_ewm_home",
-   "current_mean": 14.7586,
-   "baseline_mean": 14.9348,
-   "psi": 0.09302575147750727,
-   "psi_adjusted": 2.6e-05,
+   "current_mean": 14.4245,
+   "baseline_mean": 14.8466,
+   "psi": 0.26823965207235007,
+   "psi_adjusted": 0.17524,
    "noise_floor": 0.093,
-   "mean_shift": -0.176159,
-   "shift_se": 0.320448,
+   "mean_shift": -0.422128,
+   "shift_se": 0.32591,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.08,
+   "weight_pct": 0.1,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "nhl_giveaways_pg_ewm_away",
-   "current_mean": 14.5311,
-   "baseline_mean": 15.0133,
-   "psi": 1.4281773249044178,
-   "psi_adjusted": 1.335177,
+   "current_mean": 14.7459,
+   "baseline_mean": 14.7696,
+   "psi": 0.1304038998864418,
+   "psi_adjusted": 0.037404,
    "noise_floor": 0.093,
-   "mean_shift": -0.482122,
-   "shift_se": 0.299522,
+   "mean_shift": -0.023678,
+   "shift_se": 0.317563,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.2,
+   "weight_pct": 0.18,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "nhl_takeaways_pg_ewm_home",
-   "current_mean": 3.8958,
-   "baseline_mean": 3.9435,
-   "psi": 0.25052747528364194,
-   "psi_adjusted": 0.157527,
+   "current_mean": 4.0131,
+   "baseline_mean": 3.9209,
+   "psi": 1.413348512619235,
+   "psi_adjusted": 1.320349,
    "noise_floor": 0.093,
-   "mean_shift": -0.047745,
-   "shift_se": 0.127722,
+   "mean_shift": 0.092222,
+   "shift_se": 0.13025,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.23,
+   "weight_pct": 0.15,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "nhl_takeaways_pg_ewm_away",
-   "current_mean": 3.8842,
-   "baseline_mean": 3.9293,
-   "psi": 0.46207669436903936,
-   "psi_adjusted": 0.369077,
+   "current_mean": 3.8659,
+   "baseline_mean": 3.918,
+   "psi": 0.30028847592117847,
+   "psi_adjusted": 0.207288,
    "noise_floor": 0.093,
-   "mean_shift": -0.045112,
-   "shift_se": 0.128208,
+   "mean_shift": -0.052071,
+   "shift_se": 0.131579,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.25,
+   "weight_pct": 0.15,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "goalie_sv_pct_home",
-   "current_mean": 0.8812,
-   "baseline_mean": 0.8869,
-   "psi": 0.232932998500207,
-   "psi_adjusted": 0.139933,
+   "current_mean": 0.8863,
+   "baseline_mean": 0.8855,
+   "psi": 0.19476743224286552,
+   "psi_adjusted": 0.101767,
    "noise_floor": 0.093,
-   "mean_shift": -0.005713,
-   "shift_se": 0.006587,
+   "mean_shift": 0.00084,
+   "shift_se": 0.006747,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.5,
+   "weight_pct": 0.31,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "goalie_sv_pct_away",
-   "current_mean": 0.8855,
-   "baseline_mean": 0.885,
-   "psi": 0.12047084268467013,
-   "psi_adjusted": 0.027471,
+   "current_mean": 0.894,
+   "baseline_mean": 0.8854,
+   "psi": 0.2951727384425165,
+   "psi_adjusted": 0.202173,
    "noise_floor": 0.093,
-   "mean_shift": 0.00047,
-   "shift_se": 0.006837,
+   "mean_shift": 0.008584,
+   "shift_se": 0.006608,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.4,
+   "weight_pct": 0.15,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "goalie_gaa_home",
-   "current_mean": 3.072,
-   "baseline_mean": 3.0869,
-   "psi": 0.10735442448393662,
-   "psi_adjusted": 0.014354,
+   "current_mean": 3.0468,
+   "baseline_mean": 3.0863,
+   "psi": 0.14161650806831197,
+   "psi_adjusted": 0.048617,
    "noise_floor": 0.093,
-   "mean_shift": -0.014971,
-   "shift_se": 0.211182,
-   "location_shift": false,
-   "status": "OK",
-   "weight_pct": 0.41,
-   "n_baseline": 250,
-   "n_current": 60
-  },
-  {
-   "feature": "goalie_gaa_away",
-   "current_mean": 3.1238,
-   "baseline_mean": 3.1135,
-   "psi": 0.33231978913010707,
-   "psi_adjusted": 0.23932,
-   "noise_floor": 0.093,
-   "mean_shift": 0.010382,
-   "shift_se": 0.203072,
+   "mean_shift": -0.039555,
+   "shift_se": 0.212813,
    "location_shift": false,
    "status": "OK",
    "weight_pct": 0.26,
@@ -683,32 +668,47 @@
    "n_current": 60
   },
   {
-   "feature": "goalie_starts_home",
-   "current_mean": 17.1833,
-   "baseline_mean": 11.848,
-   "psi": 1.4559307372574986,
-   "psi_adjusted": 1.362931,
+   "feature": "goalie_gaa_away",
+   "current_mean": 2.8778,
+   "baseline_mean": 3.1158,
+   "psi": 1.2934451053877212,
+   "psi_adjusted": 1.200445,
    "noise_floor": 0.093,
-   "mean_shift": 5.335333,
-   "shift_se": 1.076596,
+   "mean_shift": -0.23791,
+   "shift_se": 0.204097,
+   "location_shift": false,
+   "status": "OK",
+   "weight_pct": 0.17,
+   "n_baseline": 250,
+   "n_current": 60
+  },
+  {
+   "feature": "goalie_starts_home",
+   "current_mean": 18.75,
+   "baseline_mean": 13.872,
+   "psi": 1.7042912334813847,
+   "psi_adjusted": 1.611291,
+   "noise_floor": 0.093,
+   "mean_shift": 4.878,
+   "shift_se": 1.239551,
    "location_shift": true,
    "status": "OK-SEASONAL",
-   "weight_pct": 0.21,
+   "weight_pct": 0.22,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "goalie_starts_away",
-   "current_mean": 16.05,
-   "baseline_mean": 12.056,
-   "psi": 0.8131650890145309,
-   "psi_adjusted": 0.720165,
+   "current_mean": 18.9667,
+   "baseline_mean": 13.768,
+   "psi": 0.9589936418094538,
+   "psi_adjusted": 0.865994,
    "noise_floor": 0.093,
-   "mean_shift": 3.994,
-   "shift_se": 1.077917,
+   "mean_shift": 5.198667,
+   "shift_se": 1.195362,
    "location_shift": true,
    "status": "OK-SEASONAL",
-   "weight_pct": 0.21,
+   "weight_pct": 0.13,
    "n_baseline": 250,
    "n_current": 60
   },
@@ -729,91 +729,91 @@
   },
   {
    "feature": "pl_xpm_away",
-   "current_mean": 0.0701,
-   "baseline_mean": 0.1781,
-   "psi": 0.42459411213496306,
-   "psi_adjusted": 0.331594,
+   "current_mean": 0.1567,
+   "baseline_mean": 0.1322,
+   "psi": 0.5539993122037823,
+   "psi_adjusted": 0.460999,
    "noise_floor": 0.093,
-   "mean_shift": -0.108035,
-   "shift_se": 0.113625,
+   "mean_shift": 0.024597,
+   "shift_se": 0.11157,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 9.18,
+   "weight_pct": 10.01,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pl_xpm_home",
-   "current_mean": 0.2381,
-   "baseline_mean": 0.1739,
-   "psi": 0.38107922037607783,
-   "psi_adjusted": 0.288079,
+   "current_mean": 0.1741,
+   "baseline_mean": 0.2083,
+   "psi": 0.17276565986696504,
+   "psi_adjusted": 0.079766,
    "noise_floor": 0.093,
-   "mean_shift": 0.064255,
-   "shift_se": 0.112026,
+   "mean_shift": -0.034128,
+   "shift_se": 0.112937,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.41,
+   "weight_pct": 0.19,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pl_xpm_diff",
-   "current_mean": 0.168,
-   "baseline_mean": -0.0043,
-   "psi": 0.31239920185427134,
-   "psi_adjusted": 0.219399,
+   "current_mean": 0.0174,
+   "baseline_mean": 0.0761,
+   "psi": 0.10674829708108871,
+   "psi_adjusted": 0.013748,
    "noise_floor": 0.093,
-   "mean_shift": 0.17229,
-   "shift_se": 0.163862,
+   "mean_shift": -0.058724,
+   "shift_se": 0.158583,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 10.47,
+   "weight_pct": 9.88,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pl_xg_away",
-   "current_mean": 0.7028,
-   "baseline_mean": 0.7186,
-   "psi": 0.3115746463551252,
-   "psi_adjusted": 0.218575,
+   "current_mean": 0.7017,
+   "baseline_mean": 0.709,
+   "psi": 1.3829313480528294,
+   "psi_adjusted": 1.289931,
    "noise_floor": 0.093,
-   "mean_shift": -0.015785,
-   "shift_se": 0.017528,
+   "mean_shift": -0.007277,
+   "shift_se": 0.016955,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.2,
+   "weight_pct": 0.29,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pl_xg_home",
-   "current_mean": 0.7102,
-   "baseline_mean": 0.7182,
-   "psi": 0.19850636313674053,
-   "psi_adjusted": 0.105506,
+   "current_mean": 0.7065,
+   "baseline_mean": 0.7166,
+   "psi": 0.23012391695059908,
+   "psi_adjusted": 0.137124,
    "noise_floor": 0.093,
-   "mean_shift": -0.008032,
-   "shift_se": 0.017934,
+   "mean_shift": -0.010101,
+   "shift_se": 0.017999,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 6.81,
+   "weight_pct": 7.94,
    "n_baseline": 250,
    "n_current": 60
   },
   {
    "feature": "pl_xg_diff",
-   "current_mean": 0.0074,
-   "baseline_mean": -0.0004,
-   "psi": 0.21519784906072797,
-   "psi_adjusted": 0.122198,
+   "current_mean": 0.0048,
+   "baseline_mean": 0.0076,
+   "psi": 0.18727562331895342,
+   "psi_adjusted": 0.094276,
    "noise_floor": 0.093,
-   "mean_shift": 0.007753,
-   "shift_se": 0.025633,
+   "mean_shift": -0.002824,
+   "shift_se": 0.024633,
    "location_shift": false,
    "status": "OK",
-   "weight_pct": 0.68,
+   "weight_pct": 0.45,
    "n_baseline": 250,
    "n_current": 60
   }
@@ -1798,9 +1798,9 @@
    "n_games": 250,
    "n_nonnull": 250,
    "pct_nonnull": 100.0,
-   "n_measured": 232,
-   "pct_measured": 92.8,
-   "n_default_zero": 18,
+   "n_measured": 234,
+   "pct_measured": 93.6,
+   "n_default_zero": 16,
    "status": "OK"
   },
   {
@@ -1809,9 +1809,9 @@
    "n_games": 250,
    "n_nonnull": 250,
    "pct_nonnull": 100.0,
-   "n_measured": 213,
-   "pct_measured": 85.2,
-   "n_default_zero": 37,
+   "n_measured": 215,
+   "pct_measured": 86.0,
+   "n_default_zero": 35,
    "status": "OK"
   },
   {
@@ -2381,9 +2381,9 @@
    "n_games": 60,
    "n_nonnull": 60,
    "pct_nonnull": 100.0,
-   "n_measured": 57,
-   "pct_measured": 95.0,
-   "n_default_zero": 3,
+   "n_measured": 60,
+   "pct_measured": 100.0,
+   "n_default_zero": 0,
    "status": "OK"
   },
   {
@@ -2392,9 +2392,9 @@
    "n_games": 60,
    "n_nonnull": 60,
    "pct_nonnull": 100.0,
-   "n_measured": 57,
-   "pct_measured": 95.0,
-   "n_default_zero": 3,
+   "n_measured": 59,
+   "pct_measured": 98.33,
+   "n_default_zero": 1,
    "status": "OK"
   },
   {
@@ -2403,9 +2403,9 @@
    "n_games": 60,
    "n_nonnull": 60,
    "pct_nonnull": 100.0,
-   "n_measured": 54,
-   "pct_measured": 90.0,
-   "n_default_zero": 6,
+   "n_measured": 59,
+   "pct_measured": 98.33,
+   "n_default_zero": 1,
    "status": "OK"
   },
   {
@@ -2444,10 +2444,10 @@
   {
    "feature": "off_rating_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2455,10 +2455,10 @@
   {
    "feature": "def_rating_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2466,10 +2466,10 @@
   {
    "feature": "net_rating_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2477,10 +2477,10 @@
   {
    "feature": "rest_days_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2488,10 +2488,10 @@
   {
    "feature": "ewm_net_goals_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2499,10 +2499,10 @@
   {
    "feature": "ewm_goal_share_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2510,10 +2510,10 @@
   {
    "feature": "ga_per_game_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2521,10 +2521,10 @@
   {
    "feature": "shots_for_per_game_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2532,10 +2532,10 @@
   {
    "feature": "shots_against_per_game_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2543,10 +2543,10 @@
   {
    "feature": "pp_success_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2554,10 +2554,10 @@
   {
    "feature": "faceoff_win_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2565,10 +2565,10 @@
   {
    "feature": "back_to_back_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2576,10 +2576,10 @@
   {
    "feature": "nhl_giveaways_pg_ewm_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2587,10 +2587,10 @@
   {
    "feature": "nhl_takeaways_pg_ewm_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2598,10 +2598,10 @@
   {
    "feature": "goalie_sv_pct_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2609,10 +2609,10 @@
   {
    "feature": "goalie_gaa_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2620,10 +2620,10 @@
   {
    "feature": "goalie_starts_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2631,10 +2631,10 @@
   {
    "feature": "is_playoffs",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2642,10 +2642,10 @@
   {
    "feature": "net_rating_sum",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2653,10 +2653,10 @@
   {
    "feature": "ewm_net_goals_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2664,10 +2664,10 @@
   {
    "feature": "ewm_net_goals_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2675,10 +2675,10 @@
   {
    "feature": "ewm_goal_share_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2686,10 +2686,10 @@
   {
    "feature": "ewm_goal_share_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2697,10 +2697,10 @@
   {
    "feature": "rest_days_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2708,10 +2708,10 @@
   {
    "feature": "rest_days_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2719,10 +2719,10 @@
   {
    "feature": "ga_per_game_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2730,10 +2730,10 @@
   {
    "feature": "ga_per_game_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2741,10 +2741,10 @@
   {
    "feature": "shots_for_per_game_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2752,10 +2752,10 @@
   {
    "feature": "shots_for_per_game_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2763,10 +2763,10 @@
   {
    "feature": "shots_against_per_game_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2774,10 +2774,10 @@
   {
    "feature": "shots_against_per_game_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2785,10 +2785,10 @@
   {
    "feature": "pp_success_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2796,10 +2796,10 @@
   {
    "feature": "pp_success_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2807,10 +2807,10 @@
   {
    "feature": "faceoff_win_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2818,10 +2818,10 @@
   {
    "feature": "faceoff_win_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2829,10 +2829,10 @@
   {
    "feature": "back_to_back_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2840,10 +2840,10 @@
   {
    "feature": "back_to_back_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2851,10 +2851,10 @@
   {
    "feature": "nhl_giveaways_pg_ewm_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2862,10 +2862,10 @@
   {
    "feature": "nhl_giveaways_pg_ewm_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2873,10 +2873,10 @@
   {
    "feature": "nhl_takeaways_pg_ewm_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2884,10 +2884,10 @@
   {
    "feature": "nhl_takeaways_pg_ewm_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2895,10 +2895,10 @@
   {
    "feature": "goalie_sv_pct_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2906,10 +2906,10 @@
   {
    "feature": "goalie_sv_pct_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2917,10 +2917,10 @@
   {
    "feature": "goalie_gaa_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2928,10 +2928,10 @@
   {
    "feature": "goalie_gaa_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2939,10 +2939,10 @@
   {
    "feature": "goalie_starts_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2950,10 +2950,10 @@
   {
    "feature": "goalie_starts_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2961,10 +2961,10 @@
   {
    "feature": "is_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2972,21 +2972,21 @@
   {
    "feature": "pl_xpm_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 6,
-   "pct_measured": 85.71,
-   "n_default_zero": 1,
+   "n_measured": 11,
+   "pct_measured": 100.0,
+   "n_default_zero": 0,
    "status": "OK"
   },
   {
    "feature": "pl_xpm_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -2994,21 +2994,21 @@
   {
    "feature": "pl_xpm_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 6,
-   "pct_measured": 85.71,
-   "n_default_zero": 1,
+   "n_measured": 11,
+   "pct_measured": 100.0,
+   "n_default_zero": 0,
    "status": "OK"
   },
   {
    "feature": "pl_xg_away",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -3016,10 +3016,10 @@
   {
    "feature": "pl_xg_home",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -3027,10 +3027,10 @@
   {
    "feature": "pl_xg_diff",
    "window": "serving slate",
-   "n_games": 7,
-   "n_nonnull": 7,
+   "n_games": 11,
+   "n_nonnull": 11,
    "pct_nonnull": 100.0,
-   "n_measured": 7,
+   "n_measured": 11,
    "pct_measured": 100.0,
    "n_default_zero": 0,
    "status": "OK"
@@ -3040,3611 +3040,3646 @@
   {
    "name": "xgboost",
    "weight": 0.0,
-   "auc": 0.599426024478508,
-   "brier": 0.2404837513293993,
-   "logloss": 0.6736273399504149,
-   "n_eval": 4210
+   "auc": 0.597208884944734,
+   "brier": 0.24068937323117512,
+   "logloss": 0.674049295310247,
+   "n_eval": 4271
   },
   {
    "name": "lightgbm",
-   "weight": 0.2389,
-   "auc": 0.6126870144710151,
-   "brier": 0.23851241960489888,
-   "logloss": 0.6694732771594103,
-   "n_eval": 4210
+   "weight": 0.1393,
+   "auc": 0.608399283870982,
+   "brier": 0.2392136469745026,
+   "logloss": 0.6709562007267331,
+   "n_eval": 4271
   },
   {
    "name": "elasticnet",
-   "weight": 0.7611,
-   "auc": 0.620503175137827,
-   "brier": 0.23737711387118549,
-   "logloss": 0.6670649607704335,
-   "n_eval": 4210
+   "weight": 0.8607,
+   "auc": 0.6183330353141674,
+   "brier": 0.2376755356099876,
+   "logloss": 0.6676908754564467,
+   "n_eval": 4271
   }
  ],
  "rolling_brier": [
   {
    "date": "2023-11-09",
-   "brier": 0.256878314759293,
+   "brier": 0.2567865210339067,
    "games": 11
   },
   {
    "date": "2023-11-10",
-   "brier": 0.24837696024686265,
+   "brier": 0.24868583606023312,
    "games": 6
   },
   {
    "date": "2023-11-11",
-   "brier": 0.2526332721776848,
+   "brier": 0.25257753644052733,
    "games": 12
   },
   {
    "date": "2023-11-12",
-   "brier": 0.23734707389115534,
+   "brier": 0.2379592989527537,
    "games": 5
   },
   {
    "date": "2023-11-13",
-   "brier": 0.23438503973930824,
+   "brier": 0.2338784189887288,
    "games": 2
   },
   {
    "date": "2023-11-14",
-   "brier": 0.2536719157182224,
+   "brier": 0.25388250826998704,
    "games": 9
   },
   {
    "date": "2023-11-15",
-   "brier": 0.22983747975098187,
+   "brier": 0.22981890781179773,
    "games": 4
   },
   {
    "date": "2023-11-16",
-   "brier": 0.24031439259775064,
+   "brier": 0.24031443098253596,
    "games": 9
   },
   {
    "date": "2023-11-17",
-   "brier": 0.23826583655056113,
+   "brier": 0.23826515560000897,
    "games": 3
   },
   {
    "date": "2023-11-18",
-   "brier": 0.22656210418750478,
+   "brier": 0.22656155626799906,
    "games": 13
   },
   {
    "date": "2023-11-19",
-   "brier": 0.2555002555804484,
+   "brier": 0.2555006648741024,
    "games": 5
   },
   {
    "date": "2023-11-20",
-   "brier": 0.2374872642725827,
+   "brier": 0.23748732661374405,
    "games": 7
   },
   {
    "date": "2023-11-22",
-   "brier": 0.23942800563216707,
+   "brier": 0.23942776688858655,
    "games": 14
   },
   {
    "date": "2023-11-24",
-   "brier": 0.26851571896066573,
+   "brier": 0.26851567734394666,
    "games": 15
   },
   {
    "date": "2023-11-25",
-   "brier": 0.23427375172353399,
+   "brier": 0.23549466343159986,
    "games": 8
   },
   {
    "date": "2023-11-26",
-   "brier": 0.21792623662789543,
+   "brier": 0.21751215503991994,
    "games": 5
   },
   {
    "date": "2023-11-27",
-   "brier": 0.25748136055608395,
+   "brier": 0.2556014770910353,
    "games": 6
   },
   {
    "date": "2023-11-28",
-   "brier": 0.22867728390818978,
+   "brier": 0.22871198386759714,
    "games": 10
   },
   {
    "date": "2023-11-29",
-   "brier": 0.3197692803811836,
+   "brier": 0.3171808020290415,
    "games": 3
   },
   {
    "date": "2023-11-30",
-   "brier": 0.2600572026959797,
+   "brier": 0.2594690779075747,
    "games": 14
   },
   {
    "date": "2023-12-01",
-   "brier": 0.3351509341201121,
+   "brier": 0.33206184899512636,
    "games": 2
   },
   {
    "date": "2023-12-02",
-   "brier": 0.24044653168327393,
+   "brier": 0.2404466151837956,
    "games": 13
   },
   {
    "date": "2023-12-03",
-   "brier": 0.19697774335873527,
+   "brier": 0.19697755179264434,
    "games": 5
   },
   {
    "date": "2023-12-04",
-   "brier": 0.2591602807168503,
+   "brier": 0.25916014991310615,
    "games": 6
   },
   {
    "date": "2023-12-05",
-   "brier": 0.25419910747064356,
+   "brier": 0.25419906042934015,
    "games": 8
   },
   {
    "date": "2023-12-06",
-   "brier": 0.2245102808675944,
+   "brier": 0.22451095835859303,
    "games": 4
   },
   {
    "date": "2023-12-07",
-   "brier": 0.25564157134096005,
+   "brier": 0.25564130245361766,
    "games": 13
   },
   {
    "date": "2023-12-08",
-   "brier": 0.2091972986047299,
+   "brier": 0.2091974697303867,
    "games": 3
   },
   {
    "date": "2023-12-09",
-   "brier": 0.2755339799509237,
+   "brier": 0.2756338940206077,
    "games": 12
   },
   {
    "date": "2023-12-10",
-   "brier": 0.2345276109331208,
+   "brier": 0.23490752723704517,
    "games": 8
   },
   {
    "date": "2023-12-11",
-   "brier": 0.23252818510159573,
+   "brier": 0.23365723180066303,
    "games": 4
   },
   {
    "date": "2023-12-12",
-   "brier": 0.24052871188275549,
+   "brier": 0.24135709891513243,
    "games": 10
   },
   {
    "date": "2023-12-13",
-   "brier": 0.2437547234523935,
+   "brier": 0.24216560763327327,
    "games": 5
   },
   {
    "date": "2023-12-14",
-   "brier": 0.23552133111982082,
+   "brier": 0.2348306779337747,
    "games": 8
   },
   {
    "date": "2023-12-15",
-   "brier": 0.24073614016882425,
+   "brier": 0.24057125946901037,
    "games": 6
   },
   {
    "date": "2023-12-16",
-   "brier": 0.2292514576130471,
+   "brier": 0.22925215977728514,
    "games": 13
   },
   {
    "date": "2023-12-17",
-   "brier": 0.2624983939038417,
+   "brier": 0.2624978641236968,
    "games": 5
   },
   {
    "date": "2023-12-18",
-   "brier": 0.2709226423318985,
+   "brier": 0.2709207836265929,
    "games": 5
   },
   {
    "date": "2023-12-19",
-   "brier": 0.2739916937101443,
+   "brier": 0.27399366255526825,
    "games": 11
   },
   {
    "date": "2023-12-20",
-   "brier": 0.2480173999586701,
+   "brier": 0.24802059512692642,
    "games": 3
   },
   {
    "date": "2023-12-21",
-   "brier": 0.2481585106861572,
+   "brier": 0.2481600955037171,
    "games": 12
   },
   {
    "date": "2023-12-22",
-   "brier": 0.24516928026079876,
+   "brier": 0.24517174780333414,
    "games": 4
   },
   {
    "date": "2023-12-23",
-   "brier": 0.22351065062482803,
+   "brier": 0.22351000601829699,
    "games": 14
   },
   {
    "date": "2023-12-27",
-   "brier": 0.23262077335520917,
+   "brier": 0.23262044520864067,
    "games": 14
   },
   {
    "date": "2023-12-28",
-   "brier": 0.24533396199507143,
+   "brier": 0.24533384845353384,
    "games": 4
   },
   {
    "date": "2023-12-29",
-   "brier": 0.22531650191832953,
+   "brier": 0.22531706836684234,
    "games": 9
   },
   {
    "date": "2023-12-30",
-   "brier": 0.23419096295090172,
+   "brier": 0.23419006514564947,
    "games": 9
   },
   {
    "date": "2023-12-31",
-   "brier": 0.19328934672772233,
+   "brier": 0.1932894724797966,
    "games": 9
   },
   {
    "date": "2024-01-01",
-   "brier": 0.23076303603117304,
+   "brier": 0.23075948878564978,
    "games": 1
   },
   {
    "date": "2024-01-02",
-   "brier": 0.2354024903049637,
+   "brier": 0.23573898922362482,
    "games": 13
   },
   {
    "date": "2024-01-03",
-   "brier": 0.23324403838163194,
+   "brier": 0.23162071628191008,
    "games": 2
   },
   {
    "date": "2024-01-04",
-   "brier": 0.27759610844379046,
+   "brier": 0.2788639629899959,
    "games": 13
   },
   {
    "date": "2024-01-05",
-   "brier": 0.16797171244474043,
+   "brier": 0.1689898456691756,
    "games": 3
   },
   {
    "date": "2024-01-06",
-   "brier": 0.24890565185776659,
+   "brier": 0.2483680176722034,
    "games": 12
   },
   {
    "date": "2024-01-07",
-   "brier": 0.2953330512326482,
+   "brier": 0.296092250200064,
    "games": 4
   },
   {
    "date": "2024-01-08",
-   "brier": 0.23228635060099168,
+   "brier": 0.23222877597333155,
    "games": 4
   },
   {
    "date": "2024-01-09",
-   "brier": 0.21569479746053588,
+   "brier": 0.21569527861534427,
    "games": 10
   },
   {
    "date": "2024-01-10",
-   "brier": 0.1888265239653749,
+   "brier": 0.1888269087690769,
    "games": 3
   },
   {
    "date": "2024-01-11",
-   "brier": 0.23823404016709449,
+   "brier": 0.2382339679871533,
    "games": 13
   },
   {
    "date": "2024-01-12",
-   "brier": 0.3443549552543137,
+   "brier": 0.34435525086440627,
    "games": 2
   },
   {
    "date": "2024-01-13",
-   "brier": 0.23509779762300254,
+   "brier": 0.23509814410804436,
    "games": 16
   },
   {
    "date": "2024-01-14",
-   "brier": 0.2612922625373726,
+   "brier": 0.26129175204707744,
    "games": 2
   },
   {
    "date": "2024-01-15",
-   "brier": 0.263244433348784,
+   "brier": 0.2632444163826476,
    "games": 10
   },
   {
    "date": "2024-01-16",
-   "brier": 0.18385972178292206,
+   "brier": 0.18112568900927287,
    "games": 8
   },
   {
    "date": "2024-01-17",
-   "brier": 0.40044616658354987,
+   "brier": 0.3925543793754087,
    "games": 2
   },
   {
    "date": "2024-01-18",
-   "brier": 0.20689003825920338,
+   "brier": 0.20215326830529348,
    "games": 11
   },
   {
    "date": "2024-01-19",
-   "brier": 0.22932995428276723,
+   "brier": 0.23203007657219943,
    "games": 4
   },
   {
    "date": "2024-01-20",
-   "brier": 0.22397446768829668,
+   "brier": 0.22352605799731715,
    "games": 12
   },
   {
    "date": "2024-01-21",
-   "brier": 0.2785626133650423,
+   "brier": 0.2795836082793785,
    "games": 6
   },
   {
    "date": "2024-01-22",
-   "brier": 0.25743241076175766,
+   "brier": 0.25420014891653153,
    "games": 6
   },
   {
    "date": "2024-01-23",
-   "brier": 0.2522662358294911,
+   "brier": 0.2505575932085032,
    "games": 9
   },
   {
    "date": "2024-01-24",
-   "brier": 0.22420119633965546,
+   "brier": 0.23125388862181206,
    "games": 7
   },
   {
    "date": "2024-01-25",
-   "brier": 0.20945613981933756,
+   "brier": 0.21393430133781388,
    "games": 9
   },
   {
    "date": "2024-01-26",
-   "brier": 0.30423107410788575,
+   "brier": 0.30059385348580236,
    "games": 4
   },
   {
    "date": "2024-01-27",
-   "brier": 0.1996114623540717,
+   "brier": 0.19720603537395975,
    "games": 14
   },
   {
    "date": "2024-01-28",
-   "brier": 0.20344784352078768,
+   "brier": 0.20655364710119511,
    "games": 2
   },
   {
    "date": "2024-01-29",
-   "brier": 0.24450181914763505,
+   "brier": 0.22648113776567147,
    "games": 1
   },
   {
    "date": "2024-01-30",
-   "brier": 0.3463219764892843,
+   "brier": 0.35883017528850825,
    "games": 2
   },
   {
    "date": "2024-01-31",
-   "brier": 0.19192621023052636,
+   "brier": 0.18860369630603402,
    "games": 3
   },
   {
    "date": "2024-02-05",
-   "brier": 0.3393665686113717,
+   "brier": 0.3471969487256375,
    "games": 2
   },
   {
    "date": "2024-02-06",
-   "brier": 0.3041762168770341,
+   "brier": 0.3026710750797913,
    "games": 8
   },
   {
    "date": "2024-02-07",
-   "brier": 0.2284541067303165,
+   "brier": 0.23684100878153283,
    "games": 3
   },
   {
    "date": "2024-02-08",
-   "brier": 0.24081602716958003,
+   "brier": 0.2456042942539328,
    "games": 7
   },
   {
    "date": "2024-02-09",
-   "brier": 0.2031683847674924,
+   "brier": 0.20275448866985127,
    "games": 3
   },
   {
    "date": "2024-02-10",
-   "brier": 0.2537580550475736,
+   "brier": 0.2498472857443984,
    "games": 13
   },
   {
    "date": "2024-02-11",
-   "brier": 0.2569282461815948,
+   "brier": 0.2541094306188969,
    "games": 2
   },
   {
    "date": "2024-02-12",
-   "brier": 0.20592449886173536,
+   "brier": 0.208040322706796,
    "games": 4
   },
   {
    "date": "2024-02-13",
-   "brier": 0.23032344103650057,
+   "brier": 0.23390455949435032,
    "games": 11
   },
   {
    "date": "2024-02-14",
-   "brier": 0.1673368099198097,
+   "brier": 0.16572729792189353,
    "games": 3
   },
   {
    "date": "2024-02-15",
-   "brier": 0.2561512328238056,
+   "brier": 0.2605390922485586,
    "games": 12
   },
   {
    "date": "2024-02-16",
-   "brier": 0.15903216626660127,
+   "brier": 0.16770436142176032,
    "games": 1
   },
   {
    "date": "2024-02-17",
-   "brier": 0.25505009562988384,
+   "brier": 0.2566132314304451,
    "games": 13
   },
   {
    "date": "2024-02-18",
-   "brier": 0.22505661691791393,
+   "brier": 0.22185958931692365,
    "games": 3
   },
   {
    "date": "2024-02-19",
-   "brier": 0.22174065443518534,
+   "brier": 0.22745955510714402,
    "games": 10
   },
   {
    "date": "2024-02-20",
-   "brier": 0.24826805950497183,
+   "brier": 0.24953752464546303,
    "games": 8
   },
   {
    "date": "2024-02-21",
-   "brier": 0.24261613535808194,
+   "brier": 0.23820917357191354,
    "games": 5
   },
   {
    "date": "2024-02-22",
-   "brier": 0.26084905593452884,
+   "brier": 0.2656978714722575,
    "games": 11
   },
   {
    "date": "2024-02-23",
-   "brier": 0.21423191621378979,
+   "brier": 0.20628630275208484,
    "games": 3
   },
   {
    "date": "2024-02-24",
-   "brier": 0.23358654956296515,
+   "brier": 0.230873862094084,
    "games": 13
   },
   {
    "date": "2024-02-25",
-   "brier": 0.2232297584480031,
+   "brier": 0.2215274882379082,
    "games": 7
   },
   {
    "date": "2024-02-26",
-   "brier": 0.28253631784734856,
+   "brier": 0.28722293370088675,
    "games": 4
   },
   {
    "date": "2024-02-27",
-   "brier": 0.2414464526049657,
+   "brier": 0.23909354353875956,
    "games": 12
   },
   {
    "date": "2024-02-28",
-   "brier": 0.16849245580077643,
+   "brier": 0.1636595274243322,
    "games": 2
   },
   {
    "date": "2024-02-29",
-   "brier": 0.22578003125656396,
+   "brier": 0.22356168658580125,
    "games": 12
   },
   {
    "date": "2024-03-01",
-   "brier": 0.2989869695749609,
+   "brier": 0.3145525523965977,
    "games": 3
   },
   {
    "date": "2024-03-02",
-   "brier": 0.2103878103212886,
+   "brier": 0.209208624580331,
    "games": 13
   },
   {
    "date": "2024-03-03",
-   "brier": 0.2056514714792983,
+   "brier": 0.20950093546768822,
    "games": 6
   },
   {
    "date": "2024-03-04",
-   "brier": 0.2344703819921804,
+   "brier": 0.23401890070788564,
    "games": 6
   },
   {
    "date": "2024-03-05",
-   "brier": 0.24335747929246582,
+   "brier": 0.2443606940660665,
    "games": 9
   },
   {
    "date": "2024-03-06",
-   "brier": 0.22283449199454827,
+   "brier": 0.2205146986101035,
    "games": 3
   },
   {
    "date": "2024-03-07",
-   "brier": 0.23303529362164654,
+   "brier": 0.23635977004847283,
    "games": 12
   },
   {
    "date": "2024-03-08",
-   "brier": 0.17861449908022017,
+   "brier": 0.17567863296836522,
    "games": 4
   },
   {
    "date": "2024-03-09",
-   "brier": 0.20388292774539724,
+   "brier": 0.2113251382197906,
    "games": 13
   },
   {
    "date": "2024-03-10",
-   "brier": 0.26436822268765636,
+   "brier": 0.2543392015864434,
    "games": 5
   },
   {
    "date": "2024-03-11",
-   "brier": 0.3076462328133689,
+   "brier": 0.27783574103455705,
    "games": 4
   },
   {
    "date": "2024-03-12",
-   "brier": 0.225496270649239,
+   "brier": 0.22701713602526635,
    "games": 10
   },
   {
    "date": "2024-03-13",
-   "brier": 0.2898515176842629,
+   "brier": 0.27430392436551787,
    "games": 4
   },
   {
    "date": "2024-03-14",
-   "brier": 0.2447599745804744,
+   "brier": 0.2406886903364217,
    "games": 12
   },
   {
    "date": "2024-03-15",
-   "brier": 0.07649761970542426,
+   "brier": 0.11740587711379974,
    "games": 2
   },
   {
    "date": "2024-03-16",
-   "brier": 0.24665137480707042,
+   "brier": 0.24541664451777687,
    "games": 14
   },
   {
    "date": "2024-03-17",
-   "brier": 0.16519053762337974,
+   "brier": 0.16499927751343577,
    "games": 7
   },
   {
    "date": "2024-03-18",
-   "brier": 0.27869130408234755,
+   "brier": 0.2789894794127704,
    "games": 2
   },
   {
    "date": "2024-03-19",
-   "brier": 0.18477871483288896,
+   "brier": 0.184887620252254,
    "games": 13
   },
   {
    "date": "2024-03-20",
-   "brier": 0.20126661390779219,
+   "brier": 0.19823295891458767,
    "games": 3
   },
   {
    "date": "2024-03-21",
-   "brier": 0.22981352750933667,
+   "brier": 0.22948877165216688,
    "games": 11
   },
   {
    "date": "2024-03-22",
-   "brier": 0.21280024239021766,
+   "brier": 0.21085670248074756,
    "games": 4
   },
   {
    "date": "2024-03-23",
-   "brier": 0.26749543464848297,
+   "brier": 0.27767073031998313,
    "games": 11
   },
   {
    "date": "2024-03-24",
-   "brier": 0.2224419007449046,
+   "brier": 0.2171319582697146,
    "games": 10
   },
   {
    "date": "2024-03-25",
-   "brier": 0.2175268378889697,
+   "brier": 0.22887411050635095,
    "games": 2
   },
   {
    "date": "2024-03-26",
-   "brier": 0.22702884417454425,
+   "brier": 0.23257315705539197,
    "games": 12
   },
   {
    "date": "2024-03-27",
-   "brier": 0.229954395784383,
+   "brier": 0.22653563456904688,
    "games": 2
   },
   {
    "date": "2024-03-28",
-   "brier": 0.20981715331577358,
+   "brier": 0.2095068243466461,
    "games": 14
   },
   {
    "date": "2024-03-29",
-   "brier": 0.3449919653373015,
+   "brier": 0.3463321445292349,
    "games": 1
   },
   {
    "date": "2024-03-30",
-   "brier": 0.24138877533548317,
+   "brier": 0.24099450325322122,
    "games": 15
   },
   {
    "date": "2024-03-31",
-   "brier": 0.005965700084635179,
+   "brier": 0.010391233723795853,
    "games": 1
   },
   {
    "date": "2024-04-01",
-   "brier": 0.40385064057034237,
+   "brier": 0.39910732763277607,
    "games": 8
   },
   {
    "date": "2024-04-02",
-   "brier": 0.3131264522591635,
+   "brier": 0.30861520248320806,
    "games": 8
   },
   {
    "date": "2024-04-03",
-   "brier": 0.19760939892034546,
+   "brier": 0.19607084942030847,
    "games": 5
   },
   {
    "date": "2024-04-04",
-   "brier": 0.1832392986529724,
+   "brier": 0.18281804551781708,
    "games": 9
   },
   {
    "date": "2024-04-05",
-   "brier": 0.1571849314537572,
+   "brier": 0.15838928981990422,
    "games": 6
   },
   {
    "date": "2024-04-06",
-   "brier": 0.3017609678476923,
+   "brier": 0.300535131129104,
    "games": 11
   },
   {
    "date": "2024-04-07",
-   "brier": 0.1759483833230636,
+   "brier": 0.17350851743908863,
    "games": 9
   },
   {
    "date": "2024-04-08",
-   "brier": 0.13633815597474438,
+   "brier": 0.13780320226430653,
    "games": 2
   },
   {
    "date": "2024-04-09",
-   "brier": 0.22719272119142678,
+   "brier": 0.22935413198029472,
    "games": 13
   },
   {
    "date": "2024-04-10",
-   "brier": 0.21898072180284833,
+   "brier": 0.21859777421608828,
    "games": 3
   },
   {
    "date": "2024-04-11",
-   "brier": 0.28205064105917527,
+   "brier": 0.28029620877704536,
    "games": 10
   },
   {
    "date": "2024-04-12",
-   "brier": 0.23737632768718728,
+   "brier": 0.23771846066204483,
    "games": 5
   },
   {
    "date": "2024-04-13",
-   "brier": 0.20914039388167247,
+   "brier": 0.20956477290237943,
    "games": 13
   },
   {
    "date": "2024-04-14",
-   "brier": 0.1822113713842586,
+   "brier": 0.1809269165988558,
    "games": 4
   },
   {
    "date": "2024-04-15",
-   "brier": 0.23167325480637857,
+   "brier": 0.23037336178212903,
    "games": 8
   },
   {
    "date": "2024-04-16",
-   "brier": 0.2585146127037603,
+   "brier": 0.25769831261251186,
    "games": 8
   },
   {
    "date": "2024-04-17",
-   "brier": 0.22364772479959277,
+   "brier": 0.22583988418795636,
    "games": 4
   },
   {
    "date": "2024-04-18",
-   "brier": 0.25959863019800516,
+   "brier": 0.2570115208612438,
    "games": 6
   },
   {
    "date": "2024-04-20",
-   "brier": 0.1762521171307777,
+   "brier": 0.17662416403815243,
    "games": 2
   },
   {
    "date": "2024-04-21",
-   "brier": 0.14146831466248155,
+   "brier": 0.14683678908728917,
    "games": 4
   },
   {
    "date": "2024-04-22",
-   "brier": 0.23858828721504455,
+   "brier": 0.23630276838345143,
    "games": 4
   },
   {
    "date": "2024-04-23",
-   "brier": 0.22374893785487449,
+   "brier": 0.2219405228549894,
    "games": 4
   },
   {
    "date": "2024-04-24",
-   "brier": 0.40167558605896675,
+   "brier": 0.3949401862063436,
    "games": 3
   },
   {
    "date": "2024-04-25",
-   "brier": 0.1781177362758589,
+   "brier": 0.16951521093190888,
    "games": 2
   },
   {
    "date": "2024-04-26",
-   "brier": 0.23024627632605926,
+   "brier": 0.226482144514234,
    "games": 4
   },
   {
    "date": "2024-04-27",
-   "brier": 0.3043953247643134,
+   "brier": 0.30527524056350724,
    "games": 4
   },
   {
    "date": "2024-04-28",
-   "brier": 0.20851331899728837,
+   "brier": 0.20682868926689163,
    "games": 4
   },
   {
    "date": "2024-04-29",
-   "brier": 0.1414892676350582,
+   "brier": 0.14000506986081696,
    "games": 2
   },
   {
    "date": "2024-04-30",
-   "brier": 0.20545941132581286,
+   "brier": 0.20635353358588404,
    "games": 4
   },
   {
    "date": "2024-05-01",
-   "brier": 0.15925716027165748,
+   "brier": 0.15751714804014993,
    "games": 2
   },
   {
    "date": "2024-05-02",
-   "brier": 0.16052116955937018,
+   "brier": 0.16183886643760198,
    "games": 1
   },
   {
    "date": "2024-05-03",
-   "brier": 0.3593917209359587,
+   "brier": 0.3577087610563949,
    "games": 2
   },
   {
    "date": "2024-05-04",
-   "brier": 0.3016987884949526,
+   "brier": 0.30376579510857077,
    "games": 1
   },
   {
    "date": "2024-05-05",
-   "brier": 0.21778509526521783,
+   "brier": 0.22260904008385812,
    "games": 2
   },
   {
    "date": "2024-05-06",
-   "brier": 0.39842812211859163,
+   "brier": 0.41683308803886576,
    "games": 1
   },
   {
    "date": "2024-05-07",
-   "brier": 0.28919143298943617,
+   "brier": 0.28321487514829863,
    "games": 2
   },
   {
    "date": "2024-05-08",
-   "brier": 0.19848541743036213,
+   "brier": 0.2054374996164566,
    "games": 2
   },
   {
    "date": "2024-05-09",
-   "brier": 0.2647574207351101,
+   "brier": 0.2774859908747782,
    "games": 2
   },
   {
    "date": "2024-05-10",
-   "brier": 0.19889142419915296,
+   "brier": 0.18513644668100643,
    "games": 2
   },
   {
    "date": "2024-05-11",
-   "brier": 0.1836555877267541,
+   "brier": 0.18561617086587967,
    "games": 2
   },
   {
    "date": "2024-05-12",
-   "brier": 0.2385680801433152,
+   "brier": 0.23346283242775254,
    "games": 2
   },
   {
    "date": "2024-05-13",
-   "brier": 0.19848536960822555,
+   "brier": 0.20080457315219918,
    "games": 2
   },
   {
    "date": "2024-05-14",
-   "brier": 0.32416634757016854,
+   "brier": 0.32149101566650773,
    "games": 2
   },
   {
    "date": "2024-05-15",
-   "brier": 0.3476332521796605,
+   "brier": 0.3547312962369107,
    "games": 1
   },
   {
    "date": "2024-05-16",
-   "brier": 0.3634902983558383,
+   "brier": 0.3697332384805106,
    "games": 2
   },
   {
    "date": "2024-05-17",
-   "brier": 0.16130028759230164,
+   "brier": 0.1576084245420259,
    "games": 2
   },
   {
    "date": "2024-05-18",
-   "brier": 0.14994468895700463,
+   "brier": 0.15681284577182933,
    "games": 1
   },
   {
    "date": "2024-05-20",
-   "brier": 0.16780924476599313,
+   "brier": 0.17087160981395924,
    "games": 1
   },
   {
    "date": "2024-05-22",
-   "brier": 0.13996835209388134,
+   "brier": 0.14292248032493,
    "games": 1
   },
   {
    "date": "2024-05-23",
-   "brier": 0.25306667803036864,
+   "brier": 0.24452141267823888,
    "games": 1
   },
   {
    "date": "2024-05-24",
-   "brier": 0.3592493226772272,
+   "brier": 0.35488341504186727,
    "games": 1
   },
   {
    "date": "2024-05-25",
-   "brier": 0.24774312622558328,
+   "brier": 0.25507563803937094,
    "games": 1
   },
   {
    "date": "2024-05-26",
-   "brier": 0.33602184185939227,
+   "brier": 0.3296596956570185,
    "games": 1
   },
   {
    "date": "2024-05-27",
-   "brier": 0.23007984395604386,
+   "brier": 0.22518396476105776,
    "games": 1
   },
   {
    "date": "2024-05-28",
-   "brier": 0.18339968607469076,
+   "brier": 0.18548500458861758,
    "games": 1
   },
   {
    "date": "2024-05-29",
-   "brier": 0.27341616015024345,
+   "brier": 0.2567610630110139,
    "games": 1
   },
   {
    "date": "2024-05-30",
-   "brier": 0.14006837048369283,
+   "brier": 0.13770451694440727,
    "games": 1
   },
   {
    "date": "2024-05-31",
-   "brier": 0.22198521619688533,
+   "brier": 0.22293129537995576,
    "games": 1
   },
   {
    "date": "2024-06-01",
-   "brier": 0.18073475319231264,
+   "brier": 0.1766675356962271,
    "games": 1
   },
   {
    "date": "2024-06-02",
-   "brier": 0.18443174532334944,
+   "brier": 0.18449469026534132,
    "games": 1
   },
   {
    "date": "2024-06-08",
-   "brier": 0.21358432146602693,
+   "brier": 0.2195216204756342,
    "games": 1
   },
   {
    "date": "2024-06-10",
-   "brier": 0.20852371601342592,
+   "brier": 0.19914651317210535,
    "games": 1
   },
   {
    "date": "2024-06-13",
-   "brier": 0.2682082689188494,
+   "brier": 0.2603451846157195,
    "games": 1
   },
   {
    "date": "2024-06-15",
-   "brier": 0.20534753653623378,
+   "brier": 0.21426389456617526,
    "games": 1
   },
   {
    "date": "2024-06-18",
-   "brier": 0.30227349813687143,
+   "brier": 0.30240632132327167,
    "games": 1
   },
   {
    "date": "2024-06-21",
-   "brier": 0.1934371567829222,
+   "brier": 0.19506896893887243,
    "games": 1
   },
   {
    "date": "2024-06-24",
-   "brier": 0.2000511257917402,
+   "brier": 0.2027888797867848,
    "games": 1
   },
   {
    "date": "2024-10-04",
-   "brier": 0.3383601558673931,
+   "brier": 0.33962836962219806,
    "games": 1
   },
   {
    "date": "2024-10-05",
-   "brier": 0.22482010822639772,
+   "brier": 0.22748496935596685,
    "games": 1
   },
   {
    "date": "2024-10-08",
-   "brier": 0.22269584885479934,
+   "brier": 0.21886212204040498,
    "games": 3
   },
   {
    "date": "2024-10-09",
-   "brier": 0.28839005490969494,
+   "brier": 0.29032274915651024,
    "games": 5
   },
   {
    "date": "2024-10-10",
-   "brier": 0.3402674322940654,
+   "brier": 0.3314031768789287,
    "games": 9
   },
   {
    "date": "2024-10-11",
-   "brier": 0.13661127527685984,
+   "brier": 0.13979587041218933,
    "games": 4
   },
   {
    "date": "2024-10-12",
-   "brier": 0.322528727488682,
+   "brier": 0.32155375476976655,
    "games": 13
   },
   {
    "date": "2024-10-13",
-   "brier": 0.22182798157779185,
+   "brier": 0.22235474829170776,
    "games": 4
   },
   {
    "date": "2024-10-14",
-   "brier": 0.24091579541977778,
+   "brier": 0.23536654998101647,
    "games": 6
   },
   {
    "date": "2024-10-15",
-   "brier": 0.19459200578257688,
+   "brier": 0.19509280083386954,
    "games": 9
   },
   {
    "date": "2024-10-16",
-   "brier": 0.2610609306882091,
+   "brier": 0.2575891086986186,
    "games": 4
   },
   {
    "date": "2024-10-17",
-   "brier": 0.22351193718077222,
+   "brier": 0.22301382542632114,
    "games": 11
   },
   {
    "date": "2024-10-18",
-   "brier": 0.1037234396164005,
+   "brier": 0.10666465414864545,
    "games": 3
   },
   {
    "date": "2024-10-19",
-   "brier": 0.257954977468829,
+   "brier": 0.2601311041683815,
    "games": 13
   },
   {
    "date": "2024-10-20",
-   "brier": 0.1380138997226094,
+   "brier": 0.13918236001202108,
    "games": 3
   },
   {
    "date": "2024-10-21",
-   "brier": 0.22896120323240365,
+   "brier": 0.22921556003806506,
    "games": 1
   },
   {
    "date": "2024-10-22",
-   "brier": 0.24158758847871023,
+   "brier": 0.24198908284977022,
    "games": 16
   },
   {
    "date": "2024-10-23",
-   "brier": 0.19119198996000739,
+   "brier": 0.19159480177483018,
    "games": 1
   },
   {
    "date": "2024-10-24",
-   "brier": 0.2243947619988505,
+   "brier": 0.22397558197080455,
    "games": 9
   },
   {
    "date": "2024-10-25",
-   "brier": 0.16782854086152,
+   "brier": 0.1658943912556889,
    "games": 4
   },
   {
    "date": "2024-10-26",
-   "brier": 0.17438072849854502,
+   "brier": 0.17430717289136538,
    "games": 14
   },
   {
    "date": "2024-10-27",
-   "brier": 0.189197862394761,
+   "brier": 0.18897796180791845,
    "games": 4
   },
   {
    "date": "2024-10-28",
-   "brier": 0.30847350397221085,
+   "brier": 0.3121394633439263,
    "games": 8
   },
   {
    "date": "2024-10-29",
-   "brier": 0.30379534027991867,
+   "brier": 0.30698715433994866,
    "games": 7
   },
   {
    "date": "2024-10-30",
-   "brier": 0.2307970459834439,
+   "brier": 0.23146415172852372,
    "games": 6
   },
   {
    "date": "2024-10-31",
-   "brier": 0.15641340352456323,
+   "brier": 0.15822403786352565,
    "games": 7
   },
   {
    "date": "2024-11-01",
-   "brier": 0.21296807732734813,
+   "brier": 0.217826759027363,
    "games": 6
   },
   {
    "date": "2024-11-02",
-   "brier": 0.22758678940786153,
+   "brier": 0.22702774585242438,
    "games": 11
   },
   {
    "date": "2024-11-03",
-   "brier": 0.19160892154196982,
+   "brier": 0.1894702825164933,
    "games": 7
   },
   {
    "date": "2024-11-04",
-   "brier": 0.2708990817147653,
+   "brier": 0.27639578632258865,
    "games": 2
   },
   {
    "date": "2024-11-05",
-   "brier": 0.17990606116415672,
+   "brier": 0.18653808847021863,
    "games": 11
   },
   {
    "date": "2024-11-06",
-   "brier": 0.27657704142424894,
+   "brier": 0.2813963734793684,
    "games": 3
   },
   {
    "date": "2024-11-07",
-   "brier": 0.21096983968152752,
+   "brier": 0.2101544914812283,
    "games": 12
   },
   {
    "date": "2024-11-08",
-   "brier": 0.23792964775568984,
+   "brier": 0.23359484673830022,
    "games": 4
   },
   {
    "date": "2024-11-09",
-   "brier": 0.20863954800333281,
+   "brier": 0.21001398231252735,
    "games": 12
   },
   {
    "date": "2024-11-10",
-   "brier": 0.3778245970823971,
+   "brier": 0.3773103338202149,
    "games": 3
   },
   {
    "date": "2024-11-11",
-   "brier": 0.2221452911315485,
+   "brier": 0.21844202314320146,
    "games": 6
   },
   {
    "date": "2024-11-12",
-   "brier": 0.19744125733079937,
+   "brier": 0.2009894725421498,
    "games": 7
   },
   {
    "date": "2024-11-13",
-   "brier": 0.27562733819743784,
+   "brier": 0.28417206540748274,
    "games": 5
   },
   {
    "date": "2024-11-14",
-   "brier": 0.2129509230285342,
+   "brier": 0.21004748424821393,
    "games": 10
   },
   {
    "date": "2024-11-15",
-   "brier": 0.2830869103446173,
+   "brier": 0.27922449396031024,
    "games": 5
   },
   {
    "date": "2024-11-16",
-   "brier": 0.19773323796715717,
+   "brier": 0.20024968921324793,
    "games": 12
   },
   {
    "date": "2024-11-17",
-   "brier": 0.19284406071133003,
+   "brier": 0.19133407887386925,
    "games": 4
   },
   {
    "date": "2024-11-18",
-   "brier": 0.4136030669659651,
+   "brier": 0.4043832706087403,
    "games": 6
   },
   {
    "date": "2024-11-19",
-   "brier": 0.23496810828256173,
+   "brier": 0.2299140227055296,
    "games": 7
   },
   {
    "date": "2024-11-20",
-   "brier": 0.18114973898598752,
+   "brier": 0.1822156323460121,
    "games": 5
   },
   {
    "date": "2024-11-21",
-   "brier": 0.2919347199571253,
+   "brier": 0.28344696608089903,
    "games": 10
   },
   {
    "date": "2024-11-22",
-   "brier": 0.17198061775176737,
+   "brier": 0.17196012145548523,
    "games": 2
   },
   {
    "date": "2024-11-23",
-   "brier": 0.24385076127319127,
+   "brier": 0.24394619657062416,
    "games": 15
   },
   {
    "date": "2024-11-24",
-   "brier": 0.07058689920547341,
+   "brier": 0.0705505981946237,
    "games": 1
   },
   {
    "date": "2024-11-25",
-   "brier": 0.27983271584033165,
+   "brier": 0.2809744808092787,
    "games": 11
   },
   {
    "date": "2024-11-26",
-   "brier": 0.2598302859977675,
+   "brier": 0.26318362304751297,
    "games": 2
   },
   {
    "date": "2024-11-27",
-   "brier": 0.2887924080487132,
+   "brier": 0.28945869163476634,
    "games": 15
   },
   {
    "date": "2024-11-29",
-   "brier": 0.23419830944813683,
+   "brier": 0.2328129302435418,
    "games": 14
   },
   {
    "date": "2024-11-30",
-   "brier": 0.28636947272010854,
+   "brier": 0.2858231892666371,
    "games": 12
   },
   {
    "date": "2024-12-01",
-   "brier": 0.19665913803657556,
+   "brier": 0.1975365459134923,
    "games": 5
   },
   {
    "date": "2024-12-02",
-   "brier": 0.15212099129119752,
+   "brier": 0.15589766287613446,
    "games": 3
   },
   {
    "date": "2024-12-03",
-   "brier": 0.29342277008131934,
+   "brier": 0.2964201657362479,
    "games": 10
   },
   {
    "date": "2024-12-04",
-   "brier": 0.21818104889080303,
+   "brier": 0.2148926922447648,
    "games": 4
   },
   {
    "date": "2024-12-05",
-   "brier": 0.2097029065519722,
+   "brier": 0.20862081900056387,
    "games": 9
   },
   {
    "date": "2024-12-06",
-   "brier": 0.17323906404372502,
+   "brier": 0.17037258046064438,
    "games": 6
   },
   {
    "date": "2024-12-07",
-   "brier": 0.20317322691901996,
+   "brier": 0.20935642059507217,
    "games": 11
   },
   {
    "date": "2024-12-08",
-   "brier": 0.2872174301930247,
+   "brier": 0.2945337468722812,
    "games": 7
   },
   {
    "date": "2024-12-09",
-   "brier": 0.35581837094346175,
+   "brier": 0.36011489257996265,
    "games": 3
   },
   {
    "date": "2024-12-10",
-   "brier": 0.22027367860356942,
+   "brier": 0.22088390721859782,
    "games": 11
   },
   {
    "date": "2024-12-11",
-   "brier": 0.14534095941115996,
+   "brier": 0.14632206400803976,
    "games": 2
   },
   {
    "date": "2024-12-12",
-   "brier": 0.2633314897329358,
+   "brier": 0.2620679332073942,
    "games": 14
   },
   {
    "date": "2024-12-13",
-   "brier": 0.42240809536952095,
+   "brier": 0.42140093795736344,
    "games": 1
   },
   {
    "date": "2024-12-14",
-   "brier": 0.19721200731934538,
+   "brier": 0.19699754444329137,
    "games": 15
   },
   {
    "date": "2024-12-15",
-   "brier": 0.227937452140702,
+   "brier": 0.22862568929795324,
    "games": 5
   },
   {
    "date": "2024-12-16",
-   "brier": 0.23926970591045782,
+   "brier": 0.23994150184889418,
    "games": 3
   },
   {
    "date": "2024-12-17",
-   "brier": 0.21161102638621104,
+   "brier": 0.21097735695665248,
    "games": 10
   },
   {
    "date": "2024-12-18",
-   "brier": 0.26691464515632224,
+   "brier": 0.2658502923201687,
    "games": 5
   },
   {
    "date": "2024-12-19",
-   "brier": 0.22280179626843985,
+   "brier": 0.2228479515502448,
    "games": 9
   },
   {
    "date": "2024-12-20",
-   "brier": 0.2657382196109396,
+   "brier": 0.2669458267220569,
    "games": 7
   },
   {
    "date": "2024-12-21",
-   "brier": 0.18742021488008076,
+   "brier": 0.18681670902371075,
    "games": 11
   },
   {
    "date": "2024-12-22",
-   "brier": 0.2022937310450821,
+   "brier": 0.20399393431319124,
    "games": 6
   },
   {
    "date": "2024-12-23",
-   "brier": 0.20355147966748247,
+   "brier": 0.20319064968992193,
    "games": 13
   },
   {
    "date": "2024-12-27",
-   "brier": 0.25554717061878185,
+   "brier": 0.2534927136859314,
    "games": 8
   },
   {
    "date": "2024-12-28",
-   "brier": 0.23051328736997342,
+   "brier": 0.2277488059086048,
    "games": 11
   },
   {
    "date": "2024-12-29",
-   "brier": 0.2547827094244891,
+   "brier": 0.2526693890008746,
    "games": 9
   },
   {
    "date": "2024-12-30",
-   "brier": 0.1936704547669712,
+   "brier": 0.18617077838987126,
    "games": 3
   },
   {
    "date": "2024-12-31",
-   "brier": 0.2448458033325592,
+   "brier": 0.24394333725955286,
    "games": 13
   },
   {
    "date": "2025-01-01",
-   "brier": 0.23877799849312972,
+   "brier": 0.23859882008506728,
    "games": 1
   },
   {
    "date": "2025-01-02",
-   "brier": 0.2751787990929271,
+   "brier": 0.2771449231065837,
    "games": 12
   },
   {
    "date": "2025-01-03",
-   "brier": 0.1796022223523122,
+   "brier": 0.18069890584639625,
    "games": 5
   },
   {
    "date": "2025-01-04",
-   "brier": 0.29170071964669925,
+   "brier": 0.29165460381910147,
    "games": 12
   },
   {
    "date": "2025-01-05",
-   "brier": 0.2392227977573924,
+   "brier": 0.2383111614138782,
    "games": 5
   },
   {
    "date": "2025-01-06",
-   "brier": 0.21967026258604455,
+   "brier": 0.21839402809624858,
    "games": 4
   },
   {
    "date": "2025-01-07",
-   "brier": 0.21565144196351307,
+   "brier": 0.21313349681770424,
    "games": 10
   },
   {
    "date": "2025-01-08",
-   "brier": 0.29300921017986375,
+   "brier": 0.2935787190086562,
    "games": 3
   },
   {
    "date": "2025-01-09",
-   "brier": 0.2465586369004312,
+   "brier": 0.24535741239320852,
    "games": 10
   },
   {
    "date": "2025-01-10",
-   "brier": 0.19870922563615293,
+   "brier": 0.20055532543909554,
    "games": 5
   },
   {
    "date": "2025-01-11",
-   "brier": 0.24954746221358165,
+   "brier": 0.24858292266626272,
    "games": 15
   },
   {
    "date": "2025-01-12",
-   "brier": 0.27833756209842775,
+   "brier": 0.2770793585169006,
    "games": 5
   },
   {
    "date": "2025-01-13",
-   "brier": 0.20449489437608714,
+   "brier": 0.20366119690372994,
    "games": 3
   },
   {
    "date": "2025-01-14",
-   "brier": 0.26054016154139986,
+   "brier": 0.26128410654302203,
    "games": 13
   },
   {
    "date": "2025-01-15",
-   "brier": 0.2624036748307662,
+   "brier": 0.26265366102419024,
    "games": 2
   },
   {
    "date": "2025-01-16",
-   "brier": 0.2210909701166982,
+   "brier": 0.22180349677236913,
    "games": 13
   },
   {
    "date": "2025-01-17",
-   "brier": 0.24481029835475826,
+   "brier": 0.24272071062921358,
    "games": 2
   },
   {
    "date": "2025-01-18",
-   "brier": 0.23786903357732825,
+   "brier": 0.23836308176536222,
    "games": 15
   },
   {
    "date": "2025-01-19",
-   "brier": 0.22704543883733339,
+   "brier": 0.22194124219855835,
    "games": 3
   },
   {
    "date": "2025-01-20",
-   "brier": 0.28076728339238066,
+   "brier": 0.27817238668168254,
    "games": 9
   },
   {
    "date": "2025-01-21",
-   "brier": 0.22861933087794906,
+   "brier": 0.22920122680482813,
    "games": 8
   },
   {
    "date": "2025-01-22",
-   "brier": 0.23404672977960123,
+   "brier": 0.23443698688960488,
    "games": 4
   },
   {
    "date": "2025-01-23",
-   "brier": 0.2001289448269867,
+   "brier": 0.2010689817851841,
    "games": 11
   },
   {
    "date": "2025-01-24",
-   "brier": 0.1396107452791291,
+   "brier": 0.14018776788827045,
    "games": 4
   },
   {
    "date": "2025-01-25",
-   "brier": 0.25383550466841437,
+   "brier": 0.25111731735457454,
    "games": 13
   },
   {
    "date": "2025-01-26",
-   "brier": 0.2196822863891416,
+   "brier": 0.21618728415995223,
    "games": 5
   },
   {
    "date": "2025-01-27",
-   "brier": 0.23559623173909303,
+   "brier": 0.23952186016085558,
    "games": 5
   },
   {
    "date": "2025-01-28",
-   "brier": 0.2725854714555981,
+   "brier": 0.2762607025456358,
    "games": 8
   },
   {
    "date": "2025-01-29",
-   "brier": 0.28196797050990974,
+   "brier": 0.2817423975832205,
    "games": 5
   },
   {
    "date": "2025-01-30",
-   "brier": 0.2148447921303999,
+   "brier": 0.21147426052546864,
    "games": 10
   },
   {
    "date": "2025-01-31",
-   "brier": 0.2690508397873532,
+   "brier": 0.2663021555820773,
    "games": 4
   },
   {
    "date": "2025-02-01",
-   "brier": 0.27456577755609335,
+   "brier": 0.27332488343843625,
    "games": 9
   },
   {
    "date": "2025-02-02",
-   "brier": 0.24830153841106306,
+   "brier": 0.24486648406020187,
    "games": 9
   },
   {
    "date": "2025-02-03",
-   "brier": 0.3012011137479401,
+   "brier": 0.2995417458138834,
    "games": 1
   },
   {
    "date": "2025-02-04",
-   "brier": 0.22886006216634586,
+   "brier": 0.23066757899370197,
    "games": 14
   },
   {
    "date": "2025-02-05",
-   "brier": 0.10524416904967783,
+   "brier": 0.10686753185625275,
    "games": 3
   },
   {
    "date": "2025-02-06",
-   "brier": 0.2066570408650321,
+   "brier": 0.2050902200822932,
    "games": 9
   },
   {
    "date": "2025-02-07",
-   "brier": 0.317253898617347,
+   "brier": 0.3200549646878871,
    "games": 5
   },
   {
    "date": "2025-02-08",
-   "brier": 0.2173563988412819,
+   "brier": 0.21735337406082872,
    "games": 14
   },
   {
    "date": "2025-02-09",
-   "brier": 0.24177969859172824,
+   "brier": 0.2533872860203863,
    "games": 2
   },
   {
    "date": "2025-02-22",
-   "brier": 0.28436652889734404,
+   "brier": 0.28386293687436187,
    "games": 14
   },
   {
    "date": "2025-02-23",
-   "brier": 0.19792445061210476,
+   "brier": 0.2007078710653091,
    "games": 10
   },
   {
    "date": "2025-02-24",
-   "brier": 0.177538248488788,
+   "brier": 0.1746349004632689,
    "games": 2
   },
   {
    "date": "2025-02-25",
-   "brier": 0.23128775723362474,
+   "brier": 0.22865508071967733,
    "games": 12
   },
   {
    "date": "2025-02-26",
-   "brier": 0.23612295160729482,
+   "brier": 0.23306330510536657,
    "games": 3
   },
   {
    "date": "2025-02-27",
-   "brier": 0.2155745008467211,
+   "brier": 0.21728210015464855,
    "games": 12
   },
   {
    "date": "2025-02-28",
-   "brier": 0.1798360987460342,
+   "brier": 0.18041749335166865,
    "games": 3
   },
   {
    "date": "2025-03-01",
-   "brier": 0.26560737305934184,
+   "brier": 0.267980802842931,
    "games": 13
   },
   {
    "date": "2025-03-02",
-   "brier": 0.13428137387761788,
+   "brier": 0.1358570321662404,
    "games": 6
   },
   {
    "date": "2025-03-03",
-   "brier": 0.24963419047710847,
+   "brier": 0.2498857346160265,
    "games": 6
   },
   {
    "date": "2025-03-04",
-   "brier": 0.29040031333416894,
+   "brier": 0.29217411015510336,
    "games": 10
   },
   {
    "date": "2025-03-05",
-   "brier": 0.20083971323080796,
+   "brier": 0.20181819760842684,
    "games": 5
   },
   {
    "date": "2025-03-06",
-   "brier": 0.13458036631848408,
+   "brier": 0.13537383214939405,
    "games": 9
   },
   {
    "date": "2025-03-07",
-   "brier": 0.19756321217451658,
+   "brier": 0.19463297989580686,
    "games": 6
   },
   {
    "date": "2025-03-08",
-   "brier": 0.21246043171380044,
+   "brier": 0.2138640462315716,
    "games": 10
   },
   {
    "date": "2025-03-09",
-   "brier": 0.2622231640532187,
+   "brier": 0.26347857349796844,
    "games": 8
   },
   {
    "date": "2025-03-10",
-   "brier": 0.22923044686801516,
+   "brier": 0.2264086784555456,
    "games": 4
   },
   {
    "date": "2025-03-11",
-   "brier": 0.2417452630459274,
+   "brier": 0.24205135137413206,
    "games": 11
   },
   {
    "date": "2025-03-12",
-   "brier": 0.1484847048082794,
+   "brier": 0.14845284022848126,
    "games": 4
   },
   {
    "date": "2025-03-13",
-   "brier": 0.2229804978243487,
+   "brier": 0.2229142850680002,
    "games": 9
   },
   {
    "date": "2025-03-14",
-   "brier": 0.23634195729145233,
+   "brier": 0.23623372929753614,
    "games": 6
   },
   {
    "date": "2025-03-15",
-   "brier": 0.2465566056464765,
+   "brier": 0.2466223479850643,
    "games": 11
   },
   {
    "date": "2025-03-16",
-   "brier": 0.197999933716671,
+   "brier": 0.1980257440708737,
    "games": 7
   },
   {
    "date": "2025-03-17",
-   "brier": 0.20328646105679343,
+   "brier": 0.2033339130693526,
    "games": 5
   },
   {
    "date": "2025-03-18",
-   "brier": 0.25815675911174113,
+   "brier": 0.25807949868823665,
    "games": 9
   },
   {
    "date": "2025-03-19",
-   "brier": 0.22051793227976701,
+   "brier": 0.21848404949791558,
    "games": 2
   },
   {
    "date": "2025-03-20",
-   "brier": 0.23219150827003304,
+   "brier": 0.23320243076698088,
    "games": 14
   },
   {
    "date": "2025-03-21",
-   "brier": 0.2000157933837676,
+   "brier": 0.20216156022293394,
    "games": 1
   },
   {
    "date": "2025-03-22",
-   "brier": 0.20653335049640278,
+   "brier": 0.20423228987377584,
    "games": 14
   },
   {
    "date": "2025-03-23",
-   "brier": 0.2314375223717992,
+   "brier": 0.23291467264724958,
    "games": 7
   },
   {
    "date": "2025-03-24",
-   "brier": 0.23315088073272439,
+   "brier": 0.23440637462821856,
    "games": 4
   },
   {
    "date": "2025-03-25",
-   "brier": 0.167853224953859,
+   "brier": 0.1702293457600176,
    "games": 10
   },
   {
    "date": "2025-03-26",
-   "brier": 0.24838791729660942,
+   "brier": 0.24811648262516958,
    "games": 4
   },
   {
    "date": "2025-03-27",
-   "brier": 0.2405627731151799,
+   "brier": 0.23898002091526266,
    "games": 10
   },
   {
    "date": "2025-03-28",
-   "brier": 0.1459738210489828,
+   "brier": 0.14820725683881866,
    "games": 6
   },
   {
    "date": "2025-03-29",
-   "brier": 0.22988345781417466,
+   "brier": 0.23297625884739218,
    "games": 11
   },
   {
    "date": "2025-03-30",
-   "brier": 0.24367927537092351,
+   "brier": 0.24469462001503506,
    "games": 8
   },
   {
    "date": "2025-03-31",
-   "brier": 0.2799557231119407,
+   "brier": 0.27090475901144706,
    "games": 4
   },
   {
    "date": "2025-04-01",
-   "brier": 0.23007035488503055,
+   "brier": 0.23028424100748363,
    "games": 10
   },
   {
    "date": "2025-04-02",
-   "brier": 0.21271282624166643,
+   "brier": 0.21269019172744313,
    "games": 5
   },
   {
    "date": "2025-04-03",
-   "brier": 0.1979604827324067,
+   "brier": 0.1961864020248102,
    "games": 9
   },
   {
    "date": "2025-04-04",
-   "brier": 0.1900073130821677,
+   "brier": 0.19824397869668617,
    "games": 3
   },
   {
    "date": "2025-04-05",
-   "brier": 0.2539199916315006,
+   "brier": 0.25512804791032995,
    "games": 13
   },
   {
    "date": "2025-04-06",
-   "brier": 0.2312647803106102,
+   "brier": 0.2381446149781993,
    "games": 8
   },
   {
    "date": "2025-04-07",
-   "brier": 0.2659305150142946,
+   "brier": 0.2626745035377556,
    "games": 5
   },
   {
    "date": "2025-04-08",
-   "brier": 0.22845968426160682,
+   "brier": 0.23230107118015986,
    "games": 10
   },
   {
    "date": "2025-04-09",
-   "brier": 0.2763241792640713,
+   "brier": 0.27967754311885684,
    "games": 5
   },
   {
    "date": "2025-04-10",
-   "brier": 0.22490834061609463,
+   "brier": 0.22669754784062995,
    "games": 10
   },
   {
    "date": "2025-04-11",
-   "brier": 0.2705941183292511,
+   "brier": 0.2674348079967836,
    "games": 5
   },
   {
    "date": "2025-04-12",
-   "brier": 0.20321523007470654,
+   "brier": 0.2017712785425104,
    "games": 11
   },
   {
    "date": "2025-04-13",
-   "brier": 0.27307654210596344,
+   "brier": 0.27529730169662514,
    "games": 9
   },
   {
    "date": "2025-04-14",
-   "brier": 0.26735182712927247,
+   "brier": 0.2673262601085668,
    "games": 6
   },
   {
    "date": "2025-04-15",
-   "brier": 0.2681866033057037,
+   "brier": 0.26580378704050317,
    "games": 10
   },
   {
    "date": "2025-04-16",
-   "brier": 0.21081284235136497,
+   "brier": 0.21545374262162564,
    "games": 6
   },
   {
    "date": "2025-04-17",
-   "brier": 0.2456999479249256,
+   "brier": 0.24581260834501054,
    "games": 7
   },
   {
    "date": "2025-04-19",
-   "brier": 0.19039024547870415,
+   "brier": 0.19560244854637976,
    "games": 2
   },
   {
    "date": "2025-04-20",
-   "brier": 0.16748638246526795,
+   "brier": 0.1702533840073793,
    "games": 3
   },
   {
    "date": "2025-04-21",
-   "brier": 0.20375823038037522,
+   "brier": 0.20700325167878225,
    "games": 4
   },
   {
    "date": "2025-04-22",
-   "brier": 0.2644653690244485,
+   "brier": 0.2643133761169203,
    "games": 4
   },
   {
    "date": "2025-04-23",
-   "brier": 0.22858606909652943,
+   "brier": 0.23803496218190032,
    "games": 3
   },
   {
    "date": "2025-04-24",
-   "brier": 0.3193401338892866,
+   "brier": 0.32859318140249405,
    "games": 4
   },
   {
    "date": "2025-04-25",
-   "brier": 0.2947900572247724,
+   "brier": 0.29271956409656585,
    "games": 3
   },
   {
    "date": "2025-04-26",
-   "brier": 0.1939018587350237,
+   "brier": 0.1928391729475779,
    "games": 4
   },
   {
    "date": "2025-04-27",
-   "brier": 0.21397813234053611,
+   "brier": 0.21572385305595615,
    "games": 4
   },
   {
    "date": "2025-04-28",
-   "brier": 0.2356833490408071,
+   "brier": 0.23221750525724488,
    "games": 2
   },
   {
    "date": "2025-04-29",
-   "brier": 0.19881278592160517,
+   "brier": 0.20083293961209114,
    "games": 4
   },
   {
    "date": "2025-04-30",
-   "brier": 0.19873555748281602,
+   "brier": 0.2010180637342686,
    "games": 3
   },
   {
    "date": "2025-05-01",
-   "brier": 0.16533257804958193,
+   "brier": 0.1668410596377923,
    "games": 4
   },
   {
    "date": "2025-05-02",
-   "brier": 0.26412642540461734,
+   "brier": 0.2660679198279313,
    "games": 1
   },
   {
    "date": "2025-05-03",
-   "brier": 0.2998522386321995,
+   "brier": 0.3045118413262218,
    "games": 1
   },
   {
    "date": "2025-05-04",
-   "brier": 0.13200537065386195,
+   "brier": 0.13608272757041348,
    "games": 1
   },
   {
    "date": "2025-05-05",
-   "brier": 0.2517830249718615,
+   "brier": 0.2510128633526527,
    "games": 1
   },
   {
    "date": "2025-05-06",
-   "brier": 0.298537496026253,
+   "brier": 0.29408011435039905,
    "games": 2
   },
   {
    "date": "2025-05-07",
-   "brier": 0.33708910436036876,
+   "brier": 0.3397592934340201,
    "games": 2
   },
   {
    "date": "2025-05-08",
-   "brier": 0.2829809674271961,
+   "brier": 0.2772256453530241,
    "games": 2
   },
   {
    "date": "2025-05-09",
-   "brier": 0.14765207469068503,
+   "brier": 0.14610090370780804,
    "games": 2
   },
   {
    "date": "2025-05-10",
-   "brier": 0.23473681662941837,
+   "brier": 0.22426391410883512,
    "games": 2
   },
   {
    "date": "2025-05-11",
-   "brier": 0.23874471133267194,
+   "brier": 0.23058351724940596,
    "games": 2
   },
   {
    "date": "2025-05-12",
-   "brier": 0.14899503379847778,
+   "brier": 0.15663394984959,
    "games": 2
   },
   {
    "date": "2025-05-13",
-   "brier": 0.2930936053917934,
+   "brier": 0.2766540842333055,
    "games": 1
   },
   {
    "date": "2025-05-14",
-   "brier": 0.2447028278247525,
+   "brier": 0.24821397513705107,
    "games": 2
   },
   {
    "date": "2025-05-15",
-   "brier": 0.16177994118519495,
+   "brier": 0.15987346831999744,
    "games": 2
   },
   {
    "date": "2025-05-16",
-   "brier": 0.3853288576704643,
+   "brier": 0.3853842662907835,
    "games": 1
   },
   {
    "date": "2025-05-17",
-   "brier": 0.2714846125658758,
+   "brier": 0.27382989214300835,
    "games": 1
   },
   {
    "date": "2025-05-18",
-   "brier": 0.2129998277557455,
+   "brier": 0.2111804659678588,
    "games": 1
   },
   {
    "date": "2025-05-20",
-   "brier": 0.35481622832754045,
+   "brier": 0.3525037258121688,
    "games": 1
   },
   {
    "date": "2025-05-21",
-   "brier": 0.254335723302604,
+   "brier": 0.2567746505209234,
    "games": 1
   },
   {
    "date": "2025-05-22",
-   "brier": 0.343874760341736,
+   "brier": 0.3421739128283746,
    "games": 1
   },
   {
    "date": "2025-05-23",
-   "brier": 0.26663449868616335,
+   "brier": 0.26392741268682074,
    "games": 1
   },
   {
    "date": "2025-05-24",
-   "brier": 0.2192140727422161,
+   "brier": 0.22332480374893968,
    "games": 1
   },
   {
    "date": "2025-05-25",
-   "brier": 0.1663217282696516,
+   "brier": 0.16518251477247312,
    "games": 1
   },
   {
    "date": "2025-05-26",
-   "brier": 0.2989491271295053,
+   "brier": 0.2946671181984337,
    "games": 1
   },
   {
    "date": "2025-05-27",
-   "brier": 0.19930187022639154,
+   "brier": 0.19836521099969467,
    "games": 1
   },
   {
    "date": "2025-05-28",
-   "brier": 0.30810096044245655,
+   "brier": 0.3066998185072438,
    "games": 1
   },
   {
    "date": "2025-05-29",
-   "brier": 0.3160206896414587,
+   "brier": 0.3138844801851415,
    "games": 1
   },
   {
    "date": "2025-06-04",
-   "brier": 0.18696830345255386,
+   "brier": 0.18763693308583174,
    "games": 1
   },
   {
    "date": "2025-06-06",
-   "brier": 0.3407772865863806,
+   "brier": 0.3403867193063115,
    "games": 1
   },
   {
    "date": "2025-06-09",
-   "brier": 0.24458624515520755,
+   "brier": 0.2454398660502621,
    "games": 1
   },
   {
    "date": "2025-06-12",
-   "brier": 0.22827420048448246,
+   "brier": 0.22748179892526973,
    "games": 1
   },
   {
    "date": "2025-06-14",
-   "brier": 0.3610693226201578,
+   "brier": 0.3613986839724508,
    "games": 1
   },
   {
    "date": "2025-06-17",
-   "brier": 0.23583299904351765,
+   "brier": 0.23669221180529304,
    "games": 1
   },
   {
    "date": "2025-10-07",
-   "brier": 0.19465987252079167,
+   "brier": 0.1932814144082651,
    "games": 3
   },
   {
    "date": "2025-10-08",
-   "brier": 0.3414615100103129,
+   "brier": 0.33560264404840945,
    "games": 4
   },
   {
    "date": "2025-10-09",
-   "brier": 0.22594927326930936,
+   "brier": 0.2260849092469476,
    "games": 14
   },
   {
    "date": "2025-10-11",
-   "brier": 0.2203731924273387,
+   "brier": 0.2231371760290169,
    "games": 16
   },
   {
    "date": "2025-10-12",
-   "brier": 0.26711554637612933,
+   "brier": 0.28946166384704924,
    "games": 1
   },
   {
    "date": "2025-10-13",
-   "brier": 0.2871613325884772,
+   "brier": 0.29105293830882517,
    "games": 10
   },
   {
    "date": "2025-10-14",
-   "brier": 0.15806388937505883,
+   "brier": 0.15820956954343182,
    "games": 8
   },
   {
    "date": "2025-10-15",
-   "brier": 0.3089649330464946,
+   "brier": 0.313880973428257,
    "games": 4
   },
   {
    "date": "2025-10-16",
-   "brier": 0.24003905857115865,
+   "brier": 0.23799287701850053,
    "games": 11
   },
   {
    "date": "2025-10-17",
-   "brier": 0.18204571687710708,
+   "brier": 0.17725571027013232,
    "games": 4
   },
   {
    "date": "2025-10-18",
-   "brier": 0.23208192677226644,
+   "brier": 0.2321896490492669,
    "games": 13
   },
   {
    "date": "2025-10-19",
-   "brier": 0.251896982853155,
+   "brier": 0.2515346402634911,
    "games": 4
   },
   {
    "date": "2025-10-20",
-   "brier": 0.23730054799048314,
+   "brier": 0.24774492599783135,
    "games": 5
   },
   {
    "date": "2025-10-21",
-   "brier": 0.24678838256710053,
+   "brier": 0.2489235041846094,
    "games": 10
   },
   {
    "date": "2025-10-22",
-   "brier": 0.24997570475935627,
+   "brier": 0.24709882957039017,
    "games": 3
   },
   {
    "date": "2025-10-23",
-   "brier": 0.3011287048870675,
+   "brier": 0.29911750662281167,
    "games": 12
   },
   {
    "date": "2025-10-24",
-   "brier": 0.18941389978146866,
+   "brier": 0.18760113780089707,
    "games": 4
   },
   {
    "date": "2025-10-25",
-   "brier": 0.24208586788235337,
+   "brier": 0.24165424469358274,
    "games": 13
   },
   {
    "date": "2025-10-26",
-   "brier": 0.2738036259078723,
+   "brier": 0.2699414386373949,
    "games": 8
   },
   {
    "date": "2025-10-27",
-   "brier": 0.21516702848553956,
+   "brier": 0.21863038104110397,
    "games": 2
   },
   {
    "date": "2025-10-28",
-   "brier": 0.23524276316448423,
+   "brier": 0.23316197262725719,
    "games": 16
   },
   {
    "date": "2025-10-29",
-   "brier": 0.22022568987847826,
+   "brier": 0.2304203425663189,
    "games": 1
   },
   {
    "date": "2025-10-30",
-   "brier": 0.24083057674320293,
+   "brier": 0.23980894863702779,
    "games": 11
   },
   {
    "date": "2025-10-31",
-   "brier": 0.3139312176106415,
+   "brier": 0.31176458392004863,
    "games": 3
   },
   {
    "date": "2025-11-01",
-   "brier": 0.21293727901445259,
+   "brier": 0.2139428504379069,
    "games": 13
   },
   {
    "date": "2025-11-02",
-   "brier": 0.2080403003371317,
+   "brier": 0.20861888566501968,
    "games": 5
   },
   {
    "date": "2025-11-03",
-   "brier": 0.18360534274314724,
+   "brier": 0.18273963901487597,
    "games": 4
   },
   {
    "date": "2025-11-04",
-   "brier": 0.2568059806573665,
+   "brier": 0.2577157718387114,
    "games": 10
   },
   {
    "date": "2025-11-05",
-   "brier": 0.2561635335258331,
+   "brier": 0.2582935706788529,
    "games": 5
   },
   {
    "date": "2025-11-06",
-   "brier": 0.26001196468654986,
+   "brier": 0.25411719985234865,
    "games": 9
   },
   {
    "date": "2025-11-07",
-   "brier": 0.3505101640545267,
+   "brier": 0.35103799505138655,
    "games": 4
   },
   {
    "date": "2025-11-08",
-   "brier": 0.2936156836571761,
+   "brier": 0.29022246163522153,
    "games": 13
   },
   {
    "date": "2025-11-09",
-   "brier": 0.25463757249517527,
+   "brier": 0.2519861806233237,
    "games": 8
   },
   {
    "date": "2025-11-10",
-   "brier": 0.21794746024957712,
+   "brier": 0.2173292894251779,
    "games": 4
   },
   {
    "date": "2025-11-11",
-   "brier": 0.27133279451111925,
+   "brier": 0.27067507694815574,
    "games": 9
   },
   {
    "date": "2025-11-12",
-   "brier": 0.2319391855542739,
+   "brier": 0.2429962761077873,
    "games": 4
   },
   {
    "date": "2025-11-13",
-   "brier": 0.1955821116417462,
+   "brier": 0.19677414506681373,
    "games": 10
   },
   {
    "date": "2025-11-14",
-   "brier": 0.2737482410370759,
+   "brier": 0.2710095253860067,
    "games": 4
   },
   {
    "date": "2025-11-15",
-   "brier": 0.27075333999567774,
+   "brier": 0.2699572646964822,
    "games": 13
   },
   {
    "date": "2025-11-16",
-   "brier": 0.221468419421217,
+   "brier": 0.22462208723970103,
    "games": 5
   },
   {
    "date": "2025-11-17",
-   "brier": 0.21318621318079398,
+   "brier": 0.2134300839734332,
    "games": 6
   },
   {
    "date": "2025-11-18",
-   "brier": 0.23505248486613264,
+   "brier": 0.24154415849388966,
    "games": 8
   },
   {
    "date": "2025-11-19",
-   "brier": 0.2638777265777193,
+   "brier": 0.26572106060957523,
    "games": 4
   },
   {
    "date": "2025-11-20",
-   "brier": 0.24064153923824758,
+   "brier": 0.24208817704314514,
    "games": 12
   },
   {
    "date": "2025-11-21",
-   "brier": 0.24432094744517002,
+   "brier": 0.24617032650153917,
    "games": 4
   },
   {
    "date": "2025-11-22",
-   "brier": 0.23073971810627059,
+   "brier": 0.23008442082561587,
    "games": 12
   },
   {
    "date": "2025-11-23",
-   "brier": 0.29675360389114724,
+   "brier": 0.2963505195820881,
    "games": 6
   },
   {
    "date": "2025-11-24",
-   "brier": 0.19600454908187795,
+   "brier": 0.19307713325351877,
    "games": 7
   },
   {
    "date": "2025-11-25",
-   "brier": 0.27221749965208436,
+   "brier": 0.2632075004143426,
    "games": 1
   },
   {
    "date": "2025-11-26",
-   "brier": 0.2723399391312102,
+   "brier": 0.2724512461296388,
    "games": 15
   },
   {
    "date": "2025-11-28",
-   "brier": 0.28826248415581185,
+   "brier": 0.2877690333318821,
    "games": 15
   },
   {
    "date": "2025-11-29",
-   "brier": 0.224603280047113,
+   "brier": 0.22215675859518919,
    "games": 11
   },
   {
    "date": "2025-11-30",
-   "brier": 0.18377127554183834,
+   "brier": 0.18528682174442285,
    "games": 4
   },
   {
    "date": "2025-12-01",
-   "brier": 0.29135726636922543,
+   "brier": 0.2876375041683245,
    "games": 5
   },
   {
    "date": "2025-12-02",
-   "brier": 0.21631619344497102,
+   "brier": 0.2151799201030995,
    "games": 10
   },
   {
    "date": "2025-12-03",
-   "brier": 0.26416338903062914,
+   "brier": 0.2650495496554563,
    "games": 5
   },
   {
    "date": "2025-12-04",
-   "brier": 0.3217213941883068,
+   "brier": 0.3243094615355164,
    "games": 10
   },
   {
    "date": "2025-12-05",
-   "brier": 0.2001930803571237,
+   "brier": 0.20461122536866094,
    "games": 5
   },
   {
    "date": "2025-12-06",
-   "brier": 0.2138774751369357,
+   "brier": 0.21191742805051417,
    "games": 12
   },
   {
    "date": "2025-12-07",
-   "brier": 0.20126225036560946,
+   "brier": 0.19858088446717026,
    "games": 8
   },
   {
    "date": "2025-12-08",
-   "brier": 0.28389088977850063,
+   "brier": 0.28732736837063405,
    "games": 5
   },
   {
    "date": "2025-12-09",
-   "brier": 0.2753718963593569,
+   "brier": 0.27762009691285344,
    "games": 10
   },
   {
    "date": "2025-12-10",
-   "brier": 0.2611635362987177,
+   "brier": 0.26258436526605217,
    "games": 4
   },
   {
    "date": "2025-12-11",
-   "brier": 0.24386189926733748,
+   "brier": 0.2425541622668419,
    "games": 13
   },
   {
    "date": "2025-12-12",
-   "brier": 0.20623822457478252,
+   "brier": 0.2113192019497109,
    "games": 2
   },
   {
    "date": "2025-12-13",
-   "brier": 0.24524264135662655,
+   "brier": 0.24307565467340672,
    "games": 13
   },
   {
    "date": "2025-12-14",
-   "brier": 0.21054846587827755,
+   "brier": 0.21389880930629343,
    "games": 6
   },
   {
    "date": "2025-12-15",
-   "brier": 0.27439912949176726,
+   "brier": 0.27293517964392294,
    "games": 5
   },
   {
    "date": "2025-12-16",
-   "brier": 0.2003456463039824,
+   "brier": 0.19977699999877713,
    "games": 10
   },
   {
    "date": "2025-12-17",
-   "brier": 0.25528415269616483,
+   "brier": 0.25431325061518856,
    "games": 5
   },
   {
    "date": "2025-12-18",
-   "brier": 0.22263933456010862,
+   "brier": 0.2248866900329196,
    "games": 10
   },
   {
    "date": "2025-12-19",
-   "brier": 0.2517650504834934,
+   "brier": 0.2533750267732351,
    "games": 5
   },
   {
    "date": "2025-12-20",
-   "brier": 0.23027668502874013,
+   "brier": 0.23392125217339954,
    "games": 13
   },
   {
    "date": "2025-12-21",
-   "brier": 0.21870488523497883,
+   "brier": 0.21703754392118654,
    "games": 9
   },
   {
    "date": "2025-12-22",
-   "brier": 0.25401431652317885,
+   "brier": 0.25430111898290086,
    "games": 4
   },
   {
    "date": "2025-12-23",
-   "brier": 0.26683531905523483,
+   "brier": 0.26742435192890424,
    "games": 13
   },
   {
    "date": "2025-12-27",
-   "brier": 0.2679478734639613,
+   "brier": 0.2657838736093264,
    "games": 13
   },
   {
    "date": "2025-12-28",
-   "brier": 0.20646820738069502,
+   "brier": 0.2050934200653615,
    "games": 5
   },
   {
    "date": "2025-12-29",
-   "brier": 0.25110884485223806,
+   "brier": 0.2514662075915077,
    "games": 11
   },
   {
    "date": "2025-12-30",
-   "brier": 0.21940262027354876,
+   "brier": 0.21727416542258005,
    "games": 5
   },
   {
    "date": "2025-12-31",
-   "brier": 0.26079929968088594,
+   "brier": 0.2588550569092859,
    "games": 10
   },
   {
    "date": "2026-01-01",
-   "brier": 0.24387631690319844,
+   "brier": 0.24106492674528113,
    "games": 8
   },
   {
    "date": "2026-01-02",
-   "brier": 0.3680457334743346,
+   "brier": 0.3684355401892891,
    "games": 4
   },
   {
    "date": "2026-01-03",
-   "brier": 0.2663752592123496,
+   "brier": 0.2651092312700831,
    "games": 13
   },
   {
    "date": "2026-01-04",
-   "brier": 0.3185402152094773,
+   "brier": 0.3177982313285318,
    "games": 5
   },
   {
    "date": "2026-01-05",
-   "brier": 0.24871353646935274,
+   "brier": 0.24749413312339413,
    "games": 5
   },
   {
    "date": "2026-01-06",
-   "brier": 0.23488957755512846,
+   "brier": 0.23545398551427868,
    "games": 10
   },
   {
    "date": "2026-01-07",
-   "brier": 0.2757767408767368,
+   "brier": 0.2712741412319505,
    "games": 5
   },
   {
    "date": "2026-01-08",
-   "brier": 0.2028169038883445,
+   "brier": 0.20357640933208643,
    "games": 12
   },
   {
    "date": "2026-01-09",
-   "brier": 0.2204339461577416,
+   "brier": 0.2254391643321587,
    "games": 3
   },
   {
    "date": "2026-01-10",
-   "brier": 0.2488284154577635,
+   "brier": 0.2471763145508494,
    "games": 14
   },
   {
    "date": "2026-01-11",
-   "brier": 0.27718913863779276,
+   "brier": 0.2746666035660775,
    "games": 5
   },
   {
    "date": "2026-01-12",
-   "brier": 0.2796547310349868,
+   "brier": 0.27970560120169874,
    "games": 9
   },
   {
    "date": "2026-01-13",
-   "brier": 0.2071961851625305,
+   "brier": 0.20796202894227403,
    "games": 10
   },
   {
    "date": "2026-01-14",
-   "brier": 0.207765560543202,
+   "brier": 0.20941345983606038,
    "games": 4
   },
   {
    "date": "2026-01-15",
-   "brier": 0.26158128706081885,
+   "brier": 0.26137532014283177,
    "games": 10
   },
   {
    "date": "2026-01-16",
-   "brier": 0.327769284084832,
+   "brier": 0.33085143220043334,
    "games": 5
   },
   {
    "date": "2026-01-17",
-   "brier": 0.2484486885579425,
+   "brier": 0.24839668284351182,
    "games": 13
   },
   {
    "date": "2026-01-18",
-   "brier": 0.20027776849720294,
+   "brier": 0.20143959031262473,
    "games": 3
   },
   {
    "date": "2026-01-19",
-   "brier": 0.23521262020771339,
+   "brier": 0.23417795516594184,
    "games": 10
   },
   {
    "date": "2026-01-20",
-   "brier": 0.20884051373586493,
+   "brier": 0.21087694793457876,
    "games": 8
   },
   {
    "date": "2026-01-21",
-   "brier": 0.26080631367546825,
+   "brier": 0.2651375119911315,
    "games": 6
   },
   {
    "date": "2026-01-22",
-   "brier": 0.3304606804485608,
+   "brier": 0.3328726096220259,
    "games": 8
   },
   {
    "date": "2026-01-23",
-   "brier": 0.2166090891103668,
+   "brier": 0.21848132260062736,
    "games": 8
   },
   {
    "date": "2026-01-24",
-   "brier": 0.22201039215013407,
+   "brier": 0.22120484123184544,
    "games": 9
   },
   {
    "date": "2026-01-25",
-   "brier": 0.21175992750138187,
+   "brier": 0.2100669596389054,
    "games": 6
   },
   {
    "date": "2026-01-26",
-   "brier": 0.18706836033699656,
+   "brier": 0.1861093109596745,
    "games": 4
   },
   {
    "date": "2026-01-27",
-   "brier": 0.2596893349356083,
+   "brier": 0.26031778907082304,
    "games": 10
   },
   {
    "date": "2026-01-28",
-   "brier": 0.23272439491406813,
+   "brier": 0.23301953566980868,
    "games": 3
   },
   {
    "date": "2026-01-29",
-   "brier": 0.19887515928894348,
+   "brier": 0.1983574502483761,
    "games": 15
   },
   {
    "date": "2026-01-30",
-   "brier": 0.1518490436753697,
+   "brier": 0.1520757043771656,
    "games": 1
   },
   {
    "date": "2026-01-31",
-   "brier": 0.27152917005251265,
+   "brier": 0.2718733171882196,
    "games": 14
   },
   {
    "date": "2026-02-01",
-   "brier": 0.14637783102452498,
+   "brier": 0.14661580552427542,
    "games": 3
   },
   {
    "date": "2026-02-02",
-   "brier": 0.24124344253240876,
+   "brier": 0.2407181845208221,
    "games": 10
   },
   {
    "date": "2026-02-03",
-   "brier": 0.22837297984013352,
+   "brier": 0.2271854021829271,
    "games": 7
   },
   {
    "date": "2026-02-04",
-   "brier": 0.1994035516079463,
+   "brier": 0.20030432831337328,
    "games": 10
   },
   {
    "date": "2026-02-05",
-   "brier": 0.16843328568254384,
+   "brier": 0.17025307121294167,
    "games": 7
   },
   {
    "date": "2026-02-25",
-   "brier": 0.21620444923307203,
+   "brier": 0.21642992140899495,
    "games": 8
   },
   {
    "date": "2026-02-26",
-   "brier": 0.2234604893949894,
+   "brier": 0.22533097212926087,
    "games": 12
   },
   {
    "date": "2026-02-27",
-   "brier": 0.2421731057357999,
+   "brier": 0.23475817761289006,
    "games": 4
   },
   {
    "date": "2026-02-28",
-   "brier": 0.24418009092851517,
+   "brier": 0.24408193831153271,
    "games": 13
   },
   {
    "date": "2026-03-01",
-   "brier": 0.35158671952168535,
+   "brier": 0.35277450291362866,
    "games": 6
   },
   {
    "date": "2026-03-02",
-   "brier": 0.2204054905522778,
+   "brier": 0.21973637099600382,
    "games": 6
   },
   {
    "date": "2026-03-03",
-   "brier": 0.23986216892172915,
+   "brier": 0.24074562657730203,
    "games": 11
   },
   {
    "date": "2026-03-04",
-   "brier": 0.24059016918862847,
+   "brier": 0.23801130178580795,
    "games": 5
   },
   {
    "date": "2026-03-05",
-   "brier": 0.20896626415082387,
+   "brier": 0.20939431751113924,
    "games": 8
   },
   {
    "date": "2026-03-06",
-   "brier": 0.2954519647070926,
+   "brier": 0.2946305275476469,
    "games": 7
   },
   {
    "date": "2026-03-07",
-   "brier": 0.2387618465833315,
+   "brier": 0.23765615287874783,
    "games": 11
   },
   {
    "date": "2026-03-08",
-   "brier": 0.1954092239519356,
+   "brier": 0.19620656160860653,
    "games": 7
   },
   {
    "date": "2026-03-09",
-   "brier": 0.27018096289377797,
+   "brier": 0.2708875064522226,
    "games": 5
   },
   {
    "date": "2026-03-10",
-   "brier": 0.22018511831267984,
+   "brier": 0.21955211385429424,
    "games": 13
   },
   {
    "date": "2026-03-11",
-   "brier": 0.3870661282590073,
+   "brier": 0.38838857821958545,
    "games": 2
   },
   {
    "date": "2026-03-12",
-   "brier": 0.32633203726856114,
+   "brier": 0.32626563809236064,
    "games": 14
   },
   {
    "date": "2026-03-13",
-   "brier": 0.3497421680120536,
+   "brier": 0.36035201068749667,
    "games": 2
   },
   {
    "date": "2026-03-14",
-   "brier": 0.22670850764696607,
+   "brier": 0.2269870661519768,
    "games": 14
   },
   {
    "date": "2026-03-15",
-   "brier": 0.24728629867156593,
+   "brier": 0.24715989110406775,
    "games": 6
   },
   {
    "date": "2026-03-16",
-   "brier": 0.24937187934935415,
+   "brier": 0.2488495537717034,
    "games": 5
   },
   {
    "date": "2026-03-17",
-   "brier": 0.21628367995315573,
+   "brier": 0.21516451681224638,
    "games": 9
   },
   {
    "date": "2026-03-18",
-   "brier": 0.24899998217093314,
+   "brier": 0.2528258320172949,
    "games": 6
   },
   {
    "date": "2026-03-19",
-   "brier": 0.25994988212018916,
+   "brier": 0.2575175227547064,
    "games": 11
   },
   {
    "date": "2026-03-20",
-   "brier": 0.16929307185422254,
+   "brier": 0.17001019574742826,
    "games": 5
   },
   {
    "date": "2026-03-21",
-   "brier": 0.2361310269248872,
+   "brier": 0.23754822429758138,
    "games": 11
   },
   {
    "date": "2026-03-22",
-   "brier": 0.23104571783323047,
+   "brier": 0.23190702915527994,
    "games": 9
   },
   {
    "date": "2026-03-23",
-   "brier": 0.06643108234780983,
+   "brier": 0.06219560079349724,
    "games": 1
   },
   {
    "date": "2026-03-24",
-   "brier": 0.2538700339791095,
+   "brier": 0.2542782124784325,
    "games": 15
   },
   {
    "date": "2026-03-25",
-   "brier": 0.3801252526266787,
+   "brier": 0.38014959257577424,
    "games": 2
   },
   {
    "date": "2026-03-26",
-   "brier": 0.26169362526820544,
+   "brier": 0.262232814542823,
    "games": 13
   },
   {
    "date": "2026-03-27",
-   "brier": 0.17319231123114848,
+   "brier": 0.17794043352901256,
    "games": 2
   },
   {
    "date": "2026-03-28",
-   "brier": 0.2570676742751937,
+   "brier": 0.25676621343533773,
    "games": 15
   },
   {
    "date": "2026-03-29",
-   "brier": 0.2574061322443944,
+   "brier": 0.25580597256403964,
    "games": 6
   },
   {
    "date": "2026-03-30",
-   "brier": 0.22629146532416994,
+   "brier": 0.22776397321579908,
    "games": 5
   },
   {
    "date": "2026-03-31",
-   "brier": 0.2454995981309443,
+   "brier": 0.24473091299986574,
    "games": 10
   },
   {
    "date": "2026-04-01",
-   "brier": 0.33197742965606764,
+   "brier": 0.3326134637645393,
    "games": 3
   },
   {
    "date": "2026-04-02",
-   "brier": 0.16686018509581263,
+   "brier": 0.16733009769343846,
    "games": 14
   },
   {
    "date": "2026-04-03",
-   "brier": 0.31886068379069454,
+   "brier": 0.3166776705847104,
    "games": 2
   },
   {
    "date": "2026-04-04",
-   "brier": 0.25036531226016273,
+   "brier": 0.25225761310650074,
    "games": 15
   },
   {
    "date": "2026-04-05",
-   "brier": 0.25363740364712367,
+   "brier": 0.25372597231286403,
    "games": 7
   },
   {
    "date": "2026-04-06",
-   "brier": 0.16913163982740537,
+   "brier": 0.17271275262254052,
    "games": 4
   },
   {
    "date": "2026-04-07",
-   "brier": 0.2009481370516924,
+   "brier": 0.20055723478017837,
    "games": 11
   },
   {
    "date": "2026-04-08",
-   "brier": 0.2727972671570005,
+   "brier": 0.2737043887033961,
    "games": 3
   },
   {
    "date": "2026-04-09",
-   "brier": 0.17284867099797013,
+   "brier": 0.17297696819715805,
    "games": 14
   },
   {
    "date": "2026-04-11",
-   "brier": 0.2666460173061094,
+   "brier": 0.2675311934075958,
    "games": 15
   },
   {
    "date": "2026-04-12",
-   "brier": 0.3511353680023961,
+   "brier": 0.3555858679404098,
    "games": 6
   },
   {
    "date": "2026-04-13",
-   "brier": 0.23491883269668615,
+   "brier": 0.23381186256162811,
    "games": 10
   },
   {
    "date": "2026-04-14",
-   "brier": 0.26807558968543,
+   "brier": 0.2706116661657936,
    "games": 9
   },
   {
    "date": "2026-04-15",
-   "brier": 0.21016256683117995,
+   "brier": 0.21084175534746144,
    "games": 6
   },
   {
    "date": "2026-04-16",
-   "brier": 0.24628503251048026,
+   "brier": 0.24618176887878349,
    "games": 6
   },
   {
    "date": "2026-04-18",
-   "brier": 0.24141497973121026,
+   "brier": 0.24450932300388986,
    "games": 3
   },
   {
    "date": "2026-04-19",
-   "brier": 0.21466885389527246,
+   "brier": 0.21476124204581365,
    "games": 4
   },
   {
    "date": "2026-04-20",
-   "brier": 0.21958073275970746,
+   "brier": 0.21863201774382945,
    "games": 4
   },
   {
    "date": "2026-04-21",
-   "brier": 0.23984059740183733,
+   "brier": 0.24125124603025547,
    "games": 4
   },
   {
    "date": "2026-04-22",
-   "brier": 0.2537124245471629,
+   "brier": 0.25822952811166006,
    "games": 3
   },
   {
    "date": "2026-04-23",
-   "brier": 0.2123420425983449,
+   "brier": 0.21178662096622827,
    "games": 3
   },
   {
    "date": "2026-04-24",
-   "brier": 0.24355248155668416,
+   "brier": 0.23940238120967658,
    "games": 3
   },
   {
    "date": "2026-04-25",
-   "brier": 0.26484455062252693,
+   "brier": 0.26132841304916093,
    "games": 3
   },
   {
    "date": "2026-04-26",
-   "brier": 0.2128492716051295,
+   "brier": 0.21170127558656865,
    "games": 4
   },
   {
    "date": "2026-04-27",
-   "brier": 0.25602198572584234,
+   "brier": 0.2541811582920628,
    "games": 2
   },
   {
    "date": "2026-04-28",
-   "brier": 0.3075657430489905,
+   "brier": 0.31076510064999646,
    "games": 3
   },
   {
    "date": "2026-04-29",
-   "brier": 0.24781338974747827,
+   "brier": 0.24844988943237098,
    "games": 3
   },
   {
    "date": "2026-04-30",
-   "brier": 0.19707451341041235,
+   "brier": 0.19666669034400902,
    "games": 2
   },
   {
    "date": "2026-05-01",
-   "brier": 0.24369610119760945,
+   "brier": 0.24541718719690428,
    "games": 3
   },
   {
    "date": "2026-05-02",
-   "brier": 0.12904869565848007,
+   "brier": 0.12676467664901092,
    "games": 1
   },
   {
    "date": "2026-05-03",
-   "brier": 0.2577879302002357,
+   "brier": 0.2561017003189392,
    "games": 2
   },
   {
    "date": "2026-05-04",
-   "brier": 0.1775563986236461,
+   "brier": 0.18292389228070666,
    "games": 2
   },
   {
    "date": "2026-05-05",
-   "brier": 0.14637060799779655,
+   "brier": 0.1450240837795534,
    "games": 1
   },
   {
    "date": "2026-05-06",
-   "brier": 0.21462268938235618,
+   "brier": 0.21125264947831726,
    "games": 2
   },
   {
    "date": "2026-05-07",
-   "brier": 0.1578607818382104,
+   "brier": 0.15638737407077302,
    "games": 1
   },
   {
    "date": "2026-05-08",
-   "brier": 0.3433717803694488,
+   "brier": 0.34674100575610484,
    "games": 2
   },
   {
    "date": "2026-05-09",
-   "brier": 0.21515126266547976,
+   "brier": 0.20928911932638286,
    "games": 2
   },
   {
    "date": "2026-05-10",
-   "brier": 0.16035874053718113,
+   "brier": 0.15376608830276495,
    "games": 2
   },
   {
    "date": "2026-05-11",
-   "brier": 0.21422353824758544,
+   "brier": 0.21595018258763646,
    "games": 1
   },
   {
    "date": "2026-05-12",
-   "brier": 0.3366182757570616,
+   "brier": 0.3368371541403097,
    "games": 2
   },
   {
    "date": "2026-05-13",
-   "brier": 0.1375321932627707,
+   "brier": 0.14224390949308993,
    "games": 1
   },
   {
    "date": "2026-05-14",
-   "brier": 0.31288536525353877,
+   "brier": 0.314620076355874,
    "games": 2
   },
   {
    "date": "2026-05-16",
-   "brier": 0.3978516992721982,
+   "brier": 0.3919614617950116,
    "games": 1
   },
   {
    "date": "2026-05-18",
-   "brier": 0.2848950902857285,
+   "brier": 0.28982752540216683,
    "games": 1
   },
   {
    "date": "2026-05-20",
-   "brier": 0.40203646770567963,
+   "brier": 0.4014205963431278,
    "games": 1
   },
   {
    "date": "2026-05-21",
-   "brier": 0.44694342618574123,
+   "brier": 0.45311702743576343,
    "games": 1
   },
   {
    "date": "2026-05-22",
-   "brier": 0.4262113142417087,
+   "brier": 0.4356235556216629,
    "games": 1
   },
   {
    "date": "2026-05-23",
-   "brier": 0.09488218495595226,
+   "brier": 0.09268763395974515,
    "games": 1
   },
   {
    "date": "2026-05-24",
-   "brier": 0.3724937164553415,
+   "brier": 0.3743225804444717,
    "games": 1
   },
   {
    "date": "2026-05-25",
-   "brier": 0.15063002212669133,
+   "brier": 0.1453329042949415,
    "games": 1
   },
   {
    "date": "2026-05-26",
-   "brier": 0.38712728260953927,
+   "brier": 0.38677847317157527,
    "games": 1
   },
   {
    "date": "2026-05-27",
-   "brier": 0.13647213109241033,
+   "brier": 0.12934927621332862,
    "games": 1
   },
   {
    "date": "2026-05-29",
-   "brier": 0.08097944445842628,
+   "brier": 0.07545730322592198,
    "games": 1
   },
   {
    "date": "2026-06-02",
-   "brier": 0.4400099624040784,
+   "brier": 0.44167544154126953,
    "games": 1
   },
   {
    "date": "2026-06-04",
-   "brier": 0.10868352570734274,
+   "brier": 0.10798476686262329,
    "games": 1
   },
   {
    "date": "2026-06-06",
-   "brier": 0.30981064015109844,
+   "brier": 0.3129873362615286,
    "games": 1
   },
   {
    "date": "2026-06-09",
-   "brier": 0.2228259047142288,
+   "brier": 0.2210989401212415,
    "games": 1
   },
   {
    "date": "2026-06-11",
-   "brier": 0.16542079878621876,
+   "brier": 0.16493624144247276,
    "games": 1
   },
   {
    "date": "2026-06-14",
-   "brier": 0.24506388568733053,
+   "brier": 0.24595870493205702,
    "games": 1
   },
   {
    "date": "2026-09-29",
-   "brier": 0.2802280297766008,
+   "brier": 0.2813774867626349,
    "games": 5
   },
   {
    "date": "2026-09-30",
-   "brier": 0.19829097505074803,
+   "brier": 0.19592492865412922,
    "games": 3
   },
   {
    "date": "2026-10-01",
-   "brier": 0.22955418315237672,
+   "brier": 0.23025354979739165,
    "games": 8
   },
   {
    "date": "2026-10-02",
-   "brier": 0.318136615690226,
+   "brier": 0.32172246537888294,
    "games": 5
   },
   {
    "date": "2026-10-03",
-   "brier": 0.18177025012467704,
+   "brier": 0.18081035881437804,
    "games": 13
   },
   {
    "date": "2026-10-04",
-   "brier": 0.17996821454888817,
+   "brier": 0.17877001126957567,
    "games": 5
   },
   {
    "date": "2026-10-05",
-   "brier": 0.24397521205798994,
+   "brier": 0.24721050053749177,
    "games": 4
   },
   {
    "date": "2026-10-06",
-   "brier": 0.20287962956573055,
+   "brier": 0.2024231834724643,
    "games": 9
   },
   {
    "date": "2026-10-07",
-   "brier": 0.2930957131989554,
+   "brier": 0.2981482864686102,
    "games": 3
   },
   {
    "date": "2026-10-08",
-   "brier": 0.19887462842107798,
+   "brier": 0.19847438447592822,
    "games": 10
   },
   {
    "date": "2026-10-09",
-   "brier": 0.24060224702153396,
+   "brier": 0.24075249420357286,
    "games": 4
   },
   {
    "date": "2026-10-10",
-   "brier": 0.20775947094076147,
+   "brier": 0.20796337149884278,
    "games": 14
   },
   {
    "date": "2026-10-11",
-   "brier": 0.16777460197283414,
+   "brier": 0.16795061103855727,
    "games": 3
   },
   {
    "date": "2026-10-12",
-   "brier": 0.2241096012160547,
+   "brier": 0.22704755991918016,
    "games": 3
   },
   {
    "date": "2026-10-13",
-   "brier": 0.2537189294187912,
+   "brier": 0.2532945197941433,
    "games": 16
   },
   {
    "date": "2026-10-14",
-   "brier": 0.2853901385976444,
+   "brier": 0.2855896413079496,
    "games": 2
   },
   {
    "date": "2026-10-15",
-   "brier": 0.1846331008954338,
+   "brier": 0.18316024295098937,
    "games": 11
   },
   {
    "date": "2026-10-16",
-   "brier": 0.24241090161898057,
+   "brier": 0.250589371994296,
    "games": 2
   },
   {
    "date": "2026-10-17",
-   "brier": 0.2009990440520091,
+   "brier": 0.20271385455685426,
    "games": 14
   },
   {
    "date": "2026-10-18",
-   "brier": 0.2800739618489004,
+   "brier": 0.28805319164004595,
    "games": 2
   },
   {
    "date": "2026-10-19",
-   "brier": 0.2701928739819387,
+   "brier": 0.27197862970027303,
    "games": 4
   },
   {
    "date": "2026-10-20",
-   "brier": 0.27087882948115116,
+   "brier": 0.2688644665612003,
    "games": 11
   },
   {
    "date": "2026-10-21",
-   "brier": 0.2869704354121787,
+   "brier": 0.2831691260323576,
    "games": 2
   },
   {
    "date": "2026-10-22",
-   "brier": 0.27028545685883687,
+   "brier": 0.27095340145329383,
    "games": 12
   },
   {
    "date": "2026-10-23",
-   "brier": 0.16868228013493272,
+   "brier": 0.1731563298908814,
    "games": 2
   },
   {
    "date": "2026-10-24",
-   "brier": 0.2118362124955716,
+   "brier": 0.21131953520079447,
    "games": 12
   },
   {
    "date": "2026-10-25",
-   "brier": 0.20116346767881144,
+   "brier": 0.19884599573766573,
    "games": 5
   },
   {
    "date": "2026-10-26",
-   "brier": 0.30234106547865885,
+   "brier": 0.3008478181400538,
    "games": 3
   },
   {
    "date": "2026-10-27",
-   "brier": 0.26169714235531205,
+   "brier": 0.2627989367264049,
    "games": 11
   },
   {
    "date": "2026-10-28",
-   "brier": 0.17433270328861256,
+   "brier": 0.17704709742368266,
    "games": 4
   },
   {
    "date": "2026-10-29",
-   "brier": 0.23957997464476452,
+   "brier": 0.24051471228332863,
    "games": 11
   },
   {
    "date": "2026-10-30",
-   "brier": 0.22137317200625048,
+   "brier": 0.2195514955180801,
    "games": 3
   },
   {
    "date": "2026-10-31",
-   "brier": 0.20044232432327255,
+   "brier": 0.2028650711791134,
    "games": 10
   },
   {
    "date": "2026-11-01",
-   "brier": 0.21674248337042473,
+   "brier": 0.21530807934473528,
    "games": 5
   },
   {
    "date": "2026-11-02",
-   "brier": 0.24145526628858704,
+   "brier": 0.24089493992807032,
    "games": 4
   },
   {
    "date": "2026-11-03",
-   "brier": 0.2468813045809462,
+   "brier": 0.24873191970205735,
    "games": 11
   },
   {
    "date": "2026-11-04",
-   "brier": 0.1662071846766427,
+   "brier": 0.1679003817884618,
    "games": 4
   },
   {
    "date": "2026-11-05",
-   "brier": 0.22753548325124887,
+   "brier": 0.22737542539313127,
    "games": 11
   },
   {
    "date": "2026-11-06",
-   "brier": 0.15745586698047243,
+   "brier": 0.15788961439148266,
    "games": 3
   },
   {
    "date": "2026-11-07",
-   "brier": 0.17810204355997228,
+   "brier": 0.17830648322921241,
    "games": 12
   },
   {
    "date": "2026-11-08",
-   "brier": 0.21103833507657924,
+   "brier": 0.21408926072961196,
    "games": 6
   },
   {
    "date": "2026-11-09",
-   "brier": 0.22593120481838727,
+   "brier": 0.22446427362138388,
    "games": 3
   },
   {
    "date": "2026-11-10",
-   "brier": 0.24827131667413602,
+   "brier": 0.24952056953935567,
    "games": 7
   },
   {
    "date": "2026-11-11",
-   "brier": 0.23806058347243234,
+   "brier": 0.24057872325255478,
    "games": 6
   },
   {
    "date": "2026-11-12",
-   "brier": 0.25716341853739844,
+   "brier": 0.2551209640513699,
    "games": 11
   },
   {
    "date": "2026-11-13",
-   "brier": 0.2804417433629601,
+   "brier": 0.2847573619664212,
    "games": 2
   },
   {
    "date": "2026-11-14",
-   "brier": 0.2800762885899491,
+   "brier": 0.28041693225403014,
    "games": 14
   },
   {
    "date": "2026-11-15",
-   "brier": 0.2663017479573896,
+   "brier": 0.2672422479413651,
    "games": 5
   },
   {
    "date": "2026-11-16",
-   "brier": 0.40868839285979386,
+   "brier": 0.4117940720560398,
    "games": 2
   },
   {
    "date": "2026-11-17",
-   "brier": 0.26444582453921,
+   "brier": 0.2650309599213668,
    "games": 11
   },
   {
    "date": "2026-11-18",
-   "brier": 0.26375466197123026,
+   "brier": 0.2693949869227723,
    "games": 3
   },
   {
    "date": "2026-11-19",
-   "brier": 0.2668655438764029,
+   "brier": 0.2671217320359482,
    "games": 12
   },
   {
    "date": "2026-11-21",
-   "brier": 0.2599280034160087,
+   "brier": 0.25825159295740224,
    "games": 14
   },
   {
    "date": "2026-11-22",
-   "brier": 0.24774504168980874,
+   "brier": 0.25146984489007174,
    "games": 5
   },
   {
    "date": "2026-11-23",
-   "brier": 0.2337322056754017,
+   "brier": 0.23167678602851188,
    "games": 7
   },
   {
    "date": "2026-11-24",
-   "brier": 0.17247831259169955,
+   "brier": 0.17195821344416076,
    "games": 1
   },
   {
    "date": "2026-11-25",
-   "brier": 0.23965887626177235,
+   "brier": 0.23487300442394318,
    "games": 14
   },
   {
    "date": "2026-11-27",
-   "brier": 0.279967659109894,
+   "brier": 0.27917793675168995,
    "games": 15
   },
   {
    "date": "2026-11-28",
-   "brier": 0.22036855765708224,
+   "brier": 0.2169400145213659,
    "games": 13
   },
   {
    "date": "2026-11-29",
-   "brier": 0.28061510141938156,
+   "brier": 0.28441155513524385,
    "games": 2
   },
   {
    "date": "2026-11-30",
-   "brier": 0.2951040617602531,
+   "brier": 0.2875495396068255,
    "games": 6
   },
   {
    "date": "2026-12-01",
-   "brier": 0.2232500799084091,
+   "brier": 0.2246286100601798,
    "games": 9
   },
   {
    "date": "2026-12-02",
-   "brier": 0.23105267913806982,
+   "brier": 0.224421997446978,
    "games": 3
   },
   {
    "date": "2026-12-03",
-   "brier": 0.23368149933071544,
+   "brier": 0.2323365825093211,
    "games": 12
   },
   {
    "date": "2026-12-04",
-   "brier": 0.19005245630501472,
+   "brier": 0.19036644242411116,
    "games": 4
   },
   {
    "date": "2026-12-05",
-   "brier": 0.2015343563049573,
+   "brier": 0.20040396408642094,
    "games": 12
   },
   {
    "date": "2026-12-06",
-   "brier": 0.2004194743639615,
+   "brier": 0.19806416909866556,
    "games": 6
   },
   {
    "date": "2026-12-07",
-   "brier": 0.21273461921298795,
+   "brier": 0.2099755674575341,
    "games": 4
   },
   {
    "date": "2026-12-08",
-   "brier": 0.23404010259861585,
+   "brier": 0.23651642610688692,
    "games": 10
   },
   {
    "date": "2026-12-09",
-   "brier": 0.12820974192602416,
+   "brier": 0.12768205108651584,
    "games": 3
   },
   {
    "date": "2026-12-10",
-   "brier": 0.24344233960693815,
+   "brier": 0.24368119724813944,
    "games": 11
   },
   {
    "date": "2026-12-11",
-   "brier": 0.19264634521846563,
+   "brier": 0.19543215428644,
    "games": 4
   },
   {
    "date": "2026-12-12",
-   "brier": 0.22596562727096167,
+   "brier": 0.22507433380526096,
    "games": 13
   },
   {
    "date": "2026-12-13",
-   "brier": 0.16375147629170395,
+   "brier": 0.16048024120381982,
    "games": 4
   },
   {
    "date": "2026-12-14",
-   "brier": 0.25424704122120245,
+   "brier": 0.2542199692599282,
    "games": 5
   },
   {
    "date": "2026-12-15",
-   "brier": 0.24720342108300572,
+   "brier": 0.24831167243885785,
    "games": 11
   },
   {
    "date": "2026-12-16",
-   "brier": 0.18895072299897134,
+   "brier": 0.1873107348401586,
    "games": 4
   },
   {
    "date": "2026-12-17",
-   "brier": 0.2781207601596767,
+   "brier": 0.2782715986142717,
    "games": 8
   },
   {
    "date": "2026-12-18",
-   "brier": 0.5446846827491592,
-   "games": 1
+   "brier": 0.2599499611735983,
+   "games": 8
+  },
+  {
+   "date": "2026-12-19",
+   "brier": 0.2625228299610941,
+   "games": 9
+  },
+  {
+   "date": "2026-12-20",
+   "brier": 0.19728255726663818,
+   "games": 9
+  },
+  {
+   "date": "2026-12-21",
+   "brier": 0.307289667455386,
+   "games": 5
+  },
+  {
+   "date": "2026-12-22",
+   "brier": 0.2900715400727085,
+   "games": 11
+  },
+  {
+   "date": "2026-12-26",
+   "brier": 0.24174093805215768,
+   "games": 11
+  },
+  {
+   "date": "2026-12-27",
+   "brier": 0.3108240370474568,
+   "games": 7
+  },
+  {
+   "date": "2026-12-28",
+   "brier": 0.21198374078977705,
+   "games": 7
   }
  ],
- "brier_baseline": 0.46150471594647946,
+ "brier_baseline": 0.4605405405405405,
  "brier_baseline_label": "Constant home-edge",
  "rolling_brier_meta": {
   "window_days": 30,
@@ -6654,65 +6689,17 @@
   "map_scope_note": "Points use the prequential per-fold calibration layer (fit on prior OOF folds only); the pooled all-OOF Platt map is the serving layer and is not in this series."
  },
  "metrics": {
-  "auc": 0.6193,
-  "brier": 0.2375,
-  "logloss": 0.6672,
-  "ece": 0.0072,
-  "ece_calibrated": 0.0104,
-  "auc_calibrated": 0.6191,
-  "brier_calibrated": 0.2376,
-  "logloss_calibrated": 0.6677,
+  "auc": 0.617,
+  "brier": 0.2378,
+  "logloss": 0.668,
+  "ece": 0.0088,
+  "ece_calibrated": 0.011,
+  "auc_calibrated": 0.6165,
+  "brier_calibrated": 0.238,
+  "logloss_calibrated": 0.6684,
   "calibrator_gated_out": true
  },
  "version_history": [
-  {
-   "version": "v2026.11.27",
-   "date": "2026-11-27",
-   "weights": {
-    "xgboost": 0.0,
-    "lightgbm": 0.3053,
-    "elasticnet": 0.6947
-   },
-   "auc": 0.6183,
-   "brier": 0.2377,
-   "logloss": 0.6677,
-   "ece": 0.0081,
-   "brier_calibrated": 0.2377,
-   "logloss_calibrated": 0.6679,
-   "ece_calibrated": 0.0091
-  },
-  {
-   "version": "v2026.11.28",
-   "date": "2026-11-28",
-   "weights": {
-    "xgboost": 0.0,
-    "lightgbm": 0.293,
-    "elasticnet": 0.707
-   },
-   "auc": 0.6183,
-   "brier": 0.2377,
-   "logloss": 0.6677,
-   "ece": 0.0077,
-   "brier_calibrated": 0.2378,
-   "logloss_calibrated": 0.6681,
-   "ece_calibrated": 0.01
-  },
-  {
-   "version": "v2026.11.29",
-   "date": "2026-11-29",
-   "weights": {
-    "xgboost": 0.0,
-    "lightgbm": 0.2803,
-    "elasticnet": 0.7197
-   },
-   "auc": 0.618,
-   "brier": 0.2377,
-   "logloss": 0.6679,
-   "ece": 0.0104,
-   "brier_calibrated": 0.2379,
-   "logloss_calibrated": 0.6683,
-   "ece_calibrated": 0.0117
-  },
   {
    "version": "v2026.11.30",
    "date": "2026-11-30",
@@ -6984,52 +6971,100 @@
    "brier_calibrated": 0.2376,
    "logloss_calibrated": 0.6677,
    "ece_calibrated": 0.0104
+  },
+  {
+   "version": "v2026.12.19",
+   "date": "2026-12-19",
+   "weights": {
+    "xgboost": 0.0,
+    "lightgbm": 0.2921,
+    "elasticnet": 0.7079
+   },
+   "auc": 0.6196,
+   "brier": 0.2374,
+   "logloss": 0.6671,
+   "ece": 0.0062,
+   "brier_calibrated": 0.2376,
+   "logloss_calibrated": 0.6676,
+   "ece_calibrated": 0.0084
+  },
+  {
+   "version": "v2026.12.28",
+   "date": "2026-12-28",
+   "weights": {
+    "xgboost": 0.0,
+    "lightgbm": 0.1329,
+    "elasticnet": 0.8671
+   },
+   "auc": 0.617,
+   "brier": 0.2378,
+   "logloss": 0.668,
+   "ece": 0.0086,
+   "brier_calibrated": 0.238,
+   "logloss_calibrated": 0.6684,
+   "ece_calibrated": 0.0108
+  },
+  {
+   "version": "v2026.12.29",
+   "date": "2026-12-29",
+   "weights": {
+    "xgboost": 0.0,
+    "lightgbm": 0.1393,
+    "elasticnet": 0.8607
+   },
+   "auc": 0.617,
+   "brier": 0.2378,
+   "logloss": 0.668,
+   "ece": 0.0088,
+   "brier_calibrated": 0.238,
+   "logloss_calibrated": 0.6684,
+   "ece_calibrated": 0.011
   }
  ],
  "fold_geometry": {
-  "n_folds": 103,
+  "n_folds": 104,
   "first_val_start": "2023-11-09",
-  "last_val_end": "2026-12-18",
+  "last_val_end": "2026-12-28",
   "min_train": 192,
-  "max_train": 4742,
-  "total_val_games": 4559,
-  "n_candidates": 103,
+  "max_train": 4803,
+  "total_val_games": 4625,
+  "n_candidates": 104,
   "dropped_windows": 0,
   "dropped_games": 0,
   "provisional_windows": 23,
-  "provisional_games": 340,
+  "provisional_games": 345,
   "postseason_windows": 22,
   "min_val_fold_games": 40,
   "oof_regular": {
-   "n": 4210,
-   "auc": 0.6190916873145073,
-   "logloss": 0.6676977849161501,
-   "brier": 0.23762809414233357,
-   "ece": 0.010412096237063967,
+   "n": 4271,
+   "auc": 0.6165047429198373,
+   "logloss": 0.6684167211793656,
+   "brier": 0.23798187565935386,
+   "ece": 0.010977223278762618,
    "sufficient": true
   },
   "oof_postseason": {
    "n": 256,
-   "auc": 0.625160462130937,
-   "logloss": 0.6689538954205878,
-   "brier": 0.2381532952469842,
-   "ece": 0.03361235261685414,
+   "auc": 0.6239990219451068,
+   "logloss": 0.668986164929932,
+   "brier": 0.2381846172077708,
+   "ece": 0.03846159318225996,
    "sufficient": true
   },
   "oof_provisional": {
-   "n": 340,
-   "auc": 0.5831485587583148,
-   "logloss": 0.691944420515184,
-   "brier": 0.24733419601934611,
-   "ece": 0.027299623580761136,
+   "n": 345,
+   "auc": 0.5843710035673421,
+   "logloss": 0.6891158631149018,
+   "brier": 0.24639519988834663,
+   "ece": 0.03029970528780389,
    "sufficient": true
   },
   "oof_all": {
-   "n": 4559,
-   "auc": 0.6166159115020947,
-   "logloss": 0.669415342877997,
-   "brier": 0.23830737608572897,
-   "ece": 0.011023157219836264,
+   "n": 4625,
+   "auc": 0.6142623274718452,
+   "logloss": 0.6698742327387883,
+   "brier": 0.23856708241467056,
+   "ece": 0.012167582239516684,
    "sufficient": true
   }
  },
@@ -7146,7 +7181,7 @@
    "training_population": "grades_pooled",
    "retrospective_column": "p_ensemble_retrospective",
    "retrospective_is_oof": false,
-   "final_xgb_rounds": 98,
+   "final_xgb_rounds": 92,
    "xgb_best_rounds": [
     12,
     55,
@@ -7187,7 +7222,7 @@
     5,
     75,
     210,
-    130,
+    350,
     2,
     66,
     200,
@@ -7197,7 +7232,7 @@
     87,
     16,
     140,
-    233,
+    90,
     144,
     208,
     29,
@@ -7205,10 +7240,10 @@
     207,
     3,
     74,
-    165,
+    154,
     32,
     26,
-    190,
+    189,
     137,
     44,
     1,
@@ -7229,17 +7264,17 @@
     9,
     2,
     205,
-    286,
+    292,
     70,
     122,
     98,
-    204,
+    258,
     108,
     197,
     56,
     6,
     293,
-    347,
+    322,
     284,
     152,
     4,
@@ -7248,9 +7283,10 @@
     55,
     50,
     26,
-    225,
+    233,
     103,
-    1
+    1,
+    2
    ],
    "xgb_round_policy": "median_prior_probe_rounds"
   }
